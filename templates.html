@@ -22,7 +22,7 @@
   <link rel="preload" href="assets/fonts/plex-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <script>(function(){try{var s=localStorage.getItem("ss-theme");var h=+new Intl.DateTimeFormat("en-NZ",{hour:"numeric",hour12:false,timeZone:"Pacific/Auckland"}).format(new Date());document.documentElement.dataset.theme=s||(h>=7&&h<19?"light":"dark")}catch(e){document.documentElement.dataset.theme="dark"}})()</script>
   <link rel="stylesheet" href="css/style.css?v=2cfa49eb89">
-  <link rel="stylesheet" href="css/templates.css?v=cfc98514f8">
+  <link rel="stylesheet" href="css/templates.css?v=fc2ee392a5">
   <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
   <script type="application/ld+json">
   {
@@ -121,11 +121,12 @@
           <p class="tp-filter-label" id="tpFilterLabel">I need a site for</p>
           <div class="tp-chips-wrap">
             <div class="tp-chips" role="group" aria-labelledby="tpFilterLabel" id="tpChips">
-              <button class="tp-chip" type="button" data-key="all" aria-pressed="true">All (7)</button>
+              <button class="tp-chip" type="button" data-key="all" aria-pressed="true">All (8)</button>
               <button class="tp-chip" type="button" data-key="trades" aria-pressed="false">Trades &amp; services</button>
               <button class="tp-chip" type="button" data-key="cafes" aria-pressed="false">Cafés &amp; food</button>
               <button class="tp-chip" type="button" data-key="practice" aria-pressed="false">Professional practice</button>
               <button class="tp-chip" type="button" data-key="community" aria-pressed="false">Community &amp; charity</button>
+              <button class="tp-chip" type="button" data-key="publishing" aria-pressed="false">News &amp; publishing</button>
               <button class="tp-chip" type="button" data-key="events" aria-pressed="false">Events</button>
               <button class="tp-chip" type="button" data-key="creative" aria-pressed="false">Creative portfolio</button>
               <button class="tp-chip" type="button" data-key="retail" aria-pressed="false">Small retail</button>
@@ -136,7 +137,7 @@
 
       <!-- ///////////////////////////////////// PRODUCT GRID -->
       <section class="tp-floor" aria-label="Templates">
-        <p class="tp-status" id="tpStatus" role="status" aria-live="polite">Showing 7 templates</p>
+        <p class="tp-status" id="tpStatus" role="status" aria-live="polite">Showing 8 templates</p>
         <div class="tp-grid" id="tpGrid" data-view="all">
 
         <article class="tp-card tp-wide" data-type="trades" data-reveal>
@@ -441,6 +442,52 @@
           </details>
         </article>
 
+        <article class="tp-card tp-full" data-type="publishing" data-reveal>
+          <a class="tp-shot" href="templates/edition/" tabindex="-1" aria-hidden="true">
+            <span class="tp-win">
+              <span class="tp-bar"><i></i><i></i><i></i><b>The Edition</b></span>
+              <span class="tp-view"><picture>
+                <source type="image/webp" srcset="assets/img/templates/edition-960.webp 960w, assets/img/templates/edition-1920.webp 1920w" sizes="(min-width:1100px) 760px, 92vw">
+                <img src="assets/img/templates/edition-960.jpg" srcset="assets/img/templates/edition-960.jpg 960w, assets/img/templates/edition-1920.jpg 1920w" sizes="(min-width:1100px) 760px, 92vw" width="1920" height="2250" alt="The Edition demo: a news site called Groundwork with a masthead, a switch for seeing the front page as four publications, a row of topics, and a photo of gardeners listening to a session on the grass" loading="lazy" decoding="async">
+              </picture></span>
+            </span>
+          </a>
+          <div class="tp-body">
+            <div class="tp-head">
+              <p class="tp-cat">News &amp; publishing <span class="tp-tag">Made to measure</span></p>
+              <h3 class="tp-name">The Edition</h3>
+              <p class="tp-desc">For organisations that publish news, essays or a members’ magazine. The demo is staged as a news service for community gardens, and I shape yours around the sections and the people you already have.</p>
+            </div>
+            <ul class="tp-facts" aria-label="Highlights">
+              <li>A front page you can see as four different publications</li>
+              <li>Contributors, topics, events and a jobs board</li>
+              <li>Built in Astro, with Sanity for your editors</li>
+            </ul>
+            <div class="tp-buy">
+              <p class="tp-price">Quoted on your call</p><!-- Real price goes here, e.g. From NZ$X,XXX -->
+              <div class="tp-actions">
+                <a class="tp-btn tp-btn-solid" href="templates/edition/" data-track="demo_view" data-track-label="edition">View the demo <span aria-hidden="true">→</span><span class="tp-sr"> of The Edition</span></a>
+                <a class="tp-btn tp-btn-line" href="index.html?about=The%20Edition#contact" data-track="template_enquiry" data-track-label="edition">Ask about this one<span class="tp-sr"> (The Edition)</span></a>
+              </div>
+            </div>
+          </div>
+          <details class="tp-more">
+            <summary>Everything included</summary>
+            <div class="tp-more-body">
+              <ul>
+                <li>61 pages, staged as Groundwork, a fictional news service for 182 community gardens</li>
+                <li>A switch that shows the same front page as a parish paper, a social workers’ association and a coastal weekly</li>
+                <li>News, essays and features with reading progress, text size and a night edition</li>
+                <li>A topic page for a big event, a contributors index and a glossary</li>
+                <li>A noticeboard with paid role listings, a member directory with a finder, and 88 magazine issues</li>
+                <li>Try it on: your name, colours, type, logo and photo</li>
+              </ul>
+              <p>I use The Edition as the starting point for a custom site, built in Astro with Sanity so your team can write and publish themselves. We work out on the call which of these sections you need.</p>
+              <p>Pages: Home · News · Comment · Features · Topics · Noticeboard · The Network · Magazine · Resources · Search</p>
+            </div>
+          </details>
+        </article>
+
           <aside class="tp-card tp-help" aria-labelledby="tpHelpTitle">
             <span class="tp-help-slash" aria-hidden="true">/</span>
             <h3 id="tpHelpTitle" class="tp-name">Not sure which one fits?</h3>
@@ -521,6 +568,6 @@
   </footer>
 
   <script src="js/main.js?v=6bbd1a0af5" defer></script>
-  <script src="js/templates.js?v=eaa8469813" defer></script>
+  <script src="js/templates.js?v=baa3c6e41e" defer></script>
 </body>
 </html>

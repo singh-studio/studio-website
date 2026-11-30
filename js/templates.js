@@ -1,5 +1,5 @@
 (() => {
-  const KEYS = { all: "All", trades: 1, cafes: 1, practice: 1, community: 1, events: 1, creative: 1, retail: 1 };
+  const KEYS = { all: "All", trades: 1, cafes: 1, practice: 1, community: 1, events: 1, creative: 1, retail: 1, publishing: 1 };
   const grid = document.getElementById("tpGrid");
   const status = document.getElementById("tpStatus");
   const chipsBox = document.getElementById("tpChips");
@@ -13,7 +13,7 @@
     cards.forEach((c) => {
       const show = key === "all" || c.dataset.type === key;
       c.hidden = !show;
-      c.classList.toggle("tp-wide", show && (key !== "all" || c === cards[0]));
+      c.classList.toggle("tp-wide", show && !c.classList.contains("tp-full") && (key !== "all" || c === cards[0]));
       if (show) n++;
     });
     help.hidden = false;

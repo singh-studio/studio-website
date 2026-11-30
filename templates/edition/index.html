@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Groundwork, news from the community gardens of Aotearoa</title>
+<meta name="description" content="Groundwork is the news service of a fictional national network of community gardens. A template demo by Singh Studio.">
+<meta name="theme-color" content="#FBF9F4">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Groundwork">
+<meta property="og:title" content="Groundwork, news from the community gardens of Aotearoa">
+<meta property="og:description" content="Groundwork is the news service of a fictional national network of community gardens. A template demo by Singh Studio.">
+<meta property="og:image" content="https://www.singhstudio.co.nz/templates/edition/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>(function(){var d=document.documentElement;d.classList.add("js");try{var s=localStorage.getItem("edition.night");var n=(s==="1"||s==="0")?s==="1":matchMedia("(prefers-color-scheme: dark)").matches;if(n)d.classList.add("night");}catch(e){}try{var T=JSON.parse(sessionStorage.getItem("edition.tio")||"null");if(T){d.classList.add("tio-any");if(T.palette&&T.palette!=="newsprint")d.setAttribute("data-palette",T.palette);if(T.type&&T.type!=="broadsheet"){d.setAttribute("data-type",T.type);var f={hall:"Young+Serif&family=Hanken+Grotesk:wght@400..800",workshop:"Familjen+Grotesk:wght@400..700"}[T.type];if(f){var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+f+"&display=swap";document.head.appendChild(l);}}if(T.name||T.logo||T.photo)d.classList.add("tio-pending");}}catch(e){}try{var st=sessionStorage.getItem("edition.stage");if(!d.classList.contains("tio-any")&&(st==="lantern"||st==="casebook"||st==="southerly"))d.setAttribute("data-stage",st);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap">
+<link rel="stylesheet" href="css/edition.css">
+</head>
+<body data-root="">
+<div class="ed" id="ed">
+
+<!-- Icons, drawn once. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="8.6" cy="8.6" r="5.6"/><path d="M12.8 12.8 17 17"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 16 16"><path fill="currentColor" d="M13.4 10.3A5.9 5.9 0 0 1 5.7 2.6a6 6 0 1 0 7.7 7.7Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3.1"/><path d="M8 1.2v1.4M8 13.4v1.4M1.2 8h1.4M13.4 8h1.4M3.2 3.2l1 1M11.8 11.8l1 1M12.8 3.2l-1 1M4.2 11.8l-1 1"/></g></symbol>
+    <symbol id="i-burger" viewBox="0 0 16 12"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M1 1.6h14M1 6h14M1 10.4h14"/></g></symbol>
+    <symbol id="i-close" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></g></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="rule-edge" aria-hidden="true"></div>
+
+<!-- The sticky bars are direct children of .ed: a sticky element only travels inside its own parent. -->
+<div class="strip">
+  <div class="wrap strip-in">
+    <p class="strip-date"><span id="sd-day">Monday 30 November</span><span class="dot" aria-hidden="true">·</span><span>Issue <span id="sd-issue">48</span></span><span class="dot" aria-hidden="true">·</span><span>In the garden this week: <span id="sd-garden">stake the tomatoes, sow sweetcorn</span></span></p>
+    <div class="strip-right">
+      <button class="night-btn" type="button" id="nightbtn" aria-pressed="false" aria-label="Night edition">
+        <svg class="ico-moon" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-moon"></use></svg>
+        <svg class="ico-sun" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-sun"></use></svg>
+        <span class="night-lab" id="nightlab">Night</span>
+      </button>
+      <nav class="util" aria-label="Utility">
+        <a href="#mailout">Mailout</a><span aria-hidden="true">·</span>
+        <a href="noticeboard/">List a role</a><span aria-hidden="true">·</span>
+        <a href="about/">Contact</a>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<header class="mast" id="mast">
+  <div class="wrap mast-in">
+    <a class="brand" href="" id="brand">
+      <svg class="mark mark" viewBox="2.5 6.5 43 48" aria-hidden="true" focusable="false"><path class="mk-row" d="M5 38.6 C9.5 36.4 14.5 36.4 19 38.2"/><path class="mk-row" d="M29 38.2 C33.5 36.4 38.5 36.4 43 38.6"/><path class="mk-row" d="M5 45.5 C11 47.8 17 47.8 24 45.5 S37 43.2 43 45.5"/><path class="mk-row" d="M5 52.5 C11 50.4 17 50.4 24 52.5 S37 54.6 43 52.5"/><path class="mk-stem" d="M24 45.5 C24 38 24.4 31 24 21"/><path class="mk-leaf-a" d="M24 33.5 C16.5 34 11 29.5 9.5 21.5 C17 21.2 23.4 25.4 24 33.5 Z"/><path class="mk-leaf-b" d="M24 25 C24.2 16 29.5 9.5 39 8.5 C39.6 17.5 33.8 24 24 25 Z"/></svg>
+      <span class="brand-text">
+        <span class="wm" id="wm"><span class="a">Ground</span><span class="b">work</span></span>
+        <span class="tagline" id="tagline">News from the community gardens of Aotearoa</span>
+      </span>
+    </a>
+    <div class="mast-act">
+      <a class="sbtn" href="search/" data-open-search>
+        <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><use href="#i-search"></use></svg>
+        Search <kbd>/</kbd>
+      </a>
+      <a class="btn btn-solid" href="#mailout">Join the mailout</a>
+      <button class="burger" type="button" data-open-drawer aria-expanded="false" aria-controls="drawer">
+        <svg aria-hidden="true"><use href="#i-burger"></use></svg> Menu
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="stagebar">
+  <div class="wrap stagebar-in">
+    <div class="switch" id="sw-d" role="radiogroup" aria-labelledby="sw-d-l"><span class="sw-label" id="sw-d-l">See this front page as</span><span class="sw-row"><label class="sw-opt"><input type="radio" name="stage-sw-d" value="groundwork" checked><span>Groundwork</span></label><label class="sw-opt"><input type="radio" name="stage-sw-d" value="lantern"><span>The Lantern</span></label><label class="sw-opt"><input type="radio" name="stage-sw-d" value="casebook"><span>Casebook</span></label><label class="sw-opt"><input type="radio" name="stage-sw-d" value="southerly"><span>The Southerly</span></label></span></div>
+  </div>
+</div>
+
+<div class="navbar" id="navbar">
+  <div class="wrap nav-in">
+    <span class="mini" aria-hidden="true"><svg class="mark mini" viewBox="2.5 6.5 43 48" aria-hidden="true" focusable="false"><path class="mk-row" d="M5 38.6 C9.5 36.4 14.5 36.4 19 38.2"/><path class="mk-row" d="M29 38.2 C33.5 36.4 38.5 36.4 43 38.6"/><path class="mk-row" d="M5 45.5 C11 47.8 17 47.8 24 45.5 S37 43.2 43 45.5"/><path class="mk-row" d="M5 52.5 C11 50.4 17 50.4 24 52.5 S37 54.6 43 52.5"/><path class="mk-stem" d="M24 45.5 C24 38 24.4 31 24 21"/><path class="mk-leaf-a" d="M24 33.5 C16.5 34 11 29.5 9.5 21.5 C17 21.2 23.4 25.4 24 33.5 Z"/><path class="mk-leaf-b" d="M24 25 C24.2 16 29.5 9.5 39 8.5 C39.6 17.5 33.8 24 24 25 Z"/></svg></span>
+    <nav class="mainnav" aria-label="Sections">
+      <a href="news/" data-nav="0">News</a>
+      <a href="comment/" data-nav="1">Comment</a>
+      <a href="features/" data-nav="2">Features</a>
+      <a href="noticeboard/" data-nav="3">Noticeboard</a>
+      <a href="network/" data-nav="4">The Network</a>
+      <a href="resources/" data-nav="5">Resources</a>
+    </nav>
+    <div class="slim-act">
+      <a class="slim-ico" href="search/" data-open-search aria-label="Search Groundwork">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-search"></use></svg>
+      </a>
+      <a class="slim-sub" href="#mailout">Join the mailout</a>
+    </div>
+  </div>
+</div>
+
+<div class="strand">
+  <div class="wrap strand-in" id="topics">
+    <span class="strand-lab">Topics</span>
+    <a class="chip chip-on" href="topics/hui-2026/">Hui 2026</a>
+    <a class="chip" href="topics/leases/">Leases</a>
+    <a class="chip" href="topics/seed-saving/">Seed saving</a>
+    <a class="chip" href="topics/food-rescue/">Food rescue</a>
+    <a class="chip" href="topics/youth-crews/">Youth crews</a>
+    <a class="chip" href="network/#regions">Regions</a>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+<h1 class="vh">Groundwork, the front page</h1>
+
+<!-- A. Lead package (swapped by the front-page switch) -->
+<div class="wrap">
+  <div id="lead-pkg"><div class="lead">
+<div class="lead-text">
+<p class="kicker">Groundwork Hui 2026 · Whanganui</p>
+<h2 class="hd hd-lead"><a class="hl" href="news/hui-backs-one-lease-for-every-garden/">Hui backs one lease for every garden</a></h2>
+<p class="stand">Delegates voted 88 to 9 to adopt a model licence to occupy, with a ten-year term and 12 months’ notice. The network will now ask every council to sign it.</p>
+<p class="meta"><b>Sefa Tuilagi</b> · <time data-days-ago="2" datetime="2026-11-28">2 days ago</time> · 6 min read</p>
+<a class="lead-cta" href="news/hui-backs-one-lease-for-every-garden/">Read the full story <span aria-hidden="true">→</span></a>
+</div>
+<figure class="lead-media">
+<a class="mat" href="news/hui-backs-one-lease-for-every-garden/"><span class="imgbox r32"><img src="img/lead-1200.webp" srcset="img/lead-640.webp 640w, img/lead-1200.webp 1200w, img/lead-2400.webp 2400w" sizes="(min-width:1280px) 700px, (min-width:981px) 56vw, 100vw" width="2400" height="1600" loading="eager" fetchpriority="high" alt="A large group sitting and standing on grass under trees in daylight, listening to someone out of frame."></span></a>
+<figcaption class="cap">Gardeners listen to a session on the grass at Groundwork Hui 2026 in Whanganui. <span class="credit">Photo: Helena Jankovičová Kováčová.</span></figcaption>
+</figure>
+</div>
+<div class="secondary">
+<div class="sec-col"><a href="news/nelson-seed-library-passes-400-varieties/"><span class="imgbox r32"><img src="img/seeds-1200.webp" srcset="img/seeds-640.webp 640w, img/seeds-1200.webp 1200w, img/seeds-2400.webp 2400w" sizes="(min-width:820px) 360px, 100vw" width="2400" height="1600" loading="lazy" decoding="async" alt="Glass jars with metal lids holding rice and brown seeds on a pale marble bench."></span><p class="kicker">Seeds</p><h2 class="hd hd-2"><span class="hl">Nelson seed library passes 400 varieties</span></h2><p class="dek">Wen Li started it in a filing cabinet in 2019. It now holds 412 varieties, 61 of them heritage strains saved locally.</p><p class="meta"><b>Sefa Tuilagi</b> · <time data-days-ago="4" datetime="2026-11-26">4 days ago</time> · 5 min read</p></a></div>
+<div class="sec-col"><a href="news/summer-crews-to-build-40-new-beds/"><span class="imgbox r32"><img src="img/crew-1200.webp" srcset="img/crew-640.webp 640w, img/crew-1200.webp 1200w, img/crew-2400.webp 2400w" sizes="(min-width:820px) 360px, 100vw" width="2400" height="1600" loading="lazy" decoding="async" alt="Young people building timber frames and raised boxes among pine trees."></span><p class="kicker">Youth crews</p><h2 class="hd hd-2"><span class="hl">Summer crews to build 40 new beds</span></h2><p class="dek">Paid crews aged 16 to 19 in Porirua and Hamilton will work six weeks at $26 an hour.</p><p class="meta"><b>Ruth Halloran</b> · <time data-days-ago="6" datetime="2026-11-24">6 days ago</time> · 4 min read</p></a></div>
+<div class="sec-col"><a href="comment/what-a-bad-tomato-year-taught-me/"><span class="imgbox r32 mono-top"><svg class="mono" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22"/><text x="22" y="22.5" text-anchor="middle" dominant-baseline="central">HR</text></svg><span class="mono-town">Kaitāia</span></span><p class="kicker">Comment</p><h2 class="hd hd-2"><span class="hl">What a bad tomato year taught me</span></h2><p class="dek">Hine Rāwiri-Kemp on a failed crop in Kaitāia, and what her garden did with it.</p><p class="meta"><b>Hine Rāwiri-Kemp</b> · <time data-days-ago="3" datetime="2026-11-27">3 days ago</time> · 7 min read</p></a></div>
+</div></div>
+  <p class="stage-note" id="stage-note" hidden>Only the front page changes here. The rest of this demo is Groundwork.</p>
+  <template id="tpl-lantern"><div class="lead">
+<div class="lead-text">
+<p class="kicker">News · Parish life</p>
+<h2 class="hd hd-lead"><a class="hl" href="news/">Hillside church reopens after three years of fundraising</a></h2>
+<p class="stand">The small timber church at Hollow Creek held its first service on Sunday, paid for by 212 gifts from the parish and its neighbours.</p>
+<p class="meta"><b>Edith Calloway</b> · <time data-days-ago="2" datetime="2026-11-28">2 days ago</time> · 5 min read</p>
+<a class="lead-cta" href="news/">Read the full story <span aria-hidden="true">→</span></a>
+</div>
+<figure class="lead-media">
+<a class="mat" href="news/"><span class="imgbox r32"><img src="img/lantern-lead-1200.webp" srcset="img/lantern-lead-640.webp 640w, img/lantern-lead-1200.webp 1200w, img/lantern-lead-2400.webp 2400w" sizes="(min-width:1280px) 700px, (min-width:981px) 56vw, 100vw" width="2400" height="1800" loading="eager" alt="A small white timber church with a short spire on a hillside."></span></a>
+<figcaption class="cap">The church at Hollow Creek on the morning of its first service. <span class="credit">Photo: Lindsey Mateo.</span></figcaption>
+</figure>
+</div>
+<div class="secondary">
+<div class="sec-col"><a href="news/"><span class="imgbox r32"><img src="img/lantern-2-1200.webp" srcset="img/lantern-2-640.webp 640w, img/lantern-2-1200.webp 1200w, img/lantern-2-2400.webp 2400w" sizes="(min-width:820px) 360px, 100vw" width="2400" height="1600" loading="lazy" decoding="async" alt="A volunteer ladling soup into a paper cup beside boxes of food."></span><p class="kicker">Outreach</p><h2 class="hd hd-2"><span class="hl">Soup rosters fill in eleven parishes</span></h2><p class="dek">Volunteer lists for the weekly meal are full in eleven parishes, and four more have asked for help finding cooks.</p><p class="meta"><b>Edith Calloway</b> · <time data-days-ago="3" datetime="2026-11-27">3 days ago</time> · 4 min read</p></a></div>
+<div class="sec-col"><a href="news/"><span class="imgbox r32"><img src="img/lantern-3-1200.webp" srcset="img/lantern-3-640.webp 640w, img/lantern-3-1200.webp 1200w, img/lantern-3-2400.webp 2400w" sizes="(min-width:820px) 360px, 100vw" width="2400" height="1602" loading="lazy" decoding="async" alt="A small group sitting close together with song sheets in a room, singing."></span><p class="kicker">Music</p><h2 class="hd hd-2"><span class="hl">A Thursday singing group finds its voice</span></h2><p class="dek">Eight people, one borrowed piano and a folder of old song sheets became the parish’s most regular gathering.</p><p class="meta"><b>Tomas Brandt</b> · <time data-days-ago="5" datetime="2026-11-25">5 days ago</time> · 4 min read</p></a></div>
+<div class="sec-col"><a href="news/"><span class="imgbox r32"><img src="img/lantern-4-1200.webp" srcset="img/lantern-4-640.webp 640w, img/lantern-4-1200.webp 1200w, img/lantern-4-2400.webp 2400w" sizes="(min-width:820px) 360px, 100vw" width="2400" height="1600" loading="lazy" decoding="async" alt="A timber-roofed barn hall hung with string lights and rows of white chairs."></span><p class="kicker">Notices</p><h2 class="hd hd-2"><span class="hl">Barn hall booked for the annual gathering</span></h2><p class="dek">Registrations open next month for two days of workshops, with child care and a shared meal on the Saturday.</p><p class="meta"><b>Tomas Brandt</b> · <time data-days-ago="6" datetime="2026-11-24">6 days ago</time> · 3 min read</p></a></div>
+</div></template>
+<template id="tpl-casebook"><div class="lead">
+<div class="lead-text">
+<p class="kicker">Members’ vote</p>
+<h2 class="hd hd-lead"><a class="hl" href="news/">Members back a cap on caseloads</a></h2>
+<p class="stand">The vote sets 25 active cases for each full-time worker, and the board will take the figure to employers next term.</p>
+<p class="meta"><b>Marcus Pryor</b> · <time data-days-ago="2" datetime="2026-11-28">2 days ago</time> · 6 min read</p>
+<a class="lead-cta" href="news/">Read the full story <span aria-hidden="true">→</span></a>
+</div>
+<figure class="lead-media">
+<a class="mat" href="news/"><span class="imgbox r32"><img src="img/casebook-lead-1200.webp" srcset="img/casebook-lead-640.webp 640w, img/casebook-lead-1200.webp 1200w, img/casebook-lead-2400.webp 2400w" sizes="(min-width:1280px) 700px, (min-width:981px) 56vw, 100vw" width="2400" height="1600" loading="eager" alt="People seated around a long table in an office, talking over papers."></span></a>
+<figcaption class="cap">Members work through the caseload proposal at the association’s annual meeting. <span class="credit">Photo: Vlada Karpovich.</span></figcaption>
+</figure>
+</div>
+<div class="secondary">
+<div class="sec-col"><a href="news/"><span class="imgbox r32"><img src="img/casebook-2-1200.webp" srcset="img/casebook-2-640.webp 640w, img/casebook-2-1200.webp 1200w, img/casebook-2-2400.webp 2400w" sizes="(min-width:820px) 360px, 100vw" width="2400" height="1601" loading="lazy" decoding="async" alt="Hands holding a coffee cup beside an open notebook and pen."></span><p class="kicker">Survey</p><h2 class="hd hd-2"><span class="hl">Supervision falls short for new graduates</span></h2><p class="dek">One in three of the 640 members who answered said they had fewer supervision hours than they were promised.</p><p class="meta"><b>Marcus Pryor</b> · <time data-days-ago="4" datetime="2026-11-26">4 days ago</time> · 5 min read</p></a></div>
+<div class="sec-col"><a href="news/"><span class="imgbox r32"><img src="img/casebook-3-1200.webp" srcset="img/casebook-3-640.webp 640w, img/casebook-3-1200.webp 1200w, img/casebook-3-2400.webp 2400w" sizes="(min-width:820px) 360px, 100vw" width="2400" height="1600" loading="lazy" decoding="async" alt="A calm reception lounge with sofas and a plant."></span><p class="kicker">Practice</p><h2 class="hd hd-2"><span class="hl">Walk-in clinic model gets a second trial</span></h2><p class="dek">A reception-first approach that shortens the wait for a first appointment will run in two more offices from next month.</p><p class="meta"><b>Priya Lamont</b> · <time data-days-ago="5" datetime="2026-11-25">5 days ago</time> · 4 min read</p></a></div>
+<div class="sec-col"><a href="news/"><span class="imgbox r32"><img src="img/casebook-4-1200.webp" srcset="img/casebook-4-640.webp 640w, img/casebook-4-1200.webp 1200w, img/casebook-4-2400.webp 2400w" sizes="(min-width:820px) 360px, 100vw" width="2400" height="1600" loading="lazy" decoding="async" alt="A man in a grey shirt walking away along a tree-lined city street."></span><p class="kicker">Features</p><h2 class="hd hd-2"><span class="hl">Private practice: what members wish they had known</span></h2><p class="dek">Six members describe the first year, from insurance and rooms to the weeks with no clients.</p><p class="meta"><b>Priya Lamont</b> · <time data-days-ago="7" datetime="2026-11-23">7 days ago</time> · 8 min read</p></a></div>
+</div></template>
+<template id="tpl-southerly"><div class="lead">
+<div class="lead-text">
+<p class="kicker">Harbour</p>
+<h2 class="hd hd-lead"><a class="hl" href="news/">Harbour board delays its decision on the new wharf</a></h2>
+<p class="stand">Residents filled the hall on Tuesday night, and the board has asked for a second round of quotes before it votes.</p>
+<p class="meta"><b>Dana Whitcombe</b> · <time data-days-ago="2" datetime="2026-11-28">2 days ago</time> · 5 min read</p>
+<a class="lead-cta" href="news/">Read the full story <span aria-hidden="true">→</span></a>
+</div>
+<figure class="lead-media">
+<a class="mat" href="news/"><span class="imgbox r32"><img src="img/southerly-lead-1200.webp" srcset="img/southerly-lead-640.webp 640w, img/southerly-lead-1200.webp 1200w, img/southerly-lead-2400.webp 2400w" sizes="(min-width:1280px) 700px, (min-width:981px) 56vw, 100vw" width="2400" height="1800" loading="eager" alt="A bay with sailing boats below a headland and hillside houses."></span></a>
+<figcaption class="cap">The bay below the town, where the new wharf would be built. <span class="credit">Photo: Julito Elizalde.</span></figcaption>
+</figure>
+</div>
+<div class="secondary">
+<div class="sec-col"><a href="news/"><span class="imgbox r32"><img src="img/southerly-2-1200.webp" srcset="img/southerly-2-640.webp 640w, img/southerly-2-1200.webp 1200w, img/southerly-2-2400.webp 2400w" sizes="(min-width:820px) 360px, 100vw" width="2400" height="1600" loading="lazy" decoding="async" alt="Two people far off on a wide beach under soft cloud."></span><p class="kicker">Environment</p><h2 class="hd hd-2"><span class="hl">Beach clean-up turns up more rope than rubbish</span></h2><p class="dek">Volunteers filled 38 bags along four kilometres of shore, most of it old fishing line and netting.</p><p class="meta"><b>Dana Whitcombe</b> · <time data-days-ago="3" datetime="2026-11-27">3 days ago</time> · 3 min read</p></a></div>
+<div class="sec-col"><a href="news/"><span class="imgbox r32"><img src="img/southerly-3-1200.webp" srcset="img/southerly-3-640.webp 640w, img/southerly-3-1200.webp 1200w, img/southerly-3-2400.webp 2400w" sizes="(min-width:820px) 360px, 100vw" width="2400" height="1600" loading="lazy" decoding="async" alt="A wide main street with a two-storey verandahed building and angle-parked cars under blue sky."></span><p class="kicker">Business</p><h2 class="hd hd-2"><span class="hl">Main Street shops trial Sunday opening</span></h2><p class="dek">Eleven businesses will open from 10 to 3 on Sundays for the length of the trial, with a review when it ends.</p><p class="meta"><b>Owen Fairley</b> · <time data-days-ago="5" datetime="2026-11-25">5 days ago</time> · 4 min read</p></a></div>
+<div class="sec-col"><a href="news/"><span class="imgbox r32"><img src="img/southerly-4-1200.webp" srcset="img/southerly-4-640.webp 640w, img/southerly-4-1200.webp 1200w, img/southerly-4-2400.webp 2400w" sizes="(min-width:820px) 360px, 100vw" width="2400" height="1600" loading="lazy" decoding="async" alt="Fishing boats moored at a wharf with a man walking beside them."></span><p class="kicker">Fishing</p><h2 class="hd hd-2"><span class="hl">Fishing fleet heads out a week earlier than last year</span></h2><p class="dek">Nine boats left on the first tide after a run of calm weather.</p><p class="meta"><b>Owen Fairley</b> · <time data-days-ago="7" datetime="2026-11-23">7 days ago</time> · 3 min read</p></a></div>
+</div></template>
+</div>
+
+<!-- B. Special coverage -->
+<section class="on-night band" aria-labelledby="hui-h">
+  <div class="wrap">
+    <div class="band-head rv">
+      <div>
+        <p class="kicker kick-arrive">Special coverage</p>
+        <h2 class="band-title" id="hui-h">Groundwork Hui 2026</h2>
+        <p class="band-theme">Common ground</p>
+        <p class="band-line">Held in Whanganui over three days, with 214 people from 97 gardens.</p>
+      </div>
+      <a class="more" href="topics/hui-2026/">All hui coverage <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="rail-strip rv" role="group" aria-label="Hui coverage">
+      <a class="scard" href="topics/hui-2026/">
+        <span class="imgbox r32"><img src="img/hui-welcome-1200.webp" srcset="img/hui-welcome-640.webp 640w, img/hui-welcome-1200.webp 1200w, img/hui-welcome-2400.webp 2400w" sizes="(min-width:700px) 300px, 72vw" width="2400" height="1600" loading="lazy" decoding="async" alt="Two men hugging in a garden with tables set out behind them."></span>
+        <p class="kicker"><time data-days-ago="21" datetime="2026-11-09">9 Nov</time></p>
+        <h3>Kōwhai Park opens its gates to 214 guests</h3>
+      </a>
+      <a class="scard" href="topics/hui-2026/">
+        <span class="imgbox r32"><img src="img/hui-lunch-1200.webp" srcset="img/hui-lunch-640.webp 640w, img/hui-lunch-1200.webp 1200w, img/hui-lunch-2400.webp 2400w" sizes="(min-width:700px) 300px, 72vw" width="2400" height="1602" loading="lazy" decoding="async" alt="An overhead view of a long timber table set with bowls and plates of food, with people seated around it."></span>
+        <p class="kicker"><time data-days-ago="20" datetime="2026-11-10">10 Nov</time></p>
+        <h3>Six hundred plates from the gardens’ own produce</h3>
+      </a>
+      <a class="scard" href="topics/hui-2026/">
+        <span class="imgbox r32"><img src="img/hui-tour-1200.webp" srcset="img/hui-tour-640.webp 640w, img/hui-tour-1200.webp 1200w, img/hui-tour-2400.webp 2400w" sizes="(min-width:700px) 300px, 72vw" width="2400" height="1600" loading="lazy" decoding="async" alt="A small group walking away from the camera along a path between garden beds and trees."></span>
+        <p class="kicker"><time data-days-ago="20" datetime="2026-11-10">10 Nov</time></p>
+        <h3>Three Whanganui gardens in one afternoon</h3>
+      </a>
+      <a class="scard" href="topics/hui-2026/">
+        <span class="imgbox r32"><img src="img/hui-workshop-1200.webp" srcset="img/hui-workshop-640.webp 640w, img/hui-workshop-1200.webp 1200w, img/hui-workshop-2400.webp 2400w" sizes="(min-width:700px) 300px, 72vw" width="2400" height="1600" loading="lazy" decoding="async" alt="People seated on chairs in a timber-floored hall, listening."></span>
+        <p class="kicker"><time data-days-ago="19" datetime="2026-11-11">11 Nov</time></p>
+        <h3>Youth crews tell the hui what they need</h3>
+      </a>
+      <a class="scard" href="topics/hui-2026/">
+        <span class="imgbox r32"><img src="img/hui-evening-1200.webp" srcset="img/hui-evening-640.webp 640w, img/hui-evening-1200.webp 1200w, img/hui-evening-2400.webp 2400w" sizes="(min-width:700px) 300px, 72vw" width="2400" height="1600" loading="lazy" decoding="async" alt="Festoon lights hanging under a garden pergola and vine at dusk."></span>
+        <p class="kicker"><time data-days-ago="19" datetime="2026-11-11">11 Nov</time></p>
+        <h3>Tools, money and a long evening of questions</h3>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- C. Latest and Comment -->
+<section class="wrap section" aria-labelledby="latest-h">
+  <div class="sechead has-line rv">
+    <h2 class="sect" id="latest-h">Latest</h2>
+    <a class="more" href="news/">More news <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="latest">
+    <div>
+      <ul class="river">
+        <li class="rv"><a class="rrow" href="news/food-rescue-in-hamilton-doubles-its-thursday-run/">
+          <span class="imgbox"><img src="img/foodrescue-1200.webp" srcset="img/foodrescue-640.webp 640w, img/foodrescue-1200.webp 1200w, img/foodrescue-2400.webp 2400w" sizes="(min-width:561px) 168px, 112px" width="2400" height="1600" loading="lazy" decoding="async" alt="Volunteers sorting bread and food into crates on a long table."></span>
+          <div>
+            <p class="kicker">Food rescue</p>
+            <h3 class="hd hd-river hl">Food rescue in Hamilton doubles its Thursday run</h3>
+            <p class="dek">Priyanka Desai says the garden now fills a second van with surplus bread and vegetables every Thursday.</p>
+            <p class="meta"><time data-days-ago="1" datetime="2026-11-29">yesterday</time></p>
+          </div>
+        </a></li>
+        <li class="rv"><a class="rrow" href="news/gore-garden-tests-no-dig-beds-over-winter/">
+          <span class="imgbox"><img src="img/beds-1200.webp" srcset="img/beds-640.webp 640w, img/beds-1200.webp 1200w, img/beds-2400.webp 2400w" sizes="(min-width:561px) 168px, 112px" width="2400" height="1600" loading="lazy" decoding="async" alt="A raised timber bed with young seedlings in dark soil."></span>
+          <div>
+            <p class="kicker">Growing</p>
+            <h3 class="hd hd-river hl">Gore garden tests no-dig beds over winter</h3>
+            <p class="dek">The beds are mulched with thick straw, and the garden will compare them with its dug beds when the trial ends.</p>
+            <p class="meta"><time data-days-ago="2" datetime="2026-11-28">2 days ago</time></p>
+          </div>
+        </a></li>
+        <li class="rv"><a class="rrow" href="news/dunedin-school-garden-feeds-the-canteen/">
+          <span class="imgbox"><img src="img/school-1200.webp" srcset="img/school-640.webp 640w, img/school-1200.webp 1200w, img/school-2400.webp 2400w" sizes="(min-width:561px) 168px, 112px" width="2400" height="1600" loading="lazy" decoding="async" alt="Hands and knees of children planting a sapling in bare soil."></span>
+          <div>
+            <p class="kicker">Schools</p>
+            <h3 class="hd hd-river hl">Dunedin school garden feeds the canteen once a week</h3>
+            <p class="dek">Children pick, wash and weigh the produce, and the canteen puts it on the Friday menu.</p>
+            <p class="meta"><time data-days-ago="3" datetime="2026-11-27">3 days ago</time></p>
+          </div>
+        </a></li>
+        <li class="rv"><a class="rrow rrow-notx" href="news/members-survey-results-are-in/">
+          <div>
+            <p class="kicker">Members</p>
+            <h3 class="hd hd-river hl">Members’ survey results are in</h3>
+            <p class="dek">Gardeners put water, leases and volunteers at the top of their worries. The full results are online for members.</p>
+            <p class="meta"><time data-days-ago="4" datetime="2026-11-26">4 days ago</time></p>
+          </div>
+        </a></li>
+        <li class="rv"><a class="rrow" href="news/rain-tank-fund-opens-next-month/">
+          <span class="imgbox"><img src="img/raintank-1200.webp" srcset="img/raintank-640.webp 640w, img/raintank-1200.webp 1200w, img/raintank-2400.webp 2400w" sizes="(min-width:561px) 168px, 112px" width="2400" height="1600" loading="lazy" decoding="async" alt="Green water tanks beside a shed at the edge of a garden."></span>
+          <div>
+            <p class="kicker">Water</p>
+            <h3 class="hd hd-river hl">Rain tank fund opens next month</h3>
+            <p class="dek">Gardens can apply for a share of the fund towards tanks, gutters and pumps.</p>
+            <p class="meta"><time data-days-ago="5" datetime="2026-11-25">5 days ago</time></p>
+          </div>
+        </a></li>
+        <li class="rv"><a class="rrow" href="news/a-taranaki-garden-swaps-its-lawnmower-for-sheep/">
+          <span class="imgbox"><img src="img/sheep-1200.webp" srcset="img/sheep-640.webp 640w, img/sheep-1200.webp 1200w, img/sheep-2400.webp 2400w" sizes="(min-width:561px) 168px, 112px" width="2400" height="1601" loading="lazy" decoding="async" alt="A sheep standing under orchard trees on grass scattered with fallen apples."></span>
+          <div>
+            <p class="kicker">Gardens</p>
+            <h3 class="hd hd-river hl">A Taranaki garden swaps its lawnmower for sheep</h3>
+            <p class="dek">Three sheep now keep the orchard grass down, and the garden says the mower has not been out since they arrived.</p>
+            <p class="meta"><time data-days-ago="7" datetime="2026-11-23">7 days ago</time></p>
+          </div>
+        </a></li>
+      </ul>
+      <p class="after-river"><a class="more" href="news/">More news <span aria-hidden="true">→</span></a></p>
+    </div>
+
+    <aside class="aside rv" aria-labelledby="comment-h">
+      <div class="panel">
+        <h2 class="sect" id="comment-h">Comment</h2>
+        <ul class="authors">
+          <li><a class="arow" href="comment/what-a-bad-tomato-year-taught-me/"><svg class="mono" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22"/><text x="22" y="22.5" text-anchor="middle" dominant-baseline="central">HR</text></svg><div><p class="aname">Hine Rāwiri-Kemp</p><h3 class="atitle">What a bad tomato year taught me</h3></div></a></li>
+          <li><a class="arow" href="comment/why-we-stopped-locking-the-gate/"><svg class="mono" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22"/><text x="22" y="22.5" text-anchor="middle" dominant-baseline="central">CR</text></svg><div><p class="aname">Callum Reid</p><h3 class="atitle">Why we stopped locking the gate</h3></div></a></li>
+          <li><a class="arow" href="comment/"><svg class="mono" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22"/><text x="22" y="22.5" text-anchor="middle" dominant-baseline="central">TA</text></svg><div><p class="aname">Tom Avery</p><h3 class="atitle">How we run a seed swap on a wet Saturday</h3></div></a></li>
+          <li><a class="arow" href="comment/"><svg class="mono" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22"/><text x="22" y="22.5" text-anchor="middle" dominant-baseline="central">LT</text></svg><div><p class="aname">Losa Taufa</p><h3 class="atitle">What the youth crew taught us about rosters</h3></div></a></li>
+        </ul>
+        <p class="after-river"><a class="more" href="comment/">All contributors <span aria-hidden="true">→</span></a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- D. From the gardens -->
+<section class="wrap section rule-top" aria-labelledby="gardens-h">
+  <div class="sechead rv">
+    <h2 class="sect" id="gardens-h">From the gardens</h2>
+    <a class="more" href="network/">Find a garden <span aria-hidden="true">→</span></a>
+  </div>
+  <p class="gardens-line rv">What member gardens are posting on their own pages, linked to the source.</p>
+  <ul class="wlist rv">
+    <li><a href="network/"><span class="t">The water tank is full again after the overnight rain</span><span class="chip chip-src">Kōwhai Park Community Garden · Whanganui <span aria-hidden="true">↗</span></span></a></li>
+    <li><a href="network/"><span class="t">We swapped the front lawn for a bean trellis</span><span class="chip chip-src">Hawthorn Rooftop Garden · Christchurch <span aria-hidden="true">↗</span></span></a></li>
+    <li><a href="network/"><span class="t">The picking roster has places left for Saturday morning</span><span class="chip chip-src">Rātā Street Orchard · Napier <span aria-hidden="true">↗</span></span></a></li>
+    <li><a href="network/"><span class="t">Spare seedlings are free to any garden that can collect them</span><span class="chip chip-src">Northgate Community Garden · Kaitāia <span aria-hidden="true">↗</span></span></a></li>
+    <li><a href="network/"><span class="t">Heritage bean seed is back in the library jars</span><span class="chip chip-src">Nelson Seed Library · Nelson <span aria-hidden="true">↗</span></span></a></li>
+    <li><a href="network/"><span class="t">Year 5 picked the first lettuces for the canteen</span><span class="chip chip-src">Harbourside School Garden · Dunedin <span aria-hidden="true">↗</span></span></a></li>
+  </ul>
+</section>
+
+<!-- E. Noticeboard -->
+<section class="wrap section rule-top" aria-labelledby="nb-h">
+  <div class="sechead rv">
+    <h2 class="sect" id="nb-h">Noticeboard</h2>
+    <a class="more" href="noticeboard/">All notices <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="nb rv">
+    <div class="nb-photo imgbox"><img src="img/workingbee-1200.webp" srcset="img/workingbee-640.webp 640w, img/workingbee-1200.webp 1200w, img/workingbee-2400.webp 2400w" sizes="(min-width:760px) 230px, 100vw" width="2400" height="1600" loading="lazy" decoding="async" alt="Two people with a wheelbarrow beside a large heap of mulch, one shovelling."></div>
+    <div class="nb-main">
+      <ul class="nb-rows">
+        <li><a class="nbrow" href="noticeboard/">
+          <span class="nb-when"><time data-days-ago="-12" datetime="2026-12-12">Sat 12 Dec</time></span>
+          <div class="nb-body"><h3 class="nb-t">Working bee, new beds and a path</h3><p class="nb-m">Kōwhai Park Community Garden, Whanganui</p></div>
+          <span class="chip">Event</span>
+        </a></li>
+        <li><a class="nbrow" href="noticeboard/">
+          <span class="nb-when"><time data-days-ago="-20" datetime="2026-12-20">Sun 20 Dec</time></span>
+          <div class="nb-body"><h3 class="nb-t">Seed swap and a cuppa</h3><p class="nb-m">Nelson Seed Library, Nelson</p></div>
+          <span class="chip">Event</span>
+        </a></li>
+        <li><a class="nbrow" href="noticeboard/">
+          <span class="nb-when"><time data-days-ago="1" datetime="2026-11-29">yesterday</time></span>
+          <div class="nb-body"><h3 class="nb-t">Garden coordinator, three days a week</h3><p class="nb-m">Northgate Community Garden, Kaitāia</p></div>
+          <span class="chip chip-paid">Listing</span>
+        </a></li>
+      </ul>
+      <p class="nb-note">Role listings cost $45 and help pay for this page. Events are free. <a class="tlink" href="noticeboard/">List a role · $45</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- F. Magazine and Resources -->
+<section class="wrap section rule-top" aria-label="Magazine and resources">
+  <div class="magres">
+    <div class="rv">
+      <h2 class="sect" id="mag-h">Magazine</h2>
+      <div class="magpanel">
+        <div class="shot"><img src="img/magazine-1200.webp" srcset="img/magazine-640.webp 640w, img/magazine-1200.webp 1200w, img/magazine-2400.webp 2400w" sizes="(min-width:700px) 240px, 70vw" width="2400" height="1600" loading="lazy" decoding="async" alt="Open newspapers lying on a wooden table in warm light."></div>
+        <div>
+          <p class="kicker">The quarterly</p>
+          <h3 class="hd hd-2">88 issues in print since 2004</h3>
+          <p class="dek">Groundwork began as a photocopied newsletter swapped between eleven gardens. Every issue since is in the archive.</p>
+          <p class="mag-cta"><a class="btn btn-ghost" href="magazine/">Browse the issues <span aria-hidden="true">→</span></a></p>
+        </div>
+      </div>
+    </div>
+    <div class="rv">
+      <h2 class="sect" id="res-h">Resources</h2>
+      <ul class="res">
+        <li><a href="resources/"><h3>Model licence to occupy</h3><p>The text adopted at the hui, with notes for councils and for gardens.</p></a></li>
+        <li><a href="resources/"><h3>Growing calendar</h3><p>What to sow, plant and pick each fortnight, region by region.</p></a></li>
+        <li><a href="resources/"><h3>Running a working bee</h3><p>A checklist for the day, from tools and morning tea to the safety talk.</p></a></li>
+        <li><a href="resources/"><h3>Governance kit</h3><p>Constitutions, meeting notes and the yearly accounts, in plain language.</p></a></li>
+      </ul>
+      <p class="after-river"><a class="more" href="resources/">All resources <span aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</section>
+
+<!-- G. Mailout -->
+<section class="on-accent" id="mailout" aria-labelledby="nl-h">
+  <div class="wrap nl">
+    <div class="nl-grid">
+      <div>
+        <h2 id="nl-h">Join the mailout</h2>
+        <p>The weekly mailout reaches 3,900 readers with the week’s news from the gardens.</p>
+      </div>
+      <div>
+        <form id="nlform" novalidate>
+          <div class="nl-f">
+            <label for="nl-name">Your name</label>
+            <input id="nl-name" name="name" type="text" autocomplete="name" aria-describedby="nl-name-err">
+            <p class="nl-err" id="nl-name-err" hidden></p>
+          </div>
+          <div class="nl-f">
+            <label for="nl-email">Email address</label>
+            <input id="nl-email" name="email" type="email" autocomplete="email" aria-describedby="nl-email-err">
+            <p class="nl-err" id="nl-email-err" hidden></p>
+          </div>
+          <button class="btn btn-paper" type="submit">Join the mailout</button>
+        </form>
+        <div class="nl-ok" id="nlok" tabindex="-1" role="status" hidden>
+          <h3>You’re on the list.</h3>
+          <p>This is a demo, so nothing was stored and no email will arrive.</p>
+        </div>
+        <p class="nl-nojs">The form needs scripts in this demo. To join the real thing, email editor@groundwork.example.</p>
+        <p class="fine">Free, and you can unsubscribe at any time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot on-night">
+  <div class="rule-edge" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <h2 class="vh">Groundwork</h2>
+        <div class="foot-brand">
+          <svg class="mark foot" viewBox="2.5 6.5 43 48" aria-hidden="true" focusable="false"><path class="mk-row" d="M5 38.6 C9.5 36.4 14.5 36.4 19 38.2"/><path class="mk-row" d="M29 38.2 C33.5 36.4 38.5 36.4 43 38.6"/><path class="mk-row" d="M5 45.5 C11 47.8 17 47.8 24 45.5 S37 43.2 43 45.5"/><path class="mk-row" d="M5 52.5 C11 50.4 17 50.4 24 52.5 S37 54.6 43 52.5"/><path class="mk-stem" d="M24 45.5 C24 38 24.4 31 24 21"/><path class="mk-leaf-a" d="M24 33.5 C16.5 34 11 29.5 9.5 21.5 C17 21.2 23.4 25.4 24 33.5 Z"/><path class="mk-leaf-b" d="M24 25 C24.2 16 29.5 9.5 39 8.5 C39.6 17.5 33.8 24 24 25 Z"/></svg>
+          <span>
+            <span class="foot-wm"><span class="a">Ground</span><span class="b">work</span></span>
+            <span class="foot-line">News from the community gardens of Aotearoa</span>
+          </span>
+        </div>
+        <p class="foot-blurb">The news service of a national network of 182 community gardens, in print since 2004 and online since 2015.</p>
+        <p class="foot-contact">Editor: editor@groundwork.example<br>News tips: news@groundwork.example<br>Listings: listings@groundwork.example<br>Phone 06 555 0182<br>Upstairs on Ridgway Street, Whanganui</p>
+      </div>
+      <div>
+        <h2>Sections</h2>
+        <ul>
+          <li><a href="news/">News</a></li>
+          <li><a href="comment/">Comment</a></li>
+          <li><a href="features/">Features</a></li>
+          <li><a href="noticeboard/">Noticeboard</a></li>
+          <li><a href="network/">The Network</a></li>
+          <li><a href="resources/">Resources</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Take part</h2>
+        <ul>
+          <li><a href="#mailout">Join the mailout</a></li>
+          <li><a href="noticeboard/">List a role</a></li>
+          <li><a href="about/">Send us a story</a></li>
+          <li><a href="magazine/">Write for the magazine</a></li>
+          <li><a href="about/">Contact the team</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>The network</h2>
+        <ul>
+          <li><a href="network/">Find a garden near you</a></li>
+          <li><a href="network/#regions">The five regions</a></li>
+          <li><a href="topics/hui-2026/">Hui 2026</a></li>
+          <li><a href="magazine/">Magazine archive</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <p>© 2004 to 2026 Groundwork · <a href="about/">About</a> · <a href="privacy/">Privacy</a> · <a href="accessibility/">Accessibility</a></p>
+      <p>Groundwork is a fictional publication. <a href="https://www.singhstudio.co.nz/templates.html">Template demo by Singh Studio</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="wrap drawer-wrap">
+    <div class="drawer-top">
+      <a class="brand" href="" data-drawer-close>
+        <svg class="mark drawer" viewBox="2.5 6.5 43 48" aria-hidden="true" focusable="false"><path class="mk-row" d="M5 38.6 C9.5 36.4 14.5 36.4 19 38.2"/><path class="mk-row" d="M29 38.2 C33.5 36.4 38.5 36.4 43 38.6"/><path class="mk-row" d="M5 45.5 C11 47.8 17 47.8 24 45.5 S37 43.2 43 45.5"/><path class="mk-row" d="M5 52.5 C11 50.4 17 50.4 24 52.5 S37 54.6 43 52.5"/><path class="mk-stem" d="M24 45.5 C24 38 24.4 31 24 21"/><path class="mk-leaf-a" d="M24 33.5 C16.5 34 11 29.5 9.5 21.5 C17 21.2 23.4 25.4 24 33.5 Z"/><path class="mk-leaf-b" d="M24 25 C24.2 16 29.5 9.5 39 8.5 C39.6 17.5 33.8 24 24 25 Z"/></svg>
+        <span class="wm" id="wm-d"><span class="a">Ground</span><span class="b">work</span></span>
+      </a>
+      <button class="ibtn" type="button" data-drawer-close aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="switch" id="sw-m" role="radiogroup" aria-labelledby="sw-m-l"><span class="sw-label" id="sw-m-l">See this front page as</span><span class="sw-row"><label class="sw-opt"><input type="radio" name="stage-sw-m" value="groundwork" checked><span>Groundwork</span></label><label class="sw-opt"><input type="radio" name="stage-sw-m" value="lantern"><span>The Lantern</span></label><label class="sw-opt"><input type="radio" name="stage-sw-m" value="casebook"><span>Casebook</span></label><label class="sw-opt"><input type="radio" name="stage-sw-m" value="southerly"><span>The Southerly</span></label></span></div>
+    <a class="drawer-search" href="search/" data-open-search>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-search"></use></svg> Search Groundwork
+    </a>
+    <ul class="drawer-links">
+      <li><a href="news/" data-nav="0" data-drawer-close>News</a></li>
+      <li><a href="comment/" data-nav="1" data-drawer-close>Comment</a></li>
+      <li><a href="features/" data-nav="2" data-drawer-close>Features</a></li>
+      <li><a href="noticeboard/" data-nav="3" data-drawer-close>Noticeboard</a></li>
+      <li><a href="network/" data-nav="4" data-drawer-close>The Network</a></li>
+      <li><a href="resources/" data-nav="5" data-drawer-close>Resources</a></li>
+      <li><a href="topics/hui-2026/" data-drawer-close>Hui 2026</a></li>
+    </ul>
+    <div class="drawer-foot">
+      <a class="btn btn-solid" href="#mailout" data-drawer-close>Join the mailout</a>
+      <p class="tagline" id="tagline-d">News from the community gardens of Aotearoa</p>
+    </div>
+  </div>
+</div>
+
+<div class="ovl" id="search" role="dialog" aria-modal="true" aria-label="Search Groundwork" hidden>
+  <div class="ovl-scrim" data-search-close></div>
+  <div class="ovl-panel">
+    <div class="ovl-head">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-search"></use></svg>
+      <label class="vh" for="sq">Search stories</label>
+      <input class="ovl-input" id="sq" type="search" placeholder="Search stories, try “lease”" autocomplete="off" spellcheck="false">
+      <button class="ovl-close" type="button" data-search-close>Esc</button>
+    </div>
+    <div class="ovl-body" id="sres" role="region" aria-live="polite" aria-label="Search results"></div>
+    <div class="ovl-foot">
+      <span>Macron-insensitive: “Whanganui” and “Whānganui” both work.</span>
+      <span>Search covers every story, essay and page on Groundwork.</span>
+    </div>
+  </div>
+</div>
+
+<div class="tio" id="tio">
+  <a class="tio-demo" href="https://www.singhstudio.co.nz/templates.html">Template demo by Singh Studio</a>
+  <button class="tio-btn" id="tio-btn" type="button" aria-expanded="false" aria-controls="tio-panel"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 17c3-2.4 5.4-2.4 8 0s5 2.4 8 0M4 11c3-2.4 5.4-2.4 8 0s5 2.4 8 0M12 3v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Try it on</span></button>
+</div>
+<dialog class="tio-panel" id="tio-panel" aria-labelledby="tio-h">
+  <div class="tio-in">
+    <div class="tio-top"><h2 id="tio-h" tabindex="-1">Try it on</h2><button class="ibtn" type="button" id="tio-x" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+    <div class="tio-body">
+      <p class="tio-intro">Change the name, colours and type, and the whole site follows. Your choices change the Groundwork pages, and switch the front page back to Groundwork.</p>
+      <div class="tfld"><label for="tio-name">Your publication’s name</label><input id="tio-name" maxlength="40" autocomplete="off" placeholder="Groundwork"></div>
+      <fieldset class="tio-set"><legend>Colours</legend><div class="swatches"><label class="sw"><input type="radio" name="tio-pal" value="newsprint" checked><span class="swatch" style="background:#1F4E79" aria-hidden="true"></span><span class="swname">Newsprint</span></label><label class="sw"><input type="radio" name="tio-pal" value="terracotta"><span class="swatch" style="background:#A63D24" aria-hidden="true"></span><span class="swname">Terracotta</span></label><label class="sw"><input type="radio" name="tio-pal" value="kawakawa"><span class="swatch" style="background:#2E5E3A" aria-hidden="true"></span><span class="swname">Kawakawa</span></label><label class="sw"><input type="radio" name="tio-pal" value="marigold"><span class="swatch" style="background:#7D4F00" aria-hidden="true"></span><span class="swname">Marigold</span></label></div></fieldset>
+      <fieldset class="tio-set"><legend>Type</legend><div class="types"><label class="ty"><input type="radio" name="tio-type" value="broadsheet" checked><span>Broadsheet</span></label><label class="ty"><input type="radio" name="tio-type" value="hall"><span>Hall</span></label><label class="ty"><input type="radio" name="tio-type" value="workshop"><span>Workshop</span></label></div></fieldset>
+      <div class="tio-file"><input class="vh-input" id="tio-logo" type="file" accept="image/*"><label class="btn btn-ghost" for="tio-logo">Your logo</label><span class="fname" id="tio-logo-n">No file chosen</span></div>
+      <div class="tio-file"><input class="vh-input" id="tio-photo" type="file" accept="image/*"><label class="btn btn-ghost" for="tio-photo">Your photo</label><span class="fname" id="tio-photo-n">No file chosen</span></div>
+      <p class="hint">Logos and photos are read in your browser and never uploaded.</p>
+    </div>
+    <div class="tio-actions"><button class="btn btn-ghost" type="button" id="tio-reset">Start again</button><a class="btn btn-solid" id="tio-keep" href="https://www.singhstudio.co.nz/index.html?about=The%20Edition#contact">Keep this one</a></div>
+  </div>
+</dialog>
+</div><!-- /.ed -->
+
+<script type="application/json" id="ed-season">["pick courgettes every day, water early","sow beetroot, tie up the tomatoes","lift the onions, save early seed","sow winter greens, pick the corn","plant out brassicas, save bean seed","sow broad beans soon, bring in the pumpkins","sow green manure, pick the last tomatoes","plant garlic, spread compost","plant out onions, rake up the leaves","sow broad beans, cover bare soil","plant bare-root berries, turn the compost","dig in green manure, check the tools","prune the apples, order seed","chit the seed potatoes, prune the grapes","sow peas under cover, mend the beds","sow tomatoes indoors, spread lime","plant out potatoes, sow lettuce","sow spinach, watch for late frosts","sow carrots, thin the lettuce","plant potatoes, sow peas","sow sweetcorn, harden off the seedlings","plant out tomatoes, watch for slugs","plant out courgettes, mulch the beds","stake the tomatoes, sow sweetcorn","sow beans, net the berries","pick the garlic, keep the water up"]</script>
+<script type="application/json" id="ed-stages">{"groundwork":{"label":"Groundwork","name":["Ground","work"],"line":"News from the community gardens of Aotearoa","nav":["News","Comment","Features","Noticeboard","The Network","Resources"],"topics":[{"label":"Hui 2026","href":"topics/hui-2026/"},{"label":"Leases","href":"topics/leases/"},{"label":"Seed saving","href":"topics/seed-saving/"},{"label":"Food rescue","href":"topics/food-rescue/"},{"label":"Youth crews","href":"topics/youth-crews/"},{"label":"Regions","href":"network/#regions"}],"mark":"<path class=\"mk-row\" d=\"M5 38.6 C9.5 36.4 14.5 36.4 19 38.2\"/><path class=\"mk-row\" d=\"M29 38.2 C33.5 36.4 38.5 36.4 43 38.6\"/><path class=\"mk-row\" d=\"M5 45.5 C11 47.8 17 47.8 24 45.5 S37 43.2 43 45.5\"/><path class=\"mk-row\" d=\"M5 52.5 C11 50.4 17 50.4 24 52.5 S37 54.6 43 52.5\"/><path class=\"mk-stem\" d=\"M24 45.5 C24 38 24.4 31 24 21\"/><path class=\"mk-leaf-a\" d=\"M24 33.5 C16.5 34 11 29.5 9.5 21.5 C17 21.2 23.4 25.4 24 33.5 Z\"/><path class=\"mk-leaf-b\" d=\"M24 25 C24.2 16 29.5 9.5 39 8.5 C39.6 17.5 33.8 24 24 25 Z\"/>"},"lantern":{"label":"The Lantern","name":["The ","Lantern"],"line":"Weekly news for the parishes of the network","nav":["News","Reflections","Features","Notices","Parishes","Resources"],"topics":[{"label":"Annual gathering","href":"topics/annual-gathering/"},{"label":"Church buildings","href":"topics/church-buildings/"},{"label":"Music","href":"topics/music/"},{"label":"Outreach","href":"topics/outreach/"},{"label":"Volunteers","href":"topics/volunteers/"},{"label":"Rural parishes","href":"topics/rural-parishes/"}],"mark":"<path class=\"mk-stem\" d=\"M18 15 C18 8.5 30 8.5 30 15\"/><path class=\"mk-row\" d=\"M14.5 17.5 H33.5\"/><path class=\"mk-row\" d=\"M16.5 17.5 C16 28 16 37 18 45.5 H30 C32 37 32 28 31.5 17.5\"/><path class=\"mk-row\" d=\"M13 51 H35\"/><path class=\"mk-leaf-a\" d=\"M24 41.5 C18.6 37.5 20 31 24 25.5 C28 31 29.4 37.5 24 41.5 Z\"/>"},"casebook":{"label":"Casebook","name":["Case","book"],"line":"Member news for social workers and counsellors","nav":["News","Practice","Features","Jobs","Members","Resources"],"topics":[{"label":"Caseloads","href":"topics/caseloads/"},{"label":"Supervision","href":"topics/supervision/"},{"label":"Registration","href":"topics/registration/"},{"label":"Private practice","href":"topics/private-practice/"},{"label":"Pay and conditions","href":"topics/pay-and-conditions/"},{"label":"Student placements","href":"topics/student-placements/"}],"mark":"<path class=\"mk-row\" d=\"M12.5 9.5 H30.5 L37.5 16.5 V51.5 H12.5 Z\" stroke-linejoin=\"round\"/><path class=\"mk-stem\" d=\"M30.5 9.5 V16.5 H37.5\" stroke-linejoin=\"round\"/><path class=\"mk-leaf-a\" d=\"M17.5 9.5 H25 V25 L21.25 21.5 L17.5 25 Z\"/><path class=\"mk-row\" d=\"M18 33 H32\"/><path class=\"mk-row\" d=\"M18 40 H32\"/><path class=\"mk-row\" d=\"M18 47 H26\"/>"},"southerly":{"label":"The Southerly","name":["The ","Southerly"],"line":"An independent weekly for the coast","nav":["News","Opinion","Features","Classifieds","Our coast","Directory"],"topics":[{"label":"Harbour","href":"topics/harbour/"},{"label":"Council","href":"topics/council/"},{"label":"Fishing","href":"topics/fishing/"},{"label":"Main Street","href":"topics/main-street/"},{"label":"Environment","href":"topics/environment/"},{"label":"Coast roads","href":"topics/coast-roads/"}],"mark":"<path class=\"mk-stem\" d=\"M5 21 C11 17.4 17 17.4 24 21 S37 24.6 43 21\"/><path class=\"mk-row\" d=\"M5 32.5 C11 36.1 17 36.1 24 32.5 S37 28.9 43 32.5\"/><path class=\"mk-row\" d=\"M5 44 C11 40.4 17 40.4 24 44 S37 47.6 43 44\"/>"}}</script>
+<script type="application/json" id="ed-search">[{"g":"Comment","k":"Comment","t":"A licence cut from 27 pages to four","u":"comment/a-licence-cut-from-27-pages-to-four/","x":"Gareth Mullins Essays","d":"Gareth Mullins on writing a licence that a council officer can read at a desk, and the clause that would not survive."},{"g":"News","k":"Food rescue","t":"Food rescue in Hamilton doubles its Thursday run","u":"news/food-rescue-in-hamilton-doubles-its-thursday-run/","x":"Sefa Tuilagi Food rescue","d":"Priyanka Desai says the garden now fills a second van with surplus bread and vegetables every Thursday."},{"g":"News","k":"Growing","t":"Gore garden tests no-dig beds over winter","u":"news/gore-garden-tests-no-dig-beds-over-winter/","x":"Sefa Tuilagi Growing","d":"The beds are mulched with thick straw, and the garden will compare them with its dug beds when the trial ends."},{"g":"News","k":"Groundwork Hui 2026 · Whanganui","t":"Hui backs one lease for every garden","u":"news/hui-backs-one-lease-for-every-garden/","x":"Sefa Tuilagi Hui 2026 Leases","d":"Delegates voted 88 to 9 to adopt a model licence to occupy, with a ten-year term and 12 months’ notice. The network will now ask every council to sign it."},{"g":"News","k":"Schools","t":"Dunedin school garden feeds the canteen once a week","u":"news/dunedin-school-garden-feeds-the-canteen/","x":"Ruth Halloran Schools","d":"Children pick, wash and weigh the produce, and the canteen puts it on the Friday menu."},{"g":"Comment","k":"Comment","t":"What a bad tomato year taught me","u":"comment/what-a-bad-tomato-year-taught-me/","x":"Hine Rāwiri-Kemp Essays Growing","d":"Hine Rāwiri-Kemp on a failed crop in Kaitāia, and what her garden did with it."},{"g":"News","k":"Members","t":"Members’ survey results are in","u":"news/members-survey-results-are-in/","x":"Jonah Kerr Members","d":"Gardeners put water, leases and volunteers at the top of their worries. The full results are online for members."},{"g":"News","k":"Seeds","t":"Nelson seed library passes 400 varieties","u":"news/nelson-seed-library-passes-400-varieties/","x":"Sefa Tuilagi Seed saving","d":"Wen Li started it in a filing cabinet in 2019. It now holds 412 varieties, 61 of them heritage strains saved locally."},{"g":"News","k":"Water","t":"Rain tank fund opens next month","u":"news/rain-tank-fund-opens-next-month/","x":"Ruth Halloran Water","d":"Gardens can apply for a share of the fund towards tanks, gutters and pumps."},{"g":"Comment","k":"Comment","t":"Why we stopped locking the gate","u":"comment/why-we-stopped-locking-the-gate/","x":"Callum Reid Essays","d":"Callum Reid on running a rooftop garden in Christchurch, and the padlock he no longer uses."},{"g":"News","k":"Youth crews","t":"Summer crews to build 40 new beds","u":"news/summer-crews-to-build-40-new-beds/","x":"Ruth Halloran Youth crews","d":"Paid crews aged 16 to 19 in Porirua and Hamilton will work six weeks at $26 an hour."},{"g":"Comment","k":"Comment","t":"What the youth crew taught us about rosters","u":"comment/what-the-youth-crew-taught-us-about-rosters/","x":"Losa Taufa Essays","d":"Losa Taufa on why her crew writes the roster on a wall, and what adults can learn from sixteen-year-olds."},{"g":"News","k":"Gardens","t":"A Taranaki garden swaps its lawnmower for sheep","u":"news/a-taranaki-garden-swaps-its-lawnmower-for-sheep/","x":"Sefa Tuilagi Gardens","d":"Three sheep now keep the orchard grass down, and the garden says the mower has not been out since they arrived."},{"g":"Comment","k":"Comment","t":"How we run a seed swap on a wet Saturday","u":"comment/how-we-run-a-seed-swap-on-a-wet-saturday/","x":"Tom Avery Essays","d":"Tom Avery on what to put on the tables, and what to put in the car, when the rain arrives before the crowd."},{"g":"News","k":"Water","t":"Palmerston North garden gets a water meter waiver","u":"news/palmerston-north-garden-gets-a-water-meter-waiver/","x":"Sefa Tuilagi Water Leases","d":"Terrace End Community Garden will no longer pay the yearly charge on its water meter."},{"g":"Features","k":"Growing","t":"The orchard at the end of Rātā Street","u":"features/the-orchard-at-the-end-of-rata-street/","x":"Sefa Tuilagi Growing Orchard","d":"Thirty-one years after the first twelve trees went in, Rātā Street Orchard in Napier has 46 trees, 62 pickers and a roster kept on a whiteboard."},{"g":"Features","k":"Food and fairness","t":"Cooking for forty every Friday","u":"features/cooking-for-forty-every-friday/","x":"Ruth Halloran Food and fairness Kai","d":"Midway Community Garden in Gisborne turns the week’s harvest into a meal that anyone can come to."},{"g":"News","k":"Regions","t":"New coordinator for the Southern region","u":"news/new-coordinator-for-the-southern-region/","x":"Ruth Halloran Regions","d":"Maree Strachan takes over from Dale Whitcombe, who is stepping down after six years."},{"g":"News","k":"Gardens","t":"An Auckland garden turns 25","u":"news/an-auckland-garden-turns-25/","x":"Sefa Tuilagi Gardens","d":"Oakdale Community Garden began with a single borrowed plot and now has 52."},{"g":"News","k":"Tools","t":"Christchurch tool library moves into the garden shed","u":"news/christchurch-tool-library-moves-into-the-garden-shed/","x":"Jonah Kerr Tools","d":"More than 140 tools now live at Eastside Community Garden, open to anyone who joins."},{"g":"Comment","k":"Comment","t":"Reading the meter every Sunday","u":"comment/reading-the-meter-every-sunday/","x":"Bryn Halliday Essays","d":"Bryn Halliday on a year of reading the meter at Terrace End, and what the numbers said about the garden."},{"g":"News","k":"Mailout","t":"The mailout gets a new look","u":"news/the-mailout-gets-a-new-look/","x":"Jonah Kerr Mailout","d":"The weekly email now opens with one lead story and a garden line for the fortnight."},{"g":"Features","k":"Food and fairness","t":"An honesty box at the gate","u":"features/an-honesty-box-at-the-gate/","x":"Jonah Kerr Food and fairness Honesty box","d":"Southgate Garden in Pukekohe sells its spare vegetables from a table and a locked tin, and the tin is rarely short."},{"g":"News","k":"Magazine","t":"Last call for magazine stories","u":"news/last-call-for-magazine-stories/","x":"Ruth Halloran Magazine","d":"The next issue of the quarterly closes to contributors in three weeks."},{"g":"Comment","k":"Comment","t":"The canteen list on the back of a delivery slip","u":"comment/the-canteen-list-on-the-back-of-a-delivery-slip/","x":"Sarah Okonkwo-Hale Essays","d":"Sarah Okonkwo-Hale on a list handed over by the canteen manager, and the three crops that did not make it."},{"g":"Features","k":"Growing","t":"Frost cloth on a budget","u":"features/frost-cloth-on-a-budget/","x":"Tessa Brandt Growing Frost","d":"A Whangārei garden covers its beds with offcuts of fabric and loses almost no seedlings on cold nights."},{"g":"Comment","k":"Comment","t":"Six plots that Oakdale leaves empty","u":"comment/six-plots-that-oakdale-leaves-empty/","x":"Fatima Noor Essays","d":"Fatima Noor on a rule at Oakdale that looks like waste, and the crops that grew in it."},{"g":"Features","k":"Reading","t":"A patient book on soil for impatient gardeners","u":"features/a-patient-book-on-soil-for-impatient-gardeners/","x":"Wen Li Reading Review","d":"Elspeth Maunder’s The Ground Beneath the Beds is slow to start and worth the wait, though beginners will want a second book beside it."},{"g":"News","k":"Hui 2026","t":"Packing up at Kōwhai Park","u":"news/packing-up-at-kowhai-park/","x":"Ruth Halloran Hui 2026 Packing up","d":"The hosts took down 46 trestle tables in two hours, and next year’s hui was announced for Dunedin."},{"g":"Features","k":"Growing","t":"Windbreaks that let a rooftop garden produce","u":"features/windbreaks-that-let-a-rooftop-garden-produce/","x":"Sefa Tuilagi Growing Wind","d":"Hawthorn Rooftop Garden in Christchurch found that the best screens are the ones with gaps in them."},{"g":"Features","k":"Reading","t":"A guide to writing to your council","u":"features/a-guide-to-writing-to-your-council/","x":"Gareth Mullins Reading Review","d":"Priscilla Odell’s Letters That Get Read gives gardens a set of templates, and the best of them are the shortest."},{"g":"News","k":"Hui 2026","t":"Tools, money and a long evening of questions","u":"news/tools-money-and-a-long-evening-of-questions/","x":"Jonah Kerr Hui 2026 Tools Money","d":"Delegates asked about insurance, grants and shared tool libraries until the lights under the pergola went out."},{"g":"News","k":"Hui 2026","t":"Youth crews tell the hui what they need","u":"news/youth-crews-tell-the-hui-what-they-need/","x":"Ruth Halloran Hui 2026 Youth crews","d":"Six young crew members spoke for an hour, then took questions from a hall of delegates."},{"g":"News","k":"Hui 2026","t":"Six hundred plates from the gardens’ own produce","u":"news/six-hundred-plates-from-the-gardens-own-produce/","x":"Ruth Halloran Hui 2026 Food","d":"The shared lunch was open to the whole neighbourhood, and 34 gardens brought something to put on the tables."},{"g":"News","k":"Hui 2026","t":"The hui seed swap runs out of envelopes","u":"news/the-hui-seed-swap-runs-out-of-envelopes/","x":"Sefa Tuilagi Hui 2026 Seed saving","d":"More than a thousand packets changed hands on the first afternoon, and the volunteers ran short of paper."},{"g":"Features","k":"Food and fairness","t":"The koha stall that pays for seed","u":"features/the-koha-stall-that-pays-for-seed/","x":"Ruth Halloran Food and fairness Koha","d":"Lakeside Allotments in Rotorua sells surplus vegetables at a Saturday stall where each customer chooses what to pay."},{"g":"News","k":"Hui 2026","t":"Three Whanganui gardens in one afternoon","u":"news/three-whanganui-gardens-in-one-afternoon/","x":"Sefa Tuilagi Hui 2026 Tour","d":"Delegates split into groups of twenty and walked, rode or cycled between Kōwhai Park, Putiki Lane and Aramoho Allotments."},{"g":"News","k":"Hui 2026","t":"Kōwhai Park opens its gates to 214 guests","u":"news/kowhai-park-opens-its-gates-to-214-guests/","x":"Sefa Tuilagi Hui 2026 Welcome","d":"The hosts greeted every delegate by name, with tea and fruit at the gate before registration."},{"g":"Features","k":"Reading","t":"A pocket guide to seeds in small spaces","u":"features/a-pocket-guide-to-seeds-in-small-spaces/","x":"Fatima Noor Reading Review","d":"Jorge Valenti’s Saving Seed on a Balcony packs a lot into 120 pages, though some of its advice is too hopeful."},{"g":"Topics","k":"Topic","t":"Groundwork Hui 2026","u":"topics/hui-2026/","x":"Hui 2026","d":"Held in Whanganui over three days, with 214 people from 97 gardens. All of the hui reporting, gathered in one place."},{"g":"Topics","k":"Topic","t":"Leases","u":"topics/leases/","x":"Leases","d":"Stories and comment about the licence, the councils and the land that gardens grow on."},{"g":"Topics","k":"Topic","t":"Seed saving","u":"topics/seed-saving/","x":"Seed saving","d":"Seed libraries, swaps and the people who keep heritage varieties going."},{"g":"Topics","k":"Topic","t":"Food rescue","u":"topics/food-rescue/","x":"Food rescue","d":"Surplus food, the vans that collect it and the gardens that put it to use."},{"g":"Topics","k":"Topic","t":"Youth crews","u":"topics/youth-crews/","x":"Youth crews","d":"Paid crews, young gardeners and what they ask of the network."},{"g":"Noticeboard","k":"Event","t":"Working bee, new beds and a path","u":"noticeboard/#n-working-bee-new-beds-and-a-path","x":"Kōwhai Park Community Garden Whanganui","d":"Bring gloves and a spade, and morning tea is provided."},{"g":"Noticeboard","k":"Event","t":"Seed swap and a cuppa","u":"noticeboard/#n-seed-swap-and-a-cuppa","x":"Nelson Seed Library Nelson","d":"Bring spare packets to leave and a bag for the ones you take home."},{"g":"Noticeboard","k":"Event","t":"Plant sale and anniversary open day","u":"noticeboard/#n-plant-sale-and-anniversary-open-day","x":"Oakdale Community Garden Auckland","d":"Seedlings from $2, a long shared table at noon and a display of photographs from 25 years."},{"g":"Noticeboard","k":"Event","t":"Compost for beginners","u":"noticeboard/#n-compost-for-beginners","x":"Eastside Community Garden Christchurch","d":"A hands-on session on building a hot heap, run by the garden’s compost team."},{"g":"Noticeboard","k":"Event","t":"Fruit tree care morning","u":"noticeboard/#n-fruit-tree-care-morning","x":"Rātā Street Orchard Napier","d":"Learn to check, feed and tidy an old orchard tree, with Rosa Mendes and the pruning team."},{"g":"Noticeboard","k":"Event","t":"Evening talk on water use","u":"noticeboard/#n-evening-talk-on-water-use","x":"Terrace End Community Garden Palmerston North","d":"Bryn Halliday shows a year of meter readings and answers questions about tanks and timers."},{"g":"Noticeboard","k":"Notice","t":"Youth crew applications open soon","u":"noticeboard/#n-youth-crew-applications-open-soon","x":"","d":"Elsdon and Claudelands will take applications from young people aged 16 to 19 at their gates and on their own pages, starting next week."},{"g":"Noticeboard","k":"Notice","t":"Spare tools wanted at Eastside","u":"noticeboard/#n-spare-tools-wanted-at-eastside","x":"","d":"The tool library at Eastside Community Garden would like old handles, loppers that still close and any spade with a sound blade."},{"g":"Noticeboard","k":"Notice","t":"Office phone hours","u":"noticeboard/#n-office-phone-hours","x":"","d":"The Groundwork office phone, 06 555 0182, is answered from nine until one on weekdays, and emails to listings@groundwork.example are read daily."},{"g":"Noticeboard","k":"Role","t":"Garden coordinator, three days a week","u":"noticeboard/roles/garden-coordinator-three-days-a-week/","x":"Northgate Community Garden Kaitāia","d":"Three days a week, Tuesday to Thursday. $34 an hour, paid fortnightly."},{"g":"Noticeboard","k":"Role","t":"Seed librarian, twelve hours a week","u":"noticeboard/roles/seed-librarian-twelve-hours-a-week/","x":"Nelson Seed Library Nelson","d":"Twelve hours a week over three mornings. $31 an hour, paid fortnightly."},{"g":"Noticeboard","k":"Role","t":"Food rescue driver and sorter","u":"noticeboard/roles/food-rescue-driver-and-sorter/","x":"Claudelands Community Garden Hamilton","d":"Thursdays and Fridays, about fifteen hours a week. $29 an hour, paid fortnightly."},{"g":"The Network","k":"Kaitāia · Northern","t":"Northgate Community Garden","u":"network/#g-northgate-community-garden","x":"Kaitāia Northern","d":"Vegetables, flowers and a long tomato bed"},{"g":"The Network","k":"Whangārei · Northern","t":"Bayview Community Garden","u":"network/#g-bayview-community-garden","x":"Whangārei Northern","d":"Salad crops, citrus and a seedling table"},{"g":"The Network","k":"Auckland · Northern","t":"Oakdale Community Garden","u":"network/#g-oakdale-community-garden","x":"Auckland Northern","d":"Vegetables, fruit and a tunnel house"},{"g":"The Network","k":"Pukekohe · Northern","t":"Southgate Garden","u":"network/#g-southgate-garden","x":"Pukekohe Northern","d":"Onions, potatoes and silverbeet for the gate table"},{"g":"The Network","k":"Hamilton · Central","t":"Claudelands Community Garden","u":"network/#g-claudelands-community-garden","x":"Hamilton Central","d":"Vegetables, with a food rescue sorting shed"},{"g":"The Network","k":"Tauranga · Central","t":"Matua Hill Community Garden","u":"network/#g-matua-hill-community-garden","x":"Tauranga Central","d":"Herbs, chillies and sub-tropical fruit"},{"g":"The Network","k":"Rotorua · Central","t":"Lakeside Allotments","u":"network/#g-lakeside-allotments","x":"Rotorua Central","d":"Allotment vegetables and a Saturday koha stall"},{"g":"The Network","k":"Gisborne · Central","t":"Midway Community Garden","u":"network/#g-midway-community-garden","x":"Gisborne Central","d":"Roots, greens and the Friday lunch"},{"g":"The Network","k":"Whanganui · Lower North","t":"Kōwhai Park Community Garden","u":"network/#g-kowhai-park-community-garden","x":"Whanganui Lower North","d":"Vegetables, an orchard and a shared tunnel house"},{"g":"The Network","k":"Whanganui · Lower North","t":"Putiki Lane Community Garden","u":"network/#g-putiki-lane-community-garden","x":"Whanganui Lower North","d":"Vegetables from a shared tunnel house"},{"g":"The Network","k":"Whanganui · Lower North","t":"Aramoho Allotments","u":"network/#g-aramoho-allotments","x":"Whanganui Lower North","d":"Allotment vegetables and a line of beehives"},{"g":"The Network","k":"Napier · Lower North","t":"Rātā Street Orchard","u":"network/#g-rata-street-orchard","x":"Napier Lower North","d":"Apples, pears, plums, quinces and figs"},{"g":"The Network","k":"Palmerston North · Lower North","t":"Terrace End Community Garden","u":"network/#g-terrace-end-community-garden","x":"Palmerston North Lower North","d":"Vegetables, with beds for children and the food bank"},{"g":"The Network","k":"New Plymouth · Lower North","t":"Hillcrest Orchard Garden","u":"network/#g-hillcrest-orchard-garden","x":"New Plymouth Lower North","d":"A 22-tree orchard, with three sheep on loan"},{"g":"The Network","k":"Porirua · Lower North","t":"Elsdon Community Garden","u":"network/#g-elsdon-community-garden","x":"Porirua Lower North","d":"Vegetables and a youth crew’s new beds"},{"g":"The Network","k":"Nelson · Top of the South and Canterbury","t":"Nelson Seed Library","u":"network/#g-nelson-seed-library","x":"Nelson Top of the South and Canterbury","d":"Seed for borrowing, with 412 varieties"},{"g":"The Network","k":"Christchurch · Top of the South and Canterbury","t":"Hawthorn Rooftop Garden","u":"network/#g-hawthorn-rooftop-garden","x":"Christchurch Top of the South and Canterbury","d":"Beans, salad and herbs in rooftop planters"},{"g":"The Network","k":"Christchurch · Top of the South and Canterbury","t":"Eastside Community Garden","u":"network/#g-eastside-community-garden","x":"Christchurch Top of the South and Canterbury","d":"Vegetables and a tool library of more than 140 tools"},{"g":"The Network","k":"Blenheim · Top of the South and Canterbury","t":"Redwood Street Community Garden","u":"network/#g-redwood-street-community-garden","x":"Blenheim Top of the South and Canterbury","d":"Vegetables, berries and a grape arbour"},{"g":"The Network","k":"Timaru · Top of the South and Canterbury","t":"Caroline Bay Community Garden","u":"network/#g-caroline-bay-community-garden","x":"Timaru Top of the South and Canterbury","d":"Vegetables and cut flowers"},{"g":"The Network","k":"Dunedin · Southern","t":"Harbourside School Garden","u":"network/#g-harbourside-school-garden","x":"Dunedin Southern","d":"Salad and root vegetables for the school canteen"},{"g":"The Network","k":"Gore · Southern","t":"Ardwick Street Community Garden","u":"network/#g-ardwick-street-community-garden","x":"Gore Southern","d":"Vegetables, with a trial of sixteen beds"},{"g":"The Network","k":"Invercargill · Southern","t":"Windsor North Community Garden","u":"network/#g-windsor-north-community-garden","x":"Invercargill Southern","d":"Vegetables, with a tool library"},{"g":"The Network","k":"Queenstown · Southern","t":"Frankton Flats Garden","u":"network/#g-frankton-flats-garden","x":"Queenstown Southern","d":"Hardy greens and brassicas"},{"g":"The Network","k":"Magazine","t":"Groundwork magazine, all 88 issues","u":"magazine/","x":"quarterly archive print back issues","d":""},{"g":"Resources","k":"Leases and land","t":"Model licence to occupy","u":"resources/#model-licence-to-occupy","x":"","d":"The four-page text adopted at the hui, with notes for councils and for gardens."},{"g":"Resources","k":"Leases and land","t":"Writing to your council","u":"resources/#writing-to-your-council","x":"","d":"A short guide and three template letters for a first approach."},{"g":"Resources","k":"Leases and land","t":"Leaving a site","u":"resources/#leaving-a-site","x":"","d":"A checklist for gardens that have been told to move."},{"g":"Resources","k":"Leases and land","t":"Testing soil before you sign","u":"resources/#testing-soil-before-you-sign","x":"","d":"How to check an unfamiliar site before a garden commits to it."},{"g":"Resources","k":"Running a garden","t":"Growing calendar","u":"resources/#growing-calendar","x":"","d":"What to sow, plant and pick each month, written for the whole country."},{"g":"Resources","k":"Running a garden","t":"Running a working bee","u":"resources/#running-a-working-bee","x":"","d":"A checklist for the day, from tools and morning tea to the safety talk."},{"g":"Resources","k":"Running a garden","t":"Governance kit","u":"resources/#governance-kit","x":"","d":"Constitutions, meeting notes and the yearly accounts, in plain language."},{"g":"Resources","k":"Running a garden","t":"Volunteer safety","u":"resources/#volunteer-safety","x":"","d":"What a garden should have in place before the first working bee."},{"g":"Resources","k":"Take part","t":"Write for Groundwork","u":"resources/#write-for-groundwork","x":"","d":"How to pitch a story, a photo or an essay for the paper or the quarterly."},{"g":"Resources","k":"Take part","t":"List an event or a role","u":"resources/#list-an-event-or-a-role","x":"","d":"Free events and $45 paid role listings, with a checklist for each."},{"g":"Resources","k":"Take part","t":"Offer a session at the hui","u":"resources/#offer-a-session-at-the-hui","x":"","d":"A short form for gardens that want to run a workshop at next year’s hui."},{"g":"Resources","k":"Take part","t":"Join the network","u":"resources/#join-the-network","x":"","d":"How a garden becomes a member, and what a membership pays for."},{"g":"About","k":"About","t":"About Groundwork","u":"about/","x":"","d":"Who we are, how we are paid for and how corrections work."},{"g":"About","k":"About","t":"Privacy","u":"privacy/","x":"","d":"What this demo site does and does not store."},{"g":"About","k":"About","t":"Accessibility","u":"accessibility/","x":"","d":"How this site is built to be read by everyone."}]</script>
+<script src="js/edition.js"></script>
+</body>
+</html>
