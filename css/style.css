@@ -387,6 +387,7 @@ body[data-loading] { overflow: hidden; }
 @media (max-width: 600px) { .hero-scrim::before { content: none; } }
 .hero-body { max-width: 100%; }
 .hero-eyebrow {
+  font-weight: 400;
   font-family: var(--font-mono);
   font-size: clamp(0.75rem, 1.1vw, 0.8rem);
   text-transform: uppercase; letter-spacing: 0.16em;
@@ -3452,7 +3453,7 @@ fieldset[data-invalid="true"] legend::after { content: " · choose one"; color: 
 }
 
 /* ============================================================
-   LANDING PAGES — /charity-websites/ and /web-design-wellington/
+   LANDING PAGES — /not-for-profit-websites/
    Built from the Services page parts; only what they lack is here.
    ============================================================ */
 .sv-sec.lp-first { padding-top: clamp(3.5rem, 9vh, 6rem); }

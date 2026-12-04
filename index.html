@@ -22,7 +22,7 @@
   <link rel="preload" href="assets/fonts/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/plex-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <script>(function(){try{var s=localStorage.getItem("ss-theme");var h=+new Intl.DateTimeFormat("en-NZ",{hour:"numeric",hour12:false,timeZone:"Pacific/Auckland"}).format(new Date());document.documentElement.dataset.theme=s||(h>=7&&h<19?"light":"dark")}catch(e){document.documentElement.dataset.theme="dark"}})()</script>
-  <link rel="stylesheet" href="css/style.css?v=2cfa49eb89">
+  <link rel="stylesheet" href="css/style.css?v=cd0d44bee0">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -37,7 +37,16 @@
     "address": {"@type":"PostalAddress","addressLocality":"Wellington","addressRegion":"Wellington","addressCountry":"NZ"},
     "areaServed": [{"@type":"City","name":"Wellington"},{"@type":"Country","name":"New Zealand"}],
     "founder": {"@type":"Person","@id":"https://www.singhstudio.co.nz/kris.html#kris","name":"Kris Singh","url":"https://www.singhstudio.co.nz/kris.html","sameAs":["https://www.linkedin.com/in/kristopherksingh"]},
-    "knowsAbout": ["Website design for charities","Website design for trusts","Church websites","Squarespace","Web design","Communications strategy","Video production","Photography"]
+    "knowsAbout": ["Website design for charities","Website design for trusts","Church websites","Squarespace","Web design","Website care","Communications strategy","Video production","Photography","Podcast production"],
+    "hasOfferCatalog": {"@type":"OfferCatalog","name":"Singh Studio services","itemListElement":[
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Websites for charities, trusts and churches","url":"https://www.singhstudio.co.nz/not-for-profit-websites/"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Squarespace websites","url":"https://www.singhstudio.co.nz/services/squarespace-websites/"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Website care","url":"https://www.singhstudio.co.nz/services/website-care/"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Website fix and refresh","url":"https://www.singhstudio.co.nz/services/website-fix-and-refresh/"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Communications","url":"https://www.singhstudio.co.nz/services/communications/"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Film and photography","url":"https://www.singhstudio.co.nz/services/film-and-photography/"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Podcast production","url":"https://www.singhstudio.co.nz/services/podcast-production/"}}
+    ]}
   }
   </script>
 </head>
@@ -108,15 +117,15 @@
       <div class="hero-scrim" aria-hidden="true"></div>
 
       <div class="hero-body">
-        <p class="hero-eyebrow" data-reveal>
-          <span class="red">/</span>&nbsp;A multidisciplinary creative studio in Aotearoa&nbsp;New&nbsp;Zealand.
-        </p>
-        <h1 class="hero-title" aria-label="Singh Studio">
+        <h1 class="hero-eyebrow" data-reveal>
+          <span class="red" aria-hidden="true">/</span>&nbsp;Web&nbsp;design for charities, trusts and churches in&nbsp;Wellington
+        </h1>
+        <div class="hero-title" role="img" aria-label="Singh Studio">
           <span class="ht-line"><span class="ht-inner" data-hero-line>SINGH</span></span>
           <span class="ht-line ht-line-2">
             <span class="ht-inner" data-hero-line><em class="ht-slash" aria-hidden="true">/</em>STUDIO</span>
           </span>
-        </h1>
+        </div>
         <div class="hero-under">
           <p class="hero-serif" data-reveal style="--i:5">Telling stories <em>that matter.</em></p>
           <div class="hero-ctas" data-reveal style="--i:6">
@@ -724,9 +733,14 @@
         <a href="#contact">Contact</a>
       </nav>
     </div>
-    <nav class="footer-more" aria-label="Landing pages">
-      <a href="charity-websites/">Charity websites</a>
-      <a href="web-design-wellington/">Web design Wellington</a>
+    <nav class="footer-more" aria-label="More pages">
+      <a href="not-for-profit-websites/">Not-for-profit websites</a>
+      <a href="services/squarespace-websites/">Squarespace websites</a>
+      <a href="services/website-care/">Website care</a>
+      <a href="services/website-fix-and-refresh/">Fix and refresh</a>
+      <a href="services/communications/">Communications</a>
+      <a href="services/film-and-photography/">Film and photography</a>
+      <a href="services/podcast-production/">Podcasts</a>
     </nav>
     <div class="footer-bottom">
       <span>© <span id="year">2026</span> Singh Studio, Aotearoa New Zealand</span>

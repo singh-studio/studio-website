@@ -32,6 +32,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Pages exempt from nav/indexability checks.
 NON_NAV_PAGES = {"404.html", "together.html"}  # together.html is now a noindex redirect to services/
+# Noindex redirect stubs in subfolders (charity-websites/ and web-design-wellington/ now point at
+# not-for-profit-websites/). Like together.html they are scanned for links and tag balance but
+# are not nav pages and not indexable.
+REDIRECT_HTML = ("charity-websites/index.html", "web-design-wellington/index.html")
 
 # The plugin store's own sitemap, merged into sitemap.xml (see check 5).
 STORE_SITEMAP = "plugins/sitemap-plugins.xml"
@@ -80,6 +84,17 @@ def walk_files():
 
 def site_files():
     files = tracked_files()
+    if files is not None:
+        # Include new files not yet committed, so a page is checked from the moment it exists.
+        try:
+            more = subprocess.run(
+                ["git", "ls-files", "--others", "--exclude-standard"],
+                cwd=ROOT, capture_output=True, text=True, timeout=10,
+            )
+            if more.returncode == 0:
+                files = files + [l for l in more.stdout.splitlines() if l.strip()]
+        except (OSError, subprocess.SubprocessError):
+            pass
     if files is None:
         files = walk_files()
     # Belt-and-braces: never scan excluded dirs even if something slipped into git ls-files.
@@ -96,8 +111,15 @@ ALL_FILES = site_files()
 ALL_FILES_SET = set(ALL_FILES)
 ROOT_HTML = sorted(f for f in ALL_FILES if "/" not in f and f.endswith(".html"))
 TEMPLATE_HTML = sorted(f for f in ALL_FILES if f.startswith("templates/") and f.endswith(".html"))
-SERVICES_HTML = sorted(f for f in ALL_FILES if f in ("services/index.html", "charity-websites/index.html", "web-design-wellington/index.html"))
-ALL_HTML = ROOT_HTML + TEMPLATE_HTML + SERVICES_HTML
+SERVICES_HTML = sorted(
+    f for f in ALL_FILES
+    if f.endswith("/index.html")
+    and f not in REDIRECT_HTML
+    and (f == "services/index.html" or f == "not-for-profit-websites/index.html"
+         or re.fullmatch(r"services/[^/]+/index\.html", f))
+)
+REDIRECT_PAGES = sorted(f for f in ALL_FILES if f in REDIRECT_HTML)
+ALL_HTML = ROOT_HTML + TEMPLATE_HTML + SERVICES_HTML + REDIRECT_PAGES
 INDEXABLE_PAGES = sorted([f for f in ROOT_HTML if f not in NON_NAV_PAGES] + SERVICES_HTML)
 NAV_PAGES = INDEXABLE_PAGES  # same set today; kept as a distinct name for clarity at call sites
 
