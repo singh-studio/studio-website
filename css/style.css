@@ -393,6 +393,7 @@ body[data-loading] { overflow: hidden; }
   text-transform: uppercase; letter-spacing: 0.16em;
   margin-bottom: clamp(1rem, 3vh, 2rem);
 }
+.he-sub { display: block; margin-top: 0.6em; opacity: 0.78; }
 .hero-title {
   font-weight: 620;
   font-size: clamp(4rem, 15.8vw, 14rem);
