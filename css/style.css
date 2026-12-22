@@ -1191,6 +1191,11 @@ body.ready .lz-load .ch { transform: none; }
 }
 .gc-ctx i { font-style: normal; color: var(--red-text); }
 .gc-ctx[hidden] { display: none; }
+.gc-ctx.gc-extras {
+  display: block; overflow-wrap: anywhere; max-width: min(100%, 52ch);
+  font: 500 1rem/1.45 var(--font-display); letter-spacing: normal; text-transform: none;
+  padding: 0; background: none; border: 0;
+}
 .gc-done { font-size: 1.05rem; color: var(--copy); max-width: 40rem; line-height: 1.55; margin-top: 0.9rem; }
 .gc-actions { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; margin-top: 1.4rem; }
 .gc-small {

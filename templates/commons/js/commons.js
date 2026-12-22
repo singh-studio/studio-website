@@ -747,10 +747,13 @@
     return svg;
   }
   function keepHref() {
-    var nm = (custom.org || '').trim(), pal = custom.palette && custom.palette !== 'kitchen' ? D.palettes[custom.palette].name : '', ty = custom.type && custom.type !== 'table' ? D.types[custom.type].name : '';
-    if (!nm && !pal && !ty) return D.keepUrl;
-    var t = 'The Commons' + (nm ? ' for ' + nm : '') + (pal ? ', ' + pal + ' colours' : '') + (ty ? ', ' + ty + ' type' : '');
-    return 'https://www.singhstudio.co.nz/index.html?about=' + encodeURIComponent(t) + '#contact';
+    var look = [];
+    if (custom.palette && custom.palette !== 'kitchen') look.push(D.palettes[custom.palette].name + ' colours');
+    if (custom.type && custom.type !== 'table') look.push(D.types[custom.type].name + ' type');
+    if (!look.length) return D.keepUrl;
+    var link = new URL(D.keepUrl);
+    link.searchParams.set('look', look.join(', '));
+    return link.href;
   }
   function initTio() {
     if (!$('#tio-panel')) return;
@@ -772,8 +775,8 @@
       keep.setAttribute('href', keepHref());
     }
     sync();
-    orgIn.addEventListener('input', function () { custom.org = orgIn.value; applyOrg(); saveCustom(); sync2(); });
-    townIn.addEventListener('input', function () { custom.town = townIn.value; applyOrg(); saveCustom(); sync2(); });
+    orgIn.addEventListener('input', function () { custom.org = orgIn.value; applyOrg(); saveCustom(); });
+    townIn.addEventListener('input', function () { custom.town = townIn.value; applyOrg(); saveCustom(); });
     function sync2() { keep.setAttribute('href', keepHref()); }
     $$('input[name=tio-pal]').forEach(function (r) { r.addEventListener('change', function () { custom.palette = r.value; applyLook(); saveCustom(); sync2(); }); });
     $$('input[name=tio-type]').forEach(function (r) { r.addEventListener('change', function () { custom.type = r.value; applyLook(); saveCustom(); sync2(); }); });

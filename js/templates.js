@@ -1,7 +1,7 @@
 /* Templates page: the finder, the group buttons and the second picture on a card.
-   Template pages: a set-up carried from the finder, and the phone action bar.
+   Template pages: the chosen setup, extras, enquiry and phone action bar.
    The page is complete without any of this. */
-(() => {
+function initTemplateShots() {
   // Second shot (phone view), fetched only when someone points at or tabs to a card
   const addShot = (card) => {
     if (card.dataset.shot || !card.dataset.alt) return;
@@ -17,9 +17,18 @@
     card.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") addShot(card); });
     card.addEventListener("focus", () => { if (card.matches(":focus-visible")) addShot(card); });
   });
-})();
+}
 
-(() => {
+// Keep free text in this tab until the matching enquiry opens.
+function rememberTemplateNote(link, note) {
+  try {
+    const key = "ss_note:" + link.search;
+    if (note) sessionStorage.setItem(key, note);
+    else sessionStorage.removeItem(key);
+  } catch { /* The enquiry page also lets them add a note. */ }
+}
+
+function initTemplateFinder() {
   const dataEl = document.getElementById("txData");
   if (!dataEl) return;
   const data = JSON.parse(dataEl.textContent);
@@ -55,9 +64,12 @@
     status.textContent = "";
     none.hidden = true;
   };
-  const noMatch = (words) => {
+  const noMatch = (type) => {
     none.hidden = false;
-    ask.href = "index.html?about=" + encodeURIComponent("A template for " + words) + "#contact";
+    // Only known catalogue terms belong in the URL.
+    const about = type ? "A template for " + type : "A template";
+    ask.href = "index.html?about=" + encodeURIComponent(about) + "#contact";
+    ask.onclick = () => rememberTemplateNote(ask, type ? "" : "A template for " + input.value.trim());
   };
   const setUrl = (url) => { try { history.replaceState(null, "", url); } catch { /* file:// */ } };
 
@@ -111,8 +123,8 @@
     close();
     reset();
     cards.forEach((c) => { c.hidden = true; });
-    noMatch(text);
-    setUrl("?for=" + encodeURIComponent(text));
+    noMatch();
+    setUrl(location.pathname);
   };
 
   const mirror = document.createElement("span");
@@ -194,9 +206,85 @@
     fit();
     commit();
   } else if (location.hash.length > 1) showGroup(location.hash.slice(1));
-})();
+}
 
-(() => {
+// Only published options can contribute to the price or the enquiry URL.
+function templateTotal(prices, { size, page, checked = [], other = false } = {}) {
+  const large = size === 12 && !!prices.commons12;
+  const pages = large || !prices.page ? 0 : Math.max(0, Math.min(6, Math.trunc(page) || 0));
+  const items = [];
+  if (pages) items.push({ key: "page", cost: pages * prices.page });
+  for (const key of checked) {
+    if (!prices[key] || (large && key === "rush")) continue;
+    items.push({ key, cost: prices[key] });
+  }
+  const base = large ? prices.commons12 : prices.edition || prices.standard;
+  const amount = items.reduce((sum, item) => sum + item.cost, base);
+  const from = prices.edition || items.some(item => item.key === "photos") ? "from " : "";
+  const total = from + "NZ$" + amount.toLocaleString("en-NZ") + (other ? " plus something to quote" : "");
+  return { total, items, pages, large };
+}
+
+function initTemplateExtras() {
+  const section = document.getElementById("txExtras");
+  if (!section) return;
+  const prices = JSON.parse(section.dataset.prices);
+  const page = document.getElementById("txPagesExtra");
+  const other = document.getElementById("txOther");
+  const minus = document.getElementById("txMinus");
+  const plus = document.getElementById("txPlus");
+  const starts = [...document.querySelectorAll("[data-start]")];
+  const link = new URL(starts[0].href);
+  const totals = document.querySelectorAll("[data-total]");
+  const rush = document.getElementById("tx-rush");
+  const pace = document.getElementById("txPace");
+  const render = () => {
+    const size = Number(section.querySelector('input[name="size"]:checked')?.value);
+    const checked = [...section.querySelectorAll('input[type="checkbox"]:checked')].map(el => el.value);
+    const result = templateTotal(prices, { size, page: page?.value, checked, other: !!other.value.trim() });
+    if (page) {
+      page.closest("[data-extra]").hidden = result.large;
+      if (page.value || result.large) page.value = result.pages;
+      minus.disabled = result.pages === 0;
+      plus.disabled = result.pages === Number(page.max);
+    }
+    if (rush) {
+      rush.closest("[data-extra]").hidden = result.large;
+      if (result.large) rush.checked = false;
+      if (pace) pace.textContent = rush.checked ? "Rush, about half the usual time" : pace.dataset.usual;
+    }
+    totals.forEach(el => {
+      if (el.textContent !== result.total) el.textContent = result.total;
+    });
+    const choices = [];
+    if (size) choices.push(result.large ? "Up to 12 pages" : "6 pages");
+    for (const { key, cost } of result.items) {
+      const label = key === "page" ? result.pages + (result.pages === 1 ? " extra page" : " extra pages")
+        : section.querySelector('[data-extra="' + key + '"] span').textContent.split(",")[0];
+      choices.push(label + (key === "photos" ? " from " : " ") + "NZ$" + cost.toLocaleString("en-NZ"));
+    }
+    if (choices.length || other.value.trim()) {
+      choices.push("Total " + result.total);
+      link.searchParams.set("extras", choices.join(", ").slice(0, 300));
+    } else {
+      link.searchParams.delete("extras");
+    }
+    starts.forEach(a => { a.href = link.href; });
+  };
+  if (page) {
+    minus.addEventListener("click", () => { page.stepDown(); render(); });
+    plus.addEventListener("click", () => { page.stepUp(); render(); });
+    page.addEventListener("blur", () => { if (!page.value) page.value = 0; });
+  }
+  section.addEventListener("input", render);
+  addEventListener("pageshow", render);
+
+  starts.forEach(a => a.addEventListener("click", () => rememberTemplateNote(a, other.value.trim())));
+  render();
+  section.querySelectorAll("[data-control]").forEach(el => { el.hidden = false; });
+}
+
+function initTemplateProduct() {
   const actions = document.getElementById("txActions");
   const bar = document.getElementById("txBar");
   if (!actions || !bar) return;
@@ -213,6 +301,8 @@
     });
   }
 
+  initTemplateExtras();
+
   // Phone bar: once the buttons have scrolled away, until the footer arrives
   const footer = document.querySelector(".footer");
   let past = false, foot = false;
@@ -225,4 +315,12 @@
   addEventListener("scroll", check, { passive: true });
   addEventListener("resize", check);
   check();
-})();
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = templateTotal;
+} else {
+  initTemplateShots();
+  initTemplateFinder();
+  initTemplateProduct();
+}

@@ -20,7 +20,7 @@ All prices are in New Zealand dollars.
 - Template website: NZ$3,500
 - Designed website: NZ$7,500
 - Bespoke website: from NZ$15,000
-- Rush build: add 30%
+- Rush build: add 30% of the base price before extras
 - Care: NZ$150 a month
 - Care Plus: NZ$450 a month
 - Partner: NZ$1,500 a month
@@ -45,13 +45,13 @@ All prices are in New Zealand dollars.
 ## Products
 
 - [Squarespace plugins](https://www.singhstudio.co.nz/plugins/): Six plugins for nonprofits, schools, churches and community groups: a team directory, a resource library, an events explorer, appeal tools, service times and a sermon library.
-- [Website templates](https://www.singhstudio.co.nz/templates.html): Eight website layouts with working demos, set up in your brand and content by me. Squarespace template builds are NZ$3,500.
+- [Website templates](https://www.singhstudio.co.nz/templates.html): Eight website layouts with working demos, set up with your brand and content. Standard templates cost NZ$3,500 for up to 6 pages. Another page NZ$220 each. Online bookings set up NZ$475. Donations set up NZ$475. Online shop, up to 20 products NZ$950. Words for six pages, written with you NZ$1,900. A photo day from NZ$950. Rush, about half the time NZ$1,050. I’ll quote from NZ$950 a day and give you a written price before any work starts.
 - [Website template for builders and trades](https://www.singhstudio.co.nz/website-templates/builder-and-trades/): Toolbelt, NZ$3,500.
 - [Website template for cafés and food](https://www.singhstudio.co.nz/website-templates/cafe-and-food/): Counter, NZ$3,500.
-- [Website template for community groups and charities](https://www.singhstudio.co.nz/website-templates/community-and-charity/): Commons, quoted for you.
-- [Website template for news and publishing](https://www.singhstudio.co.nz/website-templates/news-and-publishing/): Edition, quoted for you.
+- [Website template for community groups and charities](https://www.singhstudio.co.nz/website-templates/community-and-charity/): Commons, NZ$3,500 for 6 pages or NZ$7,500 for up to 12. The full 26-page version in the demo is quoted.
+- [Website template for news and publishing](https://www.singhstudio.co.nz/website-templates/news-and-publishing/): Edition, from NZ$15,000, built in Astro with Sanity.
 - [Website template for accountants and professional practices](https://www.singhstudio.co.nz/website-templates/accountant-and-professional/): Ledger, NZ$3,500.
-- [Website template for small shops](https://www.singhstudio.co.nz/website-templates/small-shop/): Storefront, NZ$3,500.
+- [Website template for small shops](https://www.singhstudio.co.nz/website-templates/small-shop/): Storefront, NZ$3,500 including the online shop.
 - [Website template for photographers and portfolios](https://www.singhstudio.co.nz/website-templates/photographer-and-portfolio/): Folio, NZ$3,500.
 - [Website template for conferences and events](https://www.singhstudio.co.nz/website-templates/conference-and-events/): Programme, NZ$3,500.
 - [Shop](https://www.singhstudio.co.nz/shop/): Report templates, website handover documents, event sponsorship materials and Squarespace plugins.

@@ -1074,23 +1074,30 @@ const makeEnquirySender = (form) => {
   const ctx = document.getElementById("gcCtx");
   const ctxText = document.getElementById("gcCtxText");
   const applyAbout = () => { if (about && /template/i.test(about)) f.need.value = "a template build"; };
-  // ?look= — how the visitor had the template set up. Plain text only.
-  let look = "";
-  try {
-    look = (new URLSearchParams(location.search).get("look") || "")
-      .replace(/[^A-Za-z0-9āēīōūĀĒĪŌŪ ,:&#'-]/g, "").trim().slice(0, 200);
-  } catch { /* no URL API, no look */ }
+  // Template setup and priced choices are plain text. Only extras allow dollars.
+  const params = new URLSearchParams(location.search);
+  const look = (params.get("look") || "")
+    .replace(/[^A-Za-z0-9āēīōūĀĒĪŌŪ ,:&#'-]/g, "").trim().slice(0, 200);
+  const extras = (params.get("extras") || "")
+    .replace(/[^A-Za-z0-9āēīōūĀĒĪŌŪ ,:&#'$-]/g, "").trim().slice(0, 300);
   if (about) {
     if (ctxText) ctxText.textContent = "Re: " + about;
     if (ctx) ctx.hidden = false;
     applyAbout();
   }
-  if (look && ctx) {
+  const details = [];
+  let previous = ctx;
+  const addDetail = (className, text) => {
+    details.push(text);
+    if (!previous) return;
     const line = document.createElement("span");
-    line.className = "gc-ctx gc-look";
-    line.textContent = "With your look: " + look;
-    ctx.after(line);
-  }
+    line.className = "gc-ctx " + className;
+    line.textContent = text;
+    previous.after(line);
+    previous = line;
+  };
+  if (look) addDetail("gc-look", "With your look: " + look);
+  if (extras) addDetail("gc-extras", "Extras: " + extras);
   // No ?about=: fall back to the landing page and referrer (not shown on the page)
   if (!about) {
     try {
@@ -1101,6 +1108,12 @@ const makeEnquirySender = (form) => {
         about = ("landed on " + path + (ref ? " via " + ref : "")).replace(/[^\w\s.&-]/g, "").trim().slice(0, 60);
       }
     } catch { /* storage unavailable */ }
+  }
+  const context = [about, ...details].filter(Boolean).join(". ");
+  if (context) {
+    const field = document.createElement("input");
+    field.type = "hidden"; field.name = "context"; field.value = context;
+    form.appendChild(field);
   }
   fitAll();
 
@@ -1145,10 +1158,25 @@ const makeEnquirySender = (form) => {
   // Optional note stays tucked away until asked for
   const more = document.getElementById("seMore");
   const addNote = document.getElementById("seAddNote");
-  addNote.addEventListener("click", () => {
+  const showNote = () => {
     more.hidden = false;
     addNote.setAttribute("aria-expanded", "true");
     addNote.hidden = true;
+  };
+  if (extras.includes("plus something to quote")) showNote();
+  if (/template/i.test(about)) {
+    try {
+      const key = "ss_note:" + location.search;
+      const note = sessionStorage.getItem(key);
+      if (note) {
+        form.elements.message.value = note;
+        showNote();
+        sessionStorage.removeItem(key);
+      }
+    } catch { /* Storage may be unavailable. */ }
+  }
+  addNote.addEventListener("click", () => {
+    showNote();
     more.querySelector("textarea").focus();
   });
 
@@ -1197,20 +1225,14 @@ const makeEnquirySender = (form) => {
     const text = form.elements.message.value.trim();
     const subject = "Enquiry from " + name + ": " + need + (about ? " (" + about + ")" : "");
     form.elements.subject.value = subject;
-    const context = [about, look && "With your look: " + look].filter(Boolean).join(". ");
-    if (context && !form.elements.context) {
-      const c = document.createElement("input");
-      c.type = "hidden"; c.name = "context"; c.value = context;
-      form.appendChild(c);
-    }
-
     const mailBody = (text ? text + "\n\n" : "") +
-      (look ? "With your look: " + look + "\n" : "") +
+      details.map(line => line + "\n").join("") +
       "Need: " + need + "\nTiming: " + timing +
       "\n\n— " + name + "\n" + email;
     sender.send({
       btn, err, subject, mailBody,
-      fields: { name, email, need, timing, message: text, about },
+      // The hub refuses fields it doesn't know, so the extras travel inside the message.
+      fields: { name, email, need, timing, message: [text, ...details].filter(Boolean).join("\n\n").slice(0, 2000), about },
       formData: () => new FormData(form),
       onSent: (restore) => {
         form.reset();
