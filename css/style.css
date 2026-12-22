@@ -3487,7 +3487,7 @@ fieldset[data-invalid="true"] legend::after { content: " · choose one"; color: 
 .lp-price .sv-price { margin: 0; color: var(--bone); }
 .lp-price .sv-amt { font-size: clamp(2.2rem, 3.4vw, 3rem); }
 .lp-price .tg-tag { flex-grow: 1; }
-.lp-price .btn { min-height: 48px; justify-content: center; }
+.lp-price .btn { min-height: 48px; justify-content: center; white-space: normal; text-align: center; line-height: 1.35; }
 .lp-fix { margin-top: clamp(1.4rem, 3vh, 2rem); }
 .sv-proof .work-grid.lp-four { grid-template-columns: repeat(2, 1fr); }
 .footer-more {

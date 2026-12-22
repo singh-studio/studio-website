@@ -517,7 +517,7 @@ document.addEventListener("click", (e) => {
       );
     }
   }
-  [document.getElementById("gcBookSent")].forEach((a) => {
+  [document.getElementById("gcBookSent"), ...document.querySelectorAll(".lp-call")].forEach((a) => {
     if (!a) return;
     if (CONFIG.bookingUrl) {
       a.href = CONFIG.bookingUrl;

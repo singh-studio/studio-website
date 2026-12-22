@@ -332,7 +332,7 @@ def extract_labels(block_html):
 
 
 EXPECTED_NAV = ["Work", "Services", "Kris", "Shop"]
-EXPECTED_MENU = EXPECTED_NAV + ["Book a call"]
+EXPECTED_MENU = EXPECTED_NAV + ["Get in touch"]
 EXPECTED_FOOTER = ["Work", "Services", "Shop", "Kris", "Contact"]
 
 
