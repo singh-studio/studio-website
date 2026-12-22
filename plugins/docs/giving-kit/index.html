@@ -61,7 +61,7 @@
 
   <h2>Setting up your appeal</h2>
   <p>Everything simple lives on the <code>&lt;div&gt;</code> line as an attribute. Lists, such as milestones and gift levels, go in the small settings block just inside the <code>&lt;div&gt;</code>, written between <code>&lt;script type="application/json"&gt;</code> and <code>&lt;/script&gt;</code>. Here’s a complete appeal you can copy and change:</p>
-  <pre>&lt;div data-giving-kit="appeal" data-goal="180000" data-raised="112450" data-donors="214"
+  <pre tabindex="0">&lt;div data-giving-kit="appeal" data-goal="180000" data-raised="112450" data-donors="214"
      data-deadline="2026-12-19" data-currency="NZD" data-tax="nz"
      data-give-url="/give?amount={amount}&amp;frequency={frequency}"&gt;
 &lt;script type="application/json"&gt;
@@ -91,7 +91,7 @@
 
   <h3>Live numbers from a Google Sheet</h3>
   <p>If your treasurer keeps the total in a Google Sheet, Giving Kit can read it on every visit, so nobody has to edit the website. Make a tab with two columns, a name and a number, like this:</p>
-  <pre>raised,112450
+  <pre tabindex="0">raised,112450
 goal,180000
 donors,214</pre>
   <p>Only those three names are read (it also understands “total raised”, “target” and “number of donors”), and a header row such as “Field, Value” is ignored. Dollar signs and commas in the numbers are fine. You can also put the three names across one row with the numbers in the row underneath. Then, in Google Sheets, choose File, Share, Publish to web, pick that tab, choose “Comma-separated values (.csv)” and copy the link it gives you. Add it to the <code>&lt;div&gt;</code> as <code>data-sheet="…"</code>.</p>
@@ -156,7 +156,7 @@ donors,214</pre>
 
   <h3>Changing the wording</h3>
   <p>Every label can be changed, which is handy for other languages or your own tone. Put this in the Code block <em>above</em> the rest of the paste and change only the lines you want:</p>
-  <pre>&lt;script&gt;
+  <pre tabindex="0">&lt;script&gt;
 window.GivingKitStrings = {
   raised: 'given so far',
   reached: 'We did it',

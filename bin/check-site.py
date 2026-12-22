@@ -331,9 +331,9 @@ def extract_labels(block_html):
     return labels
 
 
-EXPECTED_NAV = ["Disciplines", "Work", "Services", "Kris", "Shop"]
+EXPECTED_NAV = ["Work", "Services", "Kris", "Shop"]
 EXPECTED_MENU = EXPECTED_NAV + ["Book a call"]
-EXPECTED_FOOTER = ["Disciplines", "Work", "Services", "Shop", "Kris", "Contact"]
+EXPECTED_FOOTER = ["Work", "Services", "Shop", "Kris", "Contact"]
 
 
 def check_nav_consistency():

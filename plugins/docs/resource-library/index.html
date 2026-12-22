@@ -130,11 +130,11 @@
     <tr><td><code>data-cache</code></td><td><code>off</code> stops the library remembering your resources between visits. Leave it on unless I ask.</td></tr>
   </table>
   <p>A library that opens in list view on the safeguarding resources, with New badges for two weeks, looks like this:</p>
-  <pre>&lt;div data-resource-library data-source="/resources" data-view="list" data-start="topic/safeguarding" data-new-days="14"&gt;&lt;/div&gt;</pre>
+  <pre tabindex="0">&lt;div data-resource-library data-source="/resources" data-view="list" data-start="topic/safeguarding" data-new-days="14"&gt;&lt;/div&gt;</pre>
 
   <h3>Changing the wording</h3>
   <p>Every label can be changed, which is handy for other languages or your own way of saying things. Put this in the Code block <em>above</em> the rest of the paste and change only the lines you want:</p>
-  <pre>&lt;script&gt;
+  <pre tabindex="0">&lt;script&gt;
 window.ResourceLibraryStrings = {
   search: 'Search our resources',
   all: 'Everything',
@@ -147,7 +147,7 @@ window.ResourceLibraryStrings = {
 &lt;/script&gt;</pre>
   <p>Labels with <code>{n}</code>, <code>{total}</code>, <code>{q}</code> or <code>{count}</code> in them fill in the number or the search for you. The <code>type…</code> labels name the types, the <code>act…</code> labels are the card buttons, and the <code>verb…</code> labels are the one-word buttons used on narrow cards. Here is every label with its default:</p>
   <details><summary>All the labels</summary>
-  <pre>window.ResourceLibraryStrings = {
+  <pre tabindex="0">window.ResourceLibraryStrings = {
   search: 'Search the library',
   searchShort: 'Search',
   clear: 'Clear search',

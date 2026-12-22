@@ -31,6 +31,7 @@ All prices are in New Zealand dollars.
 
 ## Work
 
+- [All work](https://www.singhstudio.co.nz/work.html): Every project on one page.
 - [Peniel Trust](https://www.singhstudio.co.nz/case-peniel.html): A public home for a Wellington trust that expands access to affordable Christian education, with donations and automated receipts.
 - [Future Partners](https://www.singhstudio.co.nz/case-futurepartners.html): A 105-page rebuild of a development consultancy's site around an interactive atlas, live in 2026.
 - [Wellington Church Network](https://www.singhstudio.co.nz/case-wcn.html): One front door for a city-wide network of churches, built around five verbs that sum up its vision.

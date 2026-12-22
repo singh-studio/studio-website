@@ -60,7 +60,7 @@
 
   <h2>Your services</h2>
   <p>Here’s a complete set of settings to copy. Keep the double quotes and the commas between items, because this is JSON. If a word processor turns the quotes curly or you leave a stray comma, Service Times tidies it and still works, and the setup check tells you it did.</p>
-  <pre>{
+  <pre tabindex="0">{
   "timezone": "Pacific/Auckland",
   "services": [
     { "day": "Sunday", "time": "9:30am", "name": "Family Service", "duration": 75, "location": "Main auditorium", "live": true },
@@ -106,7 +106,7 @@
 
   <h3>Using it in more than one place</h3>
   <p>You can show the bar on every page and the card on your home page without typing your services twice. Paste <code>paste-into-code-injection.html</code> into Settings, Advanced, Code Injection, Header, and add your settings there once, marked as shared:</p>
-  <pre>&lt;script type="application/json" data-service-times-config&gt;
+  <pre tabindex="0">&lt;script type="application/json" data-service-times-config&gt;
 { "services": [ … ], "livestream": { … } }
 &lt;/script&gt;</pre>
   <p>Then each Code block only needs its own line, such as <code>&lt;div data-service-times="bar"&gt;&lt;/div&gt;</code>. A block with settings of its own inside it uses those instead.</p>
@@ -140,7 +140,7 @@
 
   <h3>Changing the wording</h3>
   <p>Every label can be changed, which is handy for other languages or your own words. Put this in the Code block <em>above</em> the rest of the paste and change only the lines you want:</p>
-  <pre>&lt;script&gt;
+  <pre tabindex="0">&lt;script&gt;
 window.ServiceTimesStrings = {
   next: 'Next gathering',
   live: 'Live now',

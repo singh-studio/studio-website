@@ -561,7 +561,7 @@ body.ready .ht-inner { transform: none; }
 /* ============================================================
    LIGHT TABLE — pinned horizontal gallery
    ============================================================ */
-.lt { padding: 0; height: 380vh; }
+.lt { padding: 0; height: 270vh; }
 .lt-sticky {
   position: sticky; top: 0;
   height: 100svh; overflow: clip;
@@ -673,15 +673,18 @@ body.ready .ht-inner { transform: none; }
 @media (hover: hover) and (pointer: fine) {
   .work-card:hover .wc-media img { transform: scale(1.045); object-position: bottom center; }
 }
+.work-more { margin-top: clamp(2.5rem, 7vh, 5rem); }
+.work-all .work-card:nth-child(even) { transform: none; }
+.sub-hero + .work-all { padding-top: clamp(2rem, 6vh, 4.5rem); }
 .wc-meta { padding-top: 1.1rem; }
-.wc-meta h3 {
+.wc-meta :is(h2, h3) {
   font-weight: 560;
   font-size: clamp(1.4rem, 2.6vw, 2rem);
   text-transform: uppercase; letter-spacing: -0.005em;
   display: inline-block;
 }
 @media (hover: hover) and (pointer: fine) {
-  .work-card:hover h3 { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  .work-card:hover :is(h2, h3) { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 6px; text-decoration-thickness: 2px; }
 }
 .wc-desc { color: var(--mute-dark); font-size: 1rem; margin-top: 0.3rem; max-width: 38ch; }
 .wc-tags {
@@ -3031,7 +3034,7 @@ body, section, .footer, .menu, .set-tabs, .proof {
 @media (hover: hover) and (pointer: fine) {
   .shop-card:hover .wc-media img { object-position: left top; transform: none; }
 }
-.shop-card .wc-meta h3 { font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.15; }
+.shop-card .wc-meta :is(h2, h3) { font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.15; }
 .shop-card .wc-desc { color: var(--mute); }
 .shop-card-price { font-size: 1rem; margin-top: 0.7rem; color: var(--bone); }
 
@@ -3077,7 +3080,7 @@ body, section, .footer, .menu, .set-tabs, .proof {
 }
 @media (max-width: 1100px) {
   .shop-feature { gap: clamp(1.5rem, 3.5vw, 2.5rem); }
-  .shop-card .wc-meta h3 { font-size: 1.15rem; }
+  .shop-card .wc-meta :is(h2, h3) { font-size: 1.15rem; }
 }
 @media (max-width: 600px) {
   .shop-band { padding-block: 3.5rem 3rem; }
@@ -3347,7 +3350,7 @@ fieldset[data-invalid="true"] legend::after { content: " · choose one"; color: 
 /* proof */
 .sv-proof .work-grid { grid-template-columns: repeat(3, 1fr); margin-top: clamp(1.8rem, 4vh, 2.8rem); }
 .sv-proof .work-card:nth-child(even) { transform: none; }
-.sv-proof .wc-meta h3 { font-size: clamp(1.25rem, 2vw, 1.6rem); }
+.sv-proof .wc-meta :is(h2, h3) { font-size: clamp(1.25rem, 2vw, 1.6rem); }
 .sv-quote { margin-top: clamp(2.5rem, 6vh, 4rem); border-left: 2px solid var(--red); padding-left: clamp(1.1rem, 2.5vw, 1.8rem); max-width: 46rem; }
 .sv-quote blockquote p { font-size: clamp(1.1rem, 1.7vw, 1.35rem); line-height: 1.55; color: var(--bone); }
 .sv-quote figcaption { margin-top: 1.2rem; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--copy); }

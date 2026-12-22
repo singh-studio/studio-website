@@ -92,13 +92,13 @@
     <tr><td><code>data-cache</code></td><td><code>off</code> stops the explorer remembering your events between visits. Leave it on unless I’ve asked you to change it.</td></tr>
   </table>
   <p>An explorer that opens on the month calendar, hides past events and uses Apple Maps looks like this:</p>
-  <pre>&lt;div data-events-explorer data-source="/events" data-start="month" data-past="off" data-map="apple"&gt;&lt;/div&gt;</pre>
+  <pre tabindex="0">&lt;div data-events-explorer data-source="/events" data-start="month" data-past="off" data-map="apple"&gt;&lt;/div&gt;</pre>
   <h3>Links you can share</h3>
   <p>The address changes as people use the explorer, so any view can be bookmarked or shared: <code>?events=cat/youth</code> for one category, <code>?events=month/2026-11</code> for a month, <code>?events=past</code> for past events, and <code>?events=when/week</code> for this week. The browser’s Back button steps back through them.</p>
 
   <h3>Changing the wording</h3>
   <p>Every label can be changed, which is handy for other languages or your own way of saying things. Put this in the Code block <em>above</em> the rest of the paste and change only the lines you want:</p>
-  <pre>&lt;script&gt;
+  <pre tabindex="0">&lt;script&gt;
 window.EventsExplorerStrings = {
   search: 'Search our events',
   upcoming: 'Coming up',

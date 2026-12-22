@@ -885,7 +885,8 @@ document.addEventListener("click", (e) => {
     }
     const target = a.getAttribute("href").split("#")[0];
     const isThoughts = target === "thoughts.html" && here.startsWith("thought");
-    if ((target && target === here) || isThoughts) {
+    const isCase = target === "work.html" && here.startsWith("case-");
+    if ((target && target === here) || isThoughts || isCase) {
       a.classList.add("current");
       a.setAttribute("aria-current", "page");
     }

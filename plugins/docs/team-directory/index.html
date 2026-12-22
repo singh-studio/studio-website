@@ -76,7 +76,7 @@
   </table>
   <h3>Labelled lines in the post body</h3>
   <p>Put each detail on its own line, starting with one of these labels. Bold labels and links are fine, and you only need the lines you want.</p>
-  <pre>Youth Coordinator
+  <pre tabindex="0">Youth Coordinator
 Email: mere.paki@yoursite.org
 Phone: 021 555 0105
 Pronouns: she/her
@@ -117,12 +117,12 @@ Mere grew up in Porirua and has run Friday youth since 2019…</pre>
     <tr><td><code>data-cache</code></td><td><code>off</code> stops the directory remembering your team between visits. Leave it on unless asked.</td></tr>
   </table>
   <p>A list that opens on the Board, with an A to Z bar and a contact for when nothing matches, looks like this:</p>
-  <pre>&lt;div data-team-directory data-source="/team-members" data-view="list" data-start="Board" data-index="on"
+  <pre tabindex="0">&lt;div data-team-directory data-source="/team-members" data-view="list" data-start="Board" data-index="on"
      data-contact-name="the office" data-contact-href="mailto:office@yoursite.org"&gt;&lt;/div&gt;</pre>
 
   <h3>Changing the wording</h3>
   <p>Every label can be changed, which is handy for other languages or a different tone. Put this in the Code block <em>above</em> the rest of the paste and change only the lines you want:</p>
-  <pre>&lt;script&gt;
+  <pre tabindex="0">&lt;script&gt;
 window.TeamDirectoryStrings = {
   search: 'Search for a name, team or skill',
   everyone: 'Everyone',
