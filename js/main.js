@@ -845,7 +845,13 @@ document.addEventListener("click", (e) => {
   btn.setAttribute("aria-label", "Back to top");
   btn.textContent = "↑";
   document.body.appendChild(btn);
-  const onScroll = () => btn.classList.toggle("on", scrollY > innerHeight * 1.2);
+  // On touch screens it sits over the text, so it only shows when someone scrolls back up
+  const touch = matchMedia("(hover: none) and (pointer: coarse)").matches;
+  let last = scrollY, up = false;
+  const onScroll = () => {
+    if (Math.abs(scrollY - last) > 6) { up = scrollY < last; last = scrollY; }
+    btn.classList.toggle("on", scrollY > innerHeight * 1.2 && (!touch || up));
+  };
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
   btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" }));
@@ -1157,7 +1163,13 @@ const makeEnquirySender = (form) => {
     if (bad.length) {
       const names = bad.map((k) => label[k]);
       const list = names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names.slice(-1) : names[0];
-      err.textContent = "Add " + list + " so I can reply.";
+      // an address that is there but mistyped needs different words from an empty one
+      const badMail = bad.includes("email") && f.email.value.trim() !== "";
+      const rest = badMail ? names.slice(0, -1) : names; // email is always last
+      const restList = rest.length > 1 ? rest.slice(0, -1).join(", ") + " and " + rest.slice(-1) : rest[0];
+      err.textContent = !badMail ? "Add " + list + " so I can reply."
+        : rest.length ? "Add " + restList + ", and check your email address, so I can reply."
+        : "Check your email address so I can reply.";
       err.hidden = false;
       f[bad[0]].focus();
       return;

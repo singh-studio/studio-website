@@ -272,7 +272,7 @@ body[data-loading] { overflow: hidden; }
 }
 .nav.hidden { transform: translateY(-110%); }
 .nav.scrolled {
-  background: color-mix(in srgb, var(--ink) 78%, transparent);
+  background: color-mix(in srgb, var(--ink) 94%, transparent); /* high enough that the bar stays clean over opposite-tone sections */
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--hairline);
 }
@@ -526,6 +526,8 @@ body.ready .ht-inner { transform: none; }
 .ix-row:hover .ix-tags,
 .ix-row:hover .ix-plus { color: #ece7dd; }
 .ix-row.open .ix-plus { transform: rotate(45deg); color: var(--red); }
+.ix-row.open:hover .ix-plus,
+.ix-row.open .ix-head:focus-visible .ix-plus { color: #ece7dd; } /* the row is red here, so a red icon disappears */
 .ix-body {
   display: grid; grid-template-rows: 0fr;
   transition: grid-template-rows 0.6s var(--ease-swift);
@@ -1255,7 +1257,7 @@ select.se-blank option { color: var(--bone); background: var(--ink-2); }
 
 .se-nw { white-space: nowrap; }
 .se-nw > .se-blank, .se-nw > .se-selwrap { max-width: calc(100% - 0.4em); }
-.se-mirror { position: absolute; left: -9999px; top: 0; visibility: hidden; white-space: pre; pointer-events: none; }
+.se-mirror { position: absolute; left: -9999px; top: 0; visibility: hidden; white-space: pre; pointer-events: none; transition: none !important; } /* a transition here (reduced motion sets 0.01ms on everything) makes the first measurement wrong and cuts the blanks off */
 .se-err {
   font-family: var(--font-mono); font-size: 0.75rem;
   letter-spacing: 0.06em; text-transform: uppercase; color: var(--red-text);
@@ -1372,6 +1374,7 @@ kbd {
   color: var(--red-text);
 }
 .footer-hint { color: var(--mute); }
+@media (hover: none) and (pointer: coarse) { .footer-hint { display: none; } } /* a keyboard tip, no use on a phone */
 
 /* --- Process section --- */
 .process { border-top: 1px solid var(--hairline); }
@@ -3121,6 +3124,16 @@ body, section, .footer, .menu, .set-tabs, .proof {
 .lt-film video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .lt-film figcaption { pointer-events: none; }
 .lt-film .voice-play { z-index: 1; }
+/* Phones: the film fits the screen, so its play button is in view before any swiping */
+@media (max-width: 640px) {
+  .lt-track { align-items: flex-start; }
+  .lt-item.lt-film { height: auto; width: 78vw; aspect-ratio: auto; background: none; } /* the next photo peeks in, so it reads as a strip */
+  .lt-film .vp-pill { padding: 0.8rem 1.3rem; letter-spacing: 0.08em; }
+  .lt-film + .lt-item { opacity: 1 !important; clip-path: none !important; transform: none !important; } /* the peeking photo skips the reveal, which waits for more of it to be on screen */
+  .lt-film video { height: auto; aspect-ratio: 2.35 / 1; }
+  .lt-film .voice-play { bottom: auto; width: 100%; aspect-ratio: 2.35 / 1; }
+  .lt-item.lt-film figcaption { position: static; padding: 0.8rem 0 0; background: none; color: var(--mute); }
+}
 
 /* Small phones: long filter labels wrap inside the chip */
 @media (max-width: 480px) {
@@ -3160,7 +3173,9 @@ body, section, .footer, .menu, .set-tabs, .proof {
 .sv-list { list-style: none; flex-grow: 1; display: grid; gap: 0.55rem; align-content: start; }
 .sv-list li { position: relative; padding-left: 1.4rem; color: var(--copy); font-size: 0.98rem; line-height: 1.5; }
 .sv-list li::before { content: "/"; position: absolute; left: 0; top: 0; font-family: var(--font-mono); color: var(--red-text); }
+.section-light .sv-lede { color: var(--mute-dark); }
 .sv-card p.sv-beyond { color: var(--copy); font-size: 1.02rem; line-height: 1.6; flex-grow: 1; }
+.section-light .sv-card p.sv-beyond { color: color-mix(in srgb, var(--ink) 82%, transparent); }
 .sv-beyond-foot { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; flex-wrap: wrap; margin-top: clamp(1.4rem, 3vh, 2rem); }
 .sv-beyond-line { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.06em; color: var(--copy); max-width: 60ch; }
 .sv-beyond-foot .btn { min-height: 48px; justify-content: center; }
