@@ -9,14 +9,14 @@ Checks:
                            a file that fails this reads as "" everywhere else instead of crashing).
   1. Link resolution   — every href/src/srcset/poster in tracked HTML resolves on disk.
   2. Orphan assets      — nothing under assets/ is unreferenced (excludes _incoming/).
-  3. Nav consistency    — nav/menu/footer label sets + order identical across the 12 nav'd pages.
+  3. Nav consistency    — nav/menu/footer label sets + order identical across the nav'd pages.
   4. Head metadata      — unique <title>, meta description sane, canonical matches filename,
                            og:description === meta description, on every indexable page.
   5. Feeds              — sitemap.xml / feed.xml well-formed; sitemap count == indexable page count.
   6. Tag balance         — HTMLParser stack-based balance check per page.
   7. node --check        — syntax-checks the site's JS files (skipped w/ warning if node absent).
 
-Scope: only tracked/site files (root *.html, templates/*.html, css/, js/, assets/), via `git ls-files`
+Scope: only tracked/site files (root *.html, templates/*.html, website-templates/, css/, js/, assets/), via `git ls-files`
 when available, else a filesystem walk that still excludes .claude/, _incoming/, and dotfiles/dirs.
 """
 
@@ -118,9 +118,11 @@ SERVICES_HTML = sorted(
     and (f == "services/index.html" or f == "not-for-profit-websites/index.html"
          or re.fullmatch(r"services/[^/]+/index\.html", f))
 )
+# One page per website template, written by bin/build-templates.py.
+WEBSITE_TEMPLATE_HTML = sorted(f for f in ALL_FILES if re.fullmatch(r"website-templates/[^/]+/index\.html", f))
 REDIRECT_PAGES = sorted(f for f in ALL_FILES if f in REDIRECT_HTML)
-ALL_HTML = ROOT_HTML + TEMPLATE_HTML + SERVICES_HTML + REDIRECT_PAGES
-INDEXABLE_PAGES = sorted([f for f in ROOT_HTML if f not in NON_NAV_PAGES] + SERVICES_HTML)
+ALL_HTML = ROOT_HTML + TEMPLATE_HTML + SERVICES_HTML + WEBSITE_TEMPLATE_HTML + REDIRECT_PAGES
+INDEXABLE_PAGES = sorted([f for f in ROOT_HTML if f not in NON_NAV_PAGES] + SERVICES_HTML + WEBSITE_TEMPLATE_HTML)
 NAV_PAGES = INDEXABLE_PAGES  # same set today; kept as a distinct name for clarity at call sites
 
 results = []  # list of (check_name, ok: bool, detail: str)

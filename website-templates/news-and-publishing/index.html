@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website template for news and publishing | Singh Studio</title>
+  <meta name="description" content="A starting point for organisations that publish news, essays or a members’ magazine, built as a custom site in Astro with Sanity.">
+  <meta property="og:title" content="Website template for news and publishing | Singh Studio">
+  <meta property="og:description" content="A starting point for organisations that publish news, essays or a members’ magazine, built as a custom site in Astro with Sanity.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Singh Studio">
+  <meta property="og:locale" content="en_NZ">
+  <meta property="og:url" content="https://www.singhstudio.co.nz/website-templates/news-and-publishing/">
+  <meta property="og:image" content="https://www.singhstudio.co.nz/assets/img/templates/edition-1920.jpg">
+  <meta name="theme-color" content="#0c0b09">
+  <link rel="canonical" href="https://www.singhstudio.co.nz/website-templates/news-and-publishing/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" href="../../assets/img/ss-logo.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/fonts/switzer-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/plex-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css?v=480f809bfc">
+  <link rel="stylesheet" href="../../css/templates.css?v=d4e7ddcbc1">
+  <script>(function(){try{var s=localStorage.getItem("ss-theme");var h=+new Intl.DateTimeFormat("en-NZ",{hour:"numeric",hour12:false,timeZone:"Pacific/Auckland"}).format(new Date());document.documentElement.dataset.theme=s||(h>=7&&h<19?"light":"dark")}catch(e){document.documentElement.dataset.theme="dark"}})()</script>
+  <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.singhstudio.co.nz/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Templates",
+        "item": "https://www.singhstudio.co.nz/templates.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Edition",
+        "item": "https://www.singhstudio.co.nz/website-templates/news-and-publishing/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can our own people publish?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Your editors write and publish in Sanity."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do we need every section in the demo?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. We work out on the call which ones you need."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this a Squarespace site?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The Edition template is built in Astro with Sanity."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-slash">/</span><span class="cursor-label" id="cursorLabel"></span></div>
+
+  <header class="nav scrolled" id="nav">
+    <a class="nav-mark" href="../../index.html" aria-label="Singh Studio — home">
+      <span>S</span><span class="nm-dot">·</span><span class="nm-slash">/</span><span class="nm-dot">·</span><span>S</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../../work.html">Work</a>
+      <a href="../../services/">Services</a>
+      <a href="../../index.html#studio">Kris</a>
+      <a href="../../shop/">Shop</a>
+    </nav>
+    <div class="nav-right">
+      <span class="nav-clock" id="navClock" aria-hidden="true">NZ&nbsp;—&nbsp;00:00:00</span>
+      <a class="btn btn-solid btn-book" href="../../index.html#contact" data-cursor="GO" data-track="book_click" data-track-label="nav">Get in touch</a>
+      <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu-links" aria-label="Menu">
+      <a href="../../work.html">Work</a>
+      <a href="../../services/">Services</a>
+      <a href="../../index.html#studio">Kris</a>
+      <a href="../../shop/">Shop</a>
+      <a href="../../index.html#contact" class="menu-cta">Get in touch</a>
+    </nav>
+    <p class="menu-foot">Singh Studio, Aotearoa New Zealand<br>kris@singhstudio.co.nz</p>
+  </div>
+
+  <main id="main">
+    <div class="tx-product">
+      <div class="tx-head">
+        <nav class="tx-crumbs" aria-label="Breadcrumb"><a href="../../shop/">Shop</a> <span aria-hidden="true">/</span> <a href="../../templates.html">Templates</a> <span aria-hidden="true">/</span> <span aria-current="page">Edition</span></nav>
+        <p class="tx-label">Edition</p>
+        <h1 class="tx-h1">Website template for news and publishing</h1>
+        <p class="tx-lede">A starting point for organisations that publish news, essays or a members’ magazine, built as a custom site in Astro with Sanity.</p>
+      </div>
+      <aside class="tx-buy" aria-label="Price and next step">
+        <div class="tx-cost"><p class="tx-price">Quoted for you</p><p>A custom build in Astro, with Sanity for your editors.</p></div>
+        <div class="tx-actions" id="txActions">
+          <a class="tx-btn tx-btn-solid" data-start href="../../index.html?about=Edition%20template#contact" data-track="template_enquiry" data-track-label="edition">Start with this one</a>
+          <a class="tx-btn tx-btn-line" data-try href="../../templates/edition/" data-track="demo_view" data-track-label="edition">Try it on</a>
+        </div>
+        <div class="tx-summary">
+          <ul class="tx-list-lines">
+            <li>A custom site built in Astro, with Sanity for your editors</li>
+            <li>The sections you need, worked out with you</li>
+            <li>Your own team writes and publishes</li>
+          </ul>
+          <a class="tx-a" href="#included">See the full list</a>
+        </div>
+      </aside>
+      <div class="tx-media">
+        <div class="tx-desk"><picture><source type="image/webp" srcset="../../assets/img/templates/edition-960.webp 960w, ../../assets/img/templates/edition-1920.webp 1920w" sizes="(min-width:960px) 62vw, 92vw"><img src="../../assets/img/templates/edition-960.jpg" srcset="../../assets/img/templates/edition-960.jpg 960w, ../../assets/img/templates/edition-1920.jpg 1920w" sizes="(min-width:960px) 62vw, 92vw" width="960" height="1125" alt="Edition template demo on a computer: a news site called Groundwork with a masthead, a row of topics and a photograph of gardeners" loading="eager" decoding="async"></picture></div>
+        <div class="tx-phone"><picture><source type="image/webp" srcset="../../assets/img/templates/edition-phone.webp"><img src="../../assets/img/templates/edition-phone.jpg" width="600" height="1298" alt="Edition template demo on a phone" loading="eager" decoding="async"></picture></div>
+      </div>
+      <div class="tx-body">
+      <section aria-labelledby="txDoes"><h2 class="tx-h2" id="txDoes">Built for readers</h2>
+        <p>Readers get the front page, topics, a noticeboard and the back issues, with “Join the mailout” close by.</p>
+      </section>
+      <section id="included" aria-labelledby="txInc"><h2 class="tx-h2" id="txInc">What’s included</h2>
+        <ul class="tx-list-lines">
+          <li>A custom site built in Astro, with Sanity for your editors</li>
+          <li>The sections you need, worked out with you</li>
+          <li>Your own team writes and publishes</li>
+        </ul>
+      </section>
+      <section aria-labelledby="txStart"><h2 class="tx-h2" id="txStart">How long it takes and how to start</h2>
+        <p>I give you dates with the quote, once we know what you need.</p>
+        <ol class="tx-steps tx-steps-down">
+          <li>Try the demo, then start with this one.</li>
+          <li>Tell me what you need and I give you a fixed price in writing.</li>
+          <li>Send me your text and photos, and I build it.</li>
+        </ol>
+        <p><a class="tx-btn tx-btn-solid" data-start href="../../index.html?about=Edition%20template#contact" data-track="template_enquiry" data-track-label="edition-steps">Start with this one</a></p>
+      </section>
+      <section aria-labelledby="txSig">
+        <h2 class="tx-h2" id="txSig">One front page, four publications</h2>
+        <p>You can see the front page as four different publications, which helps you picture yours before we start.</p>
+        <figure class="tx-moment"><picture><source type="image/webp" srcset="../../assets/img/templates/edition-moment.webp"><img src="../../assets/img/templates/edition-moment.jpg" width="1440" height="960" alt="Edition template demo: one front page, four publications" loading="lazy" decoding="async"></picture></figure>
+      </section>
+      <section id="pages" aria-labelledby="txPages"><h2 class="tx-h2" id="txPages">The pages</h2>
+        <ul class="tx-list-lines">
+          <li><strong>Home</strong> <span>The front page and the topics of the moment.</span></li>
+          <li><strong>News, comment and features</strong> <span>Stories with reading progress and text size.</span></li>
+          <li><strong>Topics</strong> <span>A page that gathers a big event or issue.</span></li>
+          <li><strong>Noticeboard</strong> <span>Events, notices and paid role listings.</span></li>
+          <li><strong>The Network</strong> <span>A member directory with a finder.</span></li>
+          <li><strong>Magazine</strong> <span>Back issues.</span></li>
+          <li><strong>Resources and search</strong> <span>Guides, a glossary and search.</span></li>
+        </ul>
+        <p>The demo also has a night edition, a contributors index and try it on with your name, colours, type, logo and photo. The business, people, reviews and prices in it are made up.</p>
+      </section>
+      <section aria-labelledby="txColours"><h2 class="tx-h2" id="txColours">Colourways</h2>
+        <ul class="tx-swatches">
+          <li><a class="tx-swatch" href="../../templates/edition/#look=p=newsprint" data-track="demo_view" data-track-label="edition-colour"><span aria-hidden="true"><i style="background:#1F4E79"></i></span>Newsprint</a></li>
+          <li><a class="tx-swatch" href="../../templates/edition/#look=p=terracotta" data-track="demo_view" data-track-label="edition-colour"><span aria-hidden="true"><i style="background:#A63D24"></i></span>Terracotta</a></li>
+          <li><a class="tx-swatch" href="../../templates/edition/#look=p=kawakawa" data-track="demo_view" data-track-label="edition-colour"><span aria-hidden="true"><i style="background:#2E5E3A"></i></span>Kawakawa</a></li>
+          <li><a class="tx-swatch" href="../../templates/edition/#look=p=marigold" data-track="demo_view" data-track-label="edition-colour"><span aria-hidden="true"><i style="background:#7D4F00"></i></span>Marigold</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="txNot"><h2 class="tx-h2" id="txNot">What isn’t in the price</h2>
+        <ul class="tx-list-lines">
+          <li>A fixed price on this page. We work out which sections you need, then I quote.</li>
+          <li>Writing your stories or taking your photos, unless we agree it.</li>
+          <li>Hosting and third-party services, which you pay to their providers.</li>
+        </ul>
+      </section>
+      <section aria-labelledby="txFaq"><h2 class="tx-h2" id="txFaq">Questions</h2>
+        <div class="tx-qs">
+        <details class="tx-q"><summary>Can our own people publish?</summary><p>Yes. Your editors write and publish in Sanity.</p></details>
+        <details class="tx-q"><summary>Do we need every section in the demo?</summary><p>No. We work out on the call which ones you need.</p></details>
+        <details class="tx-q"><summary>Is this a Squarespace site?</summary><p>No. The Edition template is built in Astro with Sanity.</p></details>
+        </div>
+      </section>
+      </div>
+    </div>
+
+    <section class="tx-sec tx-near" aria-labelledby="txNear">
+      <h2 class="tx-h2" id="txNear">Other templates</h2>
+      <div class="tx-grid">
+        <a class="tx-card" href="../../website-templates/accountant-and-professional/" data-id="ledger" data-group="business" data-alt="../../assets/img/templates/ledger-phone" data-track="template_view" data-track-label="ledger">
+          <span class="tx-shot"><picture><source type="image/webp" srcset="../../assets/img/templates/ledger-960.webp 960w, ../../assets/img/templates/ledger-1920.webp 1920w" sizes="(min-width:1100px) 31vw, 47vw"><img src="../../assets/img/templates/ledger-960.jpg" srcset="../../assets/img/templates/ledger-960.jpg 960w, ../../assets/img/templates/ledger-1920.jpg 1920w" sizes="(min-width:1100px) 31vw, 47vw" width="960" height="1125" alt="" loading="lazy" decoding="async"></picture></span>
+          <span class="tx-name">Ledger</span>
+          <span class="tx-for">Accountants, lawyers and advisers</span>
+        </a>
+        <a class="tx-card" href="../../website-templates/conference-and-events/" data-id="programme" data-group="events" data-alt="../../assets/img/templates/programme-phone" data-track="template_view" data-track-label="programme">
+          <span class="tx-shot"><picture><source type="image/webp" srcset="../../assets/img/templates/programme-960.webp 960w, ../../assets/img/templates/programme-1920.webp 1920w" sizes="(min-width:1100px) 31vw, 47vw"><img src="../../assets/img/templates/programme-960.jpg" srcset="../../assets/img/templates/programme-960.jpg 960w, ../../assets/img/templates/programme-1920.jpg 1920w" sizes="(min-width:1100px) 31vw, 47vw" width="960" height="1125" alt="" loading="lazy" decoding="async"></picture></span>
+          <span class="tx-name">Programme</span>
+          <span class="tx-for">Conferences, festivals and awards</span>
+        </a>
+        <a class="tx-card" href="../../website-templates/builder-and-trades/" data-id="toolbelt" data-group="trades" data-alt="../../assets/img/templates/toolbelt-phone" data-track="template_view" data-track-label="toolbelt">
+          <span class="tx-shot"><picture><source type="image/webp" srcset="../../assets/img/templates/toolbelt-960.webp 960w, ../../assets/img/templates/toolbelt-1920.webp 1920w" sizes="(min-width:1100px) 31vw, 47vw"><img src="../../assets/img/templates/toolbelt-960.jpg" srcset="../../assets/img/templates/toolbelt-960.jpg 960w, ../../assets/img/templates/toolbelt-1920.jpg 1920w" sizes="(min-width:1100px) 31vw, 47vw" width="960" height="1125" alt="" loading="lazy" decoding="async"></picture></span>
+          <span class="tx-name">Toolbelt</span>
+          <span class="tx-for">Builders, sparkies and other trades</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="tx-bar" id="txBar" hidden>
+          <a class="tx-btn tx-btn-solid" data-start href="../../index.html?about=Edition%20template#contact" data-track="template_enquiry" data-track-label="edition-bar">Start with this one</a>
+          <a class="tx-btn tx-btn-line" data-try href="../../templates/edition/" data-track="demo_view" data-track-label="edition-bar">Try it on</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <span class="footer-mark" aria-hidden="true">S·/·S</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../../work.html">Work</a>
+        <a href="../../services/">Services</a>
+        <a href="../../shop/">Shop</a>
+        <a href="../../index.html#studio">Kris</a>
+        <a href="../../index.html#contact">Contact</a>
+      </nav>
+    </div>
+    <nav class="footer-more" aria-label="More pages">
+      <a href="../../not-for-profit-websites/">Not-for-profit websites</a>
+      <a href="../../services/squarespace-websites/">Squarespace websites</a>
+      <a href="../../services/website-care/">Website care</a>
+      <a href="../../services/website-fix-and-refresh/">Fix and refresh</a>
+      <a href="../../services/communications/">Communications</a>
+      <a href="../../services/film-and-photography/">Film and photography</a>
+      <a href="../../services/podcast-production/">Podcasts</a>
+    </nav>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Singh Studio, Aotearoa New Zealand</span>
+      <a class="footer-mail" href="mailto:kris@singhstudio.co.nz" data-track="email_click">kris@singhstudio.co.nz</a>
+      <span class="footer-hint">Press <kbd>/</kbd> anywhere to start a conversation.</span>
+      <span class="footer-note">Designed and built by me.</span>
+    </div>
+  </footer>
+
+  <script src="../../js/main.js?v=6ff4d0f74d" defer></script>
+  <script src="../../js/templates.js?v=ac7ebb7081" defer></script>
+</body>
+</html>

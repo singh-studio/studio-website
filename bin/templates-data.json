@@ -1,0 +1,1315 @@
+{
+ "groups": [
+  {
+   "id": "trades",
+   "name": "Trades"
+  },
+  {
+   "id": "food",
+   "name": "Food and drink"
+  },
+  {
+   "id": "health",
+   "name": "Health and beauty"
+  },
+  {
+   "id": "community",
+   "name": "Community"
+  },
+  {
+   "id": "business",
+   "name": "Business"
+  },
+  {
+   "id": "events",
+   "name": "Events and stays"
+  }
+ ],
+ "templates": [
+  {
+   "slug": "builder-and-trades",
+   "id": "toolbelt",
+   "name": "Toolbelt",
+   "group": "trades",
+   "for": "Builders, sparkies and other trades",
+   "h1": "Website template for builders and trades",
+   "title": "Website template for builders and trades | Singh Studio",
+   "description": "A Squarespace website template for builders and trades, with recent jobs, reviews and a quote form, set up for you for NZ$3,500.",
+   "demo": "templates/toolbelt.html",
+   "shots": {
+    "desktop": "assets/img/templates/toolbelt-1920",
+    "card": "assets/img/templates/toolbelt-960",
+    "phone": "assets/img/templates/toolbelt-phone",
+    "moment": "assets/img/templates/toolbelt-moment"
+   },
+   "alt": "a builder’s website with a large headline, a quote button and a phone number on a dark background",
+   "setups": [
+    {
+     "label": "A builder",
+     "look": "s=builder"
+    },
+    {
+     "label": "An electrician",
+     "look": "s=electrician"
+    },
+    {
+     "label": "A landscaper",
+     "look": "s=landscaper"
+    }
+   ],
+   "signature": {
+    "title": "See a job from drawing to finished",
+    "text": "Visitors can slide across a job from the drawing to the finished work, which helps them picture their own. You can use real pairs of your own photos instead."
+   },
+   "pages": [
+    {
+     "name": "Home",
+     "text": "Your trade and area, your services, recent work and a couple of customer quotes."
+    },
+    {
+     "name": "Services and prices",
+     "text": "Your kinds of work, with “from” prices if you like to publish them."
+    },
+    {
+     "name": "Our work",
+     "text": "Finished jobs, each with how long it took."
+    },
+    {
+     "name": "How we work",
+     "text": "What happens from the first call to the finished job."
+    },
+    {
+     "name": "About",
+     "text": "Who you are and your credentials in plain words."
+    }
+   ],
+   "extras": [
+    "click-to-call buttons",
+    "a price list",
+    "a plan and build slider"
+   ],
+   "notIncluded": [
+    "Your Squarespace plan, which you pay to them, about NZ$228 a year.",
+    "Writing your text or taking your photos. You send them and I add them.",
+    "More than 6 pages, or a design made from a blank page.",
+    "Connecting a booking, ordering or donation service, which is quoted on top."
+   ],
+   "palettes": [],
+   "pairs": [],
+   "faqs": [
+    {
+     "q": "Can people ring me straight from their phone?",
+     "a": "Yes. The number sits at the top of the page and one tap starts the call."
+    },
+    {
+     "q": "Do I have to publish my prices?",
+     "a": "No. The demo shows starting prices, and they can come out if you would rather quote every job."
+    },
+    {
+     "q": "Where do quote requests go?",
+     "a": "The form sends them to your email, so you can reply or ring back."
+    }
+   ],
+   "keywords": [
+    {
+     "type": "builder",
+     "setup": "builder"
+    },
+    {
+     "type": "sparky",
+     "setup": "electrician",
+     "plural": "sparkies"
+    },
+    {
+     "type": "electrician",
+     "setup": "electrician"
+    },
+    {
+     "type": "roofer",
+     "setup": "builder"
+    },
+    {
+     "type": "landscaper",
+     "setup": "landscaper"
+    },
+    {
+     "type": "plumber"
+    },
+    {
+     "type": "painter and decorator"
+    },
+    {
+     "type": "tiler"
+    },
+    {
+     "type": "glazier"
+    },
+    {
+     "type": "gasfitter"
+    },
+    {
+     "type": "arborist",
+     "setup": "landscaper"
+    },
+    {
+     "type": "gardener",
+     "setup": "landscaper"
+    },
+    {
+     "type": "renovation company",
+     "setup": "builder",
+     "plural": "renovation companies"
+    },
+    {
+     "type": "window cleaner"
+    },
+    {
+     "type": "cleaner"
+    },
+    {
+     "type": "mechanic"
+    },
+    {
+     "type": "heat pump installer",
+     "setup": "electrician"
+    },
+    {
+     "type": "locksmith"
+    },
+    {
+     "type": "removal company",
+     "plural": "removal companies"
+    }
+   ],
+   "status": "live",
+   "does": {
+    "title": "Built for quote requests",
+    "text": "Customers see your trade and area first, then your services and prices, your work and a couple of words from past customers. “Get a free quote” is one tap away on every page, and your phone number is easy to find."
+   }
+  },
+  {
+   "slug": "cafe-and-food",
+   "id": "counter",
+   "name": "Counter",
+   "group": "food",
+   "for": "Cafés, bakeries and places to eat",
+   "h1": "Website template for cafés and food",
+   "title": "Website template for cafés and food | Singh Studio",
+   "description": "A Squarespace website template for cafés and food businesses, with a menu, opening hours and directions, set up for you for NZ$3,500.",
+   "demo": "templates/counter.html",
+   "shots": {
+    "desktop": "assets/img/templates/counter-1920",
+    "card": "assets/img/templates/counter-960",
+    "phone": "assets/img/templates/counter-phone",
+    "moment": "assets/img/templates/counter-moment"
+   },
+   "alt": "a café website with a warm cream background, a portrait photograph and a menu button",
+   "setups": [
+    {
+     "label": "A café",
+     "look": "s=cafe"
+    },
+    {
+     "label": "A bakery",
+     "look": "s=bakery"
+    },
+    {
+     "label": "A coffee cart",
+     "look": "s=coffee-cart"
+    }
+   ],
+   "signature": {
+    "title": "Open or closed, at a glance",
+    "text": "Customers can see whether you are open and when you close without working it out. Today’s hours are picked out in the list too."
+   },
+   "pages": [
+    {
+     "name": "Home",
+     "text": "Who you are, whether you are open and what is on today."
+    },
+    {
+     "name": "Menu",
+     "text": "Food, cabinet and coffee with prices."
+    },
+    {
+     "name": "About",
+     "text": "Who you are and how you started."
+    },
+    {
+     "name": "Gallery",
+     "text": "A handful of photos of the place."
+    },
+    {
+     "name": "Find us",
+     "text": "Address, hours and how to say hello."
+    }
+   ],
+   "extras": [
+    "a live open or closed line",
+    "a printed-style menu",
+    "a photo gallery"
+   ],
+   "notIncluded": [
+    "Your Squarespace plan, which you pay to them, about NZ$228 a year.",
+    "Writing your text or taking your photos. You send them and I add them.",
+    "More than 6 pages, or a design made from a blank page.",
+    "Connecting a booking, ordering or donation service, which is quoted on top."
+   ],
+   "palettes": [],
+   "pairs": [],
+   "faqs": [
+    {
+     "q": "Can I change the menu myself?",
+     "a": "Yes. It is ordinary text in Squarespace, and the hour of training covers editing it."
+    },
+    {
+     "q": "Can it take table bookings or online orders?",
+     "a": "It can. Connecting a booking or ordering service is quoted on top of the template price."
+    },
+    {
+     "q": "How does the site know if we are open?",
+     "a": "One code block in the site header reads the clock and checks it against your hours."
+    }
+   ],
+   "keywords": [
+    {
+     "type": "café",
+     "setup": "cafe"
+    },
+    {
+     "type": "cafe",
+     "setup": "cafe"
+    },
+    {
+     "type": "coffee shop",
+     "setup": "cafe"
+    },
+    {
+     "type": "bakery",
+     "setup": "bakery",
+     "plural": "bakeries"
+    },
+    {
+     "type": "cake maker",
+     "setup": "bakery"
+    },
+    {
+     "type": "coffee cart",
+     "setup": "coffee-cart"
+    },
+    {
+     "type": "food truck",
+     "setup": "coffee-cart"
+    },
+    {
+     "type": "restaurant"
+    },
+    {
+     "type": "eatery",
+     "plural": "eateries"
+    },
+    {
+     "type": "takeaway shop"
+    },
+    {
+     "type": "bar"
+    },
+    {
+     "type": "brewery",
+     "plural": "breweries"
+    },
+    {
+     "type": "caterer"
+    }
+   ],
+   "status": "live",
+   "does": {
+    "title": "Built to bring people in",
+    "text": "The first screen shows your name, your town, whether you are open and today’s hours, with “See today’s menu” right there. Your address and hours sit at the foot of every page."
+   }
+  },
+  {
+   "id": "pass",
+   "name": "Pass",
+   "group": "food",
+   "status": "soon",
+   "keywords": [
+    {
+     "type": "fine dining restaurant"
+    },
+    {
+     "type": "bistro"
+    }
+   ],
+   "for": "Restaurants with bookings"
+  },
+  {
+   "id": "fieldhouse",
+   "name": "Fieldhouse",
+   "group": "health",
+   "status": "soon",
+   "keywords": [
+    {
+     "type": "personal trainer"
+    },
+    {
+     "type": "gym"
+    },
+    {
+     "type": "yoga teacher"
+    },
+    {
+     "type": "pilates studio"
+    }
+   ],
+   "for": "Personal trainers and gyms"
+  },
+  {
+   "id": "treatment-room",
+   "name": "Treatment Room",
+   "group": "health",
+   "status": "soon",
+   "keywords": [
+    {
+     "type": "physio"
+    },
+    {
+     "type": "osteopath"
+    },
+    {
+     "type": "chiropractor"
+    },
+    {
+     "type": "counsellor"
+    },
+    {
+     "type": "massage therapist"
+    },
+    {
+     "type": "dentist"
+    },
+    {
+     "type": "midwife",
+     "plural": "midwives"
+    },
+    {
+     "type": "psychologist"
+    },
+    {
+     "type": "vet"
+    }
+   ],
+   "for": "Physios, counsellors and clinics"
+  },
+  {
+   "id": "mirror",
+   "name": "Mirror",
+   "group": "health",
+   "status": "soon",
+   "keywords": [
+    {
+     "type": "barber"
+    },
+    {
+     "type": "hairdresser"
+    },
+    {
+     "type": "nail salon"
+    },
+    {
+     "type": "beauty therapist"
+    },
+    {
+     "type": "day spa"
+    }
+   ],
+   "for": "Salons and barbers"
+  },
+  {
+   "slug": "community-and-charity",
+   "id": "commons",
+   "name": "Commons",
+   "group": "community",
+   "for": "Community groups, churches and charities",
+   "h1": "Website template for community groups and charities",
+   "title": "Website template for charities and community groups | Singh Studio",
+   "description": "A website template for community groups, churches and charities, with what’s on, giving and hall hire, quoted to suit you.",
+   "demo": "templates/commons/",
+   "shots": {
+    "desktop": "assets/img/templates/commons-1920",
+    "card": "assets/img/templates/commons-960",
+    "phone": "assets/img/templates/commons-phone",
+    "moment": "assets/img/templates/commons-moment"
+   },
+   "alt": "a community house website with a yellow panel, a large headline and a button to save a seat",
+   "setups": [],
+   "signature": {
+    "title": "Save a seat at the table",
+    "text": "People can see how many places are left and choose theirs before they come to dinner. They can also just email or ring."
+   },
+   "pages": [
+    {
+     "name": "Home",
+     "text": "The next dinner and what’s on this week."
+    },
+    {
+     "name": "What’s on",
+     "text": "The week at a glance."
+    },
+    {
+     "name": "Programmes",
+     "text": "A page for each thing you run."
+    },
+    {
+     "name": "Help out",
+     "text": "Volunteer jobs and open places."
+    },
+    {
+     "name": "Give",
+     "text": "What each gift pays for."
+    },
+    {
+     "name": "Hire the hall",
+     "text": "Rooms, rates and what is free."
+    }
+   ],
+   "extras": [
+    "a this week board",
+    "a hall hire price calculator",
+    "try it on with your name, colours, type, logo and photo"
+   ],
+   "notIncluded": [
+    "A fixed price on this page. I quote once we know which pages you need.",
+    "Your Squarespace plan, which you pay to them, about NZ$228 a year.",
+    "Writing your text or taking your photos. You send them and I add them.",
+    "Connecting a booking, ordering or donation service, which is quoted on top."
+   ],
+   "palettes": [
+    {
+     "key": "kitchen",
+     "name": "Kitchen",
+     "colours": [
+      "#ffcf4a",
+      "#c9361a",
+      "#2a1a2e"
+     ]
+    },
+    {
+     "key": "harbour",
+     "name": "Harbour",
+     "colours": [
+      "#9fd3e6",
+      "#b23a0e",
+      "#0f2438"
+     ]
+    },
+    {
+     "key": "garden",
+     "name": "Garden",
+     "colours": [
+      "#b9d17a",
+      "#8a2f5b",
+      "#17301f"
+     ]
+    },
+    {
+     "key": "dusk",
+     "name": "Dusk",
+     "colours": [
+      "#f2a7b5",
+      "#4c3fb5",
+      "#1d1a3a"
+     ]
+    }
+   ],
+   "pairs": [
+    "events-explorer",
+    "giving-kit",
+    "team-directory"
+   ],
+   "faqs": [
+    {
+     "q": "The demo is a big site. What do I get?",
+     "a": "The pages you need from the layout. I give you a fixed price in writing before we start."
+    },
+    {
+     "q": "Can people give through the site?",
+     "a": "Yes, once a giving service is connected. That is quoted on top, and the demo itself takes no money."
+    },
+    {
+     "q": "Can we run a church on it?",
+     "a": "Yes. Dinners, groups, rooms for hire and giving all translate well to a parish."
+    }
+   ],
+   "keywords": [
+    {
+     "type": "community group"
+    },
+    {
+     "type": "community house"
+    },
+    {
+     "type": "church",
+     "plural": "churches"
+    },
+    {
+     "type": "youth group"
+    },
+    {
+     "type": "charity",
+     "plural": "charities"
+    },
+    {
+     "type": "trust"
+    },
+    {
+     "type": "community centre"
+    },
+    {
+     "type": "sports club"
+    },
+    {
+     "type": "rugby club"
+    },
+    {
+     "type": "community garden"
+    },
+    {
+     "type": "school PTA"
+    },
+    {
+     "type": "choir"
+    }
+   ],
+   "status": "live",
+   "does": {
+    "title": "Built to get people along",
+    "text": "Visitors see what’s on this week, where you are and how to join in, with “Save a seat” for the next dinner and a Give button in the header."
+   },
+   "custom": "The demo runs to 26 pages, so I quote it for you.",
+   "summary": [
+    "The pages you need from the layout, worked out with you",
+    "A fixed price in writing before we start",
+    "Set up in Squarespace with your text and photos"
+   ]
+  },
+  {
+   "id": "chapel",
+   "name": "Chapel",
+   "group": "community",
+   "status": "soon",
+   "keywords": [
+    {
+     "type": "parish",
+     "plural": "parishes"
+    }
+   ],
+   "for": "Churches and parishes"
+  },
+  {
+   "id": "sandpit",
+   "name": "Sandpit",
+   "group": "community",
+   "status": "soon",
+   "keywords": [
+    {
+     "type": "daycare"
+    },
+    {
+     "type": "preschool"
+    },
+    {
+     "type": "kindergarten"
+    },
+    {
+     "type": "OSCAR programme"
+    },
+    {
+     "type": "holiday programme"
+    },
+    {
+     "type": "kōhanga reo"
+    }
+   ],
+   "for": "Early learning and holiday programmes"
+  },
+  {
+   "slug": "news-and-publishing",
+   "id": "edition",
+   "name": "Edition",
+   "group": "community",
+   "for": "News, essays and members’ magazines",
+   "h1": "Website template for news and publishing",
+   "title": "Website template for news and publishing | Singh Studio",
+   "description": "A starting point for organisations that publish news, essays or a members’ magazine, built as a custom site in Astro with Sanity.",
+   "demo": "templates/edition/",
+   "shots": {
+    "desktop": "assets/img/templates/edition-1920",
+    "card": "assets/img/templates/edition-960",
+    "phone": "assets/img/templates/edition-phone",
+    "moment": "assets/img/templates/edition-moment"
+   },
+   "alt": "a news site called Groundwork with a masthead, a row of topics and a photograph of gardeners",
+   "custom": "A custom build in Astro, with Sanity for your editors.",
+   "setups": [],
+   "signature": {
+    "title": "One front page, four publications",
+    "text": "You can see the front page as four different publications, which helps you picture yours before we start."
+   },
+   "pages": [
+    {
+     "name": "Home",
+     "text": "The front page and the topics of the moment."
+    },
+    {
+     "name": "News, comment and features",
+     "text": "Stories with reading progress and text size."
+    },
+    {
+     "name": "Topics",
+     "text": "A page that gathers a big event or issue."
+    },
+    {
+     "name": "Noticeboard",
+     "text": "Events, notices and paid role listings."
+    },
+    {
+     "name": "The Network",
+     "text": "A member directory with a finder."
+    },
+    {
+     "name": "Magazine",
+     "text": "Back issues."
+    },
+    {
+     "name": "Resources and search",
+     "text": "Guides, a glossary and search."
+    }
+   ],
+   "extras": [
+    "a night edition",
+    "a contributors index",
+    "try it on with your name, colours, type, logo and photo"
+   ],
+   "notIncluded": [
+    "A fixed price on this page. We work out which sections you need, then I quote.",
+    "Writing your stories or taking your photos, unless we agree it.",
+    "Hosting and third-party services, which you pay to their providers."
+   ],
+   "palettes": [
+    {
+     "key": "newsprint",
+     "name": "Newsprint",
+     "colours": [
+      "#1F4E79"
+     ]
+    },
+    {
+     "key": "terracotta",
+     "name": "Terracotta",
+     "colours": [
+      "#A63D24"
+     ]
+    },
+    {
+     "key": "kawakawa",
+     "name": "Kawakawa",
+     "colours": [
+      "#2E5E3A"
+     ]
+    },
+    {
+     "key": "marigold",
+     "name": "Marigold",
+     "colours": [
+      "#7D4F00"
+     ]
+    }
+   ],
+   "pairs": [],
+   "faqs": [
+    {
+     "q": "Can our own people publish?",
+     "a": "Yes. Your editors write and publish in Sanity."
+    },
+    {
+     "q": "Do we need every section in the demo?",
+     "a": "No. We work out on the call which ones you need."
+    },
+    {
+     "q": "Is this a Squarespace site?",
+     "a": "No. The Edition template is built in Astro with Sanity."
+    }
+   ],
+   "keywords": [
+    {
+     "type": "publisher"
+    },
+    {
+     "type": "magazine"
+    },
+    {
+     "type": "members’ magazine"
+    },
+    {
+     "type": "community newspaper"
+    },
+    {
+     "type": "association"
+    },
+    {
+     "type": "professional body",
+     "plural": "professional bodies"
+    }
+   ],
+   "status": "live",
+   "does": {
+    "title": "Built for readers",
+    "text": "Readers get the front page, topics, a noticeboard and the back issues, with “Join the mailout” close by."
+   },
+   "summary": [
+    "A custom site built in Astro, with Sanity for your editors",
+    "The sections you need, worked out with you",
+    "Your own team writes and publishes"
+   ]
+  },
+  {
+   "slug": "accountant-and-professional",
+   "id": "ledger",
+   "name": "Ledger",
+   "group": "business",
+   "for": "Accountants, lawyers and advisers",
+   "h1": "Website template for accountants and professional practices",
+   "title": "Website template for accountants and advisers | Singh Studio",
+   "description": "A Squarespace website template for accountants, lawyers and advisers, with services, people and an enquiry form, set up for NZ$3,500.",
+   "demo": "templates/ledger.html",
+   "shots": {
+    "desktop": "assets/img/templates/ledger-1920",
+    "card": "assets/img/templates/ledger-960",
+    "phone": "assets/img/templates/ledger-phone",
+    "moment": "assets/img/templates/ledger-moment"
+   },
+   "alt": "an accountancy website with a serif headline and an at-a-glance panel",
+   "setups": [
+    {
+     "label": "An accountant",
+     "look": "s=accountant"
+    },
+    {
+     "label": "A lawyer",
+     "look": "s=lawyer"
+    },
+    {
+     "label": "An adviser",
+     "look": "s=adviser"
+    }
+   ],
+   "signature": {
+    "title": "A rough fee before they call",
+    "text": "Visitors can pick their turnover and any extras and see a range, so they know roughly what to expect. Your starting fees are also listed in plain text."
+   },
+   "pages": [
+    {
+     "name": "Home",
+     "text": "What you do, who you do it for and how to book."
+    },
+    {
+     "name": "Services",
+     "text": "Your services and what they start at."
+    },
+    {
+     "name": "How we work",
+     "text": "What a year with you looks like."
+    },
+    {
+     "name": "About",
+     "text": "Who people will be dealing with."
+    },
+    {
+     "name": "Contact",
+     "text": "Your address, phone and a short form."
+    }
+   ],
+   "extras": [
+    "a fee list",
+    "a fee estimator",
+    "team profiles"
+   ],
+   "notIncluded": [
+    "Your Squarespace plan, which you pay to them, about NZ$228 a year.",
+    "Writing your text or taking your photos. You send them and I add them.",
+    "More than 6 pages, or a design made from a blank page.",
+    "Connecting a booking, ordering or donation service, which is quoted on top."
+   ],
+   "palettes": [],
+   "pairs": [
+    "team-directory",
+    "resource-library"
+   ],
+   "faqs": [
+    {
+     "q": "Do I have to show fees?",
+     "a": "No. The fee list and estimator can come out, leaving your services and a way to get in touch."
+    },
+    {
+     "q": "Can clients book a meeting online?",
+     "a": "Yes, by linking or connecting a booking service. Connecting one is quoted on top."
+    },
+    {
+     "q": "What about tax dates and other public rules?",
+     "a": "Anything like that on the site is checked again when I build yours."
+    }
+   ],
+   "keywords": [
+    {
+     "type": "accountant",
+     "setup": "accountant"
+    },
+    {
+     "type": "bookkeeper",
+     "setup": "accountant"
+    },
+    {
+     "type": "lawyer",
+     "setup": "lawyer"
+    },
+    {
+     "type": "solicitor",
+     "setup": "lawyer"
+    },
+    {
+     "type": "law firm",
+     "setup": "lawyer"
+    },
+    {
+     "type": "financial adviser",
+     "setup": "adviser"
+    },
+    {
+     "type": "mortgage broker",
+     "setup": "adviser"
+    },
+    {
+     "type": "consultant",
+     "setup": "adviser"
+    },
+    {
+     "type": "surveyor"
+    },
+    {
+     "type": "architect"
+    },
+    {
+     "type": "engineer"
+    },
+    {
+     "type": "property manager"
+    }
+   ],
+   "status": "live",
+   "does": {
+    "title": "Built for booking a first meeting",
+    "text": "Visitors read what you do and what it starts at, then who they would be dealing with. “Book a free first meeting” is the main button, worded to suit what you offer, and your phone number sits in the header."
+   }
+  },
+  {
+   "slug": "small-shop",
+   "id": "storefront",
+   "name": "Storefront",
+   "group": "business",
+   "for": "Makers and shops with a small range",
+   "h1": "Website template for small shops",
+   "title": "Website template for small online shops | Singh Studio",
+   "description": "A Squarespace website template for small shops with a tight range of products, with a shop, product pages and stockists, set up for NZ$3,500.",
+   "demo": "templates/storefront.html",
+   "shots": {
+    "desktop": "assets/img/templates/storefront-1920",
+    "card": "assets/img/templates/storefront-960",
+    "phone": "assets/img/templates/storefront-phone",
+    "moment": "assets/img/templates/storefront-moment"
+   },
+   "alt": "a candle shop with one product, its price and an add to cart button",
+   "setups": [
+    {
+     "label": "Candles",
+     "look": "s=candles"
+    },
+    {
+     "label": "Ceramics",
+     "look": "s=ceramics"
+    },
+    {
+     "label": "Food products",
+     "look": "s=food"
+    }
+   ],
+   "signature": {
+    "title": "A shelf you can browse",
+    "text": "Shoppers can filter the range by scent family to find one they like, and every product is still listed with its price."
+   },
+   "pages": [
+    {
+     "name": "Home",
+     "text": "A featured product and the whole range with prices."
+    },
+    {
+     "name": "Shop",
+     "text": "Everything you sell, with filters."
+    },
+    {
+     "name": "Product pages",
+     "text": "Notes, price and add to cart."
+    },
+    {
+     "name": "About",
+     "text": "How the things are made."
+    },
+    {
+     "name": "Stockists",
+     "text": "Where to find them in person."
+    }
+   ],
+   "extras": [
+    "a working demo cart",
+    "product filters",
+    "a stockist list"
+   ],
+   "notIncluded": [
+    "Your Squarespace plan, which you pay to them. Selling needs a plan that includes it.",
+    "Writing your text or taking your photos. You send them and I add them.",
+    "More than 6 pages, or a design made from a blank page.",
+    "Connecting a booking, ordering or donation service, which is quoted on top."
+   ],
+   "palettes": [],
+   "pairs": [],
+   "faqs": [
+    {
+     "q": "Does the cart take real orders?",
+     "a": "The demo takes none. On your site the cart, products and checkout are Squarespace commerce, which needs a plan that includes selling."
+    },
+    {
+     "q": "How many products suit this layout?",
+     "a": "It is designed for a tight range, about the size of the six in the demo."
+    }
+   ],
+   "keywords": [
+    {
+     "type": "candle maker",
+     "setup": "candles"
+    },
+    {
+     "type": "ceramics shop",
+     "setup": "ceramics"
+    },
+    {
+     "type": "homeware shop",
+     "setup": "ceramics"
+    },
+    {
+     "type": "honey producer",
+     "setup": "food"
+    },
+    {
+     "type": "chocolate maker",
+     "setup": "food"
+    },
+    {
+     "type": "small shop"
+    },
+    {
+     "type": "gift shop"
+    },
+    {
+     "type": "clothing label"
+    },
+    {
+     "type": "bookshop"
+    },
+    {
+     "type": "plant shop"
+    }
+   ],
+   "status": "live",
+   "does": {
+    "title": "Built for taking orders",
+    "text": "Your products, their prices and “Add to cart” come straight after the first screen, and delivery costs show before the cart. The main button says “Shop candles”, or whatever you sell."
+   }
+  },
+  {
+   "slug": "photographer-and-portfolio",
+   "id": "folio",
+   "name": "Folio",
+   "group": "business",
+   "for": "Photographers, painters and makers",
+   "h1": "Website template for photographers and portfolios",
+   "title": "Website template for photographers and portfolios | Singh Studio",
+   "description": "A Squarespace portfolio website template for photographers, painters and makers, with project pages and galleries, set up for NZ$3,500.",
+   "demo": "templates/folio.html",
+   "shots": {
+    "desktop": "assets/img/templates/folio-1920",
+    "card": "assets/img/templates/folio-960",
+    "phone": "assets/img/templates/folio-phone",
+    "moment": "assets/img/templates/folio-moment"
+   },
+   "alt": "a photographer’s website with a full-height photograph and a large name",
+   "setups": [
+    {
+     "label": "A photographer",
+     "look": "s=photographer"
+    },
+    {
+     "label": "A painter",
+     "look": "s=painter"
+    },
+    {
+     "label": "A maker",
+     "look": "s=maker"
+    }
+   ],
+   "signature": {
+    "title": "Your work as a list",
+    "text": "Visitors can see every project with its kind and year and go straight to the one that is like what they have in mind."
+   },
+   "pages": [
+    {
+     "name": "Home",
+     "text": "One big image, your name and your starting price."
+    },
+    {
+     "name": "Work",
+     "text": "Your projects, each opening into its own photos."
+    },
+    {
+     "name": "Services and prices",
+     "text": "What you offer and what it starts at."
+    },
+    {
+     "name": "Prints",
+     "text": "Work people can buy."
+    },
+    {
+     "name": "About",
+     "text": "Who you are and who you work with."
+    },
+    {
+     "name": "Contact",
+     "text": "How to enquire."
+    }
+   ],
+   "extras": [
+    "a full-screen lightbox",
+    "captions",
+    "a commissions line"
+   ],
+   "notIncluded": [
+    "Your Squarespace plan, which you pay to them, about NZ$228 a year.",
+    "Writing your text or taking your photos. You send them and I add them.",
+    "More than 6 pages, or a design made from a blank page.",
+    "Connecting a booking, ordering or donation service, which is quoted on top."
+   ],
+   "palettes": [],
+   "pairs": [],
+   "faqs": [
+    {
+     "q": "Do project pages count towards the 6 pages?",
+     "a": "Tell me how many projects you have and I will confirm in writing what fits in the price before we start."
+    },
+    {
+     "q": "Can I add new work myself?",
+     "a": "Yes. The hour of training covers adding a project and its photos."
+    }
+   ],
+   "keywords": [
+    {
+     "type": "photographer",
+     "setup": "photographer"
+    },
+    {
+     "type": "wedding photographer",
+     "setup": "photographer"
+    },
+    {
+     "type": "painter",
+     "setup": "painter"
+    },
+    {
+     "type": "artist",
+     "setup": "painter"
+    },
+    {
+     "type": "potter",
+     "setup": "maker"
+    },
+    {
+     "type": "jeweller",
+     "setup": "maker"
+    },
+    {
+     "type": "woodworker",
+     "setup": "maker"
+    },
+    {
+     "type": "tattoo artist"
+    },
+    {
+     "type": "graphic designer"
+    },
+    {
+     "type": "florist"
+    },
+    {
+     "type": "musician"
+    }
+   ],
+   "status": "live",
+   "does": {
+    "title": "Built for enquiries about your work",
+    "text": "Your work shows first, your starting price is on the home page and “Enquire about a shoot” stays close. Painters and makers get the same layout in their own words."
+   }
+  },
+  {
+   "slug": "conference-and-events",
+   "id": "programme",
+   "name": "Programme",
+   "group": "events",
+   "for": "Conferences, festivals and awards",
+   "h1": "Website template for conferences and events",
+   "title": "Website template for conferences and events | Singh Studio",
+   "description": "A Squarespace website template for conferences and festivals, with speakers, a timetable and tickets, set up for you for NZ$3,500.",
+   "demo": "templates/programme.html",
+   "shots": {
+    "desktop": "assets/img/templates/programme-1920",
+    "card": "assets/img/templates/programme-960",
+    "phone": "assets/img/templates/programme-phone",
+    "moment": "assets/img/templates/programme-moment"
+   },
+   "alt": "a conference website with a large event name and a countdown on a dark background",
+   "setups": [
+    {
+     "label": "A conference",
+     "look": "s=conference"
+    },
+    {
+     "label": "A festival",
+     "look": "s=festival"
+    },
+    {
+     "label": "An awards night",
+     "look": "s=awards"
+    }
+   ],
+   "signature": {
+    "title": "Both days side by side",
+    "text": "People can plan their day from the timetable, room by room, without downloading anything."
+   },
+   "pages": [
+    {
+     "name": "Home",
+     "text": "The date, the place, a countdown and a way to register."
+    },
+    {
+     "name": "Speakers",
+     "text": "Everyone on the line-up."
+    },
+    {
+     "name": "Timetable",
+     "text": "Each day by room."
+    },
+    {
+     "name": "Tickets",
+     "text": "Ticket types, prices and the register button."
+    }
+   ],
+   "extras": [
+    "a countdown",
+    "a speaker grid",
+    "ticket tiers"
+   ],
+   "notIncluded": [
+    "Your Squarespace plan, which you pay to them, about NZ$228 a year.",
+    "Writing your text or taking your photos. You send them and I add them.",
+    "More than 6 pages, or a design made from a blank page.",
+    "Connecting a booking, ordering or donation service, which is quoted on top."
+   ],
+   "palettes": [],
+   "pairs": [
+    "events-explorer",
+    "team-directory"
+   ],
+   "faqs": [
+    {
+     "q": "Can people buy tickets on the site?",
+     "a": "Yes, through a ticketing service. Linking or connecting one is quoted on top, and ticket fees are set by that service."
+    },
+    {
+     "q": "Can we use it again next year?",
+     "a": "Yes. The dates, speakers and timetable are yours to edit."
+    },
+    {
+     "q": "Our date is close. How fast can you build it?",
+     "a": "A template build takes about 2 to 3 weeks. A rush build takes about half the time and costs 30% more."
+    }
+   ],
+   "keywords": [
+    {
+     "type": "conference"
+    },
+    {
+     "type": "festival",
+     "setup": "festival"
+    },
+    {
+     "type": "awards night",
+     "setup": "awards"
+    },
+    {
+     "type": "summit",
+     "setup": "conference"
+    },
+    {
+     "type": "hui",
+     "setup": "conference"
+    },
+    {
+     "type": "expo"
+    },
+    {
+     "type": "fundraising event"
+    }
+   ],
+   "status": "live",
+   "does": {
+    "title": "Built for selling tickets",
+    "text": "The dates, the place, the price and what a ticket gets you are readable before the line-up, and “Get tickets” is always close."
+   }
+  },
+  {
+   "id": "lodge",
+   "name": "Lodge",
+   "group": "events",
+   "status": "soon",
+   "keywords": [
+    {
+     "type": "motel"
+    },
+    {
+     "type": "bach",
+     "plural": "baches"
+    },
+    {
+     "type": "bed and breakfast"
+    },
+    {
+     "type": "lodge"
+    },
+    {
+     "type": "holiday park"
+    },
+    {
+     "type": "wedding venue"
+    }
+   ],
+   "for": "Motels, baches and places to stay"
+  }
+ ]
+}

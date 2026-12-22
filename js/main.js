@@ -642,7 +642,8 @@ document.addEventListener("click", (e) => {
     e.preventDefault();
     const contact = document.getElementById("contact");
     if (contact) contact.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth" });
-    else location.href = "index.html#contact";
+    // the nav button already holds the right relative path, however deep the page is
+    else location.href = document.querySelector(".nav .btn-book")?.getAttribute("href") || "index.html#contact";
   });
 })();
 
@@ -1073,10 +1074,22 @@ const makeEnquirySender = (form) => {
   const ctx = document.getElementById("gcCtx");
   const ctxText = document.getElementById("gcCtxText");
   const applyAbout = () => { if (about && /template/i.test(about)) f.need.value = "a template build"; };
+  // ?look= — how the visitor had the template set up. Plain text only.
+  let look = "";
+  try {
+    look = (new URLSearchParams(location.search).get("look") || "")
+      .replace(/[^A-Za-z0-9āēīōūĀĒĪŌŪ ,:&#'-]/g, "").trim().slice(0, 200);
+  } catch { /* no URL API, no look */ }
   if (about) {
     if (ctxText) ctxText.textContent = "Re: " + about;
     if (ctx) ctx.hidden = false;
     applyAbout();
+  }
+  if (look && ctx) {
+    const line = document.createElement("span");
+    line.className = "gc-ctx gc-look";
+    line.textContent = "With your look: " + look;
+    ctx.after(line);
   }
   // No ?about=: fall back to the landing page and referrer (not shown on the page)
   if (!about) {
@@ -1184,13 +1197,15 @@ const makeEnquirySender = (form) => {
     const text = form.elements.message.value.trim();
     const subject = "Enquiry from " + name + ": " + need + (about ? " (" + about + ")" : "");
     form.elements.subject.value = subject;
-    if (about && !form.elements.context) {
+    const context = [about, look && "With your look: " + look].filter(Boolean).join(". ");
+    if (context && !form.elements.context) {
       const c = document.createElement("input");
-      c.type = "hidden"; c.name = "context"; c.value = about;
+      c.type = "hidden"; c.name = "context"; c.value = context;
       form.appendChild(c);
     }
 
     const mailBody = (text ? text + "\n\n" : "") +
+      (look ? "With your look: " + look + "\n" : "") +
       "Need: " + need + "\nTiming: " + timing +
       "\n\n— " + name + "\n" + email;
     sender.send({
