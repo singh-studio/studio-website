@@ -506,6 +506,7 @@ footer.site .small{max-width:46em;margin-top:24px}
   .tt tr{border-bottom:2px solid var(--line);padding-bottom:12px}
   .yardphoto{height:auto;aspect-ratio:4/3}
   .yard .wrap{margin-top:-16px;padding:0 20px}
+  .js:not(.motion-off) .yardblock.place:not(.is-in){transform:translateY(16px)}
   .yardblock{margin:0 -20px}
   .yardinner{transform:none;border-radius:0;padding:32px 20px 56px}
   .yardinner h2{font-size:32px}

@@ -273,7 +273,7 @@
       if (C.day(v).closed) return 'We’re closed that day. We’re back on ' + C.longDate(C.nextOpen(v).iso) + '.';
       return '';
     }],
-    ['who', need('We need a name for the box.')],
+    ['who', need('Please enter your name.')],
     ['mobile', phone('We need a mobile number, with at least 8 digits, so we can ring to confirm.')]
   ], function (f, out) {
     var o = f.elements.what.selectedOptions[0], qty = +f.elements.qty.value, sum = $('[data-summary]', out);
@@ -288,7 +288,7 @@
   });
   form('table', [
     ['day', function (v, now) { if (!v || v < now.iso) return 'Pick a day.'; if (C.day(v).closed) return 'We’re closed that day.'; return v === now.iso && +doc.getElementById('t-time').value <= now.mins ? 'That time has passed. Pick a later one, or another day.' : ''; }],
-    ['who', need('We need a name.')],
+    ['who', need('Please enter your name.')],
     ['mobile', phone('We need a mobile number, with at least 8 digits.')]
   ]);
 

@@ -377,7 +377,7 @@
       answers = JSON.parse(JSON.stringify(preset || (saved && saved.key === key ? saved.answers : est['default'])));
       $('[data-e-heading]', calc).textContent = est.heading;
       $('[data-e-intro]', calc).textContent = est.intro;
-      $('[data-e-note]', calc).textContent = est.footnote || 'An estimate, worked out from our standard fees. The figure in your letter can differ if the work does, and we’ll say why.';
+      $('[data-e-note]', calc).textContent = est.footnote || 'This is an estimate based on our standard fees. The figure in your letter may differ if the work does, and we’ll explain why.';
       qWrap.innerHTML = questions();
       body.innerHTML = '';
       draw(false);

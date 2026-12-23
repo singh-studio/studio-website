@@ -89,7 +89,7 @@
     if (s.part === 'morning') return 'Morning. The cheese scones ' + (s.mins < scones ? 'are due out' : 'came out') + ' at ' + bare(scones) + '.';
     if (s.part === 'lunch') return 'The lunch menu’s on and the kitchen’s cooking till ' + bare(d.kitchen) + '.';
     if (s.part === 'last') return 'The kitchen’s closed for the day. There’s still coffee, and whatever’s left in the cabinet, till ' + bare(d.close) + '.';
-    return 'We’ve stacked the chairs. Back at ' + bare(n.open) + ' ' + n.on + '.';
+    return 'We’re closed for the day. Back at ' + bare(n.open) + ' ' + n.on + '.';
   }
 
   function halfPast(m) {
@@ -101,13 +101,13 @@
     var d = s.d, n = nextOpen(d.iso);
     if (s.part === 'morning') return { key: 'morning', title: 'On till eleven', line: 'The lunch menu starts at 11.' };
     if (s.part === 'lunch') return { key: 'lunch', title: 'On till ' + halfPast(d.kitchen), line: 'After that it’s the cabinet and coffee till ' + bare(d.close) + '.' };
-    if (s.part === 'last') return { key: 'last', title: 'Still in the cabinet, probably', line: 'We don’t hold things back, so ring if you’re driving over for one.' };
-    if (s.part === 'early' && !(d.closed && !s.looking)) return { key: 'shut', title: 'First out this morning', line: 'Doors at ' + bare(d.open) + '.' };
-    return { key: 'shut', title: 'First out ' + n.on, line: 'Doors at ' + bare(n.open) + '.' };
+    if (s.part === 'last') return { key: 'last', title: 'Still in the cabinet', line: 'We can’t hold items, so ring ahead if you’re coming in for one.' };
+    if (s.part === 'early' && !(d.closed && !s.looking)) return { key: 'shut', title: 'First out this morning', line: 'We open at ' + bare(d.open) + '.' };
+    return { key: 'shut', title: 'First out ' + n.on, line: 'We open at ' + bare(n.open) + '.' };
   }
 
   function spoken(s) {
-    var say = { early: 'We’re not open yet.', morning: 'Morning.', lunch: 'The lunch menu’s on.', last: 'The kitchen’s closed for the day.', shut: 'We’ve stacked the chairs.' };
+    var say = { early: 'We’re not open yet.', morning: 'Morning.', lunch: 'The lunch menu’s on.', last: 'The kitchen’s closed for the day.', shut: 'We’re closed for the day.' };
     var menu = { early: 'not open yet', morning: 'morning menu', lunch: 'lunch menu', last: 'cabinet and coffee', shut: 'closed' };
     return { say: 'Showing ' + fmt(s.mins) + '. ' + say[s.part], valuetext: fmt(s.mins) + ', ' + menu[s.part] };
   }

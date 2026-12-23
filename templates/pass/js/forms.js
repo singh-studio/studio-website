@@ -104,8 +104,8 @@
     var f = msg.elements;
     var ok = check([
       [f.name, need('We need a name.')],
-      [f.reply, function (v) { return /^\S+@\S+\.\S+$/.test(v) || v.replace(/\D/g, '').length >= 8 ? '' : 'We need a way to reply.'; }],
-      [f.msg, need('There’s no message yet.')]
+      [f.reply, function (v) { return /^\S+@\S+\.\S+$/.test(v) || v.replace(/\D/g, '').length >= 8 ? '' : 'Please add an email or mobile.'; }],
+      [f.msg, need('Please write a message.')]
     ]);
     if (ok) finish(msg, doc.getElementById('msg-done'));
   });

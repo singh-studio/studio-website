@@ -204,7 +204,7 @@ def build():
     main = f'''
     <header class="tx-hero tx-shop-hero">
       <h1 class="sub-title tx-title">Shop</h1>
-      <p class="tx-lede">Websites I set up for you, plugins you add yourself, and documents you download.</p>
+      <p class="tx-lede">I set up websites for you, and sell plugins and document kits you can use yourself.</p>
       <nav class="tx-jump" aria-label="On this page">
         <a class="tx-a" href="#templates">Website templates, from {from_template}</a>
         <a class="tx-a" href="#plugins">Squarespace plugins, from {from_plugin}</a>
@@ -215,7 +215,7 @@ def build():
     <div id="catalogue">
     <section class="tx-sec tx-shelf" id="templates" aria-labelledby="txTemplates">
       <h2 class="tx-h2" id="txTemplates">Website templates</h2>
-      <p>Pick a starting point, try your name and colours on it, and I build it for you.</p>
+      <p>Choose a design, try your name and colours on it, and I’ll build it for you.</p>
       <form class="tx-find" method="get" action="../templates.html">
         <div class="se-sentence tx-sentence">
           <label for="txFor">I need a website for a</label>
@@ -229,7 +229,7 @@ def build():
 
     <section class="tx-sec tx-shelf" id="plugins" aria-labelledby="txPlugins">
       <h2 class="tx-h2" id="txPlugins">Squarespace plugins</h2>
-      <p>Paste one file into your Squarespace site. Pay once, in US dollars.</p>
+      <p>Each plugin is one file you paste into your Squarespace site. You pay once, in US dollars.</p>
       {grid([plugin_card(p) for p in plugins])}
       <div class="tx-bundle">
         <a class="tx-bundle-main" href="../plugins/bundle/"><strong>All {word(len(plugins))} plugins, {usd(bundle_price)}</strong> <span>Save {usd(saving)}</span></a>
@@ -239,15 +239,15 @@ def build():
 
     <section class="tx-sec tx-shelf" id="kits" aria-labelledby="txKits">
       <h2 class="tx-h2" id="txKits">Document kits</h2>
-      <p>Documents you open and fill in yourself. Pay once, in US dollars.</p>
+      <p>Ready-made documents that you fill in yourself. You pay once, in US dollars.</p>
       {grid([kit_card(k) for k in kits])}
     </section>
     </div>
 
     <section class="tx-sec tx-close tx-unsure" aria-labelledby="txUnsure">
       <div>
-        <h2 class="tx-h2" id="txUnsure">Not sure which one</h2>
-        <p>Tell me what you’re trying to do and I’ll say which of these fits.</p>
+        <h2 class="tx-h2" id="txUnsure">Help choosing</h2>
+        <p>Tell me what you need and I’ll suggest which one suits you.</p>
       </div>
       <a class="tx-btn tx-btn-solid" href="../index.html#contact" data-track="book_click" data-track-label="shop-close">Get in touch</a>
     </section>

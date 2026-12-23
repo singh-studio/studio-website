@@ -49,10 +49,10 @@
   var openToday = isOpen(today) && minutes < HOURS[today.getUTCDay()][1];
   var openDay = openToday ? today : nextOpen(add(today, 1));
   var status;
-  if (closure(today)) status = 'Closed till ' + longDate(openDay);
+  if (closure(today)) status = 'Closed until ' + longDate(openDay);
   else if (openToday && minutes >= HOURS[today.getUTCDay()][0]) status = 'Open till ' + clock(HOURS[today.getUTCDay()][1]);
-  else if (closure(add(today, 1)) && !openToday) status = 'Closed till ' + longDate(openDay);
-  else status = 'Closed, back ' + clock(HOURS[openDay.getUTCDay()][0]) + ' ' + (openToday ? 'today' : DAYS[openDay.getUTCDay()]);
+  else if (closure(add(today, 1)) && !openToday) status = 'Closed until ' + longDate(openDay);
+  else status = 'Closed, opens ' + clock(HOURS[openDay.getUTCDay()][0]) + ' ' + (openToday ? 'today' : DAYS[openDay.getUTCDay()]);
   $$('[data-status]').forEach(function (el) { el.textContent = status; });
   $$('[data-nextopen]').forEach(function (el) { el.textContent = 'The next open day is ' + longDate(openDay) + '.'; });
   $$('[data-whoin]').forEach(function (el) {
@@ -199,8 +199,8 @@
       go.disabled = !A;
       go.textContent = A ? A.button : 'Book an appointment';
       why.hidden = !!A;
-      why.textContent = talk ? 'Pick a sentence to carry on.' : 'Pick a place to carry on.';
-      prompt.textContent = talk ? 'Pick the sentence that sounds most like you.' : chartData.prompt;
+      why.textContent = talk ? 'Choose one to continue.' : 'Choose an area to continue.';
+      prompt.textContent = talk ? 'Choose the one that sounds most like you.' : chartData.prompt;
       figname.textContent = val('region') && val('region') !== 'other' ? find(chartData.regions, val('region')).label : 'Front and back';
       var key = mode + val('region') + val('phrase');
       drawChart(key !== last); last = key;
@@ -320,9 +320,9 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var name = $('#name'), mobile = $('#mobile'), bad = [];
-      if (!chosen('time')) { $('#e-time').textContent = 'Pick a time.'; bad.push($('input', timesBox)); }
-      invalid(name, name.value.trim() ? '' : 'We need a name for the booking.');
-      invalid(mobile, mobile.value.replace(/\D/g, '').length >= 7 ? '' : 'We text the confirmation, so we need a mobile number.');
+      if (!chosen('time')) { $('#e-time').textContent = 'Please choose a time.'; bad.push($('input', timesBox)); }
+      invalid(name, name.value.trim() ? '' : 'Please enter your name.');
+      invalid(mobile, mobile.value.replace(/\D/g, '').length >= 7 ? '' : 'Please enter a mobile number so we can text to confirm.');
       if (!name.value.trim()) bad.push(name);
       if (mobile.getAttribute('aria-invalid')) bad.push(mobile);
       if (bad.length) { if (step3.hidden) step3.hidden = false; bad[0].focus(); return; }

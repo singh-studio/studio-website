@@ -79,9 +79,9 @@
     $('[data-note]').textContent = f.note.value.trim() ? '“' + f.note.value.trim() + '”' : '';
     var under = $('[data-under]');
     under.hidden = n > 0 && plan.mode === 'tonight';
-    under.textContent = plan.mode === 'early' ? 'We open at 5. Order now and yours is first on the rail, ready from ' + NC.time(plan.earliest) + '.'
+    under.textContent = plan.mode === 'early' ? 'We open at 5. Order now and it’ll be ready from ' + NC.time(plan.earliest) + '.'
       : plan.mode === 'next' ? 'The kitchen’s closed tonight. This order is for ' + plan.day + ', ready from ' + NC.time(plan.earliest) + '.'
-      : 'Order now and it’s on the pass from ' + NC.time(plan.earliest) + '.';
+      : 'Order now for pickup from ' + NC.time(plan.earliest) + '.';
     var opts = plan.slots.map(function (m, i) { return [m, i ? NC.time(m) : 'As soon as it’s ready, ' + NC.time(m)]; });
     var key = JSON.stringify(opts);
     if (f.time.dataset.key !== key) {

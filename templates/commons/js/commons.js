@@ -502,7 +502,7 @@
       h('p', { 'class': 'nu-tag' }, [h('i', { 'class': 'now-half', 'aria-hidden': 'true' }), 'Next up']),
       h('h3', { 'class': 'nu-h', text: 'The next ' + ev.s.name + ' is ' + dateLong(ev.c) }),
       h('p', { 'class': 'nu-when', text: range(ev.s.start, ev.s.end) }),
-      h('p', { 'class': 'nu-line', text: useRepair ? 'Hemi will have the soldering iron warm by half past nine.' : 'The gloves are on the hook by the back door.' }),
+      h('p', { 'class': 'nu-line', text: useRepair ? 'No booking needed. Just bring the item along.' : 'Gloves and tea are supplied.' }),
       btn
     ]);
   }
@@ -534,7 +534,7 @@
     });
   }
 
-  /* ---------- Last year, counted ---------- */
+  /* ---------- Last year in numbers ---------- */
   function dots(el, n, fn) { for (var i = 0; i < n; i++) { var d = h('i', { 'class': 'cdot' }); if (fn) fn(d, i); el.appendChild(d); } }
   function initCounted() {
     if (!$('#art-plates')) return;

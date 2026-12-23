@@ -335,7 +335,7 @@ tr.is-today td{border-radius:0 var(--radius) var(--radius) 0}
   .quote blockquote p{font-size:32px}
   .g>.find-type{grid-column:1/7}
   .g>.find-photo,.g>.find-home .spots,.find-home>.spots{grid-column:8/13}
-  .big-word{font-size:120px}
+  .big-word{font-size:min(120px,9.6vw)}
   .huge-word{font-size:200px}
   .g>.head-main{grid-column:1/9}
   .g>.head-side{grid-column:9/13;margin-bottom:8px}

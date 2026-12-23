@@ -333,7 +333,7 @@ document.addEventListener('DOMContentLoaded', function () {
       mine.classList.add('conf');
       mine.hidden = false;
       mine.textContent = 'You’ve picked ' + plural(picks.length) + '. ';
-      var a = el('a', null, 'Carry on'); a.href = root + 'timetable/'; mine.appendChild(a);
+      var a = el('a', null, 'View timetable'); a.href = root + 'timetable/'; mine.appendChild(a);
     }
     update();
 

@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const tests=weeks/4;
       const saving=savedCents?', '+money(savedCents)+' less than paying month to month':'';
       const once=onceCents?' and '+money(onceCents)+' once':'';
-      const summary=timing+weeks+' weeks, measured '+(tests===1?'once':words[tests].toLowerCase()+' times')+'. '+
+      const summary=timing+weeks+' weeks, with '+(tests===1?'one progress test':words[tests].toLowerCase()+' progress tests')+'. '+
         (onceCents?money(onceCents)+' once. ':'')+total+' in all'+saving+'.';
       const empty=!lines.length;
       $('.summary').textContent=empty?'Nothing picked yet. Most people start with the programme.':summary;

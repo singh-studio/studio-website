@@ -71,7 +71,7 @@
     }
    ],
    "signature": {
-    "title": "See a job from drawing to finished",
+    "title": "From drawing to finished job",
     "text": "Visitors drag a line between the drawing and the finished job. You can use a real pair of your own images."
    },
    "pages": [
@@ -81,7 +81,7 @@
     },
     {
      "name": "Services and prices",
-     "text": "Your kinds of work, with “from” prices if you like to publish them."
+     "text": "The types of work you do, with “from” prices if you like to publish them."
     },
     {
      "name": "Our work",
@@ -231,7 +231,7 @@
    "status": "live",
    "does": {
     "title": "Built for quote requests",
-    "text": "Customers see your trade and area first, then your services and prices, your work and a couple of words from past customers. “Get a free quote” is one tap away on every page, and your phone number is easy to find."
+    "text": "Customers see your trade and area first, then your services and prices, your work and a couple of customer reviews. “Get a free quote” is one tap away on every page, and your phone number is easy to find."
    },
    "demoFeatures": [
     "click-to-call buttons",
@@ -278,8 +278,8 @@
     }
    ],
    "signature": {
-    "title": "The site knows what time it is",
-    "text": "The greeting, the menu board and the open or closed line follow the clock, so visitors see what’s on right now. They can also look at another hour."
+    "title": "A menu that changes with the time of day",
+    "text": "The greeting, the menu board and the open or closed line change with the time of day, so visitors see what you are serving now. They can also choose another time."
    },
    "pages": [
     {
@@ -410,7 +410,7 @@
    "status": "live",
    "does": {
     "title": "Built to bring people in",
-    "text": "The first screen shows your name, your town, whether you are open and today’s hours, with “See today’s menu” right there. Your address and hours sit at the foot of every page."
+    "text": "The first screen shows your name, your town, whether you are open and today’s hours, and a “See today’s menu” button. Your address and hours sit at the foot of every page."
    },
    "demoFeatures": [
     "a live open or closed line",
@@ -459,8 +459,8 @@
     }
    ],
    "signature": {
-    "title": "An order that reads like a kitchen docket",
-    "text": "Visitors tap dishes on the menu and watch them print onto a docket with a pickup time and a total. It is a working demo, so live ordering is quoted separately."
+    "title": "An order panel on the menu",
+    "text": "Visitors tap dishes on the menu and see them added to an order slip with a pickup time and a total. It is a working demo, so live ordering is quoted separately."
    },
    "pages": [
     {
@@ -533,7 +533,7 @@
    "status": "live",
    "does": {
     "title": "Built to get dinner ordered",
-    "text": "The first screen says what you cook and where you are, with “Order for pickup” and the menu right there. Your phone number is in the header menu."
+    "text": "The first screen says what you cook and where you are, with an “Order for pickup” button and the menu close by. Your phone number is in the header menu."
    },
    "demoFeatures": [
     "a demo order panel",
@@ -619,7 +619,7 @@
     }
    ],
    "signature": {
-    "title": "A plan people can add up",
+    "title": "A plan builder with your prices",
     "text": "Visitors tick the sessions they want and choose a term, and a dial shows the weekly price and the hours. Your prices are also listed in plain text."
    },
    "pages": [
@@ -786,7 +786,7 @@
     }
    ],
    "signature": {
-    "title": "Point to where it hurts",
+    "title": "A body chart to help people book",
     "text": "Visitors pick a spot on a drawing of the body, or from a list, and see who to book with, how long to allow and what it costs. It suggests a person and leaves the diagnosis to them."
    },
    "pages": [
@@ -957,8 +957,8 @@
     }
    ],
    "signature": {
-    "title": "The price before the cape goes on",
-    "text": "Visitors choose a service, a length and a person in one sentence and see the price and how long to allow. The full price list is on its own page."
+    "title": "A price finder for your services",
+    "text": "Visitors choose a service, a length and a person, and see the price and how long to allow. The full price list is on its own page."
    },
    "pages": [
     {
@@ -1034,7 +1034,7 @@
    "status": "live",
    "does": {
     "title": "Built to get the chair booked",
-    "text": "The first screen says where you are and what you do, with “Book an appointment” right there. The price finder comes next."
+    "text": "The first screen says where you are and what you do, with a “Book an appointment” button. The price finder comes next."
    },
    "demoFeatures": [
     "a full price list",
@@ -1107,7 +1107,7 @@
    "alt": "a community house website with a yellow panel, a large headline and a button to save a seat",
    "setups": [],
    "signature": {
-    "title": "Save a seat at the table",
+    "title": "Seat bookings for your dinners",
     "text": "People can see how many places are left and choose theirs before they come to dinner. They can also just email or ring."
    },
    "pages": [
@@ -1194,7 +1194,7 @@
     },
     {
      "q": "Can we run a church on it?",
-     "a": "Yes. Dinners, groups, rooms for hire and giving all translate well to a parish."
+     "a": "Yes. Dinners, groups, rooms for hire and giving all work well for a parish too."
     }
    ],
    "keywords": [
@@ -1289,8 +1289,8 @@
     }
    ],
    "signature": {
-    "title": "A walk through your Sunday",
-    "text": "People can step through the day from arriving to the cup of tea afterwards before they come. The times are also written out on the page about a first visit."
+    "title": "A guide to your Sunday morning",
+    "text": "Before they visit, people can step through the morning from arrival to the cup of tea afterwards. The times are also written out on the first visit page."
    },
    "pages": [
     {
@@ -1365,7 +1365,7 @@
    "status": "live",
    "does": {
     "title": "Built for first-time visitors",
-    "text": "The first screen shows when you meet, the address and “Plan your visit”. The practical questions about children, access and parking are answered before anyone has to ask."
+    "text": "The first screen shows when you meet, the address and “Plan your visit”. Common questions about children, access and parking are answered up front."
    },
    "demoFeatures": [
     "a talks page",
@@ -1451,7 +1451,7 @@
     }
    ],
    "signature": {
-    "title": "A day with the sun",
+    "title": "A guide to the day",
     "text": "Parents drag the sun across the day and choose an age to see what a child would be doing, eating and sleeping. The whole day is also written out as a timetable."
    },
    "pages": [
@@ -1461,7 +1461,7 @@
     },
     {
      "name": "Our day",
-     "text": "Each room’s day as a timetable, sleep and food."
+     "text": "Each room’s daily timetable, with sleep and food."
     },
     {
      "name": "Teachers",
@@ -1473,7 +1473,7 @@
     },
     {
      "name": "Starting",
-     "text": "Settling in and what goes in the bag."
+     "text": "Settling in and what to bring."
     },
     {
      "name": "Visit",
@@ -1540,7 +1540,7 @@
    "status": "live",
    "does": {
     "title": "Built to get families to visit",
-    "text": "Ages, rooms, hours and fees are readable near the top, and “Book a visit” stays one tap away."
+    "text": "Ages, rooms, hours and fees are near the top of the page, and “Book a visit” stays one tap away."
    },
    "demoFeatures": [
     "a fees page with worked weeks",
@@ -1613,7 +1613,7 @@
    "custom": "A custom build in Astro, with Sanity for your editors.",
    "setups": [],
    "signature": {
-    "title": "One front page, four publications",
+    "title": "See it as four different publications",
     "text": "You can see the front page as four different publications, which helps you picture yours before we start."
    },
    "pages": [
@@ -1765,7 +1765,7 @@
     }
    ],
    "signature": {
-    "title": "A rough fee before they call",
+    "title": "A fee estimate before they call",
     "text": "Visitors answer six questions and see an estimate for the year, with every line showing how it was worked out. Your starting fees are also listed in plain text."
    },
    "pages": [
@@ -1951,8 +1951,8 @@
     }
    ],
    "signature": {
-    "title": "Find a scent in two questions",
-    "text": "Visitors answer what the room should smell like and how strong it should be, and the shelf shows the one that suits. It uses one code block, and the whole range is still listed with prices."
+    "title": "A two-question scent finder",
+    "text": "Visitors answer what the room should smell like and how strong it should be, and the finder shows the one that suits. It uses one code block, and the whole range is still listed with prices."
    },
    "pages": [
     {
@@ -2026,7 +2026,7 @@
     },
     {
      "q": "How many products suit this layout?",
-     "a": "It is designed for a tight range, about the size of the six in the demo."
+     "a": "It is designed for a small range, about the size of the six in the demo."
     }
    ],
    "keywords": [
@@ -2116,7 +2116,7 @@
     }
    ],
    "signature": {
-    "title": "Your projects as books",
+    "title": "Projects people can page through",
     "text": "Each project opens like a book that visitors page through with the arrows, a swipe or the keyboard. Every picture has a number, so people can ask about the one they mean."
    },
    "pages": [
@@ -2243,7 +2243,7 @@
    "status": "live",
    "does": {
     "title": "Built for enquiries about your work",
-    "text": "Your work shows first, your starting prices are on the home page and “Enquire about a shoot” stays close. Painters and makers get the same layout in their own words."
+    "text": "Your work shows first, your starting prices are on the home page and “Enquire about a shoot” stays within reach. Painters and makers get the same layout in their own words."
    },
    "demoFeatures": [
     "a sheet of every picture in a project",
@@ -2291,7 +2291,7 @@
     }
    ],
    "signature": {
-    "title": "Two days, side by side",
+    "title": "A timetable visitors can build",
     "text": "People see both rooms together, tick the sessions they want and get their own timetable to keep in their calendar."
    },
    "pages": [
@@ -2410,7 +2410,7 @@
    "status": "live",
    "does": {
     "title": "Built for selling tickets",
-    "text": "The dates, the place, the price and what a ticket gets you are readable before the line-up, and “Get tickets” is always close."
+    "text": "The dates, the place, the price and what a ticket gets you come before the line-up, and “Get tickets” is always within reach."
    },
    "demoFeatures": [
     "a countdown",
@@ -2457,7 +2457,7 @@
     }
    ],
    "signature": {
-    "title": "Lay out your stay",
+    "title": "A stay planner with prices",
     "text": "Visitors pick their nights and a room, or a trip and a day, and see the price added up, with the daylight and the moon. The rates are also written out in plain text."
    },
    "pages": [

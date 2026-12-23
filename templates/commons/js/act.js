@@ -360,7 +360,7 @@
       if (info.closed) { panel.appendChild(h('p', { 'class': 'panel-note', text: 'The house is closed for ' + D.closure.label + '. Pick a day after it reopens.' })); return; }
       PARTS.forEach(function (p, i) { panel.appendChild(slotRow(c, info, i)); });
       var any = info.parts.some(function (p) { return p.free; });
-      panel.appendChild(h('p', { 'class': 'panel-note', text: any ? 'A free slot fills in the form at the bottom of the page.' : 'Nothing is free that day. Try another, or ask Moana in the form below.' }));
+      panel.appendChild(h('p', { 'class': 'panel-note', text: any ? 'Select a free time to add it to the form below.' : 'Nothing is free that day. Try another, or ask Moana in the form below.' }));
       if (live.date === iso(c) && live.part) panel.appendChild(h('a', { 'class': 'btn btn-ink', href: '#ask', text: 'Go to the form' }));
     }
     function selectDay(n, focus) {

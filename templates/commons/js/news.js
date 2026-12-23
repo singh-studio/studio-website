@@ -168,7 +168,7 @@
       for (i = 0; i < 8 && !first; i++, n++) { var cc = C.civil(n), ss = C.sessionsOn(cc); if (ss.length) first = { s: ss[0], c: cc }; }
       var g = h('section', { 'class': 'dg-break', 'aria-label': 'The summer break' });
       g.appendChild(h('h3', { tabindex: '-1', text: 'The house is closed until ' + C.dateLong(reopen) }));
-      g.appendChild(h('p', { text: 'The summer break runs from ' + C.dateLong(cl.from) + ' to ' + C.dateLong(cl.to) + '.' + (first ? ' The first thing back is ' + first.s.name.replace(/^The /, 'the ') + ' on ' + C.dateLong(first.c) + ', ' + C.range(first.s.start, first.s.end) + '.' : '') }));
+      g.appendChild(h('p', { text: 'The summer break runs from ' + C.dateLong(cl.from) + ' to ' + C.dateLong(cl.to) + '.' + (first ? ' We reopen with ' + first.s.name.replace(/^The /, 'the ') + ' on ' + C.dateLong(first.c) + ', ' + C.range(first.s.start, first.s.end) + '.' : '') }));
       if (reopen.n > endN) {
         var b = h('button', { 'class': 'btn', type: 'button' }, ['See what is on from ' + C.dateLong(reopen)]);
         b.addEventListener('click', function () { S.start = reopen.n; S.my = reopen.y; S.mm = reopen.m; S.more = false; render(); status.textContent = ''; setTimeout(function () { status.textContent = range.textContent; }, 30); var hd = $('.dg-h', list); if (hd) { hd.scrollIntoView({ block: 'start' }); hd.focus({ preventScroll: true }); } });

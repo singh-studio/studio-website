@@ -62,9 +62,9 @@
       : '<span class="words">I’d like </span>' + service + '<span class="words">. There’s </span>' + option + '<span class="words"> to take off first. With </span>' + who + '<span class="words">.</span>';
     box.innerHTML = '<div class="sentence">' + sentence + '</div><span class="measure" aria-hidden="true"></span>' +
       '<div class="result"><div class="r-price"><p class="sorry" data-sorry hidden></p><p class="price" data-price></p></div>' +
-      '<div class="r-time"><p class="allow" data-allow></p><p class="book-line" data-bring hidden>Bring a book, or borrow one of ours.</p><div data-comb></div><p class="small">One tooth is fifteen minutes.</p></div>' +
+      '<div class="r-time"><p class="allow" data-allow></p><p class="book-line" data-bring hidden>Feel free to bring a book.</p><div data-comb></div><p class="small">One tooth is fifteen minutes.</p></div>' +
       '<div class="r-chair"><p class="small">' + (key === 'beauty' ? 'Next free time' : 'Next chair free') + '</p><p class="when" data-when></p></div></div>' +
-      '<p class="included" data-note></p><p class="actions"><a class="btn inv" data-ask href="book/">' + (key === 'beauty' ? 'Ask for this time' : 'Ask for this chair') + '</a><a class="textbtn" href="prices/">Every price, by person</a></p>' +
+      '<p class="included" data-note></p><p class="actions"><a class="btn inv" data-ask href="book/">' + (key === 'beauty' ? 'Ask for this time' : 'Ask for this chair') + '</a><a class="textbtn" href="prices/">Full price list</a></p>' +
       '<p class="sr" role="status" aria-live="polite" data-live></p>';
     render(false);
     $$('select', box).forEach(fit);
@@ -86,7 +86,7 @@
     sorry.hidden = !r.sorry;
     sorry.innerHTML = '';
     if (r.sorry) {
-      sorry.appendChild(doc.createTextNode(r.sorry + ' doesn’t do this one. ' + r.who + ' has the next chair for it. '));
+      sorry.appendChild(doc.createTextNode(r.sorry + ' doesn’t offer this service. ' + r.who + ' has the next available chair. '));
       var b = doc.createElement('button'); b.type = 'button'; b.className = 'textbtn'; b.textContent = 'Switch to ' + r.who;
       b.addEventListener('click', function () { var s = $('#w-who', box); s.value = r.person.id; state.who = r.person.id; fit(s); render(true); s.focus(); });
       sorry.appendChild(b);
@@ -98,8 +98,8 @@
     $('[data-bring]', box).hidden = r.minutes < 180;
     $('[data-comb]', box).innerHTML = comb(WT.teeth(r.minutes));
     $('[data-when]', box).textContent = r.chair.date + ', ' + r.chair.time + ', with ' + r.who;
-    $('[data-note]', box).textContent = r.price === 0 ? 'Fringe trims are free between cuts. Call in.'
-      : state.key === 'salon' ? 'The wash, the blow-dry and the tea are in the price.' : 'GST is in the price.';
+    $('[data-note]', box).textContent = r.price === 0 ? 'Fringe trims are free between cuts.'
+      : state.key === 'salon' ? 'Price includes the wash, blow-dry and tea.' : 'Price includes GST.';
     var header = $('header [data-book]');
     var base = header ? header.getAttribute('href') : 'book/';
     $('[data-ask]', box).setAttribute('href', base + '?service=' + state.service + '&option=' + state.option + '&who=' + (r.sorry ? r.person.id : state.who));
@@ -157,10 +157,10 @@
       var name = $('#f-name'), contact = $('#f-contact'), days = $$('input[name="days"]', form).filter(function (c) { return c.checked; });
       var bad = [];
       var n = name.value.trim(), c = contact.value.trim();
-      fail('name', name, n ? '' : 'Tell us your name so we know who to ask for.'); if (!n) bad.push(name);
+      fail('name', name, n ? '' : 'Please enter your name.'); if (!n) bad.push(name);
       var ok = /\S+@\S+\.\S+/.test(c) || c.replace(/\D/g, '').length >= 7;
-      fail('contact', contact, ok ? '' : 'We need a phone number or an email to reply to.'); if (!ok) bad.push(contact);
-      fail('days', $('#f-days'), days.length ? '' : 'Pick at least one day that suits.'); if (!days.length) bad.push($('input[name="days"]', form));
+      fail('contact', contact, ok ? '' : 'Please enter a phone number or email address.'); if (!ok) bad.push(contact);
+      fail('days', $('#f-days'), days.length ? '' : 'Choose at least one day.'); if (!days.length) bad.push($('input[name="days"]', form));
       if (bad.length) { bad[0].focus(); return; }
       var s = $('#f-service'), service = s.options[s.selectedIndex].text, w = $('#f-who'), whoText = w.value ? w.options[w.selectedIndex].text : 'whoever’s free first';
       var option = form.querySelector('input[name="option"]:checked').parentNode.textContent;

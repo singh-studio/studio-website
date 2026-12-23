@@ -51,7 +51,7 @@
     return '<figure class="trace">' +
       '<div class="trace-stage">' +
       '<div class="trace-frame trace-built">' + c.img(job.photo, 'photo', sizes || SIZES_TRACE) + '</div>' +
-      '<p class="trace-still small">The same view, traced.</p>' +
+      '<p class="trace-still small">The same view as a drawing.</p>' +
       '<div class="trace-frame trace-drawn">' + ((c.drawing && c.drawing(job.photo)) || c.img(job.photo, 'traced', sizes || SIZES_TRACE, '')) +
       '<svg class="marks" width="100%" height="100%" role="img" aria-label="Measurements: ' + esc(job.marks.map(function (m) { return m.label; }).join('; ')) + '">' +
       job.marks.map(function (m, i) { return mark(m.at || pos[i], m.label); }).join('') + '</svg></div>' +
@@ -127,10 +127,10 @@
           return '<span class="tick' + (i === 0 ? ' first' : i === 4 ? ' last' : '') + '" style="left:' + pct(x(t[0])) + '">' + (labels ? '<b class="fig">' + t[1] + '</b>' : '') + '</span>';
         }).join('');
       }
-      return '<div class="card-axis"><p class="small">Where our jobs of each kind have landed.</p><div class="axis" aria-hidden="true">' + scale(true) + '</div></div>' +
+      return '<div class="card-axis"><p class="small">What our past jobs of each type have cost.</p><div class="axis" aria-hidden="true">' + scale(true) + '</div></div>' +
         c.services.map(function (s) {
           return '<div class="rate"><div class="rate-head"><h3>' + esc(s.name) + '</h3><p class="fig">' + esc(s.from) + '</p></div>' +
-            '<div class="rate-scale" role="img" aria-label="' + esc(s.name) + ': jobs have landed between ' + money(s.lo) + ' and ' + money(s.hi) + '">' + scale(false) +
+            '<div class="rate-scale" role="img" aria-label="' + esc(s.name) + ': jobs have cost between ' + money(s.lo) + ' and ' + money(s.hi) + '">' + scale(false) +
             '<span class="span" style="left:' + pct(x(s.lo)) + ';width:' + pct(x(s.hi) - x(s.lo)) + '"></span></div>' +
             '<p class="ends fig" aria-hidden="true"><span style="left:' + pct(x(100)) + '">$100</span><span style="left:' + pct(x(1000000)) + '">$1 million</span></p>' +
             '<div class="rate-text"><p>' + esc(s.text) + '</p><p class="small">Not in that price: ' + esc(s.notIn) + '</p></div></div>';
@@ -265,7 +265,7 @@
     }
     var w = $('[data-r="thisWeek"]');
     if (w) {
-      w.innerHTML = shut(today) ? 'The yard is shut until ' + long(firstBack()) + ', and we pick up the jobs we left.' : R.thisWeek(c);
+      w.innerHTML = shut(today) ? 'We’re closed until ' + long(firstBack()) + '. Work on current jobs starts again then.' : R.thisWeek(c);
       TIO.apply(w);
     }
     var u = $('[data-r="urgent"]');
@@ -291,8 +291,8 @@
     var st = $('[data-status]');
     if (st) {
       var open = !weekend(today) && !holiday(today) && parts.hour >= 7 && parts.hour < 18;
-      st.textContent = shut(today) ? 'The yard is shut until ' + long(firstBack()) + '. Urgent jobs still ring through on' :
-        open ? 'Phones are on until 6pm.' : 'The office is closed. Urgent jobs still ring through on';
+      st.textContent = shut(today) ? 'We’re closed until ' + long(firstBack()) + '. For urgent jobs, ring' :
+        open ? 'Phones are on until 6pm.' : 'The office is closed. For urgent jobs, ring';
     }
     $$('[data-date="callback"]').forEach(function (e) { e.textContent = callback(); });
     $$('[data-date="lastFriday"]').forEach(function (e) { e.textContent = ' ' + lastFriday(); });
@@ -351,7 +351,7 @@
       img.src = fig.getAttribute('data-before'); img.removeAttribute('srcset'); img.className = 'photo';
       if (m) m.remove();
       $('.chip-built', fig).textContent = 'After'; $('.chip-drawn', fig).textContent = 'Before';
-      $('figcaption', fig).textContent = 'Drag the line. Both photos were taken from the same spot.';
+      $('figcaption', fig).textContent = 'Drag the line to compare. Both photos were taken from the same spot.';
     }
     set(pos);
     if (!reduced && global.IntersectionObserver && !doc.hidden) {
@@ -484,10 +484,10 @@
       sum(wrong.length);
       if (wrong.length) { wrong[0].focus(); return; }
       var first = control('name').value.trim().split(/\s+/)[0], n = files.length;
-      $('#done-h').textContent = 'Got it, ' + first + '.';
+      $('#done-h').textContent = 'Thanks, ' + first + '.';
       $('#done-h').style.setProperty('--n', Math.max(7, first.length + 1));
-      $('#done-p').textContent = 'If this were a real site, Jo would ring you on ' + callback() + ', and Tama would already have read this' +
-        (n === 0 ? '.' : n === 1 ? ' and looked at your photo.' : ' and looked at your ' + n + ' photos.');
+      $('#done-p').textContent = 'If this were a real site, Jo would ring you on ' + callback() + ', and Tama would have your details' +
+        (n === 0 ? '.' : n === 1 ? ' and your photo.' : ' and your ' + n + ' photos.');
       var dl = $('#done-list'); dl.textContent = '';
       var when = form.querySelector('input[name="when"]:checked');
       [['Your name', control('name').value], ['Phone', control('phone').value], ['Email', control('email').value], ['Street and suburb', control('where').value],

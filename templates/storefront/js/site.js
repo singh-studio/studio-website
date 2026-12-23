@@ -155,7 +155,7 @@
     },
     heroNotes: function (c) {
       var p = c.setup.services.filter(function (s) { return s.id === c.setup.heroProduct; })[0];
-      var more = c.candles ? ['Dry and grassy, like the dunes behind the beach.', 'Grey, sun-bleached, a little sweet.', 'The clean edge that stops it being a campfire.'] : [];
+      var more = c.candles ? ['Dry and grassy, like the dunes behind the beach.', 'Grey, sun-bleached, a little sweet.', 'A clean, salty finish.'] : [];
       return p.notes.map(function (n, i) { return '<li><h2 class="note">' + esc(n) + '</h2>' + (more[i] ? '<p>' + more[i] + '</p>' : '') + '</li>'; }).join('');
     },
     chips: function (c) {
@@ -220,7 +220,7 @@
   function sumsHtml(t, done) {
     return '<dl class="sums">' + (t.wrap ? '<div><dt>Wrap and card</dt><dd>' + money(t.wrap) + '</dd></div>' : '') +
       '<div><dt>Subtotal</dt><dd>' + money(t.subtotal) + '</dd></div><div><dt>Courier</dt><dd>' + (t.courier ? money(t.courier) : 'Free') + '</dd></div></dl>' +
-      (done ? '' : '<p class="nudge small">' + (t.away ? money(t.away) + ' away from free shipping.' : 'Free shipping, sorted.') + '</p>') +
+      (done ? '' : '<p class="nudge small">' + (t.away ? money(t.away) + ' away from free shipping.' : 'You’ve got free shipping.') + '</p>') +
       '<dl class="sums total"><div><dt>Total, including GST</dt><dd>' + money(t.total) + '</dd></div></dl>';
   }
 
@@ -234,7 +234,7 @@
     if (!cartDlg) return;
     var t = totals(cart, catalog, SHOP);
     if (!t.lines.length) {
-      cartBody.innerHTML = '<p class="statement">Nothing in here yet. The shelf disagrees with that decision.</p><p><a class="textlink" href="' + ROOT + 'shop/" data-cart-close>Back to the shelf</a></p>';
+      cartBody.innerHTML = '<p class="statement">Your cart is empty.</p><p><a class="textlink" href="' + ROOT + 'shop/" data-cart-close>Back to the shop</a></p>';
     } else {
       cartBody.innerHTML = '<ul class="lines">' + t.lines.map(function (l) {
         var p = catalog[l.id];
@@ -339,7 +339,7 @@
       var input = $('input[type="email"]', f), msg = $('.err', f);
       if (!EMAIL.test(input.value.trim())) { msg.textContent = 'That doesn’t look like an email address.'; input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
       input.removeAttribute('aria-invalid');
-      msg.textContent = f.classList.contains('notify') ? 'Noted, in theory. This is a demo, so nothing was sent.' : 'You’re on the list, in theory. This is a demo, so nothing was sent.';
+      msg.textContent = f.classList.contains('notify') ? 'Thanks. This is a demo, so nothing was sent.' : 'Thanks. This is a demo, so nothing was sent.';
       f.reset();
     }
   });
@@ -362,7 +362,7 @@
     if (!check(stockForm)) return;
     var done = doc.createElement('div');
     done.className = 'done';
-    done.innerHTML = '<h2 tabindex="-1">Thanks, ' + esc($('#s-name').value.trim()) + '. This is a demo, so nothing was sent.</h2><p class="statement">On a real site this would land with Mere, and she’d reply within the week.</p>';
+    done.innerHTML = '<h2 tabindex="-1">Thanks, ' + esc($('#s-name').value.trim()) + '. This is a demo, so nothing was sent.</h2><p class="statement">On a real site this would go to Mere, who would reply within the week.</p>';
     stockForm.replaceWith(done);
     $('h2', done).focus();
   });
@@ -399,7 +399,7 @@
         (v('c-notes') ? '<p class="small">For the courier: ' + esc(v('c-notes')) + '</p>' : '') +
         '<p class="addr">' + addr.map(esc).join('<br>') + '</p>' +
         '<p>On a real shop this would leave the workshop ' + long(dispatchDay(now)) + '.</p>' +
-        '<p class="actions"><a class="btn" href="' + ROOT + 'shop/">Back to the shelf</a><button type="button" class="textlink" id="again">Start again</button></p>' +
+        '<p class="actions"><a class="btn" href="' + ROOT + 'shop/">Back to the shop</a><button type="button" class="textlink" id="again">Start again</button></p>' +
         '</div></div><div class="shelf" aria-hidden="true"></div></section>';
       var h = $('h1');
       TIO.apply(h.parentNode);
@@ -455,7 +455,7 @@
     var out = $('#finder-result'), tools = $('#finder-tools'), html = '', extra = '';
     if (any) {
       var x = catalog.sampler;
-      html = '<p class="statement">The sampler is eleven small jars covering all six scents, about eight hours each, so your nose can decide.</p>';
+      html = '<p class="statement">The sampler is eleven small jars covering all six scents, about eight hours each, so you can try them all.</p>';
       extra = addButton(x, 'Add the sampler, ' + shelfMoney(x.price)) + '<button type="button" class="textlink" data-restart>Start again</button>';
     } else if (left.length === 1 && choice.family && choice.strength) {
       var p = left[0], st = STOCK[p.id] || {};
@@ -471,7 +471,7 @@
     } else if (choice.family || choice.strength) {
       html = '<p class="statement">' + WORDS[left.length] + ' left: ' + esc(names(left)) + '.</p>';
     } else {
-      html = '<p class="statement">' + (s.candles ? 'Six scents. Two questions will get you to one.' : 'Six pieces. Two questions will get you to one.') + '</p>';
+      html = '<p class="statement">' + (s.candles ? 'Six scents to choose from.' : 'Six pieces to choose from.') + '</p>';
     }
     out.innerHTML = html;
     tools.innerHTML = extra;

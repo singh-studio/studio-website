@@ -172,7 +172,7 @@ setTimeout(function(){if(!window.MOTION)d.classList.add('motion-off');},2500);
   <div class="frame">
     <div class="r-plan-top">
       <h2 id="plan-h">Pick your rooms</h2>
-      <p class="r-intro">Press a room on the plan, or tick it in the box beside it. The price is worked out as you go.</p>
+      <p class="r-intro">Select rooms on the plan or from the list, and the price updates as you go.</p>
     </div>
     <div class="r-plan-grid">
       <div class="plan-col">
@@ -269,7 +269,7 @@ setTimeout(function(){if(!window.MOTION)d.classList.add('motion-off');},2500);
           <label class="seg"><input type="radio" name="layout" value="seated" checked><span>Seated, 90</span></label>
           <label class="seg"><input type="radio" name="layout" value="standing"><span>Standing, 140</span></label>
         </fieldset>
-        <p class="pl-caption">The hall is drawn to scale. The kitchen and the front room are drawn smaller, roughly where they sit, and the gap in the kitchen wall is the pass to the hall.</p>
+        <p class="pl-caption">The hall is drawn to scale. The kitchen and front room are drawn smaller, and the gap in the kitchen wall is the pass to the hall.</p>
       </div>
       <form class="calc needs-js" id="calc" novalidate>
         <fieldset class="calc-rooms">
@@ -296,7 +296,7 @@ setTimeout(function(){if(!window.MOTION)d.classList.add('motion-off');},2500);
         <div class="calc-out" role="status" aria-live="polite">
           <p class="calc-sentence" id="calc-sentence">Main hall, 3 hours at $35 is $105.</p>
           <table class="calc-tab" id="calc-tab">
-            <caption class="visually-hidden">The sum, room by room</caption>
+            <caption class="visually-hidden">Price by room</caption>
             <thead><tr><th scope="col">Room</th><th scope="col">Rate</th><th scope="col">Hours</th><th scope="col">Cost</th></tr></thead>
             <tbody id="calc-body"></tbody>
             <tfoot><tr><th scope="row" colspan="3">Total</th><td id="calc-total">$105</td></tr></tfoot>
@@ -330,7 +330,7 @@ setTimeout(function(){if(!window.MOTION)d.classList.add('motion-off');},2500);
         <button class="arrow" type="button" id="cal-next" aria-label="Next month"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="square"/></svg></button>
       </div>
     </div>
-    <p class="r-intro">Each day has three half circles, for the morning, the afternoon and the evening. An empty one is free and a filled one is taken by something we run. Press a day to see its three slots. A whole plate marks the long lunch, which fills its Sunday.</p>
+    <p class="r-intro">Each day shows morning, afternoon and evening. Filled half circles are booked for our programmes and empty ones are free. Select a day to see its times. A full circle marks the long lunch, which takes that Sunday.</p>
     <ul class="cal-key" aria-hidden="true">
       <li><i class="hc"></i>Free</li>
       <li><i class="hc is-taken"></i>Taken</li>
@@ -368,9 +368,9 @@ setTimeout(function(){if(!window.MOTION)d.classList.add('motion-off');},2500);
         <h2 id="rules-h">House rules</h2>
         <ol class="rules">
           <li><h3>Leave it as you found it</h3><p>Chairs stacked, trestles folded and the floor swept before you go.</p></li>
-          <li><h3>Finish by the time you booked</h3><p>The next group is usually waiting at the door.</p></li>
+          <li><h3>Finish by the time you booked</h3><p>Another group may be booked after you.</p></li>
           <li><h3>No smoking or vaping</h3><p>That covers the hall, the front steps and the car park.</p></li>
-          <li><h3>Tell us if something breaks</h3><p>Hemi would sooner hear it from you on the day.</p></li>
+          <li><h3>Tell us if something breaks</h3><p>Please let Hemi know on the day.</p></li>
         </ol>
       </div>
     </div>

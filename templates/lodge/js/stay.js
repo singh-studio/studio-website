@@ -85,7 +85,7 @@
     if(error==='minimum') return min===r.minNights ? 'We take bookings of two nights or more.' :
       'Over Christmas and New Year it’s three nights or more.';
     if(error==='season') return 'Snowshoe days run from July to September.';
-    if(error==='people') return t.min>1?'Private trips are for four to eight of you.':'We take four people at a time.';
+    if(error==='people') return t.min>1?'Private trips are for four to eight people.':'Guided trips take up to four people.';
     return '';
   }
 
@@ -131,7 +131,7 @@
     const n=bill.dinners, dinner=r.dinner.perPerson*2;
     if(n) rows.push(`Dinner for two, ${count(n)}: ${n} × ${money(dinner)} = ${money(n*dinner)}`);
     if(bill.boards) rows.push('Supper board, Monday: '+money(r.mondaySupper.forTwo));
-    const who=mode==='bach'?'For the whole house, up to six of you.':'For two people, breakfast included.';
+    const who=mode==='bach'?'For the whole house, up to six people.':'For two people, breakfast included.';
     return rows.map(x=>'<div>'+x+'</div>').join('')+
       `<p class="total">Total ${money(bill.total)}</p><p>${who} ${r.hold}</p>`;
   }
@@ -164,7 +164,7 @@
       const valid=validDate(stay.arrive,m);
       const rates=valid && m==='lodge'?season(stay.arrive,data).rates:{};
       const bill=!valid?null:guided?trip({date:stay.arrive,key:t.key,people},set):price(stay,set);
-      const reason=valid?errorText(bill.error,bill.min,t):'Pick the day you’d arrive.';
+      const reason=valid?errorText(bill.error,bill.min,t):'Please choose your arrival date.';
       if(m==='lodge') for(const input of f.room) {
         input.parentElement.querySelector('b').textContent=valid && !bill.days[0].closed?money(rates[input.value]):'';
       }
@@ -266,9 +266,9 @@
     e.preventDefault();
     const m=setup();
     error(f.guest,f.guest.value.trim()?'':'Please tell us your name.');
-    error(f.email,!f.email.value?'We need an email address to answer you.':
-      f.email.validity.valid?'':'That email address doesn’t look right.');
-    error(f.arrive,f.arrive.validity.valid?'':'Pick the day you’d arrive.');
+    error(f.email,!f.email.value?'Please enter your email address.':
+      f.email.validity.valid?'':'Please enter a valid email address.');
+    error(f.arrive,f.arrive.validity.valid?'':'Please choose your arrival date.');
     error(f.people,f.people.validity.valid?'':'Please enter a whole number of one or more.');
     error(f.nights,m==='guided'||f.nights.validity.valid?'':'Please enter a whole number of one or more.');
     const people=Number(f.people.value);

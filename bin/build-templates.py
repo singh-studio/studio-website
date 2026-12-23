@@ -191,8 +191,8 @@ def index_page():
     <header class="tx-hero">
       <nav class="tx-crumbs" aria-label="Breadcrumb"><a href="shop/">Shop</a> <span aria-hidden="true">/</span> <span aria-current="page">Templates</span></nav>
       <h1 class="sub-title tx-title">Website templates</h1>
-      <p class="tx-lede">Choose a starting point, try your own name and colours on it, then I build it for you.</p>
-      <p class="tx-priceline"><strong>{PRICE_TEXT}</strong> <span>for every standard template, with extras at set prices.</span></p>
+      <p class="tx-lede">Choose a design, try your own name and colours on it, and I’ll build it for you.</p>
+      <p class="tx-priceline"><strong>{PRICE_TEXT}</strong> <span>for any standard template, and extras have set prices.</span></p>
     </header>
 
     <section class="tx-browse" aria-label="Find a template">
@@ -222,7 +222,7 @@ def index_page():
       <div>
         <ul class="tx-list-lines">
 {chr(10).join(f"          <li>{c}</li>" for c in covers)}
-          <li>The template’s own feature, set up with your details</li>
+          <li>The special feature in your template, set up for you</li>
         </ul>
         <p>You pay Squarespace separately for your plan.</p>
         <p>The businesses, people, reviews and prices in the demos are made up.</p>
@@ -231,11 +231,11 @@ def index_page():
     </section>
 
     <section class="tx-sec" aria-labelledby="txHowTitle">
-      <h2 class="tx-h2" id="txHowTitle">How it goes</h2>
+      <h2 class="tx-h2" id="txHowTitle">How it works</h2>
       <ol class="tx-steps">
         <li>Choose a template and try it on.</li>
         <li>Send me your text and photos.</li>
-        <li>I build it, you check it twice, and it goes live.</li>
+        <li>I build it, you have two rounds of changes, and it goes live.</li>
       </ol>
     </section>
 
@@ -247,7 +247,7 @@ def index_page():
     </section>
 
     <section class="tx-sec tx-close" aria-labelledby="txCloseTitle">
-      <h2 class="tx-h2" id="txCloseTitle">Found one you like?</h2>
+      <h2 class="tx-h2" id="txCloseTitle">Start your website</h2>
       <a class="tx-btn tx-btn-solid" href="index.html#contact" data-track="book_click" data-track-label="templates-close">Get in touch</a>
     </section>
 
@@ -373,7 +373,7 @@ def template_page(t, shell):
         included = summary
     else:
         price, time = PRICE_TEXT, weeks
-        included = covers + [esc(t["feature"]) + ", set up with your details"]
+        included = covers + [esc(t["feature"]) + ", set up for you"]
         if t["id"] == "commons":
             included[1] = "6 pages or up to 12"
             time = "Choose your size below. The full 26-page version in the demo is quoted."
@@ -387,14 +387,14 @@ def template_page(t, shell):
         f'<a class="tx-btn tx-btn-solid{extra}" data-start href="{esc(start)}" data-track="template_enquiry" data-track-label="{t["id"]}{where}">Start with this one</a>\n'
         f'          <a class="tx-btn tx-btn-line{extra}" data-try href="{esc(demo)}" data-track="demo_view" data-track-label="{t["id"]}{where}">Try it on</a>')
     if custom:
-        how_long = "I give you dates with the quote, once we know what you need."
-        steps = ["Try the demo, then start with this one.", "Tell me what you need and I give you a fixed price in writing.",
-                 "Send me your text and photos, and I build it."]
+        how_long = "I’ll give you dates with the quote, once we know what you need."
+        steps = ["Try the demo, then start with this one.", "Tell me what you need and I’ll give you a fixed price in writing.",
+                 "Send me your text and photos, and I’ll build it."]
     else:
         how_long = ("I’ll confirm dates once you choose your pages." if t["id"] == "commons"
-                    else f"{weeks} at the usual pace. Rush takes about half the time.")
+                    else f"{weeks}. A rush job takes about half the time.")
         steps = ["Try the demo, then start with this one.", "Send me your text and photos.",
-                 "I build it, you check it twice, and it goes live."]
+                 "I build it, you have two rounds of changes, and it goes live."]
     inc = "\n".join(f"          <li>{x}</li>" for x in included)
     sections = [f'''      <section aria-labelledby="txDoes"><h2 class="tx-h2" id="txDoes">{esc(t["does"]["title"])}</h2>
         <p>{esc(t["does"]["text"])}</p>
@@ -452,7 +452,7 @@ def template_page(t, shell):
 {rows}
         </ul>
       </section>''')
-    sections.append(f'''      <section aria-labelledby="txNot"><h2 class="tx-h2" id="txNot">What isn’t in the price</h2>
+    sections.append(f'''      <section aria-labelledby="txNot"><h2 class="tx-h2" id="txNot">Not included</h2>
         <ul class="tx-list-lines">
 {chr(10).join(f"          <li>{esc(n)}</li>" for n in t["notIncluded"])}
         </ul>

@@ -49,7 +49,7 @@
     if (C.isClosed(td.c) && out[0]) { cross = true; to = out[0]; }
     for (i = 1; i < out.length && !cross; i++) if (out[i].c.n - out[i - 1].c.n > 40) { cross = true; from = out[i - 1]; to = out[i]; }
     span.hidden = !cross;
-    if (cross) span.textContent = 'The house is shut from 24 December to 20 January.' + (from ? ' The dates skip from ' + C.MONS[from.c.m - 1] + ' to ' + C.MONS[to.c.m - 1] + '.' : ' The first date is after the break.');
+    if (cross) span.textContent = 'The house is closed from 24 December to 20 January.' + (from ? ' The dates skip from ' + C.MONS[from.c.m - 1] + ' to ' + C.MONS[to.c.m - 1] + '.' : ' The first date is after the break.');
     var p = span.parentNode, rest = false;
     Array.prototype.forEach.call(p.childNodes, function (n) { if (n !== span && n.textContent.trim()) rest = true; });
     p.hidden = span.hidden && !rest;

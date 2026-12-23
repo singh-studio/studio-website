@@ -164,7 +164,7 @@
     function check(input) {
       var v = input.value.trim(), m = '';
       if (input.id === 'f-name' && !v) m = 'Please add your name.';
-      if (input.id === 'f-email') m = !v ? 'I need an email address to reply.' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'That email address doesn’t look right.';
+      if (input.id === 'f-email') m = !v ? 'Please add your email address.' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Please enter a valid email address.';
       error(input, m); return !m;
     }
     form.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid')) check(e.target); });

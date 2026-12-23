@@ -15,7 +15,7 @@
     const info = dates.sundayInfo(sunday - weeksAgo * 7 * dates.day)
     const row = all('[data-kind="' + info.kind + '"]', calendar)[info.index]
     const speaker = $('[data-speaker]', calendar).dataset.speaker
-    const teaLine = info.kind === 'summer' ? 'In summer it’s ice blocks on the lawn if the weather holds.'
+    const teaLine = info.kind === 'summer' ? 'In summer we have ice blocks on the lawn when it’s fine.'
       : all('[data-tea]', calendar)[info.tea].textContent
     return {speaker, ...info, ...row?.dataset, summary: row?.textContent, teaLine}
   }
@@ -226,7 +226,7 @@
     if (special) {
       put('#kids-line', summer ? 'All ages in together. Activity packs are at the door.' :
         christmas ? 'All ages in together' : 'All ages in together, with hot cross buns after')
-      $('h3', steps[3]).textContent = 'Everyone stays in'
+      $('h3', steps[3]).textContent = 'All ages together'
       $('.base', steps[3]).textContent = summer ?
         'In summer the children stay in the hall with everyone else, and there are activity packs at the door.' :
         'All ages in together.'
