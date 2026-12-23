@@ -48,14 +48,14 @@
    "h1": "Website template for builders and trades",
    "title": "Website template for builders and trades | Singh Studio",
    "description": "A Squarespace website template for builders and trades, with recent jobs, reviews and a quote form, set up for you for {standard}.",
-   "demo": "templates/toolbelt.html",
+   "demo": "templates/toolbelt/",
    "shots": {
     "desktop": "assets/img/templates/toolbelt-1920",
     "card": "assets/img/templates/toolbelt-960",
     "phone": "assets/img/templates/toolbelt-phone",
     "moment": "assets/img/templates/toolbelt-moment"
    },
-   "alt": "a builder’s website with a large headline, a quote button and a phone number on a dark background",
+   "alt": "a builder’s website with a large headline about the next start date, a quote button and a photograph of a timber frame going up",
    "setups": [
     {
      "label": "A builder",
@@ -72,7 +72,7 @@
    ],
    "signature": {
     "title": "See a job from drawing to finished",
-    "text": "I traced the drawing in the demo from the finished photo. You can use a real pair of your own images and visitors can slide between them."
+    "text": "Visitors drag a line between the drawing and the finished job. You can use a real pair of your own images."
    },
    "pages": [
     {
@@ -94,13 +94,54 @@
     {
      "name": "About",
      "text": "Who you are and your credentials in plain words."
+    },
+    {
+     "name": "Get a free quote",
+     "text": "A short form for the job, the suburb and when they’d like it done."
     }
    ],
    "notIncluded": [
     "Your Squarespace plan, which you pay for separately.",
     "A design from a blank page."
    ],
-   "palettes": [],
+   "palettes": [
+    {
+     "key": "hivis",
+     "name": "Hi-vis",
+     "colours": [
+      "#ffb400",
+      "#a9b8bf",
+      "#eceae6"
+     ]
+    },
+    {
+     "key": "undercoat",
+     "name": "Undercoat",
+     "colours": [
+      "#1b1d1f",
+      "#a83e0c",
+      "#4f5f66"
+     ]
+    },
+    {
+     "key": "conduit",
+     "name": "Conduit",
+     "colours": [
+      "#ff7a2f",
+      "#ff8f4d",
+      "#9cc0d0"
+     ]
+    },
+    {
+     "key": "planting",
+     "name": "Planting plan",
+     "colours": [
+      "#2c4a33",
+      "#2f6a3a",
+      "#8a4f1d"
+     ]
+    }
+   ],
    "pairs": [],
    "faqs": [
     {
@@ -195,7 +236,7 @@
    "demoFeatures": [
     "click-to-call buttons",
     "a price list",
-    "a plan and build slider"
+    "a week by week job breakdown"
    ],
    "extras": [
     "page",
@@ -214,14 +255,14 @@
    "h1": "Website template for cafés and food",
    "title": "Website template for cafés and food | Singh Studio",
    "description": "A Squarespace website template for cafés and food businesses, with a menu, opening hours and directions, set up for you for {standard}.",
-   "demo": "templates/counter.html",
+   "demo": "templates/counter/",
    "shots": {
     "desktop": "assets/img/templates/counter-1920",
     "card": "assets/img/templates/counter-960",
     "phone": "assets/img/templates/counter-phone",
     "moment": "assets/img/templates/counter-moment"
    },
-   "alt": "a café website with a warm cream background, a portrait photograph and a menu button",
+   "alt": "a café website with a warm cream background, a photograph of coffee being poured and a button for today’s menu",
    "setups": [
     {
      "label": "A café",
@@ -233,40 +274,77 @@
     },
     {
      "label": "A coffee cart",
-     "look": "s=coffee-cart"
+     "look": "s=cart"
     }
    ],
    "signature": {
-    "title": "Open or closed, at a glance",
-    "text": "Customers can see whether you are open and when you close without working it out. Today’s hours are picked out in the list too."
+    "title": "The site knows what time it is",
+    "text": "The greeting, the menu board and the open or closed line follow the clock, so visitors see what’s on right now. They can also look at another hour."
    },
    "pages": [
     {
      "name": "Home",
-     "text": "Who you are, whether you are open and what is on today."
+     "text": "Who you are, whether you are open and what is on right now."
     },
     {
      "name": "Menu",
      "text": "Food, cabinet and coffee with prices."
     },
     {
-     "name": "About",
-     "text": "Who you are and how you started."
+     "name": "Order ahead",
+     "text": "Boxes and cakes people can ask for and pay for at pickup."
     },
     {
-     "name": "Gallery",
-     "text": "A handful of photos of the place."
+     "name": "About",
+     "text": "Who you are and where your food comes from."
     },
     {
      "name": "Find us",
-     "text": "Address, hours and how to say hello."
+     "text": "Address, hours, directions and a form for a long table."
     }
    ],
    "notIncluded": [
     "Your Squarespace plan, which you pay for separately.",
     "A design from a blank page."
    ],
-   "palettes": [],
+   "palettes": [
+    {
+     "key": "flat-white",
+     "name": "Flat white",
+     "colours": [
+      "#d98a63",
+      "#8f4b30",
+      "#566447"
+     ]
+    },
+    {
+     "key": "blue-cup",
+     "name": "Blue cup",
+     "colours": [
+      "#2c4a9a",
+      "#2947a0",
+      "#a8452c"
+     ]
+    },
+    {
+     "key": "marmalade",
+     "name": "Marmalade",
+     "colours": [
+      "#f2a33a",
+      "#a04410",
+      "#56652b"
+     ]
+    },
+    {
+     "key": "feijoa",
+     "name": "Feijoa",
+     "colours": [
+      "#9db36a",
+      "#3b6631",
+      "#9a4f31"
+     ]
+    }
+   ],
    "pairs": [],
    "faqs": [
     {
@@ -275,11 +353,11 @@
     },
     {
      "q": "Can it take table bookings or online orders?",
-     "a": "I can set up online bookings for {bookings} or a shop with up to 20 products for {shop}. If orders need to go straight to your kitchen, I’ll quote for that separately."
+     "a": "The demo has simple request forms for ordering ahead and for a long table. I can set up online bookings for {bookings} or a shop with up to 20 products for {shop}. If orders need to go straight to your kitchen, I’ll quote for that separately."
     },
     {
      "q": "How does the site know if we are open?",
-     "a": "One code block in the site header reads the clock. It changes the greeting, the light, the board and the order of the menu."
+     "a": "One code block in the site header reads the clock. It changes the greeting, the board and the order of the menu."
     }
    ],
    "keywords": [
@@ -306,11 +384,7 @@
     },
     {
      "type": "coffee cart",
-     "setup": "coffee-cart"
-    },
-    {
-     "type": "food truck",
-     "setup": "coffee-cart"
+     "setup": "cart"
     },
     {
      "type": "restaurant"
@@ -340,8 +414,8 @@
    },
    "demoFeatures": [
     "a live open or closed line",
-    "a printed-style menu",
-    "a photo gallery"
+    "an order ahead form",
+    "a long table request"
    ],
    "extras": [
     "bookings",
@@ -354,48 +428,285 @@
    "feature": "A menu and opening hours that change with the time of day"
   },
   {
+   "slug": "restaurant-and-takeaway",
    "id": "pass",
    "name": "Pass",
    "group": "food",
-   "status": "soon",
-   "keywords": [
+   "for": "Restaurants and takeaways",
+   "h1": "Website template for restaurants and takeaways",
+   "title": "Website template for restaurants and takeaways | Singh Studio",
+   "description": "A Squarespace website template for restaurants and takeaways, with a menu, table and crowd enquiries and a demo order panel, set up for {standard}.",
+   "demo": "templates/pass/",
+   "shots": {
+    "desktop": "assets/img/templates/pass-1920",
+    "card": "assets/img/templates/pass-960",
+    "phone": "assets/img/templates/pass-phone",
+    "moment": "assets/img/templates/pass-moment"
+   },
+   "alt": "a takeaway website with tall pale type over a dark photograph of flames and charcoal chicken",
+   "setups": [
     {
-     "type": "fine dining restaurant"
+     "label": "A takeaway",
+     "look": "s=takeaway"
     },
     {
-     "type": "bistro"
+     "label": "A restaurant with bookings",
+     "look": "s=restaurant"
+    },
+    {
+     "label": "A food truck",
+     "look": "s=truck"
     }
    ],
-   "for": "Restaurants with bookings",
+   "signature": {
+    "title": "An order that reads like a kitchen docket",
+    "text": "Visitors tap dishes on the menu and watch them print onto a docket with a pickup time and a total. It is a working demo, so live ordering is quoted separately."
+   },
+   "pages": [
+    {
+     "name": "Home",
+     "text": "What you cook, where you are, the popular dishes and when you’re open."
+    },
+    {
+     "name": "Menu",
+     "text": "Every dish with its price, and the demo order panel."
+    },
+    {
+     "name": "Eat in",
+     "text": "Sitting times and a form to ask for seats."
+    },
+    {
+     "name": "Feed a crowd",
+     "text": "Prices for bigger orders and a form to ask about a date."
+    },
+    {
+     "name": "The kitchen",
+     "text": "How the food is made and who cooks it."
+    },
+    {
+     "name": "Find us",
+     "text": "Hours, directions and a message form."
+    }
+   ],
+   "notIncluded": [
+    "Live ordering, which I quote separately.",
+    "Your Squarespace plan, which you pay for separately.",
+    "A design from a blank page."
+   ],
+   "pairs": [],
+   "faqs": [
+    {
+     "q": "Can people order and pay online?",
+     "a": "Live ordering isn’t part of the {standard}. The order panel in the demo is there to show how it would work, and I’ll quote separately to send orders by text, by email or to the ordering system you already use. To show the order tab on every page, I’ll check that your Squarespace plan allows site-wide code injection."
+    },
+    {
+     "q": "Can I change the menu myself?",
+     "a": "Yes. The dishes and prices are yours to edit in Squarespace, and the hour of training covers it."
+    },
+    {
+     "q": "Can people ask for a table?",
+     "a": "Yes. The demo has a simple form for seats and another for feeding a crowd. I can set up online bookings for {bookings}."
+    }
+   ],
+   "keywords": [
+    {
+     "type": "fine dining restaurant",
+     "setup": "restaurant"
+    },
+    {
+     "type": "bistro",
+     "setup": "restaurant"
+    },
+    {
+     "type": "takeaway",
+     "setup": "takeaway"
+    },
+    {
+     "type": "restaurant",
+     "setup": "restaurant"
+    },
+    {
+     "type": "food truck",
+     "setup": "truck"
+    }
+   ],
+   "status": "live",
+   "does": {
+    "title": "Built to get dinner ordered",
+    "text": "The first screen says what you cook and where you are, with “Order for pickup” and the menu right there. Your phone number is in the header menu."
+   },
+   "demoFeatures": [
+    "a demo order panel",
+    "a table request form",
+    "crowd catering prices"
+   ],
    "extras": [
     "photos",
     "page",
     "words",
     "rush"
    ],
-   "feature": "A menu and demo order panel",
-   "priceNote": "The order panel is a working demo. Live ordering isn’t included in {standard}. I’ll quote separately to send orders by text, by email or to your ordering system. To show the order tab on other pages, I’ll check your Squarespace plan allows site-wide code injection."
+   "feature": "A menu with an order panel that shows how ordering would work",
+   "priceNote": "Live ordering is quoted separately.",
+   "palettes": [
+    {
+     "key": "service",
+     "name": "Service",
+     "colours": [
+      "#ece5d6",
+      "#ff6a2b",
+      "#8fb8c9"
+     ]
+    },
+    {
+     "key": "coals",
+     "name": "Coals",
+     "colours": [
+      "#f0e2c8",
+      "#f5a623",
+      "#e8674a"
+     ]
+    },
+    {
+     "key": "stainless",
+     "name": "Stainless",
+     "colours": [
+      "#fffdf7",
+      "#b23a0e",
+      "#2f5d73"
+     ]
+    },
+    {
+     "key": "pilot",
+     "name": "Pilot light",
+     "colours": [
+      "#e9eef2",
+      "#5cc8ff",
+      "#ffb347"
+     ]
+    }
+   ]
   },
   {
+   "slug": "personal-trainer-and-gym",
    "id": "fieldhouse",
    "name": "Fieldhouse",
    "group": "health",
-   "status": "soon",
-   "keywords": [
+   "for": "Personal trainers and gyms",
+   "h1": "Website template for personal trainers and gyms",
+   "title": "Website template for personal trainers and gyms | Singh Studio",
+   "description": "A Squarespace website template for personal trainers and gyms, with three ways to train, prices and a plan builder, set up for you for {standard}.",
+   "demo": "templates/fieldhouse/",
+   "shots": {
+    "desktop": "assets/img/templates/fieldhouse-1920",
+    "card": "assets/img/templates/fieldhouse-960",
+    "phone": "assets/img/templates/fieldhouse-phone",
+    "moment": "assets/img/templates/fieldhouse-moment"
+   },
+   "alt": "a coaching website with tall condensed type on a dark green background and a dial showing three of 168 hours",
+   "setups": [
     {
-     "type": "personal trainer"
+     "label": "A strength coach",
+     "look": "s=strength"
     },
     {
-     "type": "gym"
+     "label": "A run coach",
+     "look": "s=run"
     },
     {
-     "type": "yoga teacher"
-    },
-    {
-     "type": "pilates studio"
+     "label": "Pilates and mobility",
+     "look": "s=pilates"
     }
    ],
-   "for": "Personal trainers and gyms",
+   "signature": {
+    "title": "A plan people can add up",
+    "text": "Visitors tick the sessions they want and choose a term, and a dial shows the weekly price and the hours. Your prices are also listed in plain text."
+   },
+   "pages": [
+    {
+     "name": "Home",
+     "text": "What you offer, what it starts at, client results and a way to book a first call."
+    },
+    {
+     "name": "Coaching",
+     "text": "What happens in each kind of session and who it suits."
+    },
+    {
+     "name": "Plan and prices",
+     "text": "The plan builder and every price."
+    },
+    {
+     "name": "About",
+     "text": "Who you are and where you train."
+    },
+    {
+     "name": "The log",
+     "text": "Client results written up in full."
+    },
+    {
+     "name": "Book a call",
+     "text": "A short form and your opening hours."
+    }
+   ],
+   "notIncluded": [
+    "Your Squarespace plan, which you pay for separately.",
+    "A design from a blank page."
+   ],
+   "pairs": [],
+   "faqs": [
+    {
+     "q": "Do I have to publish my prices?",
+     "a": "No. The demo shows starting prices, and the plan builder and price list can come out if you would rather quote each person."
+    },
+    {
+     "q": "Can clients book online?",
+     "a": "The demo’s form sends a request to your email. I can set up online bookings for {bookings}."
+    },
+    {
+     "q": "Can I add new client results?",
+     "a": "Yes. They are ordinary words and numbers in Squarespace, and the hour of training covers editing them. Ask each client before you publish theirs."
+    }
+   ],
+   "keywords": [
+    {
+     "type": "personal trainer",
+     "setup": "strength"
+    },
+    {
+     "type": "gym",
+     "setup": "strength"
+    },
+    {
+     "type": "yoga teacher",
+     "setup": "pilates"
+    },
+    {
+     "type": "pilates studio",
+     "setup": "pilates"
+    },
+    {
+     "type": "strength coach",
+     "setup": "strength"
+    },
+    {
+     "type": "running coach",
+     "setup": "run"
+    },
+    {
+     "type": "run coach",
+     "setup": "run"
+    }
+   ],
+   "status": "live",
+   "does": {
+    "title": "Built to get the first call booked",
+    "text": "The first screen says what you coach and where, with a button for a free 20-minute call. Prices sit beside each way of training."
+   },
+   "demoFeatures": [
+    "a training log with client results",
+    "a plan builder",
+    "opening hours that show whether you’re open"
+   ],
    "extras": [
     "bookings",
     "page",
@@ -403,16 +714,130 @@
     "words",
     "rush"
    ],
-   "feature": "A training planner"
+   "feature": "A plan builder that adds up your prices",
+   "palettes": [
+    {
+     "key": "field",
+     "name": "Field",
+     "colours": [
+      "#F2EEE4",
+      "#CFF03A",
+      "#AEBBB1"
+     ]
+    },
+    {
+     "key": "chalk",
+     "name": "Chalk",
+     "colours": [
+      "#141A16",
+      "#1F5A36",
+      "#4A554C"
+     ]
+    },
+    {
+     "key": "track",
+     "name": "Track",
+     "colours": [
+      "#EEF0F4",
+      "#FF6A3D",
+      "#A9B1C0"
+     ]
+    },
+    {
+     "key": "pool",
+     "name": "Pool",
+     "colours": [
+      "#EAF3F2",
+      "#5CE1D6",
+      "#9FB9B8"
+     ]
+    }
+   ]
   },
   {
+   "slug": "health-clinic",
    "id": "treatment-room",
    "name": "Treatment Room",
    "group": "health",
-   "status": "soon",
+   "for": "Physios, counsellors and clinics",
+   "h1": "Website template for physios and health clinics",
+   "title": "Website template for physios and health clinics | Singh Studio",
+   "description": "A Squarespace website template for physios, massage therapists, counsellors and clinics, with fees, your team and booking requests, for {standard}.",
+   "demo": "templates/treatment-room/",
+   "shots": {
+    "desktop": "assets/img/templates/treatment-room-1920",
+    "card": "assets/img/templates/treatment-room-960",
+    "phone": "assets/img/templates/treatment-room-phone",
+    "moment": "assets/img/templates/treatment-room-moment"
+   },
+   "alt": "a clinic website with a calm pale background, a plain headline about where it hurts and a photograph of a foot being treated",
+   "setups": [
+    {
+     "label": "A physio",
+     "look": "s=physio"
+    },
+    {
+     "label": "A massage clinic",
+     "look": "s=massage"
+    },
+    {
+     "label": "A counsellor",
+     "look": "s=counselling"
+    }
+   ],
+   "signature": {
+    "title": "Point to where it hurts",
+    "text": "Visitors pick a spot on a drawing of the body, or from a list, and see who to book with, how long to allow and what it costs. It suggests a person and leaves the diagnosis to them."
+   },
+   "pages": [
+    {
+     "name": "Home",
+     "text": "What you do, your fees, who’s in this week and how to book."
+    },
+    {
+     "name": "Treatments",
+     "text": "What happens in each kind of appointment."
+    },
+    {
+     "name": "People",
+     "text": "Your team, their days and what each one looks after."
+    },
+    {
+     "name": "Fees and ACC",
+     "text": "Every fee and what ACC pays for, in plain words."
+    },
+    {
+     "name": "Your first visit",
+     "text": "What to bring, what to wear and how to get there."
+    },
+    {
+     "name": "Book an appointment",
+     "text": "A booking request with the person and time they’d like."
+    }
+   ],
+   "notIncluded": [
+    "Your Squarespace plan, which you pay for separately.",
+    "A design from a blank page."
+   ],
+   "pairs": [],
+   "faqs": [
+    {
+     "q": "Can people book online?",
+     "a": "The demo’s booking page sends a request to your email. I can set up online bookings for {bookings}."
+    },
+    {
+     "q": "Who checks the health and ACC wording?",
+     "a": "You do. The wording in the demo is general and written for a made-up clinic, so check your own ACC and safety wording before the site goes live."
+    },
+    {
+     "q": "Can I change the fees myself?",
+     "a": "Yes. They are ordinary text in Squarespace, and the hour of training covers editing them."
+    }
+   ],
    "keywords": [
     {
-     "type": "physio"
+     "type": "physio",
+     "setup": "physio"
     },
     {
      "type": "osteopath"
@@ -421,10 +846,12 @@
      "type": "chiropractor"
     },
     {
-     "type": "counsellor"
+     "type": "counsellor",
+     "setup": "counselling"
     },
     {
-     "type": "massage therapist"
+     "type": "massage therapist",
+     "setup": "massage"
     },
     {
      "type": "dentist"
@@ -434,13 +861,23 @@
      "plural": "midwives"
     },
     {
-     "type": "psychologist"
+     "type": "psychologist",
+     "setup": "counselling"
     },
     {
      "type": "vet"
     }
    ],
-   "for": "Physios, counsellors and clinics",
+   "status": "live",
+   "does": {
+    "title": "Built for booking an appointment",
+    "text": "Your rooms, fees and ACC come straight after the first screen, and “Book an appointment” is the main button on every page."
+   },
+   "demoFeatures": [
+    "a fee table",
+    "a team roster",
+    "a first appointment timeline"
+   ],
    "extras": [
     "bookings",
     "page",
@@ -448,31 +885,162 @@
     "photos",
     "rush"
    ],
-   "feature": "A guide to your treatments and team"
+   "feature": "A body chart that suggests who to book with",
+   "palettes": [
+    {
+     "key": "kaolin",
+     "name": "Kaolin",
+     "colours": [
+      "#BFD3DD",
+      "#9A4A2E",
+      "#3F6478"
+     ]
+    },
+    {
+     "key": "salt",
+     "name": "Salt glaze",
+     "colours": [
+      "#C3CED5",
+      "#2B5878",
+      "#7A4B3A"
+     ]
+    },
+    {
+     "key": "celadon",
+     "name": "Celadon",
+     "colours": [
+      "#C6D6C6",
+      "#34604A",
+      "#7C5326"
+     ]
+    },
+    {
+     "key": "tenmoku",
+     "name": "Tenmoku",
+     "colours": [
+      "#33424D",
+      "#E3A98F",
+      "#A3BCCA"
+     ]
+    }
+   ]
   },
   {
+   "slug": "salon-and-barber",
    "id": "mirror",
    "name": "Mirror",
    "group": "health",
-   "status": "soon",
-   "keywords": [
+   "for": "Salons and barbers",
+   "h1": "Website template for salons and barbers",
+   "title": "Website template for hair salons and barbers | Singh Studio",
+   "description": "A Squarespace website template for salons and barbers, with a price finder, your team, your work and booking requests, set up for you for {standard}.",
+   "demo": "templates/mirror/",
+   "shots": {
+    "desktop": "assets/img/templates/mirror-1920",
+    "card": "assets/img/templates/mirror-960",
+    "phone": "assets/img/templates/mirror-phone",
+    "moment": "assets/img/templates/mirror-moment"
+   },
+   "alt": "a salon website with a large serif headline about knowing the price first and a black and white photograph of hair being cut",
+   "setups": [
     {
-     "type": "barber"
+     "label": "A hair salon",
+     "look": "s=salon"
     },
     {
-     "type": "hairdresser"
+     "label": "A barber",
+     "look": "s=barber"
     },
     {
-     "type": "nail salon"
-    },
-    {
-     "type": "beauty therapist"
-    },
-    {
-     "type": "day spa"
+     "label": "Beauty and nails",
+     "look": "s=beauty"
     }
    ],
-   "for": "Salons and barbers",
+   "signature": {
+    "title": "The price before the cape goes on",
+    "text": "Visitors choose a service, a length and a person in one sentence and see the price and how long to allow. The full price list is on its own page."
+   },
+   "pages": [
+    {
+     "name": "Home",
+     "text": "What you do, the price finder, your team and some of your work."
+    },
+    {
+     "name": "Prices",
+     "text": "Every service with its price and time."
+    },
+    {
+     "name": "Team",
+     "text": "Who does what and when they’re in."
+    },
+    {
+     "name": "Our work",
+     "text": "Photos of your work, each with the time it took."
+    },
+    {
+     "name": "First visit",
+     "text": "What happens, how to get ready and aftercare."
+    },
+    {
+     "name": "Book an appointment",
+     "text": "A booking request and your opening hours."
+    }
+   ],
+   "notIncluded": [
+    "Your Squarespace plan, which you pay for separately.",
+    "A design from a blank page."
+   ],
+   "pairs": [],
+   "faqs": [
+    {
+     "q": "Can clients book a time online?",
+     "a": "The demo’s form sends a request to your email and you reply with a time. I can set up online bookings for {bookings}."
+    },
+    {
+     "q": "What if my prices change?",
+     "a": "You can edit them in Squarespace, and the hour of training covers it. The price finder is set up with your own services."
+    },
+    {
+     "q": "Can I add photos of new work?",
+     "a": "Yes. Ask each person first, and the hour of training covers adding the photos."
+    }
+   ],
+   "keywords": [
+    {
+     "type": "barber",
+     "setup": "barber"
+    },
+    {
+     "type": "hairdresser",
+     "setup": "salon"
+    },
+    {
+     "type": "nail salon",
+     "setup": "beauty"
+    },
+    {
+     "type": "beauty therapist",
+     "setup": "beauty"
+    },
+    {
+     "type": "day spa",
+     "setup": "beauty"
+    },
+    {
+     "type": "hair salon",
+     "setup": "salon"
+    }
+   ],
+   "status": "live",
+   "does": {
+    "title": "Built to get the chair booked",
+    "text": "The first screen says where you are and what you do, with “Book an appointment” right there. The price finder comes next."
+   },
+   "demoFeatures": [
+    "a full price list",
+    "a gallery of recent work",
+    "team profiles"
+   ],
    "extras": [
     "bookings",
     "photos",
@@ -480,7 +1048,45 @@
     "words",
     "rush"
    ],
-   "feature": "A guide to your services and prices"
+   "feature": "A price finder for your services and team",
+   "palettes": [
+    {
+     "key": "blue-towel",
+     "name": "Blue towel",
+     "colours": [
+      "#1f2bd6",
+      "#b9b4aa",
+      "#141312"
+     ]
+    },
+    {
+     "key": "pink-roller",
+     "name": "Pink roller",
+     "colours": [
+      "#c4135a",
+      "#bdb3b1",
+      "#17121a"
+     ]
+    },
+    {
+     "key": "green-cape",
+     "name": "Green cape",
+     "colours": [
+      "#0b6a48",
+      "#b3b8aa",
+      "#111512"
+     ]
+    },
+    {
+     "key": "copper-foil",
+     "name": "Copper foil",
+     "colours": [
+      "#d9743a",
+      "#e58a50",
+      "#5e564e"
+     ]
+    }
+   ]
   },
   {
    "slug": "community-and-charity",
@@ -652,17 +1258,120 @@
    "feature": "A board for this week’s events and a hall hire calculator"
   },
   {
+   "slug": "church-and-parish",
    "id": "chapel",
    "name": "Chapel",
    "group": "community",
-   "status": "soon",
+   "for": "Churches and parishes",
+   "h1": "Website template for churches and parishes",
+   "title": "Website template for churches and parishes | Singh Studio",
+   "description": "A Squarespace website template for churches and parishes, with service times, talks, the week and a way to get in touch, set up for you for {standard}.",
+   "demo": "templates/chapel/",
+   "shots": {
+    "desktop": "assets/img/templates/chapel-1920",
+    "card": "assets/img/templates/chapel-960",
+    "phone": "assets/img/templates/chapel-phone",
+    "moment": "assets/img/templates/chapel-moment"
+   },
+   "alt": "a church website with Sunday 10am in very large white type on blue beside a photograph of a white timber hall",
+   "setups": [
+    {
+     "label": "A parish",
+     "look": "s=parish"
+    },
+    {
+     "label": "A church plant",
+     "look": "s=plant"
+    },
+    {
+     "label": "Youth and young adults",
+     "look": "s=youth"
+    }
+   ],
+   "signature": {
+    "title": "A walk through your Sunday",
+    "text": "People can step through the day from arriving to the cup of tea afterwards before they come. The times are also written out on the page about a first visit."
+   },
+   "pages": [
+    {
+     "name": "Home",
+     "text": "When and where you meet, this Sunday, the week and who to talk to."
+    },
+    {
+     "name": "Sunday",
+     "text": "What a first visit is like, children, access and who they’ll meet."
+    },
+    {
+     "name": "Talks",
+     "text": "Past talks to play, grouped by series."
+    },
+    {
+     "name": "Through the week",
+     "text": "Groups, youth, meals and hall hire."
+    },
+    {
+     "name": "Give",
+     "text": "How giving works and where it goes."
+    },
+    {
+     "name": "Talk to someone",
+     "text": "A form for questions, pastoral care and the hall."
+    }
+   ],
+   "notIncluded": [
+    "Your Squarespace plan, which you pay for separately.",
+    "A design from a blank page.",
+    "Taking donations online, which is an extra."
+   ],
+   "pairs": [
+    "sermon-shelf",
+    "service-times"
+   ],
+   "faqs": [
+    {
+     "q": "Can people give online?",
+     "a": "The demo has a giving page that takes no money. I can set up donations for {donations}."
+    },
+    {
+     "q": "Can we add each Sunday’s talk ourselves?",
+     "a": "Yes. The hour of training covers adding a talk and changing your notices."
+    },
+    {
+     "q": "What about summer and Easter times?",
+     "a": "The demo shows how holiday services can be listed beside your usual time. I’ll set it up with your own dates."
+    }
+   ],
    "keywords": [
     {
      "type": "parish",
-     "plural": "parishes"
+     "plural": "parishes",
+     "setup": "parish"
+    },
+    {
+     "type": "church",
+     "setup": "parish",
+     "plural": "churches"
+    },
+    {
+     "type": "church plant",
+     "setup": "plant"
+    },
+    {
+     "type": "youth ministry",
+     "setup": "youth",
+     "plural": "youth ministries"
     }
    ],
-   "for": "Churches and parishes",
+   "status": "live",
+   "does": {
+    "title": "Built for first-time visitors",
+    "text": "The first screen shows when you meet, the address and “Plan your visit”. The practical questions about children, access and parking are answered before anyone has to ask."
+   },
+   "demoFeatures": [
+    "a talks page",
+    "a giving page",
+    "hall hire details"
+   ],
    "extras": [
     "donations",
     "page",
@@ -670,41 +1379,219 @@
     "photos",
     "rush"
    ],
-   "feature": "Your service times and weekly notices"
+   "feature": "Your Sunday service times and a walk through the morning",
+   "palettes": [
+    {
+     "key": "sunday-blue",
+     "name": "Sunday blue",
+     "colours": [
+      "#1f3fd0",
+      "#ffd9c2",
+      "#11161c"
+     ]
+    },
+    {
+     "key": "brick-hall",
+     "name": "Brick hall",
+     "colours": [
+      "#b3331c",
+      "#a82e18",
+      "#cfe3ea"
+     ]
+    },
+    {
+     "key": "harakeke",
+     "name": "Harakeke",
+     "colours": [
+      "#1f6a43",
+      "#1b5e3b",
+      "#f6dfa8"
+     ]
+    },
+    {
+     "key": "plum-jam",
+     "name": "Plum jam",
+     "colours": [
+      "#6b2466",
+      "#d7e6b8",
+      "#1a121a"
+     ]
+    }
+   ]
   },
   {
+   "slug": "early-learning",
    "id": "sandpit",
    "name": "Sandpit",
    "group": "community",
-   "status": "soon",
+   "for": "Early learning and holiday programmes",
+   "h1": "Website template for early learning centres",
+   "title": "Website template for early learning centres | Singh Studio",
+   "description": "A Squarespace website template for early learning and holiday programmes, with rooms, fees, teachers and visit bookings, set up for you for {standard}.",
+   "demo": "templates/sandpit/",
+   "shots": {
+    "desktop": "assets/img/templates/sandpit-1920",
+    "card": "assets/img/templates/sandpit-960",
+    "phone": "assets/img/templates/sandpit-phone",
+    "moment": "assets/img/templates/sandpit-moment"
+   },
+   "alt": "an early learning website with a serif headline on a soft green background and a child by a wooden climbing frame",
+   "setups": [
+    {
+     "label": "An early learning centre",
+     "look": "s=centre"
+    },
+    {
+     "label": "Home-based care",
+     "look": "s=home"
+    },
+    {
+     "label": "An after-school and holiday programme",
+     "look": "s=oscar"
+    }
+   ],
+   "signature": {
+    "title": "A day with the sun",
+    "text": "Parents drag the sun across the day and choose an age to see what a child would be doing, eating and sleeping. The whole day is also written out as a timetable."
+   },
+   "pages": [
+    {
+     "name": "Home",
+     "text": "Ages, rooms, fees, the day, your teachers and a visit."
+    },
+    {
+     "name": "Our day",
+     "text": "Each room’s day as a timetable, sleep and food."
+    },
+    {
+     "name": "Teachers",
+     "text": "Who your child will spend the day with."
+    },
+    {
+     "name": "Fees",
+     "text": "What it costs and how funded hours work."
+    },
+    {
+     "name": "Starting",
+     "text": "Settling in and what goes in the bag."
+    },
+    {
+     "name": "Visit",
+     "text": "Visit times, the waiting list and a form."
+    }
+   ],
+   "notIncluded": [
+    "Your Squarespace plan, which you pay for separately.",
+    "A design from a blank page."
+   ],
+   "pairs": [],
+   "faqs": [
+    {
+     "q": "Can families book a visit online?",
+     "a": "The demo’s form sends the chosen time to your email. I can set up online bookings for {bookings}."
+    },
+    {
+     "q": "What about the 20 Hours ECE wording?",
+     "a": "The demo’s wording was checked on 23 December 2026. I’ll check it again when I build your site, and you’ll want to confirm your own fees and policies."
+    },
+    {
+     "q": "Can we change the menu and rooms ourselves?",
+     "a": "Yes. They are ordinary text in Squarespace, and the hour of training covers editing them."
+    }
+   ],
    "keywords": [
     {
-     "type": "daycare"
+     "type": "daycare",
+     "setup": "centre"
     },
     {
-     "type": "preschool"
+     "type": "preschool",
+     "setup": "centre"
     },
     {
-     "type": "kindergarten"
+     "type": "kindergarten",
+     "setup": "centre"
     },
     {
-     "type": "OSCAR programme"
+     "type": "OSCAR programme",
+     "setup": "oscar"
     },
     {
-     "type": "holiday programme"
+     "type": "holiday programme",
+     "setup": "oscar"
     },
     {
      "type": "kōhanga reo"
+    },
+    {
+     "type": "early learning centre",
+     "setup": "centre"
+    },
+    {
+     "type": "home-based care",
+     "setup": "home",
+     "plural": "home-based care services"
+    },
+    {
+     "type": "after-school programme",
+     "setup": "oscar"
     }
    ],
-   "for": "Early learning and holiday programmes",
+   "status": "live",
+   "does": {
+    "title": "Built to get families to visit",
+    "text": "Ages, rooms, hours and fees are readable near the top, and “Book a visit” stays one tap away."
+   },
+   "demoFeatures": [
+    "a fees page with worked weeks",
+    "a weekly menu",
+    "a visit request form"
+   ],
    "extras": [
     "page",
     "photos",
     "words",
     "rush"
    ],
-   "feature": "A guide to your programme and fees"
+   "feature": "A guide to a day in each of your rooms",
+   "palettes": [
+    {
+     "key": "greengage",
+     "name": "Greengage",
+     "colours": [
+      "#c3d16b",
+      "#a93a18",
+      "#f2b84b"
+     ]
+    },
+    {
+     "key": "poster-blue",
+     "name": "Poster blue",
+     "colours": [
+      "#2f55c8",
+      "#b93420",
+      "#f0b93a"
+     ]
+    },
+    {
+     "key": "clay",
+     "name": "Clay",
+     "colours": [
+      "#e58f6b",
+      "#1f6156",
+      "#f2cf7a"
+     ]
+    },
+    {
+     "key": "bedtime",
+     "name": "Bedtime",
+     "colours": [
+      "#5a4a9c",
+      "#a0336a",
+      "#f3c26b"
+     ]
+    }
+   ]
   },
   {
    "slug": "news-and-publishing",
@@ -855,14 +1742,14 @@
    "h1": "Website template for accountants and professional practices",
    "title": "Website template for accountants and advisers | Singh Studio",
    "description": "A Squarespace website template for accountants, lawyers and advisers, with services, people and an enquiry form, set up for {standard}.",
-   "demo": "templates/ledger.html",
+   "demo": "templates/ledger/",
    "shots": {
     "desktop": "assets/img/templates/ledger-1920",
     "card": "assets/img/templates/ledger-960",
     "phone": "assets/img/templates/ledger-phone",
     "moment": "assets/img/templates/ledger-moment"
    },
-   "alt": "an accountancy website with a serif headline and an at-a-glance panel",
+   "alt": "an accountancy website with a serif headline about knowing the fee first, a photograph and the next tax date",
    "setups": [
     {
      "label": "An accountant",
@@ -879,35 +1766,76 @@
    ],
    "signature": {
     "title": "A rough fee before they call",
-    "text": "Visitors can pick their turnover and any extras and see a range, so they know roughly what to expect. Your starting fees are also listed in plain text."
+    "text": "Visitors answer six questions and see an estimate for the year, with every line showing how it was worked out. Your starting fees are also listed in plain text."
    },
    "pages": [
     {
      "name": "Home",
-     "text": "What you do, who you do it for and how to book."
+     "text": "What you do, what it starts at, the fee estimator, your people and how to book."
     },
     {
-     "name": "Services",
-     "text": "Your services and what they start at."
+     "name": "Fees",
+     "text": "Every fee and how it’s worked out."
     },
     {
-     "name": "How we work",
-     "text": "What a year with you looks like."
-    },
-    {
-     "name": "About",
+     "name": "People",
      "text": "Who people will be dealing with."
     },
     {
+     "name": "Working with us",
+     "text": "What the first year looks like."
+    },
+    {
+     "name": "Tax dates",
+     "text": "The coming year’s dates, filtered to suit the business."
+    },
+    {
      "name": "Contact",
-     "text": "Your address, phone and a short form."
+     "text": "A short form, your address and your phone number."
     }
    ],
    "notIncluded": [
     "Your Squarespace plan, which you pay for separately.",
     "A design from a blank page."
    ],
-   "palettes": [],
+   "palettes": [
+    {
+     "key": "bond-store",
+     "name": "Bond Store",
+     "colours": [
+      "#14273d",
+      "#7a5d17",
+      "#ad8a3b"
+     ]
+    },
+    {
+     "key": "chambers",
+     "name": "Chambers",
+     "colours": [
+      "#4a1820",
+      "#7d2a33",
+      "#b89255"
+     ]
+    },
+    {
+     "key": "town-belt",
+     "name": "Town Belt",
+     "colours": [
+      "#1f3a2e",
+      "#6b5514",
+      "#b79a4e"
+     ]
+    },
+    {
+     "key": "graphite",
+     "name": "Graphite",
+     "colours": [
+      "#2b2d31",
+      "#8a3d1d",
+      "#c19a6b"
+     ]
+    }
+   ],
    "pairs": [
     "team-directory",
     "resource-library"
@@ -978,8 +1906,8 @@
     "text": "Visitors read what you do and what it starts at, then who they would be dealing with. “Book a free first meeting” is the main button, worded to suit what you offer, and your phone number sits in the header."
    },
    "demoFeatures": [
-    "a fee list",
     "a fee estimator",
+    "a tax dates page",
     "team profiles"
    ],
    "extras": [
@@ -1000,14 +1928,14 @@
    "h1": "Website template for small shops",
    "title": "Website template for small online shops | Singh Studio",
    "description": "A Squarespace website template for small shops. {standard} includes your online shop, product finder, cart and checkout. You’ll need a plan that includes selling.",
-   "demo": "templates/storefront.html",
+   "demo": "templates/storefront/",
    "shots": {
     "desktop": "assets/img/templates/storefront-1920",
     "card": "assets/img/templates/storefront-960",
     "phone": "assets/img/templates/storefront-phone",
     "moment": "assets/img/templates/storefront-moment"
    },
-   "alt": "a candle shop with one product, its price and an add to cart button",
+   "alt": "a candle shop with a featured candle, its price and an add to cart button",
    "setups": [
     {
      "label": "Candles",
@@ -1023,36 +1951,73 @@
     }
    ],
    "signature": {
-    "title": "A shelf you can browse",
-    "text": "The finder uses one code block. In the demo you can choose a scent family or browse the whole range."
+    "title": "Find a scent in two questions",
+    "text": "Visitors answer what the room should smell like and how strong it should be, and the shelf shows the one that suits. It uses one code block, and the whole range is still listed with prices."
    },
    "pages": [
     {
      "name": "Home",
-     "text": "A featured product and the whole range with prices."
+     "text": "A featured product, the whole range with prices, the finder and reviews."
     },
     {
      "name": "Shop",
-     "text": "Everything you sell, with filters."
+     "text": "Everything you sell, with filters, notes and add to cart."
     },
     {
-     "name": "Product pages",
-     "text": "Notes, price and add to cart."
+     "name": "Workshop",
+     "text": "Who makes it and how."
     },
     {
-     "name": "About",
-     "text": "How the things are made."
+     "name": "Care",
+     "text": "How to look after it, delivery and returns."
     },
     {
      "name": "Stockists",
-     "text": "Where to find them in person."
+     "text": "Where to find it in person, and a form for shops."
     }
    ],
    "notIncluded": [
     "Your Squarespace plan, which you pay to them. Selling needs a plan that includes it.",
     "A design from a blank page."
    ],
-   "palettes": [],
+   "palettes": [
+    {
+     "key": "harbour-smoke",
+     "name": "Harbour Smoke",
+     "colours": [
+      "#c07a52",
+      "#a84a17",
+      "#d9c7a7"
+     ]
+    },
+    {
+     "key": "southerly",
+     "name": "Southerly",
+     "colours": [
+      "#7fa0ad",
+      "#2c5b6e",
+      "#d5d9c9"
+     ]
+    },
+    {
+     "key": "bush-line",
+     "name": "Bush Line",
+     "colours": [
+      "#8a9b7d",
+      "#48603a",
+      "#e0cfa5"
+     ]
+    },
+    {
+     "key": "late-shift",
+     "name": "Late Shift",
+     "colours": [
+      "#a37f9a",
+      "#eaa77c",
+      "#4a3d47"
+     ]
+    }
+   ],
    "pairs": [],
    "faqs": [
     {
@@ -1128,14 +2093,14 @@
    "h1": "Website template for photographers and portfolios",
    "title": "Website template for photographers and portfolios | Singh Studio",
    "description": "A Squarespace portfolio website template for photographers, painters and makers, with project pages and galleries, set up for {standard}.",
-   "demo": "templates/folio.html",
+   "demo": "templates/folio/",
    "shots": {
     "desktop": "assets/img/templates/folio-1920",
     "card": "assets/img/templates/folio-960",
     "phone": "assets/img/templates/folio-phone",
     "moment": "assets/img/templates/folio-moment"
    },
-   "alt": "a photographer’s website with a full-height photograph and a large name",
+   "alt": "a photographer’s website on a dark background with a large serif headline and a dancer in red powder",
    "setups": [
     {
      "label": "A photographer",
@@ -1151,13 +2116,13 @@
     }
    ],
    "signature": {
-    "title": "Your work as a list",
-    "text": "Visitors can see every project with its kind and year and go straight to the one that is like what they have in mind."
+    "title": "Your projects as books",
+    "text": "Each project opens like a book that visitors page through with the arrows, a swipe or the keyboard. Every picture has a number, so people can ask about the one they mean."
    },
    "pages": [
     {
      "name": "Home",
-     "text": "One big image, your name and your starting price."
+     "text": "Your work first, your services with starting prices and recent jobs."
     },
     {
      "name": "Work",
@@ -1169,7 +2134,7 @@
     },
     {
      "name": "Prints",
-     "text": "Show the work you sell. You can add an online shop for checkout."
+     "text": "The work you sell. You can add an online shop for checkout."
     },
     {
      "name": "About",
@@ -1184,7 +2149,44 @@
     "Your Squarespace plan, which you pay for separately.",
     "A design from a blank page."
    ],
-   "palettes": [],
+   "palettes": [
+    {
+     "key": "darkroom",
+     "name": "Darkroom",
+     "colours": [
+      "#e9e6de",
+      "#e8573f",
+      "#8f8c84"
+     ]
+    },
+    {
+     "key": "gallery",
+     "name": "Gallery",
+     "colours": [
+      "#111111",
+      "#1f3fd0",
+      "#b9b9b4"
+     ]
+    },
+    {
+     "key": "fibre",
+     "name": "Fibre",
+     "colours": [
+      "#3a2c22",
+      "#9b3d1e",
+      "#b89b6c"
+     ]
+    },
+    {
+     "key": "cyanotype",
+     "name": "Cyanotype",
+     "colours": [
+      "#dfe9f1",
+      "#ffb469",
+      "#6f93b5"
+     ]
+    }
+   ],
    "pairs": [],
    "faqs": [
     {
@@ -1241,12 +2243,12 @@
    "status": "live",
    "does": {
     "title": "Built for enquiries about your work",
-    "text": "Your work shows first, your starting price is on the home page and “Enquire about a shoot” stays close. Painters and makers get the same layout in their own words."
+    "text": "Your work shows first, your starting prices are on the home page and “Enquire about a shoot” stays close. Painters and makers get the same layout in their own words."
    },
    "demoFeatures": [
-    "a full-screen lightbox",
+    "a sheet of every picture in a project",
     "captions",
-    "a commissions line"
+    "a print enquiry"
    ],
    "extras": [
     "shop",
@@ -1255,7 +2257,7 @@
     "words",
     "rush"
    ],
-   "feature": "Project galleries with full-screen photos"
+   "feature": "Your projects as books people can page through"
   },
   {
    "slug": "conference-and-events",
@@ -1266,14 +2268,14 @@
    "h1": "Website template for conferences and events",
    "title": "Website template for conferences and events | Singh Studio",
    "description": "A Squarespace website template for conferences and festivals, with speakers, a timetable and tickets, set up for you for {standard}.",
-   "demo": "templates/programme.html",
+   "demo": "templates/programme/",
    "shots": {
     "desktop": "assets/img/templates/programme-1920",
     "card": "assets/img/templates/programme-960",
     "phone": "assets/img/templates/programme-phone",
     "moment": "assets/img/templates/programme-moment"
    },
-   "alt": "a conference website with a large event name and a countdown on a dark background",
+   "alt": "a conference website with a very large event name, a countdown and a photograph of an audience on a dark background",
    "setups": [
     {
      "label": "A conference",
@@ -1289,13 +2291,13 @@
     }
    ],
    "signature": {
-    "title": "Both days side by side",
-    "text": "People can plan their day from the timetable, room by room, without downloading anything."
+    "title": "Two days, side by side",
+    "text": "People see both rooms together, tick the sessions they want and get their own timetable to keep in their calendar."
    },
    "pages": [
     {
      "name": "Home",
-     "text": "The date, the place, a countdown and a way to register."
+     "text": "The date, the place, the price, the speakers and a countdown."
     },
     {
      "name": "Speakers",
@@ -1307,14 +2309,59 @@
     },
     {
      "name": "Tickets",
-     "text": "Ticket types, prices and the register button."
+     "text": "Ticket types, prices and the order form."
+    },
+    {
+     "name": "Venue",
+     "text": "How to get there, access and food."
+    },
+    {
+     "name": "Good to know",
+     "text": "Refunds, house rules and who to ask."
     }
    ],
    "notIncluded": [
     "Your Squarespace plan, which you pay for separately.",
     "A design from a blank page."
    ],
-   "palettes": [],
+   "palettes": [
+    {
+     "key": "main-stage",
+     "name": "Main stage",
+     "colours": [
+      "#d9ff4b",
+      "#8b7bff",
+      "#f2f0ff"
+     ]
+    },
+    {
+     "key": "after-party",
+     "name": "After party",
+     "colours": [
+      "#ff5fa2",
+      "#ffc94a",
+      "#fff0f7"
+     ]
+    },
+    {
+     "key": "daybreak",
+     "name": "Daybreak",
+     "colours": [
+      "#d9ff4b",
+      "#4a2fd6",
+      "#a62a15"
+     ]
+    },
+    {
+     "key": "signal",
+     "name": "Signal",
+     "colours": [
+      "#ff7a45",
+      "#7fd1ff",
+      "#eef6ff"
+     ]
+    }
+   ],
    "pairs": [
     "events-explorer",
     "team-directory"
@@ -1367,8 +2414,8 @@
    },
    "demoFeatures": [
     "a countdown",
-    "a speaker grid",
-    "ticket tiers"
+    "a speaker lineup",
+    "a timetable people can build"
    ],
    "extras": [
     "page",
@@ -1379,32 +2426,133 @@
    "feature": "A timetable for your speakers, rooms and sessions"
   },
   {
+   "slug": "accommodation",
    "id": "lodge",
    "name": "Lodge",
    "group": "events",
-   "status": "soon",
+   "for": "Motels, baches and places to stay",
+   "h1": "Website template for motels and places to stay",
+   "title": "Website template for motels and accommodation | Singh Studio",
+   "description": "A Squarespace website template for motels, baches and lodges, with rooms, nightly rates, a stay planner and enquiries, set up for you for {standard}.",
+   "demo": "templates/lodge/",
+   "shots": {
+    "desktop": "assets/img/templates/lodge-1920",
+    "card": "assets/img/templates/lodge-960",
+    "phone": "assets/img/templates/lodge-phone",
+    "moment": "assets/img/templates/lodge-moment"
+   },
+   "alt": "a lodge website with a plain headline over a wide photograph of tussock hills, a small lake and mountains",
+   "setups": [
+    {
+     "label": "A lodge",
+     "look": "s=lodge"
+    },
+    {
+     "label": "A bach or holiday home",
+     "look": "s=bach"
+    },
+    {
+     "label": "Guided trips",
+     "look": "s=guided"
+    }
+   ],
+   "signature": {
+    "title": "Lay out your stay",
+    "text": "Visitors pick their nights and a room, or a trip and a day, and see the price added up, with the daylight and the moon. The rates are also written out in plain text."
+   },
+   "pages": [
+    {
+     "name": "Home",
+     "text": "Where you are, your rooms and rates, the planner, reviews and directions."
+    },
+    {
+     "name": "Stay",
+     "text": "Each room in full, with rates and house rules."
+    },
+    {
+     "name": "The table",
+     "text": "What you serve and what it costs."
+    },
+    {
+     "name": "Things to do",
+     "text": "Walks and trips, with times and prices."
+    },
+    {
+     "name": "Getting here",
+     "text": "The drive, the last stretch and travelling without a car."
+    },
+    {
+     "name": "Enquire",
+     "text": "A short form for their dates."
+    }
+   ],
+   "notIncluded": [
+    "Your Squarespace plan, which you pay for separately.",
+    "A design from a blank page.",
+    "Taking bookings or payments online, which is an extra."
+   ],
+   "pairs": [],
+   "faqs": [
+    {
+     "q": "Can people book and pay online?",
+     "a": "The demo takes enquiries and no payments. I can set up online bookings for {bookings}. If you already use a booking service, tell me which one and I’ll quote for connecting it."
+    },
+    {
+     "q": "Can I change my rates for the season?",
+     "a": "Yes. The rooms and rates are yours to edit, and the planner is set up with your own prices."
+    },
+    {
+     "q": "Do I need the light and moon details?",
+     "a": "No. They suit a place with dark skies, and they can come out, leaving the planner as dates and prices."
+    }
+   ],
    "keywords": [
     {
-     "type": "motel"
+     "type": "motel",
+     "setup": "lodge"
     },
     {
      "type": "bach",
-     "plural": "baches"
+     "plural": "baches",
+     "setup": "bach"
     },
     {
-     "type": "bed and breakfast"
+     "type": "bed and breakfast",
+     "setup": "lodge"
     },
     {
-     "type": "lodge"
+     "type": "lodge",
+     "setup": "lodge"
     },
     {
      "type": "holiday park"
     },
     {
      "type": "wedding venue"
+    },
+    {
+     "type": "holiday home",
+     "setup": "bach"
+    },
+    {
+     "type": "tour operator",
+     "setup": "guided"
+    },
+    {
+     "type": "fishing guide",
+     "setup": "guided"
     }
    ],
-   "for": "Motels, baches and places to stay",
+   "status": "live",
+   "does": {
+    "title": "Built for booking enquiries",
+    "text": "Your rooms and nightly rates come straight after the first screen, with “Check dates and prices” close at hand and your phone number in the header."
+   },
+   "demoFeatures": [
+    "a rates table",
+    "a month by month guide to daylight",
+    "an enquiry form"
+   ],
    "extras": [
     "bookings",
     "photos",
@@ -1412,7 +2560,45 @@
     "words",
     "rush"
    ],
-   "feature": "A stay calculator with your rates"
+   "feature": "A stay planner with your rooms and rates",
+   "palettes": [
+    {
+     "key": "tussock",
+     "name": "Tussock",
+     "colours": [
+      "#2f3d38",
+      "#8a4b1c",
+      "#c8a24a"
+     ]
+    },
+    {
+     "key": "lake",
+     "name": "Lake",
+     "colours": [
+      "#123a44",
+      "#0b6477",
+      "#7fc4cf"
+     ]
+    },
+    {
+     "key": "nor-wester",
+     "name": "Nor’wester",
+     "colours": [
+      "#7a3a2a",
+      "#a3401f",
+      "#e0a66a"
+     ]
+    },
+    {
+     "key": "snowline",
+     "name": "Snowline",
+     "colours": [
+      "#2b3a55",
+      "#36507f",
+      "#a9b8cf"
+     ]
+    }
+   ]
   }
  ]
 }

@@ -15,6 +15,7 @@ Checks:
   5. Feeds              — sitemap.xml / feed.xml well-formed; sitemap count == indexable page count.
   6. Tag balance         — HTMLParser stack-based balance check per page.
   7. node --check        — syntax-checks the site's JS files (skipped w/ warning if node absent).
+  8. Template demos     — every page under templates/ has its own title and is noindex.
 
 Scope: only tracked/site files (root *.html, templates/*.html, website-templates/, css/, js/, assets/), via `git ls-files`
 when available, else a filesystem walk that still excludes .claude/, _incoming/, and dotfiles/dirs.
@@ -610,6 +611,33 @@ def check_tag_balance():
 
 
 # ========================================================================================
+# Check 8 — template demos (templates/, built elsewhere and imported)
+# ========================================================================================
+
+_NOINDEX_RE = re.compile(r'<meta\s+name="robots"\s+content="[^"]*noindex', re.IGNORECASE)
+
+
+def check_demos():
+    """Every demo page and old forwarding page has its own title and stays out of search."""
+    problems, titles = [], {}
+    for page in TEMPLATE_HTML:
+        html = strip_comments(read(page))
+        title_m = _TITLE_RE.search(html)
+        title = title_m.group(1).strip() if title_m else ""
+        if not title:
+            problems.append(f"{page}: no <title>")
+        elif not page.endswith("/404.html"):
+            if title in titles:
+                problems.append(f"{page}: title duplicates {titles[title]}: \"{title}\"")
+            titles.setdefault(title, page)
+        if not _NOINDEX_RE.search(html):
+            problems.append(f"{page}: not marked noindex")
+    ok = not problems
+    detail = f"{len(TEMPLATE_HTML)} demo pages checked" if ok else "\n    ".join(problems)
+    record("8. Template demos (title, noindex)", ok, detail)
+
+
+# ========================================================================================
 # Check 7 — node --check
 # ========================================================================================
 
@@ -647,6 +675,7 @@ def main():
     check_feeds()
     check_tag_balance()
     check_js_syntax()
+    check_demos()
 
     name_w = max(len(name) for name, _, _ in results) + 2
     print("=" * (name_w + 10))

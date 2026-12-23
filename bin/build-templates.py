@@ -169,6 +169,9 @@ def index_page():
                         raise SystemExit(f"build-templates: {k['type']} names a setup {t['id']} does not have")
                     hit["setup"] = k["setup"]
                 row["hits"].append(hit)
+    for row in types.values():
+        # A template with a setup made for this business leads the ones that only suit it.
+        row["hits"].sort(key=lambda h: "setup" not in h)
     finder["types"] = list(types.values())
     finder_json = json.dumps(finder, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
@@ -265,14 +268,22 @@ def deeper(fragment):
     return re.sub(r'\b(href|src)="(?!https?:|mailto:|tel:|data:|#|\.\./|/)([^"]*)"', r'\1="../../\2"', fragment)
 
 
+NEAR = {
+    "toolbelt": ["storefront", "ledger", "counter"], "counter": ["pass", "storefront", "mirror"],
+    "pass": ["counter", "lodge", "programme"], "fieldhouse": ["treatment-room", "mirror", "programme"],
+    "treatment-room": ["fieldhouse", "mirror", "ledger"], "mirror": ["treatment-room", "fieldhouse", "storefront"],
+    "commons": ["chapel", "sandpit", "edition"], "chapel": ["commons", "sandpit", "programme"],
+    "sandpit": ["commons", "chapel", "treatment-room"], "edition": ["commons", "folio", "programme"],
+    "ledger": ["treatment-room", "toolbelt", "folio"], "storefront": ["folio", "counter", "mirror"],
+    "folio": ["storefront", "programme", "mirror"], "programme": ["lodge", "chapel", "edition"],
+    "lodge": ["programme", "pass", "folio"],
+}
+
+
 def neighbours(t):
-    i = live.index(t)
-    picked, groups = [], {t["group"]}
-    for other in live[i + 1:] + live[:i]:
-        if other["group"] not in groups:
-            picked.append(other)
-            groups.add(other["group"])
-    return picked[:3]
+    """Three a visitor to this page might also consider, closest first."""
+    by_id = {x["id"]: x for x in live}
+    return [by_id[i] for i in NEAR[t["id"]] if i in by_id]
 
 
 def extra_price(key):
@@ -399,7 +410,7 @@ def template_page(t, shell):
         <p><a class="tx-btn tx-btn-solid" data-start href="{esc(start)}" data-track="template_enquiry" data-track-label="{t["id"]}-steps">Start with this one</a></p>
       </section>''']
     sig = t["signature"]
-    sections.append(f'''      <section aria-labelledby="txSig">
+    sections.insert(1, f'''      <section aria-labelledby="txSig">
         <h2 class="tx-h2" id="txSig">{esc(sig["title"])}</h2>
         <p>{esc(sig["text"])}</p>
         <figure class="tx-moment">{picture(t, "moment", up, "", alt=f"{t['name']} template demo: {sig['title'].lower()}")}</figure>

@@ -1,0 +1,84 @@
+/* Stay planner */
+.planner { position:relative; isolation:isolate; padding-block:clamp(56px,6.667vw,96px) }
+.night-sky { opacity:.35 }
+.live-plan .lead { max-width:55ch }
+body:has(.hero) :is(.on-stay,.fallback),body:not(:has(.hero)) .on-home { display:none }
+.bypass { margin-top:16px }
+.fallback { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px }
+#plan { display:grid; grid-template-columns:194px 146px 1fr 198px; gap:28px; margin:40px 0 0; align-items:end }
+#plan input { accent-color:var(--second); outline-color:var(--on-dark) }
+#plan input[type=date],.stepper { background:var(--on-dark); color:var(--dark) }
+.stepper { display:flex; align-items:center; justify-content:space-between; padding:0; border-radius:var(--radius) }
+.stepper button { min-width:46px; min-height:56px; justify-content:center; font-size:24px; text-decoration:none }
+.stepper button:disabled { opacity:.45; cursor:default }
+.choices { display:flex; justify-content:space-between; gap:18px; margin-top:6px; min-height:56px }
+.choices b { display:block; font-size:16px }
+#plan .dinner { font-size:16px; line-height:1.35; padding-bottom:6px }
+#strip { display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)) 136px; gap:40px 24px; line-height:1.45; font-size:17px }
+#strip article { container-type:inline-size }
+.night { display:flex; flex-direction:column; align-items:flex-start; height:100% }
+#strip h3 { font-size:clamp(20px,1.65vw,24px); text-wrap:wrap }
+#strip p { margin:14px 0 0; max-width:40ch }
+#strip strong { margin-top:auto; padding-top:20px; font-size:22px }
+.live-plan .figures { font-size:16px }
+@media (min-width:761px) {
+  @container (min-width:400px) {
+    .night { display:grid; grid-template-columns:96px minmax(0,1fr); column-gap:28px; align-content:start }
+    .night h3 { grid-column:1/-1 }
+    .night .light { grid-column:1; grid-row:2 }
+    .night .facts,.night strong { grid-column:2 }
+  }
+  @container (min-width:760px) {
+    .facts { columns:2; column-gap:40px }
+    .facts p { break-inside:avoid }
+    .facts p:first-child { margin-top:0 }
+  }
+}
+.moon { vertical-align:-3px; margin-right:4px; color:var(--second) }
+.light { --axis:to bottom; --line:color-mix(in srgb,var(--on-dark) 30%,transparent); --twilight:color-mix(in srgb,var(--second) 45%,transparent);
+  position:relative; height:220px; width:9px; margin:26px 0 6px;
+  background:linear-gradient(var(--axis), transparent var(--rise), var(--second) var(--rise) var(--set), transparent var(--set)),
+    linear-gradient(var(--axis), transparent var(--dawn), var(--twilight) var(--dawn) var(--dusk),transparent var(--dusk)) center/3px 100% no-repeat,
+    linear-gradient(var(--line) 0 0) center/1px 100% no-repeat
+}
+.light span { white-space:nowrap; position:absolute; top:var(--rise); left:24px; transform:translateY(-50%) }
+.light span+span { top:var(--set) }
+.light span::before { content:""; position:absolute; top:50%; left:-28px; width:20px; height:1px; background:currentColor }
+.sum { display:flex; flex-wrap:wrap; align-items:flex-end; gap:20px 48px; margin:28px 0 48px; padding-block:24px; border-block:1px solid color-mix(in srgb,var(--on-dark) 30%,transparent); font-variant-numeric:tabular-nums }
+#bill { max-width:62ch }
+#bill:empty,#reason:empty { display:none }
+.total { font-size:clamp(40px,4.2vw,60px); line-height:1; margin-block:16px 10px }
+.sum [aria-disabled] { opacity:.65; cursor:default; text-decoration:none }
+
+@media (max-width:1199px) {
+  #plan { grid-template-columns:1fr 1fr; align-items:start }
+  #plan fieldset { grid-column:1/-1 }
+  #strip { display:flex; flex-wrap:wrap }
+  #strip article { flex:1 1 200px }
+  #strip article:last-child { flex:0 0 136px }
+}
+@media (max-width:760px) {
+  #plan { grid-template-columns:1fr; gap:24px; margin:36px 0 0 }
+  #strip { display:grid; grid-template-columns:1fr; margin:36px 0 0 }
+  .choices { display:grid; gap:0 }
+  .choices b { display:inline; margin-left:6px }
+  #strip { gap:48px }
+  #strip p { margin-top:12px; max-width:100% }
+  .light { --axis:to right; height:28px; width:100%; margin:10px 0 14px; background-size:100% 9px,100% 3px,100% 1px; background-position:center; background-repeat:no-repeat }
+  .light span,.light span+span { top:28px; left:var(--rise); transform:translateX(-50%) }
+  .light span+span { left:var(--set) }
+  .light span::before { top:-24px; left:50%; height:20px; width:1px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .js:not(.motion-off) .hero-photo img { animation:settle 1.6s var(--ease) }
+  .js:not(.motion-off) #strip article { animation:night-in .4s var(--ease) calc(var(--i)*70ms) backwards }
+  .js:not(.motion-off) .total { animation:fade-in .4s var(--ease) }
+  .js:not(.motion-off) .profile [data-draw]~span { opacity:0; transition:opacity .3s var(--ease) 1.4s }
+  .js:not(.motion-off) .profile [data-draw].is-in~span { opacity:1 }
+  .js:not(.motion-off) .profile span:nth-of-type(2) { transition-delay:1.46s }
+  .js:not(.motion-off) .profile span:nth-of-type(3) { transition-delay:1.52s }
+  .js:not(.motion-off) .profile span:nth-of-type(4) { transition-delay:1.58s }
+}
+@keyframes settle { from { transform:scale(1.04) } }
+@keyframes night-in { from { opacity:0; transform:translateY(12px) } }
+@keyframes fade-in { from { opacity:0 } }
