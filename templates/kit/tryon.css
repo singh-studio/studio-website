@@ -1,0 +1,76 @@
+/* Loaded twice: in the page (for the font) and inside the control's shadow root (for everything else). */
+@font-face{font-family:"TIO Switzer";src:url(switzer-variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:host{all:initial;--i:#0c0b09;--p:#f6f2ea;--r:#cf2e1c;--l:rgba(12,11,9,.18)}
+:host *,:host *::before,:host *::after{box-sizing:border-box;margin:0;padding:0;font-family:"TIO Switzer",system-ui,sans-serif;letter-spacing:normal;text-transform:none;line-height:1.35}
+:host [hidden]{display:none!important}
+.tio-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tio-bar{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--p);color:var(--i);border-top:1px solid var(--i);font-size:14px}
+.tio-who{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;min-width:0;font-weight:600}
+.tio-all{display:inline-flex;align-items:center;min-height:44px;color:var(--i);font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.tio-inpanel{display:none}
+.tio-barbtns{display:flex;gap:8px;flex:none}
+.tio-btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 18px;border:1px solid var(--i);border-radius:999px;font-size:14px;font-weight:650;cursor:pointer;text-decoration:none;appearance:none}
+.tio-red{background:var(--r);border-color:var(--r);color:#fff}
+.tio-red:hover{background:#ad2416}
+.tio-ghost{background:transparent;color:var(--i)}
+.tio-ghost:hover{background:var(--i);color:var(--p)}
+:host :focus-visible{outline:3px solid var(--i);outline-offset:2px}
+.tio-panel{position:fixed;z-index:2147483001;top:0;right:0;bottom:var(--tio-bar,61px);width:372px;display:flex;flex-direction:column;background:var(--p);color:var(--i);border-left:1px solid var(--i);box-shadow:-18px 0 48px rgba(12,11,9,.18);font-size:14px;color-scheme:light}
+.tio-top{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 8px 20px;border-bottom:1px solid var(--l)}
+.tio-top h2{font-size:20px;font-weight:700}
+.tio-top h2:focus{outline:none}
+.tio-x{width:44px;height:44px;border:0;background:none;color:var(--i);font-size:28px;line-height:1;cursor:pointer}
+.tio-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 20px 20px;display:flex;flex-direction:column;gap:18px}
+.tio-body>*{flex:none}
+.tio-field label,.tio-set legend{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.tio-field input,.tio-hex,.tio-link{width:100%;min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--i);border-radius:4px;background:#fff;color:var(--i);font-size:16px}
+.tio-field input::placeholder{color:#6d6961}
+.tio-set{border:0;min-width:0}
+.tio-choices{display:flex;flex-wrap:wrap;gap:8px}
+.tio-palette{display:grid;grid-template-columns:1fr 1fr}
+.tio-choice{position:relative;display:flex;min-width:0;cursor:pointer}
+.tio-choice input{position:absolute;opacity:0;width:1px;height:1px}
+.tio-choice span{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 14px;border:1px solid var(--l);border-radius:999px}
+.tio-choice b{font-weight:550;overflow-wrap:anywhere}
+.tio-palette .tio-choice span{padding-left:8px}
+.tio-sw{width:26px;height:26px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(12,11,9,.25)}
+.tio-choice input:checked+span{border-color:var(--i);box-shadow:inset 0 0 0 1px var(--i)}
+.tio-setup input:checked+span,.tio-type input:checked+span{background:var(--i);color:var(--p)}
+.tio-choice input:focus-visible+span{outline:3px solid var(--i);outline-offset:2px}
+.tio-own{display:grid;grid-template-columns:1fr 44px 108px;align-items:center;gap:8px;margin-top:10px}
+.tio-own.is-on .tio-ownlabel{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.tio-picker{width:44px;height:44px;border:1px solid var(--i);border-radius:4px;background:#fff;padding:3px;cursor:pointer}
+.tio-note{font-size:13px;margin-top:8px}
+.tio-note:empty{display:none}
+.tio-file{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.tio-file input:focus-visible+label{outline:3px solid var(--i);outline-offset:2px}
+.tio-fname,.tio-hint{color:#55524b;font-size:13px}
+.tio-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--l)}
+.tio-main,.tio-copied,.tio-link{grid-column:1/-1}
+.tio-copied{font-size:13px;font-weight:600}
+.tio-copied:empty{display:none}
+@media (max-width:699px){
+  .tio-bar{padding-left:10px;padding-right:10px}
+  .tio-who{display:none}
+  .tio-barbtns{width:100%}
+  .tio-barbtns .tio-btn{flex:1 1 0;padding:8px 10px}
+  .tio-panel{top:auto;bottom:0;left:0;width:auto;height:56vh;height:56dvh;border-left:0;border-top:2px solid var(--i);border-radius:14px 14px 0 0;box-shadow:0 -14px 40px rgba(12,11,9,.22)}
+  .tio-inpanel{display:inline-flex;align-self:flex-start}
+  .tio-actions{grid-template-columns:1fr 1fr;padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
+  .tio-main{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:no-preference){
+  .tio-panel{animation:tio-in .28s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes tio-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+}
+@media print{.tio-bar,.tio-panel{display:none}}
+
+/* phones: keep the page visible above the sheet, actions on one row */
+@media (min-width:360px) and (max-width:699px){
+  .tio-root .tio-actions,.tio-actions{display:grid;grid-template-columns:auto auto 1fr;gap:8px;padding:10px 12px}
+  .tio-actions .tio-btn{padding-left:12px;padding-right:12px;font-size:13px;white-space:nowrap}
+  .tio-actions .tio-main{grid-column:auto;grid-row:auto}
+  .tio-actions>:not(.tio-btn){grid-column:1/-1}
+}
+/* the panel has its own main button, so the bar's copy steps aside */
+@media (min-width:700px){.tio-barbtns.is-open .tio-ghost{display:none}}

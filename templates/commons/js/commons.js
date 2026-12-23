@@ -17,7 +17,7 @@
     (kids || []).forEach(function (c) { if (c) e.appendChild(typeof c === 'string' ? doc.createTextNode(c) : c); });
     return e;
   }
-  var KEY = 'commons.v1', KEYI = 'commons.img', KEYS = 'commons.seat', KEYN = 'commons.notice';
+  var KEYS = 'commons.seat', KEYN = 'commons.notice';
   function sget(k) { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function sset(k, v) { try { if (v == null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage can be blocked */ } }
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -86,53 +86,6 @@
   function sessionById(id) { return D.sessions.filter(function (s) { return s.id === id; })[0]; }
   var KAI = sessionById('kai');
 
-  /* ---------- Customisation (name, town, colours, type, images) ---------- */
-  var custom = sget(KEY) || {};
-  var imgs = sget(KEYI) || {};
-  var logoMark0 = $('.site-header .logo-mark'), heroImg = $('#hero-img');
-  var orig = { logo: logoMark0 ? logoMark0.outerHTML : '', heroSrc: heroImg ? heroImg.getAttribute('src') : '', heroSet: heroImg ? heroImg.getAttribute('srcset') : '' };
-  var pageMeta = $('meta[name="commons:page-title"]'), pageTitle = pageMeta ? pageMeta.getAttribute('content') : '';
-  var fontLoaded = {};
-  window.layoutMapReady = false;
-  function loadType(t) {
-    var def = D.types[t];
-    if (!def || !def.css || fontLoaded[t]) return;
-    fontLoaded[t] = true;
-    var l = doc.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + def.css + '&display=swap';
-    doc.head.appendChild(l);
-  }
-  function applyOrg() {
-    var name = (custom.org || '').trim(), town = (custom.town || '').trim();
-    var short = name || D.org.name, full = name || D.org.full, tn = town || D.org.town;
-    $$('[data-org]').forEach(function (e) { e.textContent = short; });
-    $$('[data-org-full]').forEach(function (e) { e.textContent = full; });
-    $$('[data-town]').forEach(function (e) { e.textContent = tn; });
-    doc.title = pageTitle ? pageTitle + ', ' + full : full + ', ' + tn;
-    root.classList.toggle('long-name', short.length > 14);
-    root.classList.remove('pending');
-    if (window.layoutMapReady) layoutMap();
-  }
-  function applyLook() {
-    if (custom.palette && custom.palette !== 'kitchen') root.dataset.palette = custom.palette; else delete root.dataset.palette;
-    if (custom.type && custom.type !== 'table') { root.dataset.type = custom.type; loadType(custom.type); } else delete root.dataset.type;
-  }
-  function applyImages() {
-    $$('.logo-mark').forEach(function (m) {
-      var p = m.parentNode, n;
-      if (imgs.logo) { n = h('img', { 'class': 'logo-mark', src: imgs.logo, alt: '' }); }
-      else { var t = doc.createElement('div'); t.innerHTML = orig.logo; n = t.firstChild; }
-      p.replaceChild(n, m);
-    });
-    var hi = $('#hero-img');
-    if (hi) {
-      if (imgs.photo) { hi.removeAttribute('srcset'); hi.src = imgs.photo; }
-      else { hi.src = orig.heroSrc; hi.setAttribute('srcset', orig.heroSet); }
-    }
-    root.classList.remove('pending');
-  }
-  function saveCustom() { sset(KEY, custom); }
-  applyLook(); applyOrg(); applyImages();
-
   /* ---------- Notice, hero line, find-us status (all clock driven) ---------- */
   function whenWord(ev, td) {
     var diff = ev.c.n - td.c.n;
@@ -172,7 +125,7 @@
     var ms = nowMs();
     var nt = $('#notice-text'), h1 = $('#h1'), ot = $('#open-text'), os = $('#open-state');
     if (nt) nt.textContent = noticeText(ms);
-    if (h1) h1.textContent = heroLine(ms);
+    if (h1 && (!window.TIO || window.TIO.value('setup') === 'community')) h1.textContent = heroLine(ms);
     heroLive();
     if (ot && os) { var o = openText(ms); ot.textContent = o.text; os.classList.toggle('is-open', o.open); }
     var sig = today(ms).c.n + '|' + events(ms, 0, 0).map(function (e) { return e.s.id + (e.st <= ms && ms < e.en ? 1 : 0); }).join(',');
@@ -225,8 +178,8 @@
   /* ---------- ICS ---------- */
   function icsEsc(s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
   function zstamp(ms) { return new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
-  function orgFull() { return (custom.org || '').trim() || D.org.full; }
-  function townName() { return (custom.town || '').trim() || D.org.town; }
+  function orgFull() { return window.TIO ? window.TIO.value('name') : D.org.full; }
+  function townName() { return window.TIO ? window.TIO.value('town') : D.org.town; }
   function downloadIcs(title, st, en, desc, file) {
     var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Singh Studio//The Commons show home//EN', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
       'UID:' + st + '-' + file + '@commons.demo', 'DTSTAMP:' + zstamp(nowMs()), 'DTSTART:' + zstamp(st), 'DTEND:' + zstamp(en),
@@ -735,123 +688,7 @@
     });
   }
 
-  /* ---------- Try it on ---------- */
   var SVGNS = 'http://www.w3.org/2000/svg';
-  function swatchSvg(p) {
-    var svg = doc.createElementNS(SVGNS, 'svg'); svg.setAttribute('viewBox', '0 0 28 28'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
-    [['M14 14V0A14 14 0 0 1 28 14z', p.main], ['M14 14H28A14 14 0 0 1 14 28z', p.accent], ['M14 14V28A14 14 0 0 1 0 14z', p.second], ['M14 14H0A14 14 0 0 1 14 0z', p.ink]].forEach(function (q) {
-      var path = doc.createElementNS(SVGNS, 'path'); path.setAttribute('d', q[0]); path.setAttribute('fill', q[1]); svg.appendChild(path);
-    });
-    var ring = doc.createElementNS(SVGNS, 'circle'); ring.setAttribute('cx', '14'); ring.setAttribute('cy', '14'); ring.setAttribute('r', '13'); ring.setAttribute('fill', 'none'); ring.setAttribute('stroke', '#2a1a2e'); ring.setAttribute('stroke-width', '2');
-    svg.appendChild(ring);
-    return svg;
-  }
-  function keepHref() {
-    var look = [];
-    if (custom.palette && custom.palette !== 'kitchen') look.push(D.palettes[custom.palette].name + ' colours');
-    if (custom.type && custom.type !== 'table') look.push(D.types[custom.type].name + ' type');
-    if (!look.length) return D.keepUrl;
-    var link = new URL(D.keepUrl);
-    link.searchParams.set('look', look.join(', '));
-    return link.href;
-  }
-  function initTio() {
-    if (!$('#tio-panel')) return;
-    var panel = $('#tio-panel'), btn = $('#tio-btn'), orgIn = $('#tio-org'), townIn = $('#tio-town'), keep = $('#tio-keep');
-    var pal = $('#tio-pal'), typ = $('#tio-type');
-    Object.keys(D.palettes).forEach(function (k) {
-      var p = D.palettes[k], sw = h('span', { 'class': 'swatch' });
-      sw.appendChild(swatchSvg(p));
-      pal.appendChild(h('label', { 'class': 'sw' }, [h('input', { type: 'radio', name: 'tio-pal', value: k }), sw, h('span', { 'class': 'swname', text: p.name })]));
-    });
-    var FACES = { table: "'Bricolage Grotesque', sans-serif", workshop: "'Familjen Grotesk', sans-serif", hall: "'Young Serif', serif" };
-    Object.keys(D.types).forEach(function (k) {
-      typ.appendChild(h('label', { 'class': 'ty' }, [h('input', { type: 'radio', name: 'tio-type', value: k }), h('span', { text: D.types[k].name, title: D.types[k].note, style: 'font-family:' + FACES[k] })]));
-    });
-    function sync() {
-      orgIn.value = custom.org || ''; townIn.value = custom.town || '';
-      $$('input[name=tio-pal]').forEach(function (r) { r.checked = r.value === (custom.palette || 'kitchen'); });
-      $$('input[name=tio-type]').forEach(function (r) { r.checked = r.value === (custom.type || 'table'); });
-      keep.setAttribute('href', keepHref());
-    }
-    sync();
-    orgIn.addEventListener('input', function () { custom.org = orgIn.value; applyOrg(); saveCustom(); });
-    townIn.addEventListener('input', function () { custom.town = townIn.value; applyOrg(); saveCustom(); });
-    function sync2() { keep.setAttribute('href', keepHref()); }
-    $$('input[name=tio-pal]').forEach(function (r) { r.addEventListener('change', function () { custom.palette = r.value; applyLook(); saveCustom(); sync2(); }); });
-    $$('input[name=tio-type]').forEach(function (r) { r.addEventListener('change', function () { custom.type = r.value; applyLook(); saveCustom(); sync2(); }); });
-    function readImage(file, max, type, cb) {
-      if (!file) return;
-      var fr = new FileReader();
-      fr.onload = function () {
-        var im = new Image();
-        im.onload = function () {
-          var sc = Math.min(1, max / Math.max(im.width, im.height)), c = doc.createElement('canvas');
-          c.width = Math.max(1, Math.round(im.width * sc)); c.height = Math.max(1, Math.round(im.height * sc));
-          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-          cb(c.toDataURL(type, 0.85));
-        };
-        im.onerror = function () { cb(fr.result); };
-        im.src = fr.result;
-      };
-      fr.readAsDataURL(file);
-    }
-    $('#tio-logo').addEventListener('change', function (e) { var f = e.target.files[0]; if (f) $('#tio-logo-n').textContent = f.name; readImage(f, 400, 'image/png', function (u) { imgs.logo = u; applyImages(); sset(KEYI, imgs); }); });
-    $('#tio-photo').addEventListener('change', function (e) { var f = e.target.files[0]; if (f) $('#tio-photo-n').textContent = f.name; readImage(f, 1800, 'image/jpeg', function (u) { imgs.photo = u; applyImages(); sset(KEYI, imgs); }); });
-    $('#tio-reset').addEventListener('click', function () {
-      custom = {}; imgs = {}; sset(KEY, null); sset(KEYI, null); sync(); applyLook(); applyOrg(); applyImages();
-      $('#tio-logo').value = ''; $('#tio-photo').value = ''; $('#tio-logo-n').textContent = 'No file chosen'; $('#tio-photo-n').textContent = 'No file chosen';
-    });
-    /* On phones the panel is a modal dialog (the page behind goes inert, Escape is native). From 700px it stays beside the page,
-       sits below the header so Give and the notice's close button stay reachable, and Escape works from anywhere on the page. */
-    var phone = window.matchMedia('(max-width: 699px)');
-    function place() {
-      var hd = $('.site-header'), top = hd ? Math.max(0, Math.round(hd.getBoundingClientRect().bottom)) + 12 : 16;
-      panel.style.setProperty('--tio-top', phone.matches ? '16px' : top + 'px');
-    }
-    function open() {
-      Object.keys(D.types).forEach(loadType);
-      place();
-      if (phone.matches) panel.showModal(); else panel.show();
-      root.classList.add('tio-open'); btn.setAttribute('aria-expanded', 'true'); $('#tio-h').focus();
-    }
-    function close() { if (panel.open) panel.close(); }
-    panel.addEventListener('close', function () { root.classList.remove('tio-open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); });
-    btn.addEventListener('click', function () { if (panel.open) close(); else open(); });
-    $('#tio-x').addEventListener('click', close);
-    panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); } });
-    doc.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape' || !panel.open || panel.matches(':modal')) return;
-      if ($$('dialog[open]').some(function (d) { return d !== panel; })) return;
-      close();
-    });
-    window.addEventListener('scroll', function () { if (panel.open && !phone.matches) place(); }, { passive: true });
-    window.addEventListener('resize', function () { if (!panel.open) return; if (panel.matches(':modal') !== phone.matches) close(); else place(); });
-  }
-
-  /* ---------- Try it on: below 1100px it starts in the strip at the top, then floats and tucks away while scrolling down ---------- */
-  function initTioHide() {
-    var t = $('#tio');
-    if (!t) return;
-    var small = window.matchMedia('(max-width: 1099px)'), last = window.scrollY, tick = false;
-    function upd() {
-      tick = false;
-      var y = window.scrollY, hh = root.scrollHeight, vh = window.innerHeight;
-      var was = t.classList.contains('is-float'), tuck = t.classList.contains('is-tucked');
-      var float = small.matches && y > t.offsetTop + t.offsetHeight;
-      if (!float || root.classList.contains('tio-open') || y + vh >= hh - 60) tuck = false;
-      else if (!was || y > last + 3) tuck = true;
-      else if (y < last - 3) tuck = false;
-      if (Math.abs(y - last) > 3) last = y;
-      t.classList.toggle('is-anim', float && was);
-      t.classList.toggle('is-float', float);
-      t.classList.toggle('is-tucked', tuck);
-    }
-    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
-    window.addEventListener('resize', upd);
-    t.addEventListener('focusin', function () { t.classList.remove('is-tucked'); });
-    upd();
-  }
 
   /* ---------- Map labels (sized in map units so they read 15px on screen) ---------- */
   function layoutMap() {
@@ -859,7 +696,7 @@
     var r = svg.getBoundingClientRect(); if (!r.width || !r.height) return;
     var s = Math.max(r.width / 640, r.height / 440), lab = 15.5 / s, fs = lab;
     svg.style.setProperty('--lab', lab.toFixed(2) + 'px');
-    var name = (custom.org || '').trim() || D.org.full;
+    var name = orgFull();
     var visR = 320 + r.width / (2 * s), maxW = 104;
     t.textContent = '';
     var probe = doc.createElementNS(SVGNS, 'tspan'); t.appendChild(probe);
@@ -911,11 +748,22 @@
   };
   if (seatsEl) initSeats();
   if (gridEl) initWeek();
-  initCounted(); initGive(); initRoster(); initForms(); initTio(); initTioHide(); storyDates(); initParallax();
+  initCounted(); initGive(); initRoster(); initForms(); storyDates(); initParallax();
   refreshClock(); heroLive(); layoutMap();
   window.addEventListener('resize', layoutMap);
   if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(layoutMap);
   setInterval(refreshClock, 30000);
   window.layoutMapReady = true;
+  /* adopt-control */
+  /* what follows the shared Try it on control: the chosen setup, a long name in the header, the name on the home map */
+  function tioLook() {
+    var T = window.TIO, typed = T && T.value('name') !== D.org.full;
+    if (T) root.setAttribute('data-setup', T.value('setup'));
+    root.classList.toggle('long-name', (typed ? T.value('short') : D.org.name).length > 14);
+    layoutMap();
+    refreshClock();
+  }
+  doc.addEventListener('tio:change', tioLook);
+  tioLook();
   root.classList.add('ready');
 })();

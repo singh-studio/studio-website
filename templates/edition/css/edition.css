@@ -1034,7 +1034,7 @@ a.nbrow{cursor:pointer}
 .js .nojs-note{display:none}
 html:not(.js) .sform{display:none}
 .fld label{display:block;font-family:var(--sans);font-size:.88rem;font-weight:700;letter-spacing:.04em;color:var(--ink);margin:0 0 .35rem}
-.fld .hint,.tfld .hint,.tio .hint,.tio-body .hint{font-family:var(--sans);font-size:.85rem;color:var(--ink-soft);margin:0 0 .4rem;line-height:1.45}
+.fld .hint,.tfld .hint{font-family:var(--sans);font-size:.85rem;color:var(--ink-soft);margin:0 0 .4rem;line-height:1.45}
 .fld input,.fld textarea,.tfld input{display:block;width:100%;background:var(--paper);border:1px solid var(--ink);border-radius:2px;padding:.72rem .8rem;color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.4}
 .fld textarea{resize:vertical;min-height:8rem}
 .fld input:focus-visible,.fld textarea:focus-visible,.tfld input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -1129,56 +1129,6 @@ html:not(.js) .sform{display:none}
 .tm .tm-r{font-family:var(--sans);font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .nf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.6rem,4vw,3.4rem);align-items:center}
 
-/* Try it on */
-.vh-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
-html:not(.js) .tio,html:not(.js) .tio-panel{display:none}
-.tio{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:120;display:flex;flex-direction:column;align-items:flex-end;gap:.35rem;max-width:calc(100vw - 28px)}
-.tio-demo{font-family:var(--sans);font-size:.85rem;font-weight:600;color:var(--ink);background:var(--paper);padding:.15rem .5rem;border:1px solid var(--hairline);border-radius:2px;text-decoration:none}
-.tio-demo:hover{color:var(--accent)}
-.tio-btn{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1.1rem 0 .9rem;background:var(--btn-bg);color:var(--btn-ink);border:2px solid var(--paper);outline:1px solid var(--btn-bg);border-radius:999px;font-family:var(--sans);font-size:.95rem;font-weight:700;letter-spacing:.04em;cursor:pointer;box-shadow:0 6px 18px rgba(28,25,23,.25)}
-.tio-btn:hover{background:var(--btn-bg-hover)}
-.tio-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-html.tio-open .tio-btn{visibility:hidden}
-html.upnext-on .tio{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 62px)}
-@media (min-width:820px){html.upnext-on .tio{bottom:max(14px,env(safe-area-inset-bottom))}.upnext{right:auto;left:14px}}
-.foot-base{padding-bottom:5.5rem}
-.tio-panel{position:fixed;z-index:130;inset:auto 16px 16px auto;margin:0;width:min(380px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:hidden;border:1px solid var(--ink);border-top:3px solid var(--ink);background:var(--paper);color:var(--ink);padding:0;box-shadow:0 18px 50px rgba(28,25,23,.3)}
-.tio-panel:not([open]){display:none}
-.tio-panel::backdrop{background:rgba(28,25,23,.4)}
-.tio-in{display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-height:calc(100dvh - 32px)}
-.tio-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1.1rem;border-bottom:1px solid var(--hairline)}
-.tio-top h2{font-family:var(--display);font-weight:700;font-size:1.4rem;margin:0;color:var(--ink)}
-.tio-top h2:focus{outline:none}
-.tio-body{overflow-y:auto;padding:1.1rem;display:grid;gap:1rem;align-content:start;overscroll-behavior:contain}
-.tio-intro{font-family:var(--sans);font-size:.9rem;line-height:1.5;color:var(--ink-soft);margin:0}
-.tfld label{display:block;font-family:var(--sans);font-size:.88rem;font-weight:700;margin:0 0 .35rem}
-.tio-set{border:0;margin:0;padding:0;min-width:0}
-.tio-set legend{font-family:var(--sans);font-size:.88rem;font-weight:700;padding:0;margin:0 0 .4rem}
-.swatches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem .5rem}
-.types{display:flex;flex-wrap:wrap;gap:.5rem}
-.sw,.ty{position:relative}
-.sw input,.ty input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.sw{display:flex;align-items:center;gap:.6rem;min-height:44px;padding:0 .4rem;cursor:pointer}
-.sw .swatch{width:26px;height:26px;flex:none;border-radius:50%;display:block}
-.sw .swname{font-family:var(--sans);font-weight:600;font-size:.95rem}
-.sw input:checked ~ .swatch{outline:3px solid var(--ink);outline-offset:3px}
-.sw input:checked ~ .swname{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
-.sw input:focus-visible ~ .swatch{outline:3px solid var(--accent);outline-offset:3px}
-.ty span{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border:1px solid var(--ink);border-radius:2px;font-family:var(--sans);font-size:.95rem;font-weight:600;background:var(--paper)}
-.ty input:checked + span{background:var(--ink);color:var(--paper)}
-.ty input:focus-visible + span{outline:3px solid var(--accent);outline-offset:3px}
-.tio-file{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .9rem}
-.tio-file .btn{cursor:pointer}
-.vh-input:focus-visible + label{outline:3px solid var(--accent);outline-offset:3px}
-.fname{font-family:var(--sans);font-size:.88rem;color:var(--ink-soft);overflow-wrap:anywhere;min-width:0;flex:1 1 90px}
-.tio-actions{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;padding:.8rem 1.1rem 1rem;border-top:1px solid var(--hairline)}
-.tio-actions .btn{width:100%;padding:.78rem .6rem}
-@media (max-width:699px){.tio-panel{inset:auto 8px 8px 8px;width:auto}}
-html.tio-pending .ed{visibility:hidden;animation:tioShow 0s 1.2s forwards}
-@keyframes tioShow{to{visibility:visible}}
-.mark-img{object-fit:contain}
-@media (prefers-reduced-motion: no-preference){.tio-panel[open]{animation:edRise var(--t-2) var(--ease-out) both}}
-@media (prefers-reduced-motion: reduce){html.tio-pending .ed{animation:none}}
 
 /* type pairings */
 html[data-type="hall"]{--display:"Young Serif","Iowan Old Style",Georgia,serif;--serif:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;--sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif}
@@ -1273,3 +1223,26 @@ html[data-type="hall"] .wm .a,html[data-type="hall"] .wm .b,html[data-type="hall
 @media (prefers-reduced-motion: reduce){
   .rv,.kick-arrive{opacity:1 !important;transform:none !important;clip-path:none !important;animation:none !important}
 }
+
+/* adopt-control */
+/* The shared Try it on control (../kit/): its variables mapped onto this demo's, and what the setups show. */
+:root{--main:var(--band-bg);--on-main:var(--band-ink);--line:var(--hairline);--dark:var(--night);--on-dark:var(--paper-on-night);--font-head:var(--display);--font-body:var(--serif)}
+/* a visitor's own colour, on paper and in the night edition */
+html:not(.night)[style*="--accent"]{--accent-deep:color-mix(in oklab,var(--accent) 80%,#000)!important;--second:var(--accent-deep)!important;--second-text:var(--accent)!important;--btn-bg:var(--accent)!important;--btn-bg-hover:var(--accent-deep)!important;--btn-ink:#FBF9F4!important;--band-bg:var(--accent)!important;--band-ink:#FBF9F4!important;--accent-on-night:color-mix(in oklab,var(--main) 38%,#fff)!important;--sel-bg:var(--accent)!important;--sel-ink:#FBF9F4!important}
+html.night[style*="--accent"]{--btn-bg:var(--accent)!important;--btn-bg-hover:var(--accent-deep)!important;--btn-ink:#17130F!important;--accent:color-mix(in oklab,var(--main) 38%,#fff)!important;--accent-deep:color-mix(in oklab,var(--main) 30%,#fff)!important;--second:var(--accent-deep)!important;--second-text:var(--accent)!important;--accent-on-night:var(--accent)!important;--band-bg:color-mix(in oklab,var(--main) 35%,#17130F)!important;--sel-bg:var(--accent)!important;--sel-ink:#141110!important}
+.brand{--tio-logo-h:69px}
+.mini{--tio-logo-h:26px}
+.foot-brand{--tio-logo-h:47px}
+.drawer-top .brand{--tio-logo-h:38px}
+@media (max-width:819px){.brand{--tio-logo-h:38px}}
+/* light button text on these colours at night; the dark text they had read under 3 to 1 */
+html.night:not([data-stage]):is([data-palette="terracotta"],[data-palette="kawakawa"],[data-palette="marigold"]){--btn-ink:#F2ECE1}
+/* kept from the old corner button, so the foot of the page sits as it did */
+.foot-base{padding-bottom:5.5rem}
+/* things fixed to the bottom sit above the bar */
+.drawer,.ovl,.lb{bottom:var(--tio-bar,0px)}
+.toast{bottom:calc(2rem + var(--tio-bar,0px))}
+.upnext{bottom:calc(14px + var(--tio-bar,0px))}
+@media (max-width:819px){.upnext{bottom:var(--tio-bar,0px)}}
+@media (min-width:820px){.upnext{right:auto;left:14px}}
+html[data-setup="magazine"]:not([data-stage]) [data-setup-hide~="magazine"],html[data-setup="member"]:not([data-stage]) [data-setup-hide~="member"]{display:none!important}

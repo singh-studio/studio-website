@@ -41,7 +41,6 @@ main:focus-visible { outline: 0; }
 .on-ink { --ring: var(--main); }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 html:not(.js) .needs-js { display: none !important; }
-html.pending [data-org], html.pending [data-org-full], html.pending [data-town], html.pending .logo-mark, html.pending #hero-img { visibility: hidden; }
 .skip { position: absolute; left: var(--m); top: 8px; z-index: 100; background: var(--ink); color: var(--page); padding: 12px 20px; border-radius: 999px; transform: translateY(-200%); }
 .skip:focus { transform: none; }
 
@@ -164,13 +163,13 @@ dialog { color: var(--ink); }
 @media (max-width: 520px) { .dlg-facts { grid-template-columns: 1fr; } .dlg-facts dd { padding-bottom: 8px; } }
 .dlg-sum { font-size: 1.25rem; font-weight: 600; }
 @media (prefers-reduced-motion: no-preference) {
-  .dlg, .menu, .tio-panel { transition: opacity .22s var(--ease), transform .22s var(--ease), display .22s allow-discrete, overlay .22s allow-discrete; }
+  .dlg, .menu { transition: opacity .22s var(--ease), transform .22s var(--ease), display .22s allow-discrete, overlay .22s allow-discrete; }
   .dlg:not([open]), .menu:not([open]) { opacity: 0; transform: translateY(12px); }
   .dlg::backdrop { transition: background-color .22s var(--ease), display .22s allow-discrete, overlay .22s allow-discrete; }
   @starting-style { .dlg[open], .menu[open] { opacity: 0; transform: translateY(12px); } .dlg[open]::backdrop { background: transparent; } }
 }
 @media (prefers-reduced-motion: reduce) {
-  .dlg, .menu, .tio-panel { transition: opacity .22s linear, display .22s allow-discrete, overlay .22s allow-discrete; }
+  .dlg, .menu { transition: opacity .22s linear, display .22s allow-discrete, overlay .22s allow-discrete; }
   .dlg:not([open]), .menu:not([open]) { opacity: 0; }
   @starting-style { .dlg[open], .menu[open] { opacity: 0; } }
 }
@@ -261,72 +260,8 @@ dialog { color: var(--ink); }
 @media (min-width: 900px) and (max-width: 1299px) { .foot-nav ul { grid-template-columns: repeat(2, max-content); gap: 0 24px; } }
 @media (max-width: 899px) { .foot-brand, .foot-nav, .foot-legal { grid-column: 1 / -1; } .foot-nav ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .site-footer { padding-bottom: 88px; } }
 
-/* ---------- Try it on ---------- */
-/* From 1100px it is a vertical tab flush with the right edge, inside the page margin, so it never sits on text. Below that it lives in a
-   strip at the very top of the page; once the strip has scrolled off, the button floats bottom right, tucked away while scrolling down.
-   The credit lives in the panel. */
-.tio { --ring: var(--ink); }
-.tio-demo { display: none; }
-.tio-open .tio-btn { visibility: hidden; }
-.tio-btn { position: fixed; z-index: 50; top: 50%; right: 0; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 40px; min-height: 132px; padding: 12px 0; background: var(--ink); color: var(--page); border: 2px solid var(--page); border-right: 0; outline: 2px solid var(--ink); border-radius: 999px 0 0 999px; font: 700 1rem/1 var(--f-body); }
-.tio-glyph { width: 22px; height: 22px; flex: none; display: block; }
-.tio-label { writing-mode: vertical-rl; white-space: nowrap; }
-.tio-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--page); }
-@media (hover: hover) { .tio-btn:hover { background: var(--accent); } }
-@media (max-width: 1099px) {
-  .tio { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 max(var(--m), env(safe-area-inset-right)) 0 max(var(--m), env(safe-area-inset-left)); background: var(--tint); border-bottom: 2px solid var(--ink); }
-  .tio-demo { display: block; font-size: .9375rem; font-weight: 600; line-height: 1.2; }
-  .tio-btn { position: static; transform: none; flex: none; flex-direction: row; gap: 8px; width: auto; min-height: 44px; padding: 0 16px 0 12px; border: 0; outline: 0; border-radius: 999px; }
-  .tio-label { writing-mode: horizontal-tb; }
-  .tio.is-float .tio-btn { position: fixed; top: auto; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); border: 2px solid var(--page); outline: 2px solid var(--ink); }
-  .tio.is-anim .tio-btn { transition: transform .3s var(--ease); }
-  .tio.is-tucked .tio-btn:not(:focus) { transform: translateY(calc(100% + 32px)); }
-  .tio .tio-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-}
-.tio-panel { position: fixed; z-index: 60; inset: var(--tio-top, 16px) 16px 16px auto; margin: 0; width: min(400px, calc(100vw - 32px)); height: calc(100dvh - var(--tio-top, 16px) - 16px); max-height: none; overflow: hidden; border: 3px solid var(--ink); background: var(--page); padding: 0; --ring: var(--ink); }
-.tio-panel:not([open]) { display: none; }
-.tio-panel::backdrop { background: transparent; }
-.tio-in { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; }
-.tio-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 2px solid var(--ink); }
-.tio-top h2 { font-size: 1.75rem; }
-.tio-close { width: 44px; height: 44px; display: grid; place-items: center; background: transparent; border: 0; padding: 0; margin-inline-end: -10px; color: var(--ink); }
-@media (hover: hover) { .tio-close:hover { color: var(--accent); } }
-.tio-body { overflow-y: auto; padding: 20px; display: grid; gap: 16px; align-content: start; overscroll-behavior: contain; }
-.tio-intro { font-size: .9375rem; }
-.tio-set { display: grid; }
-.swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; }
-.types { display: flex; flex-wrap: wrap; gap: 8px; }
-.sw, .ty { position: relative; }
-.sw input, .ty input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-.sw { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; cursor: pointer; }
-.sw .swatch { width: 28px; height: 28px; flex: none; border-radius: 50%; display: block; }
-.sw .swatch svg { display: block; width: 28px; height: 28px; }
-.sw .swname { font-weight: 600; font-size: 1rem; }
-.sw input:checked ~ .swatch { outline: 3px solid var(--ink); outline-offset: 3px; }
-.sw input:checked ~ .swname { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .2em; }
-.sw input:focus-visible ~ .swatch { outline: 3px solid var(--ring); outline-offset: 3px; }
-.sw input:checked:focus-visible ~ .swatch { outline-offset: 3px; box-shadow: 0 0 0 6px var(--page), 0 0 0 9px var(--ink); }
-.ty span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 999px; font-size: 1.0625rem; background: var(--page); }
-.ty input:checked + span { background: var(--ink); color: var(--page); }
-.ty input:focus-visible + span { outline: 3px solid var(--ring); outline-offset: 3px; }
-.tio-file { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
-.visually-hidden-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
-.visually-hidden-input:focus-visible + label { outline: 3px solid var(--ring); outline-offset: 3px; }
-.tio-file .btn { cursor: pointer; }
-.fname { font-size: .9375rem; overflow-wrap: anywhere; min-width: 0; flex: 1 1 100px; }
-.tio-credit a { font-weight: 600; }
-.tio-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 20px 16px; border-top: 2px solid var(--ink); background: var(--page); }
-.tio-actions .btn { width: 100%; padding: 0 12px; }
-@media (max-width: 699px) {
-  .tio-panel { inset: 16px 8px 16px 8px; width: auto; height: calc(100dvh - 32px); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .tio-panel:not([open]) { opacity: 0; transform: translateY(12px); }
-  @starting-style { .tio-panel[open] { opacity: 0; transform: translateY(12px); } }
-}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .tio .tio-btn { transition: none; }
   .hero-photo { transform: none !important; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0ms !important; transition-duration: .001ms !important; transition-delay: 0ms !important; }
   .tables .seat, .seat .plate, .seat .chair { transition: none; }
@@ -344,3 +279,14 @@ dialog { color: var(--ink); }
 .crumbs li:not(:last-child)::after { content: '/'; }
 .crumbs a { display: inline-block; padding-block: 11px; }
 .crumbs { position: relative; z-index: 2; }
+
+/* adopt-control */
+/* The shared Try it on control (../kit/): its variables mapped onto this demo's, and what the setups show. */
+:root { --paper: var(--page); --on-main: var(--ink); --line: var(--ink); --dark: var(--ink); --on-dark: var(--page); --font-head: var(--f-head); --font-body: var(--f-body); --head-weight: var(--hw); }
+/* a visitor's own colour: this design puts dark ink on the main colour, so use a pale tint of theirs */
+:root[style*="--accent"] { --main: color-mix(in oklab, var(--accent) 30%, #fff) !important; }
+.logo { --tio-logo-h: 36px; }
+.tio-list { display: none; }
+html[data-setup="charity"] .tio-list, html[data-setup="club"] .tio-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: var(--gut); }
+.tio-list li { border-top: 3px solid var(--ink); padding-top: 16px; display: grid; gap: 8px; align-content: start; }
+html[data-setup="charity"] [data-setup-hide~="charity"], html[data-setup="club"] [data-setup-hide~="club"] { display: none !important; }

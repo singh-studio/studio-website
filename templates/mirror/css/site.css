@@ -101,7 +101,7 @@ section{position:relative;margin-top:144px}
 .pick::after{content:"";position:absolute;right:.15em;top:50%;width:.22em;height:.22em;border-right:2px solid;border-bottom:2px solid;transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .pick option{color:var(--ink);background:var(--paper);font:17px var(--font-body);text-transform:none}
 .measure{position:absolute;visibility:hidden;white-space:nowrap;font:var(--head-weight) 56px/1.15 var(--font-head);letter-spacing:var(--head-track);text-transform:var(--head-case)}
-.result{display:grid;grid-template-columns:5fr 4fr 3fr;gap:32px;border-top:1px solid;margin-top:40px;padding-top:40px}
+.result{display:grid;grid-template-columns:max-content minmax(0,1fr) minmax(0,1fr);gap:32px 40px;border-top:1px solid;margin-top:40px;padding-top:40px}
 .price{font:var(--head-weight) 240px/.85 var(--font-head);letter-spacing:var(--head-track);font-variant-numeric:lining-nums}
 .price.fade{animation:fadein .18s var(--wt-ease)}
 .sorry{margin-bottom:24px}
@@ -185,6 +185,10 @@ section{position:relative;margin-top:144px}
 .faces.flat li{margin-top:0!important;padding-top:16px;border-top:1px solid var(--line);background:var(--paper);position:relative;z-index:2}
 .faces.flat h3{margin:0;font-size:30px}
 .faces.flat h3.bigname{display:block;aspect-ratio:auto;border:0;padding:0;font-size:30px;line-height:1.05}
+@media (min-width:768px) and (max-width:1499px){
+  .result{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .result>:first-child{grid-column:1/-1}
+}
 @media (min-width:768px){.find-pic[hidden]+.find-text{grid-column:5/-1;padding-left:24px}}
 @media (max-width:767px){.faces.flat h3,.faces.flat h3.bigname{font-size:24px}}
 

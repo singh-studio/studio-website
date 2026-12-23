@@ -119,7 +119,7 @@
 
   /* ---------------------------------------------------------- the front-page switch */
   var leadPkg = $("#lead-pkg"), stageNote = $("#stage-note");
-  var baseHTML = leadPkg ? leadPkg.innerHTML : "";
+  var baseNodes = leadPkg ? Array.prototype.slice.call(leadPkg.childNodes) : [];
   function setWordmark(el, name) {
     if (!el) return;
     el.textContent = "";
@@ -159,7 +159,7 @@
       });
     }
     if (leadPkg) {
-      if (key === "groundwork") leadPkg.innerHTML = baseHTML;
+      if (key === "groundwork") leadPkg.replaceChildren.apply(leadPkg, baseNodes);
       else {
         var tpl = document.getElementById("tpl-" + key);
         if (tpl) leadPkg.innerHTML = tpl.innerHTML;
@@ -320,7 +320,7 @@
 
   document.addEventListener("keydown", function (e) {
     var tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
-    var typing = tag === "input" || tag === "textarea" || tag === "select";
+    var typing = tag === "input" || tag === "textarea" || tag === "select" || tag === "tio-control";
     if (e.key === "Escape") {
       if (ovl.classList.contains("open")) { closeSearch(false); return; }
       if (drawer.classList.contains("open")) { closeDrawer(false); return; }
@@ -560,7 +560,7 @@
   document.addEventListener("keydown", function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey || lbOpen) return;
     var tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
-    if (tag === "input" || tag === "textarea" || tag === "select") return;
+    if (tag === "input" || tag === "textarea" || tag === "select" || tag === "tio-control") return;
     if (ovl.classList.contains("open") || drawer.classList.contains("open")) return;
     if (e.key === "Escape" && reader && upEl && upShown) { upGone = true; upShown = false; upEl.classList.remove("show"); upEl.hidden = true; SS.set("edition.upnext", "1"); return; }
     if (e.key !== "j" && e.key !== "k") return;
@@ -736,135 +736,41 @@
     var th = $("th", calRow); var tag = document.createElement("span"); tag.className = "now-tag"; tag.textContent = "This month"; th.appendChild(tag);
   }
 
-  /* ---------------------------------------------------------- Try it on */
-  var tioPanel = $("#tio-panel"), tioBtn = $("#tio-btn");
-  if (tioPanel && tioBtn) {
-    var TK = "edition.tio";
-    var tio = {};
-    try { tio = JSON.parse(SS.get(TK) || "{}") || {}; } catch (e) { tio = {}; }
-    var tioLogo = SS.get(TK + ".logo"), tioPhoto = SS.get(TK + ".photo");
-    var nameNodes = [], attrNodes = [], title0 = document.title, loaded = {};
-    (function () {
-      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
-      while ((n = w.nextNode())) {
-        var pe = n.parentNode && n.parentNode.nodeName;
-        if (pe === "SCRIPT" || pe === "STYLE" || pe === "TEMPLATE" || pe === "TEXTAREA" || (n.parentNode.closest && n.parentNode.closest(".tio-panel"))) continue;
-        if (n.nodeValue.indexOf("Groundwork") > -1) nameNodes.push({ n: n, o: n.nodeValue });
+  /* adopt-control */
+  /* ---------------------------------------------------------- the shared Try it on control (../kit/tryon.js) */
+  var T = window.TIO;
+  if (T) {
+    var SERVICE_LINKS = { magazine: ["features/", "comment/", "magazine/", "resources/"], member: ["resources/", "resources/", "resources/", "network/"] };
+    var innerImg = $(".art-hero img") || $(".nf-photo img");
+    var inner0 = innerImg ? { src: innerImg.getAttribute("src"), set: innerImg.getAttribute("srcset") } : null;
+    var innerFull = innerImg && innerImg.closest("[data-full]");
+    var full0 = innerFull ? innerFull.getAttribute("data-full") : null;
+    var renamed = false;
+    var tioLook = function () {
+      var setup = T.value("setup");
+      html.setAttribute("data-setup", setup);
+      BRAND = T.value("name");
+      if (!html.getAttribute("data-stage") && (renamed || BRAND !== "Groundwork")) {
+        renamed = true;
+        $$(".wm, .foot-wm").forEach(function (w) { setWordmark(w, wmParts(["Ground", "work"])); });
       }
-      $$("[aria-label],[placeholder],[title]").forEach(function (e) {
-        ["aria-label", "placeholder", "title"].forEach(function (a) {
-          var v = e.getAttribute(a); if (v && v.indexOf("Groundwork") > -1 && !e.closest(".tio-panel")) attrNodes.push({ e: e, a: a, o: v });
-        });
-      });
-    })();
-    var markList = [];
-    var photoTarget = $(".lead-media img") || $(".art-hero img") || $(".nf-photo img");
-    var photo0 = photoTarget ? { src: photoTarget.getAttribute("src"), set: photoTarget.getAttribute("srcset") } : null;
-    var fullEl = photoTarget && photoTarget.closest("[data-full]");
-    var full0 = fullEl ? fullEl.getAttribute("data-full") : null;
-    var FONTS = { hall: "Young+Serif&family=Hanken+Grotesk:wght@400..800", workshop: "Familjen+Grotesk:wght@400..700" };
-    function applyName() {
-      BRAND = (tio.name || "").trim() || "Groundwork";
-      nameNodes.forEach(function (x) { x.n.nodeValue = x.o.split("Groundwork").join(BRAND); });
-      attrNodes.forEach(function (x) { x.e.setAttribute(x.a, x.o.split("Groundwork").join(BRAND)); });
-      document.title = title0.split("Groundwork").join(BRAND);
-      var parts = wmParts(["Ground", "work"]);
-      $$(".wm, .foot-wm").forEach(function (w) {
-        var a = $(".a", w), b = $(".b", w);
-        if (a && b) { a.textContent = parts[0]; b.textContent = parts[1]; }
-      });
-    }
-    function applyLook() {
-      if (tio.palette && tio.palette !== "newsprint") html.setAttribute("data-palette", tio.palette); else html.removeAttribute("data-palette");
-      if (tio.type && tio.type !== "broadsheet") {
-        html.setAttribute("data-type", tio.type);
-        if (FONTS[tio.type] && !loaded[tio.type]) {
-          loaded[tio.type] = true;
-          var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=" + FONTS[tio.type] + "&display=swap";
-          document.head.appendChild(l);
+      var head = $("#lead-pkg .hd-lead a"), mat = $("#lead-pkg a.mat");
+      if (head && mat) mat.setAttribute("href", head.getAttribute("href"));
+      if (SERVICE_LINKS[setup]) $$(".res li a").forEach(function (a, i) { a.setAttribute("href", ROOT + SERVICE_LINKS[setup][i]); });
+      if (innerImg) {
+        /* a visitor's own photo also stands in for the picture at the top of a story */
+        var own = SS.get("tio:edition:photo");
+        if (own) { innerImg.removeAttribute("srcset"); innerImg.src = own; if (innerFull) innerFull.setAttribute("data-full", own); }
+        else if (innerImg.getAttribute("src") !== inner0.src) {
+          innerImg.src = inner0.src; if (inner0.set) innerImg.setAttribute("srcset", inner0.set); if (full0) innerFull.setAttribute("data-full", full0);
         }
-      } else html.removeAttribute("data-type");
-    }
-    function applyImages() {
-      if (!markList.length) $$(".brand .mark, .mini .mark, .foot-brand .mark").forEach(function (m) { markList.push({ el: m, html: m.outerHTML }); });
-      markList.forEach(function (it) {
-        var cur = it.el;
-        var next;
-        if (tioLogo) { next = document.createElement("img"); next.className = "mark mark-img"; next.src = tioLogo; next.alt = ""; next.setAttribute("width", "62"); next.setAttribute("height", "69"); }
-        else { var t = document.createElement("div"); t.innerHTML = it.html; next = t.firstChild; }
-        if (cur.parentNode) cur.parentNode.replaceChild(next, cur);
-        it.el = next;
-      });
-      if (photoTarget) {
-        if (tioPhoto) { photoTarget.removeAttribute("srcset"); photoTarget.src = tioPhoto; if (fullEl) fullEl.setAttribute("data-full", tioPhoto); }
-        else { photoTarget.src = photo0.src; if (photo0.set) photoTarget.setAttribute("srcset", photo0.set); if (fullEl && full0) fullEl.setAttribute("data-full", full0); }
       }
-    }
-    function save() {
-      var o = { name: tio.name || "", palette: tio.palette || "newsprint", type: tio.type || "broadsheet", logo: !!tioLogo, photo: !!tioPhoto };
-      SS.set(TK, JSON.stringify(o));
-    }
-    function toGroundwork() { if (html.getAttribute("data-stage")) { applyStage("groundwork"); } SS.set("edition.stage", "groundwork"); }
-    function changed() { save(); toGroundwork(); }
-    var nameIn = $("#tio-name");
-    function syncUI() {
-      nameIn.value = tio.name || "";
-      $$('input[name="tio-pal"]').forEach(function (r) { r.checked = r.value === (tio.palette || "newsprint"); });
-      $$('input[name="tio-type"]').forEach(function (r) { r.checked = r.value === (tio.type || "broadsheet"); });
-      $("#tio-logo-n").textContent = tioLogo ? "Logo chosen" : "No file chosen";
-      $("#tio-photo-n").textContent = tioPhoto ? "Photo chosen" : "No file chosen";
-    }
-    applyLook(); applyName(); applyImages(); syncUI();
-    html.classList.remove("tio-pending");
-    nameIn.addEventListener("input", function () { tio.name = nameIn.value; applyName(); changed(); });
-    $$('input[name="tio-pal"]').forEach(function (r) { r.addEventListener("change", function () { tio.palette = r.value; applyLook(); changed(); }); });
-    $$('input[name="tio-type"]').forEach(function (r) { r.addEventListener("change", function () { tio.type = r.value; applyLook(); changed(); }); });
-    function readImage(file, max, mime, done) {
-      var fr = new FileReader();
-      fr.onload = function () {
-        var im = new Image();
-        im.onload = function () {
-          var k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement("canvas");
-          c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
-          c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-          done(c.toDataURL(mime, 0.85));
-        };
-        im.src = fr.result;
-      };
-      fr.readAsDataURL(file);
-    }
-    $("#tio-logo").addEventListener("change", function (e) {
-      var f = e.target.files[0]; if (!f) return;
-      readImage(f, 256, "image/png", function (u) { tioLogo = u; SS.set(TK + ".logo", u); applyImages(); syncUI(); changed(); });
+    };
+    document.addEventListener("tio:change", function () {
+      if (html.getAttribute("data-stage")) { applyStage("groundwork"); T.apply(); }
+      SS.set("edition.stage", "groundwork");
+      tioLook();
     });
-    $("#tio-photo").addEventListener("change", function (e) {
-      var f = e.target.files[0]; if (!f) return;
-      readImage(f, 1600, "image/jpeg", function (u) { tioPhoto = u; SS.set(TK + ".photo", u); applyImages(); syncUI(); changed(); });
-    });
-    $("#tio-reset").addEventListener("click", function () {
-      tio = {}; tioLogo = null; tioPhoto = null;
-      try { sessionStorage.removeItem(TK); sessionStorage.removeItem(TK + ".logo"); sessionStorage.removeItem(TK + ".photo"); } catch (e) {}
-      $("#tio-logo").value = ""; $("#tio-photo").value = "";
-      applyLook(); applyName(); applyImages(); syncUI();
-    });
-    var modal = function () { return window.innerWidth < 700; };
-    function openTio() {
-      if (tioPanel.open) return;
-      if (modal()) tioPanel.showModal(); else tioPanel.show();
-      tioBtn.setAttribute("aria-expanded", "true"); html.classList.add("tio-open");
-      $("#tio-h").focus();
-    }
-    function closeTio() {
-      if (!tioPanel.open) return;
-      tioPanel.close();
-      html.classList.remove("tio-open"); tioBtn.setAttribute("aria-expanded", "false"); tioBtn.focus();
-    }
-    tioPanel.addEventListener("close", function () {
-      tioBtn.setAttribute("aria-expanded", "false"); html.classList.remove("tio-open"); tioBtn.focus();
-    });
-    tioBtn.addEventListener("click", openTio);
-    $("#tio-x").addEventListener("click", closeTio);
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && tioPanel.open && !lbOpen) { e.preventDefault(); closeTio(); } });
-    tioPanel.addEventListener("click", function (e) { if (e.target === tioPanel) closeTio(); });
+    tioLook();
   }
 })();
