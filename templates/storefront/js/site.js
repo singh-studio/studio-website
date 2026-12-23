@@ -105,7 +105,7 @@
       '<span class="notes">' + p.notes.map(esc).join(' · ') + '</span></div>';
   }
   function photo(c, p, sizes) {
-    if (c.photos) return '<div class="stand"><div class="ph prod p-' + p.id + '" style="--scent:' + p.colour + '">' + c.img(p.photo, sizes) + '</div></div>';
+    if (c.photos) return '<div class="stand"><div class="ph prod' + (c.candles ? '' : ' made') + ' p-' + p.id + '" style="--scent:' + p.colour + '">' + c.img(p.photo, sizes) + '</div></div>';
     return '<div class="stand"><div class="ph field" style="--scent:' + p.colour + '"></div></div>';
   }
   function addButton(p, text, cls) {
@@ -155,7 +155,7 @@
     },
     heroNotes: function (c) {
       var p = c.setup.services.filter(function (s) { return s.id === c.setup.heroProduct; })[0];
-      var more = c.photos ? ['Dry and grassy, like the dunes behind the beach.', 'Grey, sun-bleached, a little sweet.', 'The clean edge that stops it being a campfire.'] : [];
+      var more = c.candles ? ['Dry and grassy, like the dunes behind the beach.', 'Grey, sun-bleached, a little sweet.', 'The clean edge that stops it being a campfire.'] : [];
       return p.notes.map(function (n, i) { return '<li><h2 class="note">' + esc(n) + '</h2>' + (more[i] ? '<p>' + more[i] + '</p>' : '') + '</li>'; }).join('');
     },
     chips: function (c) {
@@ -191,7 +191,7 @@
   function setupNow() { var k = TIO.value('setup'); return C.setups.filter(function (s) { return s.key === k; })[0] || C.setups[0]; }
   function ctx() {
     var s = setupNow();
-    return { setup: s, root: ROOT, short: TIO.value('short'), photos: s.productPhotos !== false, stock: STOCK,
+    return { setup: s, root: ROOT, short: TIO.value('short'), photos: s.productPhotos !== false, candles: s.candles === true, stock: STOCK,
       img: function (key, sizes) {
         var img = $('#photos').content.querySelector('img[data-k="' + key + '"]').cloneNode(true);
         img.setAttribute('sizes', sizes);
@@ -422,7 +422,7 @@
   var finder = $('#finder'), choice = { family: '', strength: '' };
   function buildFinder() {
     if (!finder) return;
-    var s = setupNow(), f = s.finder, sampler = s.productPhotos !== false;
+    var s = setupNow(), f = s.finder, sampler = s.candles === true;
     var radio = function (name, value, text) { return '<label class="opt"><input type="radio" name="' + name + '" value="' + value + '"><span>' + esc(text) + '</span></label>'; };
     choice = { family: '', strength: '' };
     $('#finder-title').textContent = f.title;
@@ -471,7 +471,7 @@
     } else if (choice.family || choice.strength) {
       html = '<p class="statement">' + WORDS[left.length] + ' left: ' + esc(names(left)) + '.</p>';
     } else {
-      html = '<p class="statement">' + (s.productPhotos !== false ? 'Six scents. Two questions will get you to one.' : 'Six pieces. Two questions will get you to one.') + '</p>';
+      html = '<p class="statement">' + (s.candles ? 'Six scents. Two questions will get you to one.' : 'Six pieces. Two questions will get you to one.') + '</p>';
     }
     out.innerHTML = html;
     tools.innerHTML = extra;
@@ -506,8 +506,8 @@
     var hero = s.services.filter(function (p) { return p.id === s.heroProduct; })[0];
     $$('[data-hero-price]').forEach(function (el) { el.textContent = shelfMoney(hero.price); });
     $$('[data-hero-label-notes]').forEach(function (el) { el.textContent = hero.notes.join(' · '); });
-    $$('[data-candles-only]').forEach(function (el) { el.hidden = !c.photos; });
-    $$('[data-not-candles]').forEach(function (el) { el.hidden = c.photos; });
+    $$('[data-candles-only]').forEach(function (el) { el.hidden = !c.candles; });
+    $$('[data-not-candles]').forEach(function (el) { el.hidden = c.candles; });
     $$('[data-hero-link]').forEach(function (a) { a.setAttribute('href', ROOT + 'shop/#' + s.heroProduct); });
     $$('.row').forEach(function (r) { r.classList.add('is-in'); });
     added = [];
