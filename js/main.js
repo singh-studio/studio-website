@@ -1802,7 +1802,7 @@ const makeEnquirySender = (form) => {
 
     var know = $("#sdKnow"); know.textContent = "";
     ["Half when we start, half at launch."]
-      .concat(["You own it all: the site and domain are in your name, and everything written for it is yours."])
+      .concat(["The site and domain are in your name, and you own everything written for it."])
       .concat(sqPath(s) ? [SQ_LINE] : [])
       .concat(["Prices in NZ dollars. Singh Studio is not GST-registered."])
       .forEach(function (t) { mk("li", "", t, know); });
@@ -2128,13 +2128,6 @@ const makeEnquirySender = (form) => {
         setText(catalog.stdTime, s.tier.std);
         setText(catalog.rushAmt, money(Math.round(s.tier.price * 1.3)));
         setText(catalog.rushTime, s.tier.rush);
-        var ru = $("#paceRushUp");
-        if (!ru._built) {
-          ru._built = true; ru.textContent = "";
-          var st = document.createElement("strong"); st.className = "opt-up-lead"; st.textContent = "For a launch date that can’t move:";
-          ru.appendChild(st);
-          ru.appendChild(document.createTextNode(" same scope and care, finished sooner."));
-        }
       }
     }
     if (s.careOn) {

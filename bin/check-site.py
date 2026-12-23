@@ -16,8 +16,11 @@ Checks:
   6. Tag balance         — HTMLParser stack-based balance check per page.
   7. node --check        — syntax-checks the site's JS files (skipped w/ warning if node absent).
   8. Template demos     — every page under templates/ has its own title and is noindex.
-  9. Shop page          — shop/index.html matches what bin/build-shop.py would write. It is
-                           also held to checks 1, 3, 4 and 6 like templates.html.
+  9. Shop pages         — bin/build-shop.py, build-templates.py and build-products.py each have
+                           nothing left to write (--check). shop/index.html and
+                           shop/document-kits/ are held to checks 1, 3, 4 and 6 like
+                           templates.html; the plugin and kit pages to 1, 3 and 6 (their
+                           head tags are the ones they have always had).
 
 Scope: only tracked/site files (root *.html, templates/*.html, website-templates/, css/, js/, assets/), via `git ls-files`
 when available, else a filesystem walk that still excludes .claude/, _incoming/, and dotfiles/dirs.
@@ -106,6 +109,8 @@ def site_files():
         parts = f.split("/")
         if any(p in EXCLUDE_DIRS for p in parts):
             continue
+        if not os.path.exists(os.path.join(ROOT, f)):  # deleted but not yet committed
+            continue
         out.append(f)
     return out
 
@@ -124,11 +129,15 @@ SERVICES_HTML = sorted(
 # One page per website template, written by bin/build-templates.py.
 WEBSITE_TEMPLATE_HTML = sorted(f for f in ALL_FILES if re.fullmatch(r"website-templates/[^/]+/index\.html", f))
 REDIRECT_PAGES = sorted(f for f in ALL_FILES if f in REDIRECT_HTML)
-# The shop front, written by bin/build-shop.py. The product pages under shop/ keep their own look.
-SHOP_HTML = [f for f in ALL_FILES if f == "shop/index.html"]
-ALL_HTML = ROOT_HTML + TEMPLATE_HTML + SERVICES_HTML + WEBSITE_TEMPLATE_HTML + SHOP_HTML + REDIRECT_PAGES
+# The shop front (bin/build-shop.py) and the document kits page (bin/build-products.py).
+SHOP_HTML = [f for f in ALL_FILES if f in ("shop/index.html", "shop/document-kits/index.html")]
+# Plugin and kit pages, also written by bin/build-products.py. Listed in the store sitemaps.
+PRODUCT_HTML = sorted(f for f in ALL_FILES if re.fullmatch(
+    r"plugins/(index\.html|(bundle|team-directory|resource-library|events-explorer|sermon-shelf|giving-kit|service-times)/index\.html)"
+    r"|shop/[a-z-]+-kit/index\.html", f))
+ALL_HTML = ROOT_HTML + TEMPLATE_HTML + SERVICES_HTML + WEBSITE_TEMPLATE_HTML + SHOP_HTML + PRODUCT_HTML + REDIRECT_PAGES
 INDEXABLE_PAGES = sorted([f for f in ROOT_HTML if f not in NON_NAV_PAGES] + SERVICES_HTML + WEBSITE_TEMPLATE_HTML + SHOP_HTML)
-NAV_PAGES = INDEXABLE_PAGES  # same set today; kept as a distinct name for clarity at call sites
+NAV_PAGES = INDEXABLE_PAGES + PRODUCT_HTML
 
 results = []  # list of (check_name, ok: bool, detail: str)
 
@@ -521,9 +530,9 @@ def check_feeds():
             # lists its own indexable pages in plugins/sitemap-plugins.xml; those are merged in.
             store = count_sitemap_urls(read(STORE_SITEMAP)) if STORE_SITEMAP in ALL_FILES_SET else 0
             store += count_sitemap_urls(read(SHOP_SITEMAP)) if SHOP_SITEMAP in ALL_FILES_SET else 0
-            # shop/index.html is already an indexable page, so don't count it twice.
+            # the shop front and kits page are already indexable pages, so don't count them twice.
             if SHOP_HTML and SHOP_SITEMAP in ALL_FILES_SET:
-                store -= read(SHOP_SITEMAP).count(f"<loc>{CANONICAL_HOST}shop/</loc>")
+                store -= sum(read(SHOP_SITEMAP).count(f"<loc>{CANONICAL_HOST}{p[:-len('index.html')]}</loc>") for p in SHOP_HTML)
             expected = len(INDEXABLE_PAGES) + store
             if count != expected:
                 problems.append(
@@ -649,11 +658,10 @@ def check_demos():
 # ========================================================================================
 
 def check_shop_current():
-    proc = subprocess.run(
-        [sys.executable, "bin/build-shop.py", "--check"], cwd=ROOT, capture_output=True, text=True
-    )
-    ok = proc.returncode == 0
-    record("9. Shop page is current", ok, (proc.stdout + proc.stderr).strip())
+    runs = [subprocess.run([sys.executable, f"bin/{name}.py", "--check"], cwd=ROOT, capture_output=True, text=True)
+            for name in ("build-shop", "build-templates", "build-products")]
+    ok = all(p.returncode == 0 for p in runs)
+    record("9. Shop pages are current", ok, "\n".join((p.stdout + p.stderr).strip() for p in runs))
 
 
 # ========================================================================================

@@ -74,3 +74,6 @@
 }
 /* the panel has its own main button, so the bar's copy steps aside */
 @media (min-width:700px){.tio-barbtns.is-open .tio-ghost{display:none}}
+
+/* ?embed=1: the shop's preview frame */
+html.embed tio-control,html.embed [data-tio-space]{display:none!important}

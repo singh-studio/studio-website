@@ -17,6 +17,7 @@ ASSETS = [rel for rel in (
     "css/style.css", "js/main.js",
     "css/templates.css", "js/templates.js",
     "css/case.css", "js/case.js",
+    "css/shop.css", "js/shop.js",
 ) if (ROOT / rel).exists()]
 
 

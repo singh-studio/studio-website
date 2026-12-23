@@ -2,6 +2,8 @@
    Page hooks: data-t="name|short|town|<setup field>", data-t-logo, data-t-photo. API: window.TIO.apply(root), window.TIO.value(key). */
 (function () {
   'use strict';
+  /* ?embed=1: the shop's preview frame, so no bar and no entrance motion */
+  if (/[?&]embed=1(?:&|$)/.test(location.search)) document.documentElement.classList.add('embed', 'motion-off');
   var C = window.TRYON;
   if (!C || !C.boot) return;
   var doc = document, html = doc.documentElement, B = C.boot, KEY = B.key;

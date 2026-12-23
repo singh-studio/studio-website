@@ -1,0 +1,1126 @@
+{
+ "plans": [
+  "Basic",
+  "Core",
+  "Plus",
+  "Advanced",
+  "Personal",
+  "Business",
+  "Commerce Basic",
+  "Commerce Advanced",
+  "I’m not sure"
+ ],
+ "templateMounts": {
+  "toolbelt": "#23262a",
+  "counter": "#e3d6c3",
+  "pass": "#2b1d16",
+  "fieldhouse": "#1f2a22",
+  "treatment-room": "#cfdbe0",
+  "mirror": "#d3d6ea",
+  "commons": "#e8d9a8",
+  "chapel": "#cbd5ee",
+  "sandpit": "#dbe2b0",
+  "edition": "#d8dfe6",
+  "ledger": "#dcd5c4",
+  "storefront": "#ddd0bd",
+  "folio": "#2a2726",
+  "programme": "#241f3a",
+  "lodge": "#2f3d38"
+ },
+ "plugins": [
+  {
+   "slug": "events-explorer",
+   "name": "Events Explorer",
+   "one": 39,
+   "many": 99,
+   "line": "Your Squarespace events as a list or a month calendar.",
+   "facts": [
+    "Filters for type and place",
+    "Maps on each event",
+    "Add to calendar"
+   ],
+   "mount": "#bfd6d3",
+   "drawing": "<svg class=\"draw\" viewBox=\"0 0 200 180\" aria-hidden=\"true\"><rect x=\"20\" y=\"22\" width=\"160\" height=\"152\" fill=\"#f5f1e8\"/><rect x=\"20\" y=\"22\" width=\"160\" height=\"40\" fill=\"#1f5560\"/><rect x=\"55\" y=\"8\" width=\"10\" height=\"30\" fill=\"#e3b866\"/><rect x=\"135\" y=\"8\" width=\"10\" height=\"30\" fill=\"#e3b866\"/><text x=\"100\" y=\"146\" text-anchor=\"middle\" font-family=\"Switzer, sans-serif\" font-size=\"82\" font-weight=\"600\" letter-spacing=\"-3\" fill=\"#1f5560\">21</text></svg>",
+   "head": [
+    "<title>Events Explorer: Your Squarespace events with filters, a month calendar, maps and add to calendar · Singh Studio Plugins</title>",
+    "<meta name=\"description\" content=\"Turns the events page you already have into a list grouped by month and a month calendar, with category filters, search and maps. Every event gets an Add to calendar button, and every time stays in your own time zone.\">",
+    "<link rel=\"canonical\" href=\"https://www.singhstudio.co.nz/plugins/events-explorer/\">",
+    "<meta property=\"og:type\" content=\"product\">",
+    "<meta property=\"og:site_name\" content=\"Singh Studio Shop\">",
+    "<meta property=\"og:title\" content=\"Events Explorer: Your Squarespace events with filters, a month calendar, maps and add to calendar · Singh Studio Plugins\">",
+    "<meta property=\"og:description\" content=\"Turns the events page you already have into a list grouped by month and a month calendar, with category filters, search and maps. Every event gets an Add to calendar button, and every time stays in your own time zone.\">",
+    "<meta property=\"og:url\" content=\"https://www.singhstudio.co.nz/plugins/events-explorer/\">",
+    "<meta property=\"og:image\" content=\"https://www.singhstudio.co.nz/plugins/assets/img/og-events-explorer.png\">",
+    "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+    "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Events Explorer\",\"description\":\"Turns the events page you already have into a list grouped by month and a month calendar, with category filters, search and maps. Every event gets an Add to calendar button, and every time stays in your own time zone.\",\"brand\":{\"@type\":\"Brand\",\"name\":\"Singh Studio\"},\"image\":\"https://www.singhstudio.co.nz/plugins/assets/img/og-events-explorer.png\",\"url\":\"https://www.singhstudio.co.nz/plugins/events-explorer/\",\"category\":\"Squarespace plugin\",\"offers\":[{\"@type\":\"Offer\",\"name\":\"Single site\",\"price\":\"39.00\",\"priceCurrency\":\"USD\",\"availability\":\"https://schema.org/InStock\",\"url\":\"https://www.singhstudio.co.nz/plugins/events-explorer/#pricing\"},{\"@type\":\"Offer\",\"name\":\"Unlimited sites\",\"price\":\"99.00\",\"priceCurrency\":\"USD\",\"availability\":\"https://schema.org/InStock\",\"url\":\"https://www.singhstudio.co.nz/plugins/events-explorer/#pricing\"}]}</script>",
+    "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Plugins\",\"item\":\"https://www.singhstudio.co.nz/plugins/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Events Explorer\",\"item\":\"https://www.singhstudio.co.nz/plugins/events-explorer/\"}]}</script>"
+   ],
+   "checkout": {
+    "single": "https://singhstudio.lemonsqueezy.com/checkout/custom/ba53e624-c048-46d7-8d89-760fb7c0100e?signature=903d829e75ee795f42822141acbec2905089f2785c149887e43ae89bf5186eb9",
+    "unlimited": "https://singhstudio.lemonsqueezy.com/checkout/custom/e6dbf334-46fd-48f3-a451-c9c7a2d5f66b?signature=71ebd072b754fd58b65ff0c1e53c4fed25e8a230eba8f6229dea6d38610aa11a"
+   },
+   "audience": "Any organisation that runs events",
+   "lede": "Your Squarespace events with filters, a month calendar, maps and add to calendar.",
+   "summary": "Turns the events page you already have into a list grouped by month and a month calendar, with category filters, search and maps. Every event gets an Add to calendar button, and every time stays in your own time zone.",
+   "fits": "On your site it picks up your own fonts, colours and button shape.",
+   "features": [
+    {
+     "title": "A list people can scan",
+     "text": "Events sit under month headings with a date tile, the time (9:30 – 11am), the venue and a map link. Today, Tomorrow and Happening now labels show what’s close."
+    },
+    {
+     "title": "A month calendar",
+     "text": "Switch to a calendar with event titles on wide screens and dots on phones. Tap a day and the list below shows just that day. The arrow keys work too."
+    },
+    {
+     "title": "Filters that count",
+     "text": "Category chips show how many events each one holds. Add search, a When filter (this week, this month, the next three months) and a Past events view, newest first."
+    },
+    {
+     "title": "Add to calendar",
+     "text": "Every event has Google Calendar and an .ics file for Apple Calendar and Outlook, made in the visitor’s browser with the right time, place and link."
+    },
+    {
+     "title": "Times that don’t move",
+     "text": "Every time shows in your site’s time zone, with a label such as NZDT for visitors elsewhere. All-day and multi-day events, camps included, read the way you’d say them."
+    },
+    {
+     "title": "Fits your site",
+     "text": "It takes your fonts, colours and button shape, keeps its filter bar under your header as people scroll, and has a setup check at ?events=check that tells you what to fix."
+    }
+   ],
+   "installTitle": "One paste and about ten minutes.",
+   "guideNote": "The download includes a step-by-step guide written for whoever looks after your website. <a href=\"../docs/events-explorer/\">Read it before you buy</a>.",
+   "steps": [
+    "Make a page (I’d call it What’s on), add a Code block and paste in the file from the download.",
+    "Change /events in the first line to the address of your Squarespace events page.",
+    "Save, then open the page with ?events=check on the end to see what it found."
+   ],
+   "need": "<strong>What you need:</strong> A Squarespace plan that runs JavaScript (Core, Plus, Advanced, Business or Commerce) and a public Squarespace events page, in the list or calendar layout. Works on 7.0 and 7.1.",
+   "priceIntro": "A single payment with every 1.x update included. The unlimited licence is for designers and agencies who build sites for clients.",
+   "licences": [
+    {
+     "title": "Single site",
+     "for": "For one website.",
+     "points": [
+      "Use it on every page of one site",
+      "All 1.x updates by email",
+      "Install guide and email help",
+      "Email me if it’s not working on your site"
+     ]
+    },
+    {
+     "title": "Unlimited sites",
+     "for": "For designers and agencies.",
+     "points": [
+      "Use it on as many sites as you build or look after",
+      "Clients keep it when your work ends",
+      "All 1.x updates by email",
+      "Email me if it’s not working on a site"
+     ]
+    }
+   ],
+   "install": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so it looks full on day one.",
+   "installMail": "mailto:kris@singhstudio.co.nz?subject=Install%20Events%20Explorer%20for%20me&amp;body=Hi%20Kris%2C%0A%0ACould%20you%20install%20Events%20Explorer%20on%20my%20site%3F%0A%0AMy%20website%3A%20%0AThe%20page%20I%E2%80%99d%20like%20it%20on%3A%20%0A%0AThanks!",
+   "faqs": [
+    {
+     "q": "Do I need to change how I enter events?",
+     "a": "No. It reads the events page you already keep. Categories turn on the filter chips, and a street address in each event’s location gives it a map link, but nothing else changes."
+    },
+    {
+     "q": "Does it work with the calendar layout?",
+     "a": "Yes. Squarespace only shares one month at a time in that layout, so it loads this month and the five after it, and fetches other months as people move through the calendar or open past events. The list layout is quicker because everything arrives in one request."
+    },
+    {
+     "q": "What about visitors in other time zones?",
+     "a": "Times always show in your site’s own time zone, so a 7pm service reads 7pm everywhere, with a zone label such as NZDT added for visitors whose computers are elsewhere. Online events also show the visitor’s own time."
+    },
+    {
+     "q": "How do all-day and multi-day events show?",
+     "a": "Squarespace has no all-day switch, so an event from 12:00am to 11:59pm shows as All day. Longer events show as a date range, or as Fri 5pm – Sun 2pm for a camp, and draw one bar across the month calendar."
+    },
+    {
+     "q": "Can I hide past events?",
+     "a": "Yes. Add data-past=&quot;off&quot; to the line you paste and past events disappear from both the list and the calendar."
+    },
+    {
+     "q": "Will it slow my site down?",
+     "a": "The whole thing is about 34 KB once compressed, and it only loads on the page that shows your events. Your events are remembered in each visitor’s browser, so a return visit shows them at once and checks for changes with a single request."
+    }
+   ]
+  },
+  {
+   "slug": "team-directory",
+   "name": "Team Directory",
+   "one": 39,
+   "many": 99,
+   "line": "A searchable staff and volunteer directory, edited like a blog.",
+   "facts": [
+    "Search by name, role, skill or language",
+    "Filter by team and place",
+    "Grid, list or grouped by team"
+   ],
+   "mount": "#e3d6c3",
+   "drawing": "<svg class=\"draw\" viewBox=\"0 0 200 180\" aria-hidden=\"true\"><clipPath id=\"face0\"><circle cx=\"55\" cy=\"45\" r=\"40\"/></clipPath><g clip-path=\"url(#face0)\"><rect x=\"15\" y=\"5\" width=\"80\" height=\"80\" fill=\"#1f5560\"/><circle cx=\"55\" cy=\"37\" r=\"13\" fill=\"#f5f1e8\"/><ellipse cx=\"55\" cy=\"81\" rx=\"26\" ry=\"24\" fill=\"#f5f1e8\"/></g><clipPath id=\"face1\"><circle cx=\"145\" cy=\"45\" r=\"40\"/></clipPath><g clip-path=\"url(#face1)\"><rect x=\"105\" y=\"5\" width=\"80\" height=\"80\" fill=\"#f5f1e8\"/><circle cx=\"145\" cy=\"37\" r=\"13\" fill=\"#1f5560\"/><ellipse cx=\"145\" cy=\"81\" rx=\"26\" ry=\"24\" fill=\"#1f5560\"/></g><clipPath id=\"face2\"><circle cx=\"55\" cy=\"135\" r=\"40\"/></clipPath><g clip-path=\"url(#face2)\"><rect x=\"15\" y=\"95\" width=\"80\" height=\"80\" fill=\"#e3b866\"/><circle cx=\"55\" cy=\"127\" r=\"13\" fill=\"#1f5560\"/><ellipse cx=\"55\" cy=\"171\" rx=\"26\" ry=\"24\" fill=\"#1f5560\"/></g><clipPath id=\"face3\"><circle cx=\"145\" cy=\"135\" r=\"40\"/></clipPath><g clip-path=\"url(#face3)\"><rect x=\"105\" y=\"95\" width=\"80\" height=\"80\" fill=\"#1f5560\"/><circle cx=\"145\" cy=\"127\" r=\"13\" fill=\"#e3b866\"/><ellipse cx=\"145\" cy=\"171\" rx=\"26\" ry=\"24\" fill=\"#e3b866\"/></g></svg>",
+   "head": [
+    "<title>Team Directory: A searchable staff and volunteer directory you edit like a blog post · Singh Studio Plugins</title>",
+    "<meta name=\"description\" content=\"Turns a hidden Squarespace blog with one post per person into a directory people can search and filter by team, place and language. Your staff keep it up to date in the normal editor, and nobody has to touch code after the first paste.\">",
+    "<link rel=\"canonical\" href=\"https://www.singhstudio.co.nz/plugins/team-directory/\">",
+    "<meta property=\"og:type\" content=\"product\">",
+    "<meta property=\"og:site_name\" content=\"Singh Studio Shop\">",
+    "<meta property=\"og:title\" content=\"Team Directory: A searchable staff and volunteer directory you edit like a blog post · Singh Studio Plugins\">",
+    "<meta property=\"og:description\" content=\"Turns a hidden Squarespace blog with one post per person into a directory people can search and filter by team, place and language. Your staff keep it up to date in the normal editor, and nobody has to touch code after the first paste.\">",
+    "<meta property=\"og:url\" content=\"https://www.singhstudio.co.nz/plugins/team-directory/\">",
+    "<meta property=\"og:image\" content=\"https://www.singhstudio.co.nz/plugins/assets/img/og-team-directory.png\">",
+    "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+    "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Team Directory\",\"description\":\"Turns a hidden Squarespace blog with one post per person into a directory people can search and filter by team, place and language. Your staff keep it up to date in the normal editor, and nobody has to touch code after the first paste.\",\"brand\":{\"@type\":\"Brand\",\"name\":\"Singh Studio\"},\"image\":\"https://www.singhstudio.co.nz/plugins/assets/img/og-team-directory.png\",\"url\":\"https://www.singhstudio.co.nz/plugins/team-directory/\",\"category\":\"Squarespace plugin\",\"offers\":[{\"@type\":\"Offer\",\"name\":\"Single site\",\"price\":\"39.00\",\"priceCurrency\":\"USD\",\"availability\":\"https://schema.org/InStock\",\"url\":\"https://www.singhstudio.co.nz/plugins/team-directory/#pricing\"},{\"@type\":\"Offer\",\"name\":\"Unlimited sites\",\"price\":\"99.00\",\"priceCurrency\":\"USD\",\"availability\":\"https://schema.org/InStock\",\"url\":\"https://www.singhstudio.co.nz/plugins/team-directory/#pricing\"}]}</script>",
+    "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Plugins\",\"item\":\"https://www.singhstudio.co.nz/plugins/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Team Directory\",\"item\":\"https://www.singhstudio.co.nz/plugins/team-directory/\"}]}</script>"
+   ],
+   "checkout": {
+    "single": "https://singhstudio.lemonsqueezy.com/checkout/custom/cc0fe12e-a1ab-4d7c-9ff9-5c11984bbf15?signature=57b1a8c36b0f289c5b14d3bf94bbd86129803d85c0370bbca8b1e97b375df7db",
+    "unlimited": "https://singhstudio.lemonsqueezy.com/checkout/custom/c7347255-39ee-4bc4-9d79-89a4fb098b12?signature=015f9327e96aa4747ada01fc1b480a9e17dd278273a5c34f78531fb8178534a1"
+   },
+   "audience": "Any organisation with a team",
+   "lede": "A searchable staff and volunteer directory you edit like a blog post.",
+   "summary": "Turns a hidden Squarespace blog with one post per person into a directory people can search and filter by team, place and language. Your staff keep it up to date in the normal editor, and nobody has to touch code after the first paste.",
+   "fits": "On your site it picks up your own fonts, colours and button shape.",
+   "features": [
+    {
+     "title": "Edited like any blog post",
+     "text": "Each person is one post. The title is their name, the thumbnail is their photo, categories are their teams and a few labelled lines hold their role, email and phone, so whoever already updates your website can keep it current."
+    },
+    {
+     "title": "Find someone in a few keystrokes",
+     "text": "Search covers names, roles, teams, skills, languages and places, and it doesn’t mind macrons, so “maori” finds te reo Māori speakers. The team buttons show how many people are in each."
+    },
+    {
+     "title": "Filters that read like a sentence",
+     "text": "Pick a team, a location or a language and the line under the search says what’s showing, like “3 people in Youth &amp; Families based in Porirua”. Each part comes off with one click."
+    },
+    {
+     "title": "Profiles people can act on",
+     "text": "Opening someone shows their role, pronouns, teams, the languages they speak, what to ask them about and a short bio, with buttons to email or call them and one that copies their address."
+    },
+    {
+     "title": "Three ways to browse",
+     "text": "A grid of portraits that turn from black and white to colour, a compact list with email and phone buttons, or everyone under their team’s heading. Big teams can add an A to Z bar."
+    },
+    {
+     "title": "It tells you what’s missing",
+     "text": "Add ?team=check to the page address and a panel counts who has a photo, a role and contact details, then names who needs what in plain English. Notes in [square brackets] stay hidden from visitors."
+    }
+   ],
+   "installTitle": "One paste and about ten minutes.",
+   "guideNote": "The download includes a step-by-step guide written for whoever looks after your website. <a href=\"../docs/team-directory/\">Read it before you buy</a>.",
+   "steps": [
+    "Make a blog for your people (it can stay out of your menus) and add one post per person.",
+    "Add a Code block to your team page and paste in the file from the download.",
+    "Change /team-members to your blog’s address, save, and look at the live page."
+   ],
+   "need": "<strong>What you need:</strong> A Squarespace 7.0 or 7.1 site on a plan that runs JavaScript (Core, Plus or Advanced, or Business and Commerce on older plans), and a public blog to hold your people. The blog can be hidden from your navigation and from search engines.",
+   "priceIntro": "A single payment with every 1.x update included. The unlimited licence is for designers and agencies who build sites for clients.",
+   "licences": [
+    {
+     "title": "Single site",
+     "for": "For one website.",
+     "points": [
+      "Use it on every page of one site",
+      "All 1.x updates by email",
+      "Install guide and email help",
+      "Email me if it’s not working on your site"
+     ]
+    },
+    {
+     "title": "Unlimited sites",
+     "for": "For designers and agencies.",
+     "points": [
+      "Use it on as many sites as you build or look after",
+      "Clients keep it when your work ends",
+      "All 1.x updates by email",
+      "Email me if it’s not working on a site"
+     ]
+    }
+   ],
+   "install": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so it looks full on day one.",
+   "installMail": "mailto:kris@singhstudio.co.nz?subject=Install%20Team%20Directory%20for%20me&amp;body=Hi%20Kris%2C%0A%0ACould%20you%20install%20Team%20Directory%20on%20my%20site%3F%0A%0AMy%20website%3A%20%0AThe%20page%20I%E2%80%99d%20like%20it%20on%3A%20%0A%0AThanks!",
+   "faqs": [
+    {
+     "q": "Do I have to rebuild my team page?",
+     "a": "No. The directory goes in a Code block on whichever page you like, and the people live in a separate blog that can stay out of your menus. If you already keep staff bios as blog posts, it can read those."
+    },
+    {
+     "q": "Will it work on my plan?",
+     "a": "If your plan runs JavaScript, yes. That’s Core, Plus and Advanced on the current plans, and Business, Commerce Basic and Commerce Advanced on older ones. The Basic and Personal plans block custom scripts. It works on Squarespace 7.0 and 7.1."
+    },
+    {
+     "q": "What if some people don’t have a photo or a role yet?",
+     "a": "They still show. People without a photo get a monogram of their initials, and the role line is simply left out. The setup check names who’s missing what, so you can fill the gaps when you have time."
+    },
+    {
+     "q": "Can a page show just one team?",
+     "a": "Yes. data-start=&quot;Board&quot; opens the directory on the Board, and visitors can still press Everyone. You can also link straight to a team or a person from a newsletter, for example ?team=t/youth-families."
+    },
+    {
+     "q": "Does it look like my site?",
+     "a": "It takes your fonts, colours and button shape from the section it sits in, light or dark, so it looks like part of the page. Every label can be changed too, including into te reo Māori."
+    },
+    {
+     "q": "Is anyone’s information sent anywhere?",
+     "a": "No. It reads your own public blog and keeps a copy in each visitor’s browser. There’s no outside server and no tracking, and it only shows what you’ve already published in those posts."
+    }
+   ]
+  },
+  {
+   "slug": "resource-library",
+   "name": "Resource Library",
+   "one": 39,
+   "many": 99,
+   "line": "A searchable library of downloads, guides and videos.",
+   "facts": [
+    "Works with PDFs, documents, links and video",
+    "Filter by topic, type and audience",
+    "Grid or list view"
+   ],
+   "mount": "#cdd6bd",
+   "drawing": "<svg class=\"draw\" viewBox=\"0 0 200 180\" aria-hidden=\"true\"><g transform=\"rotate(-10 100 100)\"><rect x=\"42\" y=\"18\" width=\"100\" height=\"140\" fill=\"#e3b866\"/></g><g transform=\"rotate(5 100 100)\"><rect x=\"56\" y=\"20\" width=\"100\" height=\"140\" fill=\"#1f5560\"/></g><rect x=\"46\" y=\"26\" width=\"104\" height=\"144\" fill=\"#f5f1e8\"/><rect x=\"60\" y=\"44\" width=\"60\" height=\"10\" fill=\"#1f5560\"/><rect x=\"60\" y=\"62\" width=\"40\" height=\"10\" fill=\"#e3b866\"/></svg>",
+   "head": [
+    "<title>Resource Library: A searchable library of downloads, guides and videos, from one blog · Singh Studio Plugins</title>",
+    "<meta name=\"description\" content=\"Turns a Squarespace blog into a resource library with topic chips, type and audience filters, search and a download button on every card. Write one post per resource and paste one block.\">",
+    "<link rel=\"canonical\" href=\"https://www.singhstudio.co.nz/plugins/resource-library/\">",
+    "<meta property=\"og:type\" content=\"product\">",
+    "<meta property=\"og:site_name\" content=\"Singh Studio Shop\">",
+    "<meta property=\"og:title\" content=\"Resource Library: A searchable library of downloads, guides and videos, from one blog · Singh Studio Plugins\">",
+    "<meta property=\"og:description\" content=\"Turns a Squarespace blog into a resource library with topic chips, type and audience filters, search and a download button on every card. Write one post per resource and paste one block.\">",
+    "<meta property=\"og:url\" content=\"https://www.singhstudio.co.nz/plugins/resource-library/\">",
+    "<meta property=\"og:image\" content=\"https://www.singhstudio.co.nz/plugins/assets/img/og-resource-library.png\">",
+    "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+    "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Resource Library\",\"description\":\"Turns a Squarespace blog into a resource library with topic chips, type and audience filters, search and a download button on every card. Write one post per resource and paste one block.\",\"brand\":{\"@type\":\"Brand\",\"name\":\"Singh Studio\"},\"image\":\"https://www.singhstudio.co.nz/plugins/assets/img/og-resource-library.png\",\"url\":\"https://www.singhstudio.co.nz/plugins/resource-library/\",\"category\":\"Squarespace plugin\",\"offers\":[{\"@type\":\"Offer\",\"name\":\"Single site\",\"price\":\"39.00\",\"priceCurrency\":\"USD\",\"availability\":\"https://schema.org/InStock\",\"url\":\"https://www.singhstudio.co.nz/plugins/resource-library/#pricing\"},{\"@type\":\"Offer\",\"name\":\"Unlimited sites\",\"price\":\"99.00\",\"priceCurrency\":\"USD\",\"availability\":\"https://schema.org/InStock\",\"url\":\"https://www.singhstudio.co.nz/plugins/resource-library/#pricing\"}]}</script>",
+    "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Plugins\",\"item\":\"https://www.singhstudio.co.nz/plugins/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Resource Library\",\"item\":\"https://www.singhstudio.co.nz/plugins/resource-library/\"}]}</script>"
+   ],
+   "checkout": {
+    "single": "https://singhstudio.lemonsqueezy.com/checkout/custom/495e41b1-b830-4fe1-8e65-a74d8ff47f44?signature=128369a5063bf0c774950f01df6fad21ce644fd63ce90934ffb65763ae7ff029",
+    "unlimited": "https://singhstudio.lemonsqueezy.com/checkout/custom/a45a5143-c326-4c17-83fa-c0dc86f7f822?signature=3dd6794c981da8ea16de6de6314e3f10f85cf6b9fa6cff265c994a9f0de6a19f"
+   },
+   "audience": "Any organisation with things to share",
+   "lede": "A searchable library of downloads, guides and videos, from one blog.",
+   "summary": "Turns a Squarespace blog into a resource library with topic chips, type and audience filters, search and a download button on every card. Write one post per resource and paste one block.",
+   "fits": "On your site it picks up your own fonts, colours and button shape.",
+   "features": [
+    {
+     "title": "One post per resource",
+     "text": "Each blog post becomes a card. Categories and tags become topics, and tags like “Audience: Youth leaders” or “Type: Policy” add an audience filter and your own types."
+    },
+    {
+     "title": "The right button on every card",
+     "text": "The library finds the file or link in each post (a Squarespace upload, Google Drive, Dropbox, OneDrive, YouTube and more) and labels the button to match: Download PDF, Open spreadsheet, Watch video."
+    },
+    {
+     "title": "Filters that keep up",
+     "text": "Search, topic chips with live counts, type and audience filters, three sorts and a grid or list view, all in a bar that floats under your header as people scroll."
+    },
+    {
+     "title": "Links you can share",
+     "text": "Every view has its own address, so a button in your newsletter can open the library on safeguarding forms or the youth leaders’ resources, and Back still works."
+    },
+    {
+     "title": "Looks like your site",
+     "text": "It takes your fonts, colours and button shape, works in light and dark sections, and draws a tidy placeholder in your accent colour for anything without a picture."
+    },
+    {
+     "title": "A setup check that tells you what to fix",
+     "text": "Add ?lib=check to the page address and you get the counts and a short list of plain-English tips, such as which resources have no file or link yet."
+    }
+   ],
+   "installTitle": "One paste and about ten minutes.",
+   "guideNote": "The download includes a step-by-step guide written for whoever looks after your website. <a href=\"../docs/resource-library/\">Read it before you buy</a>.",
+   "steps": [
+    "Add a Code block to the page where the library should go.",
+    "Paste the contents of paste-into-code-block.html into it.",
+    "Change /resources to the address of the blog that holds your resources, save, and view the live page."
+   ],
+   "need": "<strong>What you need:</strong> A Squarespace 7.0 or 7.1 site on a plan that runs JavaScript (Core, Plus or Advanced, or the older Business and Commerce plans), and a public blog with one post per resource.",
+   "priceIntro": "A single payment with every 1.x update included. The unlimited licence is for designers and agencies who build sites for clients.",
+   "licences": [
+    {
+     "title": "Single site",
+     "for": "For one website.",
+     "points": [
+      "Use it on every page of one site",
+      "All 1.x updates by email",
+      "Install guide and email help",
+      "Email me if it’s not working on your site"
+     ]
+    },
+    {
+     "title": "Unlimited sites",
+     "for": "For designers and agencies.",
+     "points": [
+      "Use it on as many sites as you build or look after",
+      "Clients keep it when your work ends",
+      "All 1.x updates by email",
+      "Email me if it’s not working on a site"
+     ]
+    }
+   ],
+   "install": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so it looks full on day one.",
+   "installMail": "mailto:kris@singhstudio.co.nz?subject=Install%20Resource%20Library%20for%20me&amp;body=Hi%20Kris%2C%0A%0ACould%20you%20install%20Resource%20Library%20on%20my%20site%3F%0A%0AMy%20website%3A%20%0AThe%20page%20I%E2%80%99d%20like%20it%20on%3A%20%0A%0AThanks!",
+   "faqs": [
+    {
+     "q": "Do I have to rebuild my resources page?",
+     "a": "Probably not. If your resources are already blog posts, the library reads what’s there: titles, thumbnails, excerpts, categories, tags and the links in each post. The setup check shows what it found and what would make it better."
+    },
+    {
+     "q": "Where should the files live?",
+     "a": "Anywhere your posts can link to. Files uploaded to Squarespace download straight from the card, and Google Drive, Dropbox, OneDrive and SharePoint links open in a new tab. YouTube and Vimeo videos get a Watch button."
+    },
+    {
+     "q": "What if a post has lots of files?",
+     "a": "A card with two to four files shows “3 files” and opens a list of them. With five or more, the main button opens the list, since downloading whichever file comes first wouldn’t help anyone."
+    },
+    {
+     "q": "How many resources can it handle?",
+     "a": "I’ve tested it on a live news library of 145 posts. The first page of cards shows within about a second, the whole library had loaded in under five seconds on a first visit, and returning visitors get it in a fraction of a second, because the library keeps a copy in their browser and checks it with one request."
+    },
+    {
+     "q": "Can I change the words?",
+     "a": "Yes. Every label can be changed with a few lines above the paste, which also covers other languages. The install guide lists them all."
+    },
+    {
+     "q": "Does it work on the Basic or Personal plan?",
+     "a": "No. Those plans don’t run custom scripts. You need Core, Plus or Advanced, or one of the older Business or Commerce plans."
+    }
+   ]
+  },
+  {
+   "slug": "sermon-shelf",
+   "name": "Sermon Shelf",
+   "one": 49,
+   "many": 129,
+   "line": "Your sermons, sorted by series, book of the Bible and speaker.",
+   "facts": [
+    "Browse by series or book of the Bible",
+    "Search by passage, like Romans 8",
+    "Audio player that remembers your place"
+   ],
+   "mount": "#d9c3b3",
+   "drawing": "<svg class=\"draw\" viewBox=\"0 0 200 180\" aria-hidden=\"true\"><rect x=\"18\" y=\"40\" width=\"24\" height=\"130\" fill=\"#1f5560\"/><rect x=\"18\" y=\"56\" width=\"24\" height=\"6\" fill=\"#e3b866\"/><rect x=\"44\" y=\"16\" width=\"30\" height=\"154\" fill=\"#f5f1e8\"/><rect x=\"44\" y=\"32\" width=\"30\" height=\"6\" fill=\"#1f5560\"/><rect x=\"76\" y=\"54\" width=\"20\" height=\"116\" fill=\"#e3b866\"/><rect x=\"76\" y=\"70\" width=\"20\" height=\"6\" fill=\"#1f5560\"/><rect x=\"98\" y=\"28\" width=\"28\" height=\"142\" fill=\"#1f5560\"/><rect x=\"98\" y=\"44\" width=\"28\" height=\"6\" fill=\"#e3b866\"/><rect x=\"128\" y=\"10\" width=\"22\" height=\"160\" fill=\"#f5f1e8\"/><rect x=\"128\" y=\"26\" width=\"22\" height=\"6\" fill=\"#1f5560\"/><rect x=\"152\" y=\"44\" width=\"30\" height=\"126\" fill=\"#e3b866\"/><rect x=\"152\" y=\"60\" width=\"30\" height=\"6\" fill=\"#1f5560\"/><rect x=\"10\" y=\"170\" width=\"180\" height=\"6\" fill=\"#1f5560\"/></svg>",
+   "head": [
+    "<title>Sermon Shelf: Your sermons blog, browsable by series, by book of the Bible and by speaker · Singh Studio Plugins</title>",
+    "<meta name=\"description\" content=\"Turns the sermons blog you already keep into a library with a series grid, a shelf of all 66 books, speakers and passage-aware search. The player remembers where each listener stopped.\">",
+    "<link rel=\"canonical\" href=\"https://www.singhstudio.co.nz/plugins/sermon-shelf/\">",
+    "<meta property=\"og:type\" content=\"product\">",
+    "<meta property=\"og:site_name\" content=\"Singh Studio Shop\">",
+    "<meta property=\"og:title\" content=\"Sermon Shelf: Your sermons blog, browsable by series, by book of the Bible and by speaker · Singh Studio Plugins\">",
+    "<meta property=\"og:description\" content=\"Turns the sermons blog you already keep into a library with a series grid, a shelf of all 66 books, speakers and passage-aware search. The player remembers where each listener stopped.\">",
+    "<meta property=\"og:url\" content=\"https://www.singhstudio.co.nz/plugins/sermon-shelf/\">",
+    "<meta property=\"og:image\" content=\"https://www.singhstudio.co.nz/plugins/assets/img/og-sermon-shelf.png\">",
+    "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+    "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Sermon Shelf\",\"description\":\"Turns the sermons blog you already keep into a library with a series grid, a shelf of all 66 books, speakers and passage-aware search. The player remembers where each listener stopped.\",\"brand\":{\"@type\":\"Brand\",\"name\":\"Singh Studio\"},\"image\":\"https://www.singhstudio.co.nz/plugins/assets/img/og-sermon-shelf.png\",\"url\":\"https://www.singhstudio.co.nz/plugins/sermon-shelf/\",\"category\":\"Squarespace plugin\",\"offers\":[{\"@type\":\"Offer\",\"name\":\"Single site\",\"price\":\"49.00\",\"priceCurrency\":\"USD\",\"availability\":\"https://schema.org/InStock\",\"url\":\"https://www.singhstudio.co.nz/plugins/sermon-shelf/#pricing\"},{\"@type\":\"Offer\",\"name\":\"Unlimited sites\",\"price\":\"129.00\",\"priceCurrency\":\"USD\",\"availability\":\"https://schema.org/InStock\",\"url\":\"https://www.singhstudio.co.nz/plugins/sermon-shelf/#pricing\"}]}</script>",
+    "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Plugins\",\"item\":\"https://www.singhstudio.co.nz/plugins/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Sermon Shelf\",\"item\":\"https://www.singhstudio.co.nz/plugins/sermon-shelf/\"}]}</script>"
+   ],
+   "checkout": {
+    "single": "https://singhstudio.lemonsqueezy.com/checkout/custom/89d3d621-a1e6-4b17-b032-9623e427187b?signature=0bcc9616bb4abefbd73cc4adc2275033c5a679ed4b95c3e01fd63157147324f6",
+    "unlimited": "https://singhstudio.lemonsqueezy.com/checkout/custom/53a3a470-c2c3-4750-8a8e-ca5848a69d0c?signature=4735c4d33375b538088a98a757e8ab934907d188f2a9d71cb38ff8a318bc4434"
+   },
+   "audience": "Churches",
+   "lede": "Your sermons blog, browsable by series, by book of the Bible and by speaker.",
+   "summary": "Turns the sermons blog you already keep into a library with a series grid, a shelf of all 66 books, speakers and passage-aware search. The player remembers where each listener stopped.",
+   "fits": "On your site it picks up your own fonts, colours and button shape.",
+   "features": [
+    {
+     "title": "All 66 books, lit where you’ve preached",
+     "text": "Each spine is sized by the book’s real length, so Psalms is thick and Obadiah is thin. Open a book and its sermons sit in chapter order, with a strip showing which chapters you’ve covered."
+    },
+    {
+     "title": "Your series artwork, in a proper grid",
+     "text": "Covers come from the thumbnails you already upload. A series opens from its first sermon, with a button to listen from the start."
+    },
+    {
+     "title": "Search that knows the Bible",
+     "text": "“Romans 8” finds Romans 8:18–39 and leaves out Romans 12:1–8. Abbreviations work too, like Ps 23, 1 Cor 13 and Jn 3:16."
+    },
+    {
+     "title": "A player that remembers",
+     "text": "Skip back 15 seconds or forward 30, change the speed, use the lock screen. Leave halfway and it picks up where you stopped, with a progress line on the sermon."
+    },
+    {
+     "title": "Quick, even with a big archive",
+     "text": "The newest sermons show in about a second and the rest of the archive loads in the background, years at a time. I tested it on a real archive of more than 700 sermons."
+    },
+    {
+     "title": "It tells you what to tag",
+     "text": "Add ?shelf=check to the page address and you’ll see what it found and what to fill in. Tabs with nothing to show hide themselves until you do."
+    }
+   ],
+   "installTitle": "One paste and about ten minutes.",
+   "guideNote": "The download includes a step-by-step guide written for whoever looks after your website. <a href=\"../docs/sermon-shelf/\">Read it before you buy</a>.",
+   "steps": [
+    "Add a Code block to the page where you want the library and paste in the one file from the download.",
+    "Change /sermons to your sermons blog’s address. That’s the only setting you have to touch.",
+    "Save and open the page, then add ?shelf=check to the address to see what it found."
+   ],
+   "need": "<strong>What you need:</strong> A Squarespace plan that runs JavaScript (Core, Plus or Advanced, or the older Business and Commerce plans) and your sermons in a public blog.",
+   "priceIntro": "A single payment with every 1.x update included. The unlimited licence is for designers and agencies who build sites for clients.",
+   "licences": [
+    {
+     "title": "Single site",
+     "for": "For one website.",
+     "points": [
+      "Use it on every page of one site",
+      "All 1.x updates by email",
+      "Install guide and email help",
+      "Email me if it’s not working on your site"
+     ]
+    },
+    {
+     "title": "Unlimited sites",
+     "for": "For designers and agencies.",
+     "points": [
+      "Use it on as many sites as you build or look after",
+      "Clients keep it when your work ends",
+      "All 1.x updates by email",
+      "Email me if it’s not working on a site"
+     ]
+    }
+   ],
+   "install": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so it looks full on day one.",
+   "installMail": "mailto:kris@singhstudio.co.nz?subject=Install%20Sermon%20Shelf%20for%20me&amp;body=Hi%20Kris%2C%0A%0ACould%20you%20install%20Sermon%20Shelf%20on%20my%20site%3F%0A%0AMy%20website%3A%20%0AThe%20page%20I%E2%80%99d%20like%20it%20on%3A%20%0A%0AThanks!",
+   "faqs": [
+    {
+     "q": "Do we have to change how we post sermons?",
+     "a": "No. It reads the blog posts you already have. A category for each series, the passage in the title or a “Scripture:” tag, and the speaker’s name in the audio block make it richer, and the setup check tells you exactly what’s missing."
+    },
+    {
+     "q": "Our sermons are on YouTube. Does that work?",
+     "a": "If each sermon has a blog post with the YouTube or Vimeo video in it, the shelf shows a Watch link for it. The built-in player plays audio from a Squarespace audio block or a linked MP3."
+    },
+    {
+     "q": "Will it slow our site down?",
+     "a": "It only runs on the page you add it to. The code is about 25 KB compressed, it loads your own blog from your own site, and after the first visit the archive is remembered in the visitor’s browser, so a return visit takes one quick request."
+    },
+    {
+     "q": "Does it collect any data?",
+     "a": "No. There’s no tracking and no outside server. Listening positions and the cached archive stay in each visitor’s own browser."
+    },
+    {
+     "q": "Can we use our own wording or another language?",
+     "a": "Yes. Every label can be changed with a few lines, and you can add other names for the books of the Bible, for example in te reo Māori."
+    },
+    {
+     "q": "Will it work on Squarespace 7.0?",
+     "a": "Yes. I tested it on a live 7.0 church archive with more than 700 sermons and on 7.1 sites, in Chrome, Safari and Firefox."
+    }
+   ]
+  },
+  {
+   "slug": "giving-kit",
+   "name": "Giving Kit",
+   "one": 29,
+   "many": 79,
+   "line": "Appeal progress, gift levels and a pledge calculator.",
+   "facts": [
+    "Progress bar or thermometer",
+    "Works out the cost after the donation tax credit",
+    "One-off, weekly, monthly or yearly gifts"
+   ],
+   "mount": "#c6cdd6",
+   "drawing": "<svg class=\"draw\" viewBox=\"0 0 200 180\" aria-hidden=\"true\"><text x=\"10\" y=\"80\" font-family=\"Switzer, sans-serif\" font-size=\"56\" font-weight=\"600\" letter-spacing=\"-2\" fill=\"#1f5560\">62%</text><rect x=\"10\" y=\"100\" width=\"180\" height=\"36\" fill=\"#f5f1e8\"/><rect x=\"10\" y=\"100\" width=\"120\" height=\"36\" fill=\"#1f5560\"/></svg>",
+   "head": [
+    "<title>Giving Kit: Appeal progress, gift levels and a pledge calculator for Squarespace · Singh Studio Plugins</title>",
+    "<meta name=\"description\" content=\"Show what you’ve raised as a bar or a thermometer, offer gift levels, and let people work out a pledge and what it really costs after tax. It’s one paste into a Code block, set up with a few numbers.\">",
+    "<link rel=\"canonical\" href=\"https://www.singhstudio.co.nz/plugins/giving-kit/\">",
+    "<meta property=\"og:type\" content=\"product\">",
+    "<meta property=\"og:site_name\" content=\"Singh Studio Shop\">",
+    "<meta property=\"og:title\" content=\"Giving Kit: Appeal progress, gift levels and a pledge calculator for Squarespace · Singh Studio Plugins\">",
+    "<meta property=\"og:description\" content=\"Show what you’ve raised as a bar or a thermometer, offer gift levels, and let people work out a pledge and what it really costs after tax. It’s one paste into a Code block, set up with a few numbers.\">",
+    "<meta property=\"og:url\" content=\"https://www.singhstudio.co.nz/plugins/giving-kit/\">",
+    "<meta property=\"og:image\" content=\"https://www.singhstudio.co.nz/plugins/assets/img/og-giving-kit.png\">",
+    "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+    "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Giving Kit\",\"description\":\"Show what you’ve raised as a bar or a thermometer, offer gift levels, and let people work out a pledge and what it really costs after tax. It’s one paste into a Code block, set up with a few numbers.\",\"brand\":{\"@type\":\"Brand\",\"name\":\"Singh Studio\"},\"image\":\"https://www.singhstudio.co.nz/plugins/assets/img/og-giving-kit.png\",\"url\":\"https://www.singhstudio.co.nz/plugins/giving-kit/\",\"category\":\"Squarespace plugin\",\"offers\":[{\"@type\":\"Offer\",\"name\":\"Single site\",\"price\":\"29.00\",\"priceCurrency\":\"USD\",\"availability\":\"https://schema.org/InStock\",\"url\":\"https://www.singhstudio.co.nz/plugins/giving-kit/#pricing\"},{\"@type\":\"Offer\",\"name\":\"Unlimited sites\",\"price\":\"79.00\",\"priceCurrency\":\"USD\",\"availability\":\"https://schema.org/InStock\",\"url\":\"https://www.singhstudio.co.nz/plugins/giving-kit/#pricing\"}]}</script>",
+    "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Plugins\",\"item\":\"https://www.singhstudio.co.nz/plugins/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Giving Kit\",\"item\":\"https://www.singhstudio.co.nz/plugins/giving-kit/\"}]}</script>"
+   ],
+   "checkout": {
+    "single": "https://singhstudio.lemonsqueezy.com/checkout/custom/e2df6615-579a-4688-944b-c3aa1433a53f?signature=1d9293f33f3f67c409cc99353b8d9681a56537dd80577b78d6a2c612f3fc3201",
+    "unlimited": "https://singhstudio.lemonsqueezy.com/checkout/custom/dcb825e9-4d78-4b31-862b-f06434a7bbfc?signature=469935e2a74a2a14548d4120388a64fba65d7db94b860b86b32d7e6ea5b45289"
+   },
+   "audience": "Charities, schools and anyone running an appeal",
+   "lede": "Appeal progress, gift levels and a pledge calculator for Squarespace.",
+   "summary": "Show what you’ve raised as a bar or a thermometer, offer gift levels, and let people work out a pledge and what it really costs after tax. It’s one paste into a Code block, set up with a few numbers.",
+   "fits": "On your site it picks up your own fonts, colours and button shape.",
+   "features": [
+    {
+     "title": "Progress that counts up",
+     "text": "The total, the percentage of your goal, donors and days to go, as a bar or a thermometer. It counts up once when someone first scrolls to it, fills in each milestone as the total passes it, and says Goal reached when you get there."
+    },
+    {
+     "title": "What a gift really costs",
+     "text": "Turn on New Zealand’s donation tax credit and the calculator shows the third people get back and their real cost, using the same maths I built for the Peniel Trust Growth Fund. UK Gift Aid and Australian deductions are there too."
+    },
+    {
+     "title": "Pledges over time",
+     "text": "One-off, weekly, fortnightly, monthly or yearly gifts over as many years as you allow, added up, with lines like “54 square metres of new roof” so people can picture what their gift does."
+    },
+    {
+     "title": "Gift levels with Give buttons",
+     "text": "Cards for suggested gifts, with the one most people choose marked. Each button goes to your giving page with its own amount and frequency filled in, if your page can use them."
+    },
+    {
+     "title": "Live numbers from a sheet",
+     "text": "Point it at a published Google Sheet and the total updates without anyone touching the website. If the sheet can’t be read, it quietly shows the numbers on the page instead."
+    },
+    {
+     "title": "Looks like your site",
+     "text": "It takes your fonts, colours and button shape from the section it sits in, so it fits light, dark and coloured sections. A setup check at ?give=check explains anything that needs fixing in plain English."
+    }
+   ],
+   "installTitle": "One paste and about ten minutes.",
+   "guideNote": "The download includes a step-by-step guide written for whoever looks after your website. <a href=\"../docs/giving-kit/\">Read it before you buy</a>.",
+   "steps": [
+    "Add a Code block where you want the appeal and paste in the one file from the download.",
+    "Change the goal, the amount raised, the currency and your giving link on the first line, and add milestones or gift levels if you want them.",
+    "Open the live page with ?give=check on the end to see what Giving Kit found and anything worth fixing."
+   ],
+   "need": "<strong>What you need:</strong> A Squarespace plan that runs JavaScript (Core, Plus or Advanced, or Business and Commerce on older plans), on version 7.0 or 7.1, and a page where people can give, such as a Squarespace donation page or Givealittle.",
+   "priceIntro": "A single payment with every 1.x update included. The unlimited licence is for designers and agencies who build sites for clients.",
+   "licences": [
+    {
+     "title": "Single site",
+     "for": "For one website.",
+     "points": [
+      "Use it on every page of one site",
+      "All 1.x updates by email",
+      "Install guide and email help",
+      "Email me if it’s not working on your site"
+     ]
+    },
+    {
+     "title": "Unlimited sites",
+     "for": "For designers and agencies.",
+     "points": [
+      "Use it on as many sites as you build or look after",
+      "Clients keep it when your work ends",
+      "All 1.x updates by email",
+      "Email me if it’s not working on a site"
+     ]
+    }
+   ],
+   "install": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so it looks full on day one.",
+   "installMail": "mailto:kris@singhstudio.co.nz?subject=Install%20Giving%20Kit%20for%20me&amp;body=Hi%20Kris%2C%0A%0ACould%20you%20install%20Giving%20Kit%20on%20my%20site%3F%0A%0AMy%20website%3A%20%0AThe%20page%20I%E2%80%99d%20like%20it%20on%3A%20%0A%0AThanks!",
+   "faqs": [
+    {
+     "q": "Does Giving Kit take the money?",
+     "a": "No. It sends people to the giving page you already use, such as a Squarespace donation page, Givealittle, PayPal or Stripe, with the amount and frequency in the link when that page can read them. The money side stays exactly where it is now."
+    },
+    {
+     "q": "Which tax rules does it know?",
+     "a": "New Zealand’s donation tax credit (a third back on gifts of $5 or more), UK Gift Aid (25% more to the charity) and Australian deductions (with an estimate at the donor’s tax rate, labelled as one). It shows none unless you turn one on, and the small print under the calculator says what the figures depend on."
+    },
+    {
+     "q": "Can the total update by itself?",
+     "a": "Yes, from a Google Sheet published to the web as CSV, with rows for raised, goal and donors. Google can take a few minutes to refresh a published sheet, and if it can’t be read Giving Kit uses the numbers on the page, so the appeal never shows an error."
+    },
+    {
+     "q": "Can I show just a thermometer?",
+     "a": "Yes. Each block can be the full appeal, the progress bar or thermometer, the calculator or the gift levels, and you can have several on one page, such as a thermometer at the top and a calculator further down."
+    },
+    {
+     "q": "What happens when we pass our goal?",
+     "a": "The bar stays full, a Goal reached badge appears and the percentage keeps counting, so it might say 112%. The setup check mentions it in case you’d like to raise the goal."
+    },
+    {
+     "q": "Can I link straight to a suggested pledge?",
+     "a": "Yes. Adding ?give=50-weekly-3y to the page address opens the calculator at $50 a week for three years, which is handy in a newsletter or an email to regular givers."
+    }
+   ]
+  },
+  {
+   "slug": "service-times",
+   "name": "Service Times",
+   "one": 19,
+   "many": 49,
+   "line": "Your next service, your weekly times and a banner when you’re live.",
+   "facts": [
+    "Countdown to the next service",
+    "Banner that links to your live stream",
+    "Handles Christmas, Easter and weeks off"
+   ],
+   "mount": "#ece3cc",
+   "drawing": "<svg class=\"draw\" viewBox=\"0 0 200 180\" aria-hidden=\"true\"><circle cx=\"100\" cy=\"90\" r=\"82\" fill=\"#f5f1e8\"/><rect x=\"98.5\" y=\"20\" width=\"3\" height=\"10\" fill=\"#1f5560\" transform=\"rotate(0 100 90)\"/><rect x=\"98.5\" y=\"20\" width=\"3\" height=\"10\" fill=\"#1f5560\" transform=\"rotate(30 100 90)\"/><rect x=\"98.5\" y=\"20\" width=\"3\" height=\"10\" fill=\"#1f5560\" transform=\"rotate(60 100 90)\"/><rect x=\"98.5\" y=\"20\" width=\"3\" height=\"10\" fill=\"#1f5560\" transform=\"rotate(90 100 90)\"/><rect x=\"98.5\" y=\"20\" width=\"3\" height=\"10\" fill=\"#1f5560\" transform=\"rotate(120 100 90)\"/><rect x=\"98.5\" y=\"20\" width=\"3\" height=\"10\" fill=\"#1f5560\" transform=\"rotate(150 100 90)\"/><rect x=\"98.5\" y=\"20\" width=\"3\" height=\"10\" fill=\"#1f5560\" transform=\"rotate(180 100 90)\"/><rect x=\"98.5\" y=\"20\" width=\"3\" height=\"10\" fill=\"#1f5560\" transform=\"rotate(210 100 90)\"/><rect x=\"98.5\" y=\"20\" width=\"3\" height=\"10\" fill=\"#1f5560\" transform=\"rotate(240 100 90)\"/><rect x=\"98.5\" y=\"20\" width=\"3\" height=\"10\" fill=\"#1f5560\" transform=\"rotate(270 100 90)\"/><rect x=\"98.5\" y=\"20\" width=\"3\" height=\"10\" fill=\"#1f5560\" transform=\"rotate(300 100 90)\"/><rect x=\"98.5\" y=\"20\" width=\"3\" height=\"10\" fill=\"#1f5560\" transform=\"rotate(330 100 90)\"/><line x1=\"100\" y1=\"90\" x2=\"100\" y2=\"34\" stroke=\"#1f5560\" stroke-width=\"7\"/><line x1=\"100\" y1=\"90\" x2=\"64.5\" y2=\"69.5\" stroke=\"#1f5560\" stroke-width=\"10\"/><circle cx=\"100\" cy=\"90\" r=\"8\" fill=\"#e3b866\"/></svg>",
+   "head": [
+    "<title>Service Times: Your next service, your weekly times and a “We’re live” banner for Squarespace · Singh Studio Plugins</title>",
+    "<meta name=\"description\" content=\"Show your next service with a countdown, your weekly times with the specials coming up, and a “We’re live” banner that only appears while you stream. You type your services once and it works out every week after that, daylight saving included.\">",
+    "<link rel=\"canonical\" href=\"https://www.singhstudio.co.nz/plugins/service-times/\">",
+    "<meta property=\"og:type\" content=\"product\">",
+    "<meta property=\"og:site_name\" content=\"Singh Studio Shop\">",
+    "<meta property=\"og:title\" content=\"Service Times: Your next service, your weekly times and a “We’re live” banner for Squarespace · Singh Studio Plugins\">",
+    "<meta property=\"og:description\" content=\"Show your next service with a countdown, your weekly times with the specials coming up, and a “We’re live” banner that only appears while you stream. You type your services once and it works out every week after that, daylight saving included.\">",
+    "<meta property=\"og:url\" content=\"https://www.singhstudio.co.nz/plugins/service-times/\">",
+    "<meta property=\"og:image\" content=\"https://www.singhstudio.co.nz/plugins/assets/img/og-service-times.png\">",
+    "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+    "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Service Times\",\"description\":\"Show your next service with a countdown, your weekly times with the specials coming up, and a “We’re live” banner that only appears while you stream. You type your services once and it works out every week after that, daylight saving included.\",\"brand\":{\"@type\":\"Brand\",\"name\":\"Singh Studio\"},\"image\":\"https://www.singhstudio.co.nz/plugins/assets/img/og-service-times.png\",\"url\":\"https://www.singhstudio.co.nz/plugins/service-times/\",\"category\":\"Squarespace plugin\",\"offers\":[{\"@type\":\"Offer\",\"name\":\"Single site\",\"price\":\"19.00\",\"priceCurrency\":\"USD\",\"availability\":\"https://schema.org/InStock\",\"url\":\"https://www.singhstudio.co.nz/plugins/service-times/#pricing\"},{\"@type\":\"Offer\",\"name\":\"Unlimited sites\",\"price\":\"49.00\",\"priceCurrency\":\"USD\",\"availability\":\"https://schema.org/InStock\",\"url\":\"https://www.singhstudio.co.nz/plugins/service-times/#pricing\"}]}</script>",
+    "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Plugins\",\"item\":\"https://www.singhstudio.co.nz/plugins/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Service Times\",\"item\":\"https://www.singhstudio.co.nz/plugins/service-times/\"}]}</script>"
+   ],
+   "checkout": {
+    "single": "https://singhstudio.lemonsqueezy.com/checkout/custom/188ab8b0-e976-414b-aecf-8957762a009d?signature=39fbdb3cea7230fe99a94abadb668571db8fb36f7c0c380e83f32b8b989b4df1",
+    "unlimited": "https://singhstudio.lemonsqueezy.com/checkout/custom/e2b31af6-9910-4d40-a208-c9a712aa4256?signature=6af07c61e84a51100a1e32ae49272c062296ac2a1bf2def2b06af93389ce77ec"
+   },
+   "audience": "Churches and anything that runs weekly",
+   "lede": "Your next service, your weekly times and a “We’re live” banner for Squarespace.",
+   "summary": "Show your next service with a countdown, your weekly times with the specials coming up, and a “We’re live” banner that only appears while you stream. You type your services once and it works out every week after that, daylight saving included.",
+   "fits": "On your site it picks up your own fonts, colours and button shape.",
+   "features": [
+    {
+     "title": "The next service, counting down",
+     "text": "A card with whatever’s on next and a countdown that updates every half minute, from “in 2 days” to “starting now”. Visitors can add that one service to their calendar or get directions to the door."
+    },
+    {
+     "title": "A “We’re live” banner",
+     "text": "It appears from ten minutes before a streamed service until a quarter of an hour after, links straight to your stream, and takes up no room the rest of the week. Add ?services=live to the address to see it any time."
+    },
+    {
+     "title": "Christmas, Easter and weeks off",
+     "text": "Specials replace the usual services on their day, or only the ones you name. A skipped evening service over summer comes off the schedule, and both show in a Coming up list."
+    },
+    {
+     "title": "Right when the clocks change",
+     "text": "Times are worked out in your own time zone, which it takes from Squarespace, so nothing moves in April or September. Someone looking from overseas sees “That’s 1:30 pm your time.”"
+    },
+    {
+     "title": "Four ways to show it",
+     "text": "A next-service card, a slim bar, the weekly schedule and the live banner. One set of settings can feed them all, on one page or right across your site."
+    },
+    {
+     "title": "Looks like your site",
+     "text": "It takes your fonts, colours and button shape from the section it sits in. A setup check at ?services=check lists your next six services and explains anything that needs fixing."
+    }
+   ],
+   "installTitle": "One paste and about ten minutes.",
+   "guideNote": "The download includes a step-by-step guide written for whoever looks after your website. <a href=\"../docs/service-times/\">Read it before you buy</a>.",
+   "steps": [
+    "Add a Code block where you want your service times and paste in the one file from the download.",
+    "Type your services, specials and livestream link into the settings at the top of the paste.",
+    "Open the live page with ?services=check on the end to see your next six services and anything worth fixing."
+   ],
+   "need": "<strong>What you need:</strong> A Squarespace plan that runs JavaScript (Core, Plus or Advanced, or Business and Commerce on older plans), on version 7.0 or 7.1.",
+   "priceIntro": "A single payment with every 1.x update included. The unlimited licence is for designers and agencies who build sites for clients.",
+   "licences": [
+    {
+     "title": "Single site",
+     "for": "For one website.",
+     "points": [
+      "Use it on every page of one site",
+      "All 1.x updates by email",
+      "Install guide and email help",
+      "Email me if it’s not working on your site"
+     ]
+    },
+    {
+     "title": "Unlimited sites",
+     "for": "For designers and agencies.",
+     "points": [
+      "Use it on as many sites as you build or look after",
+      "Clients keep it when your work ends",
+      "All 1.x updates by email",
+      "Email me if it’s not working on a site"
+     ]
+    }
+   ],
+   "install": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so it looks full on day one.",
+   "installMail": "mailto:kris@singhstudio.co.nz?subject=Install%20Service%20Times%20for%20me&amp;body=Hi%20Kris%2C%0A%0ACould%20you%20install%20Service%20Times%20on%20my%20site%3F%0A%0AMy%20website%3A%20%0AThe%20page%20I%E2%80%99d%20like%20it%20on%3A%20%0A%0AThanks!",
+   "faqs": [
+    {
+     "q": "Does it connect to our calendar or our YouTube channel?",
+     "a": "No, and it doesn’t need to. You type your services once and it works out every week from them. The live banner is timed from your schedule and links to your stream’s address, so it can’t tell whether the stream itself has started."
+    },
+    {
+     "q": "Is it only for church services?",
+     "a": "No. It suits anything that happens at set times each week, such as classes, sessions or a weekly livestream. Every label can be changed, so “Next service” can read “Next class” or whatever you like."
+    },
+    {
+     "q": "How do I handle Christmas and Easter?",
+     "a": "Add them as specials with a date and time. On that day the usual services are replaced, or only the ones you name. A skip takes a single service off for a week, with a note such as Summer break."
+    },
+    {
+     "q": "Do I need to change anything when the clocks change?",
+     "a": "No. Services are worked out in your own time zone, so the 9:30 service stays at 9:30 through the April and September changes."
+    },
+    {
+     "q": "Can people add a service to their calendar?",
+     "a": "Yes. The card offers an .ics file for Apple Calendar and Outlook, or a Google Calendar link, for that one service with its time, place and stream link."
+    },
+    {
+     "q": "Can it show on every page?",
+     "a": "Yes. Put the settings once in Code Injection and add a short line wherever you want the bar, the card, the schedule or the live banner."
+    },
+    {
+     "q": "What if I make a mistake in the settings?",
+     "a": "Curly quotes, comments and stray commas are tidied so the page still works. If something can’t be read, visitors just see “Service times are being updated” while the setup check lists the problem in plain English, down to the line."
+    }
+   ]
+  }
+ ],
+ "bundle": {
+  "slug": "bundle",
+  "name": "All six plugins",
+  "productName": "The whole library",
+  "one": 129,
+  "many": 299,
+  "line": "US$85 less than buying them one at a time.",
+  "head": [
+   "<title>The whole library: all 6 Squarespace plugins for nonprofits, schools and churches · Singh Studio</title>",
+   "<meta name=\"description\" content=\"Every plugin in the library for US$129 (one site) or US$299 (unlimited sites). One payment, every 1.x update included.\">",
+   "<link rel=\"canonical\" href=\"https://www.singhstudio.co.nz/plugins/bundle/\">",
+   "<meta property=\"og:type\" content=\"website\">",
+   "<meta property=\"og:site_name\" content=\"Singh Studio Shop\">",
+   "<meta property=\"og:title\" content=\"The whole library: all 6 Squarespace plugins for nonprofits, schools and churches · Singh Studio\">",
+   "<meta property=\"og:description\" content=\"Every plugin in the library for US$129 (one site) or US$299 (unlimited sites). One payment, every 1.x update included.\">",
+   "<meta property=\"og:url\" content=\"https://www.singhstudio.co.nz/plugins/bundle/\">",
+   "<meta property=\"og:image\" content=\"https://www.singhstudio.co.nz/plugins/assets/img/og-catalog.png\">",
+   "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+   "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Singh Studio Plugins: the whole library\",\"description\":\"Every plugin in the library for one site, or for every site you build.\",\"brand\":{\"@type\":\"Brand\",\"name\":\"Singh Studio\"},\"offers\":[{\"@type\":\"Offer\",\"name\":\"Single site\",\"price\":\"129.00\",\"priceCurrency\":\"USD\",\"availability\":\"https://schema.org/InStock\"},{\"@type\":\"Offer\",\"name\":\"Unlimited sites\",\"price\":\"299.00\",\"priceCurrency\":\"USD\",\"availability\":\"https://schema.org/InStock\"}]}</script>"
+  ],
+  "checkout": {
+   "single": "https://singhstudio.lemonsqueezy.com/checkout/custom/5da735da-5680-4eaf-96dd-ac245084c6b1?signature=0b00de52ffaff7eb304c50e74c82d871505a9c65fb20785c2e002499150abec0",
+   "unlimited": "https://singhstudio.lemonsqueezy.com/checkout/custom/c1431682-7b02-4ea6-a581-e5decc7f648f?signature=7a9410f8fae637864df7f2a5ebeec8d6617f68f2630f579e8fdb8b9419a3a0ba"
+  },
+  "lede": "Every plugin, for one site or for every site you build, with each new plugin I add in the 1.x line included at no extra cost.",
+  "boxFacts": [
+   "All 6 plugins, plus new ones in the 1.x line",
+   "Works on Squarespace 7.0 and 7.1",
+   "Email me if it isn’t working on your site"
+  ],
+  "apart": [
+   "US$214 bought separately",
+   "US$554 bought separately"
+  ],
+  "included": "Bought one at a time, these would come to <span class=\"t-single\">US$214 for one site</span><span class=\"t-unl\">US$554 for unlimited sites</span>.",
+  "install": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so it looks full on day one.",
+  "installMail": "mailto:kris@singhstudio.co.nz?subject=Install%20a%20plugin%20from%20the%20library%20for%20me&amp;body=Hi%20Kris%2C%0A%0ACould%20you%20install%20a%20plugin%20from%20the%20library%20on%20my%20site%3F%0A%0AMy%20website%3A%20%0AThe%20page%20I%E2%80%99d%20like%20it%20on%3A%20%0A%0AThanks!",
+  "faqs": [
+   {
+    "q": "Which Squarespace plans do they work on?",
+    "a": "Any plan that runs JavaScript: Core, Plus and Advanced on the current plans, and Business, Commerce Basic and Commerce Advanced on older ones. The Basic and Personal plans block custom scripts, so the plugins can’t run there. They work on Squarespace 7.0 and 7.1."
+   },
+   {
+    "q": "Is it a subscription?",
+    "a": "No. Each plugin is a single payment, and every update in its 1.x version is included. The licence covers one website, or any number of websites with the unlimited licence."
+   },
+   {
+    "q": "How do I install one?",
+    "a": "You paste one file into a Squarespace Code block and change one setting, usually the address of the blog or page it reads. Each download comes with an install guide written for whoever looks after the website, and a setup check that tells you what it found."
+   },
+   {
+    "q": "Can you install it for me?",
+    "a": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so it looks full on day one."
+   },
+   {
+    "q": "What if it doesn’t work on our site?",
+    "a": "Email me with the page address and I’ll help you get it working. Because the plugins are digital downloads, purchases aren’t refundable, which is why every plugin has a live demo to try first."
+   },
+   {
+    "q": "How are they tested?",
+    "a": "Every plugin is checked in Chrome, Safari and Firefox from phone to desktop widths, and the ones that read your content are tested on live Squarespace sites too."
+   },
+   {
+    "q": "Do the plugins collect any data?",
+    "a": "No. They read your own site’s public content and keep a copy in each visitor’s browser to load faster. There’s no tracking and nothing is sent to an outside server."
+   }
+  ]
+ },
+ "pluginsIndex": {
+  "head": [
+   "<title>Squarespace plugins for nonprofits, schools and churches · Singh Studio</title>",
+   "<meta name=\"description\" content=\"6 Squarespace plugins for nonprofits, schools, churches and community groups: a team directory, a resource library, an events explorer, appeal tools, service times and a sermon library. One paste, one payment.\">",
+   "<link rel=\"canonical\" href=\"https://www.singhstudio.co.nz/plugins/\">",
+   "<meta property=\"og:type\" content=\"website\">",
+   "<meta property=\"og:site_name\" content=\"Singh Studio Shop\">",
+   "<meta property=\"og:title\" content=\"Squarespace plugins for nonprofits, schools and churches · Singh Studio\">",
+   "<meta property=\"og:description\" content=\"6 Squarespace plugins for nonprofits, schools, churches and community groups: a team directory, a resource library, an events explorer, appeal tools, service times and a sermon library. One paste, one payment.\">",
+   "<meta property=\"og:url\" content=\"https://www.singhstudio.co.nz/plugins/\">",
+   "<meta property=\"og:image\" content=\"https://www.singhstudio.co.nz/plugins/assets/img/og-catalog.png\">",
+   "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+   "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"ItemList\",\"name\":\"Singh Studio Plugins\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"url\":\"https://www.singhstudio.co.nz/plugins/team-directory/\",\"name\":\"Team Directory\"},{\"@type\":\"ListItem\",\"position\":2,\"url\":\"https://www.singhstudio.co.nz/plugins/resource-library/\",\"name\":\"Resource Library\"},{\"@type\":\"ListItem\",\"position\":3,\"url\":\"https://www.singhstudio.co.nz/plugins/events-explorer/\",\"name\":\"Events Explorer\"},{\"@type\":\"ListItem\",\"position\":4,\"url\":\"https://www.singhstudio.co.nz/plugins/sermon-shelf/\",\"name\":\"Sermon Shelf\"},{\"@type\":\"ListItem\",\"position\":5,\"url\":\"https://www.singhstudio.co.nz/plugins/giving-kit/\",\"name\":\"Giving Kit\"},{\"@type\":\"ListItem\",\"position\":6,\"url\":\"https://www.singhstudio.co.nz/plugins/service-times/\",\"name\":\"Service Times\"}]}</script>"
+  ],
+  "steps": [
+   "Buy the plugin, and the download arrives by email with an install guide written for whoever looks after the website.",
+   "Paste one file into a Squarespace Code block and tell it which blog or page to read, which is usually the only setting.",
+   "Open the setup check (the guide gives you the address) and it tells you what it found and anything left to fill in."
+  ],
+  "faqs": [
+   {
+    "q": "Which Squarespace plans do they work on?",
+    "a": "Any plan that runs JavaScript: Core, Plus and Advanced on the current plans, and Business, Commerce Basic and Commerce Advanced on older ones. The Basic and Personal plans block custom scripts, so the plugins can’t run there. They work on Squarespace 7.0 and 7.1."
+   },
+   {
+    "q": "Is it a subscription?",
+    "a": "No. Each plugin is a single payment, and every update in its 1.x version is included. The licence covers one website, or any number of websites with the unlimited licence."
+   },
+   {
+    "q": "How do I install one?",
+    "a": "You paste one file into a Squarespace Code block and change one setting, usually the address of the blog or page it reads. Each download comes with an install guide written for whoever looks after the website, and a setup check that tells you what it found."
+   },
+   {
+    "q": "Can you install it for me?",
+    "a": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so it looks full on day one."
+   },
+   {
+    "q": "What if it doesn’t work on our site?",
+    "a": "Email me with the page address and I’ll help you get it working. Because the plugins are digital downloads, purchases aren’t refundable, which is why every plugin has a live demo to try first."
+   },
+   {
+    "q": "How are they tested?",
+    "a": "Every plugin is checked in Chrome, Safari and Firefox from phone to desktop widths, and the ones that read your content are tested on live Squarespace sites too."
+   },
+   {
+    "q": "Do the plugins collect any data?",
+    "a": "No. They read your own site’s public content and keep a copy in each visitor’s browser to load faster. There’s no tracking and nothing is sent to an outside server."
+   }
+  ],
+  "installNote": "Every plugin reads content you already manage in Squarespace, so whoever looks after your website can set it up without a developer.",
+  "pricesNote": "Prices are in US dollars. Checkout shows your local currency and adds any tax that applies where you are."
+ },
+ "kits": [
+  {
+   "slug": "small-charity-impact-kit",
+   "name": "Small Charity Impact Kit",
+   "price": 49,
+   "mount": "#d9c3b3",
+   "short": "Report layouts, a content workbook and an evidence tracker.",
+   "line": "Report layouts, a content workbook and an evidence tracker for your annual report and donor updates.",
+   "licence": "For one organisation",
+   "files": "PowerPoint, Word, Excel and PDF",
+   "pages": [
+    [
+     "cover",
+     "Impact report cover"
+    ],
+    [
+     "report-results",
+     "Results page"
+    ],
+    [
+     "social-story",
+     "Story layout"
+    ],
+    [
+     "product-preview",
+     "Report pages side by side"
+    ]
+   ],
+   "head": [
+    "<title>Small Charity Impact Kit · Singh Studio</title>",
+    "<meta name=\"description\" content=\"Report layouts, a content workbook and an evidence tracker for your annual report and donor updates.\">",
+    "<link rel=\"canonical\" href=\"https://www.singhstudio.co.nz/shop/small-charity-impact-kit/\">",
+    "<meta property=\"og:site_name\" content=\"Singh Studio Shop\">",
+    "<meta property=\"og:title\" content=\"Small Charity Impact Kit\">",
+    "<meta property=\"og:description\" content=\"Report layouts, a content workbook and an evidence tracker for your annual report and donor updates.\">",
+    "<meta property=\"og:type\" content=\"website\">",
+    "<meta property=\"og:url\" content=\"https://www.singhstudio.co.nz/shop/small-charity-impact-kit/\">",
+    "<meta property=\"og:image\" content=\"https://www.singhstudio.co.nz/shop/assets/small-charity-impact-kit/product-preview.jpg\">",
+    "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+    "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Small Charity Impact Kit\",\"description\":\"Report layouts, a content workbook and an evidence tracker for your annual report and donor updates.\",\"brand\":{\"@type\":\"Brand\",\"name\":\"Singh Studio\"},\"image\":\"https://www.singhstudio.co.nz/shop/assets/small-charity-impact-kit/product-preview.jpg\",\"url\":\"https://www.singhstudio.co.nz/shop/small-charity-impact-kit/\",\"category\":\"Reporting\",\"offers\":{\"@type\":\"Offer\",\"price\":49,\"priceCurrency\":\"USD\",\"url\":\"https://www.singhstudio.co.nz/shop/small-charity-impact-kit/\",\"availability\":\"https://schema.org/InStock\"}}</script>"
+   ],
+   "checkout": {
+    "single": "https://singhstudio.lemonsqueezy.com/checkout/buy/9d08b5a6-6849-496f-b242-fee43fe6fdf2"
+   },
+   "category": "Reporting",
+   "purchaseNote": "ZIP download · Version 1.0<br>Applicable tax is calculated at checkout.",
+   "specs": [
+    [
+     "For",
+     "Charities and community organisations"
+    ],
+    [
+     "Files",
+     "PPTX, DOCX, XLSX, PDF, CSV, TXT"
+    ],
+    [
+     "Delivery",
+     "Download through your Lemon Squeezy order"
+    ]
+   ],
+   "previewNote": "Example organisations and content are fictional.",
+   "sections": [
+    {
+     "title": "What’s included",
+     "html": "<ul class=\"contents\"><li><strong>Impact report</strong><p>Eight-page editable report layouts in A4 and US Letter, with a fictional example.</p></li><li><strong>Donor update and social layouts</strong><p>A one-page update and three editable social layouts for sharing results.</p></li><li><strong>Content workbook</strong><p>Prompts for collecting programme results, stories and figures, with a completed example.</p></li><li><strong>Evidence tracker</strong><p>A spreadsheet and CSV files for keeping reported claims connected to their sources.</p></li><li><strong>Email templates and quickstart</strong><p>Annual-summary and project-update emails, plus instructions and PDF references.</p></li></ul>"
+    },
+    {
+     "title": "Software and compatibility",
+     "html": "<p>PowerPoint for the visual layouts, Word for the workbook, and Excel for the tracker. PDFs are included for reference. These are downloadable Office files; no native Canva template links are included.</p>"
+    },
+    {
+     "title": "Licence",
+     "html": "<p>Adapt and reuse the files for one organisation, across reporting periods and projects. Share finished reports and updates publicly. Do not resell or redistribute the source templates.</p><p><a href=\"/shop/licences/\">Read the download licences</a></p>"
+    },
+    {
+     "title": "Before you buy",
+     "html": "<p>A communications kit for explaining your work. It is not a statutory reporting or accounting template. All example organisations, results and stories are fictional.</p><p>Check the previews and required software before purchasing. For a broken or inaccessible file, email <a href=\"mailto:kris@singhstudio.co.nz\">kris@singhstudio.co.nz</a>.</p>"
+    }
+   ]
+  },
+  {
+   "slug": "website-handover-kit",
+   "name": "Website Handover Kit",
+   "price": 59,
+   "mount": "#b9c4b4",
+   "short": "Handover documents, an inventory and training for new owners.",
+   "line": "Client handover documents, an ownership inventory and training materials for the people taking over a website.",
+   "licence": "Designer licence",
+   "files": "Word, Excel and PDF",
+   "pages": [
+    [
+     "website-handover-kit",
+     "Handover workbook and training pages"
+    ],
+    [
+     "inventory",
+     "Website inventory spreadsheet"
+    ]
+   ],
+   "head": [
+    "<title>Website Handover Kit · Singh Studio</title>",
+    "<meta name=\"description\" content=\"Client handover documents, an ownership inventory and training materials for the people taking over a website.\">",
+    "<link rel=\"canonical\" href=\"https://www.singhstudio.co.nz/shop/website-handover-kit/\">",
+    "<meta property=\"og:site_name\" content=\"Singh Studio Shop\">",
+    "<meta property=\"og:title\" content=\"Website Handover Kit\">",
+    "<meta property=\"og:description\" content=\"Client handover documents, an ownership inventory and training materials for the people taking over a website.\">",
+    "<meta property=\"og:type\" content=\"website\">",
+    "<meta property=\"og:url\" content=\"https://www.singhstudio.co.nz/shop/website-handover-kit/\">",
+    "<meta property=\"og:image\" content=\"https://www.singhstudio.co.nz/shop/assets/website-handover-kit/website-handover-kit.jpg\">",
+    "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+    "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Website Handover Kit\",\"description\":\"Client handover documents, an ownership inventory and training materials for the people taking over a website.\",\"brand\":{\"@type\":\"Brand\",\"name\":\"Singh Studio\"},\"image\":\"https://www.singhstudio.co.nz/shop/assets/website-handover-kit/website-handover-kit.jpg\",\"url\":\"https://www.singhstudio.co.nz/shop/website-handover-kit/\",\"category\":\"Website handover\",\"offers\":{\"@type\":\"Offer\",\"price\":59,\"priceCurrency\":\"USD\",\"url\":\"https://www.singhstudio.co.nz/shop/website-handover-kit/\",\"availability\":\"https://schema.org/InStock\"}}</script>"
+   ],
+   "checkout": {
+    "single": "https://singhstudio.lemonsqueezy.com/checkout/buy/53932ad2-f2e8-4cbb-ab12-7a12d5eb39cc"
+   },
+   "category": "Website handover",
+   "purchaseNote": "ZIP download · Version 1.0<br>Applicable tax is calculated at checkout.",
+   "specs": [
+    [
+     "For",
+     "Designers working with community organisations"
+    ],
+    [
+     "Files",
+     "DOCX, XLSX, PDF, CSV, TXT"
+    ],
+    [
+     "Delivery",
+     "Download through your Lemon Squeezy order"
+    ]
+   ],
+   "previewNote": "Example organisations and content are fictional.",
+   "sections": [
+    {
+     "title": "What’s included",
+     "html": "<ul class=\"contents\"><li><strong>Handover workbook</strong><p>An editable client document and a completed fictional example.</p></li><li><strong>Ownership and access inventory</strong><p>Record account owners, access roles and renewal dates without storing passwords.</p></li><li><strong>Publishing and maintenance</strong><p>Publishing procedures, task responsibilities, launch checks and a 30-day maintenance checklist.</p></li><li><strong>Training and change log</strong><p>A 60-minute training plan and a record of website changes.</p></li><li><strong>Squarespace supplement and emails</strong><p>A Squarespace 7.1 supplement, handoff emails and a quickstart guide.</p></li></ul>"
+    },
+    {
+     "title": "Software and compatibility",
+     "html": "<p>Word for the documents and Excel for the inventory. PDFs and CSV files are included. The core documents work with any website platform; the separate supplement covers Squarespace 7.1.</p>"
+    },
+    {
+     "title": "Licence",
+     "html": "<p>One designer or agency may adapt and reuse this kit across client projects. Give clients their completed handover documents. Do not sell, share or distribute the unmodified source templates as a template product.</p><p><a href=\"/shop/licences/\">Read the download licences</a></p>"
+    },
+    {
+     "title": "Before you buy",
+     "html": "<p>Record who owns an account and where access is managed. Keep passwords, recovery codes and API keys in your password manager.</p><p>Check the previews and required software before purchasing. For a broken or inaccessible file, email <a href=\"mailto:kris@singhstudio.co.nz\">kris@singhstudio.co.nz</a>.</p>"
+    }
+   ]
+  },
+  {
+   "slug": "community-event-sponsorship-kit",
+   "name": "Community Event Sponsorship Kit",
+   "price": 39,
+   "mount": "#c6cdd6",
+   "short": "A sponsor proposal, budget worksheet and delivery tracker.",
+   "line": "A sponsor proposal, budget worksheet and delivery tracker for planning sponsorship and fulfilling the promises you make.",
+   "licence": "For one organisation",
+   "files": "PowerPoint, Word, Excel and PDF",
+   "pages": [
+    [
+     "cover",
+     "Sponsorship proposal cover"
+    ],
+    [
+     "packages",
+     "Sponsorship packages"
+    ],
+    [
+     "budget",
+     "Budget spreadsheet"
+    ]
+   ],
+   "head": [
+    "<title>Community Event Sponsorship Kit · Singh Studio</title>",
+    "<meta name=\"description\" content=\"A sponsor proposal, budget worksheet and delivery tracker for planning sponsorship and fulfilling the promises you make.\">",
+    "<link rel=\"canonical\" href=\"https://www.singhstudio.co.nz/shop/community-event-sponsorship-kit/\">",
+    "<meta property=\"og:site_name\" content=\"Singh Studio Shop\">",
+    "<meta property=\"og:title\" content=\"Community Event Sponsorship Kit\">",
+    "<meta property=\"og:description\" content=\"A sponsor proposal, budget worksheet and delivery tracker for planning sponsorship and fulfilling the promises you make.\">",
+    "<meta property=\"og:type\" content=\"website\">",
+    "<meta property=\"og:url\" content=\"https://www.singhstudio.co.nz/shop/community-event-sponsorship-kit/\">",
+    "<meta property=\"og:image\" content=\"https://www.singhstudio.co.nz/shop/assets/community-event-sponsorship-kit/cover.jpg\">",
+    "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+    "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Community Event Sponsorship Kit\",\"description\":\"A sponsor proposal, budget worksheet and delivery tracker for planning sponsorship and fulfilling the promises you make.\",\"brand\":{\"@type\":\"Brand\",\"name\":\"Singh Studio\"},\"image\":\"https://www.singhstudio.co.nz/shop/assets/community-event-sponsorship-kit/cover.jpg\",\"url\":\"https://www.singhstudio.co.nz/shop/community-event-sponsorship-kit/\",\"category\":\"Fundraising\",\"offers\":{\"@type\":\"Offer\",\"price\":39,\"priceCurrency\":\"USD\",\"url\":\"https://www.singhstudio.co.nz/shop/community-event-sponsorship-kit/\",\"availability\":\"https://schema.org/InStock\"}}</script>"
+   ],
+   "checkout": {
+    "single": "https://singhstudio.lemonsqueezy.com/checkout/buy/84e4f54e-2c16-42cc-a948-73efb0dc25a8"
+   },
+   "category": "Fundraising",
+   "purchaseNote": "ZIP download · Version 1.0<br>Applicable tax is calculated at checkout.",
+   "specs": [
+    [
+     "For",
+     "Community event organisers"
+    ],
+    [
+     "Files",
+     "PPTX, DOCX, XLSX, PDF, CSV, TXT"
+    ],
+    [
+     "Delivery",
+     "Download through your Lemon Squeezy order"
+    ]
+   ],
+   "previewNote": "Example organisations and content are fictional.",
+   "sections": [
+    {
+     "title": "What’s included",
+     "html": "<ul class=\"contents\"><li><strong>Sponsor proposal</strong><p>An editable presentation and a fictional completed example, with PDF references.</p></li><li><strong>Event brief and benefits worksheet</strong><p>Define the event, audience, sponsor offer and limits before you approach businesses.</p></li><li><strong>Budget and package pricing</strong><p>A spreadsheet for recording costs, setting sponsorship packages and checking the funding gap.</p></li><li><strong>Commitments and delivery tracker</strong><p>Keep track of each sponsor, promised benefit, due date and delivery status.</p></li><li><strong>Outreach emails and quickstart</strong><p>Initial outreach, follow-up and thank-you templates, plus setup instructions.</p></li></ul>"
+    },
+    {
+     "title": "Software and compatibility",
+     "html": "<p>PowerPoint for the proposal, Word for planning documents, and Excel for the budget and tracker. PDF references and CSV files are included. No native Canva template links are included.</p>"
+    },
+    {
+     "title": "Licence",
+     "html": "<p>Adapt and reuse the files for one organisation and its events. Share finished proposals with prospective sponsors. Do not resell or redistribute the source templates.</p><p><a href=\"/shop/licences/\">Read the download licences</a></p>"
+    },
+    {
+     "title": "Before you buy",
+     "html": "<p>The example event, audience figures and sponsorship amounts are fictional. Replace them with your own confirmed information before approaching sponsors.</p><p>Check the previews and required software before purchasing. For a broken or inaccessible file, email <a href=\"mailto:kris@singhstudio.co.nz\">kris@singhstudio.co.nz</a>.</p>"
+    }
+   ]
+  }
+ ],
+ "shopFront": {
+  "head": [
+   "<title>Shop: website templates, plugins and kits | Singh Studio</title>",
+   "<meta name=\"description\" content=\"Website templates I set up for you from NZ$3,500, Squarespace plugins from US$19 and document kits from US$39, all from Singh Studio.\">",
+   "<meta property=\"og:title\" content=\"Shop: website templates, plugins and kits | Singh Studio\">",
+   "<meta property=\"og:description\" content=\"Website templates I set up for you from NZ$3,500, Squarespace plugins from US$19 and document kits from US$39, all from Singh Studio.\">",
+   "<meta property=\"og:url\" content=\"https://www.singhstudio.co.nz/shop/\">",
+   "<script type=\"application/ld+json\">\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"ItemList\",\n    \"name\": \"Singh Studio shop\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"name\": \"Toolbelt\",\n        \"url\": \"https://www.singhstudio.co.nz/website-templates/builder-and-trades/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"name\": \"Counter\",\n        \"url\": \"https://www.singhstudio.co.nz/website-templates/cafe-and-food/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 3,\n        \"name\": \"Treatment Room\",\n        \"url\": \"https://www.singhstudio.co.nz/website-templates/health-clinic/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 4,\n        \"name\": \"Commons\",\n        \"url\": \"https://www.singhstudio.co.nz/website-templates/community-and-charity/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 5,\n        \"name\": \"Storefront\",\n        \"url\": \"https://www.singhstudio.co.nz/website-templates/small-shop/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 6,\n        \"name\": \"Lodge\",\n        \"url\": \"https://www.singhstudio.co.nz/website-templates/accommodation/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 7,\n        \"name\": \"Website templates\",\n        \"url\": \"https://www.singhstudio.co.nz/templates.html\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 8,\n        \"name\": \"Team Directory\",\n        \"url\": \"https://www.singhstudio.co.nz/plugins/team-directory/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 9,\n        \"name\": \"Resource Library\",\n        \"url\": \"https://www.singhstudio.co.nz/plugins/resource-library/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 10,\n        \"name\": \"Events Explorer\",\n        \"url\": \"https://www.singhstudio.co.nz/plugins/events-explorer/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 11,\n        \"name\": \"Sermon Shelf\",\n        \"url\": \"https://www.singhstudio.co.nz/plugins/sermon-shelf/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 12,\n        \"name\": \"Giving Kit\",\n        \"url\": \"https://www.singhstudio.co.nz/plugins/giving-kit/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 13,\n        \"name\": \"Service Times\",\n        \"url\": \"https://www.singhstudio.co.nz/plugins/service-times/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 14,\n        \"name\": \"Plugin bundle\",\n        \"url\": \"https://www.singhstudio.co.nz/plugins/bundle/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 15,\n        \"name\": \"Squarespace plugins\",\n        \"url\": \"https://www.singhstudio.co.nz/plugins/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 16,\n        \"name\": \"Small Charity Impact Kit\",\n        \"url\": \"https://www.singhstudio.co.nz/shop/small-charity-impact-kit/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 17,\n        \"name\": \"Website Handover Kit\",\n        \"url\": \"https://www.singhstudio.co.nz/shop/website-handover-kit/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 18,\n        \"name\": \"Community Event Sponsorship Kit\",\n        \"url\": \"https://www.singhstudio.co.nz/shop/community-event-sponsorship-kit/\"\n      }\n    ]\n  }\n  </script>",
+   "<script type=\"application/ld+json\">\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"BreadcrumbList\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"name\": \"Home\",\n        \"item\": \"https://www.singhstudio.co.nz/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"name\": \"Shop\",\n        \"item\": \"https://www.singhstudio.co.nz/shop/\"\n      }\n    ]\n  }\n  </script>",
+   "<meta property=\"og:type\" content=\"website\">",
+   "<meta property=\"og:site_name\" content=\"Singh Studio\">",
+   "<meta property=\"og:locale\" content=\"en_NZ\">",
+   "<meta property=\"og:image\" content=\"https://www.singhstudio.co.nz/assets/img/hero-dancer-red.jpg\">",
+   "<link rel=\"canonical\" href=\"https://www.singhstudio.co.nz/shop/\">",
+   "<meta name=\"twitter:card\" content=\"summary_large_image\">"
+  ]
+ }
+}

@@ -2,20 +2,26 @@
 """Write templates.html and website-templates/<slug>/index.html from bin/templates-data.json.
 
 Stdlib only. Run after editing the data file, templates.html's nav or footer,
-the Template tier on services/, or plugin prices:
+the Template tier on services/, bin/shop-data.json, or css/shop.css, js/shop.js:
 
-    python3 bin/build-templates.py
+    python3 bin/build-templates.py           # write the pages
+    python3 bin/build-templates.py --check   # exit 1 if any is out of date
 
 templates.html keeps its own head, nav and footer; only the parts between the
 build markers are written. The template pages copy that head, nav and footer.
-Entries with status "soon" build no page and are counted nowhere (their keywords
-still feed the finder, which says there is no template for them yet).
+The shop bar, cards and mount colours come from bin/shop_common.py and
+bin/shop-data.json. Entries with status "soon" build no page and are counted
+nowhere (their keywords still narrow the grid for old ?for= links).
 """
 import html
 import json
 import pathlib
 import re
+import sys
 from urllib.parse import quote
+
+import shop_common
+from shop_common import bar, card as shop_card, finish, screen, shop, stamp
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://www.singhstudio.co.nz/"
@@ -72,32 +78,19 @@ def page_path(t):
     return f"{OUT}/{t['slug']}/"
 
 
-def picture(t, kind, up, sizes, alt="", eager=False):
-    """A <picture> with webp and jpg. kind is card, phone or moment."""
-    base = up + t["shots"][kind]
-    w, h = {"card": (960, 1125), "phone": (600, 1298), "moment": (1440, 960)}[kind]
-    load = "eager" if eager else "lazy"
-    webp, jpg = base + ".webp", base + ".jpg"
-    extra_w = extra_j = ""
-    if kind == "card":
-        big = up + t["shots"]["desktop"]
-        webp = f"{base}.webp 960w, {big}.webp 1920w"
-        extra_j = f' srcset="{base}.jpg 960w, {big}.jpg 1920w" sizes="{sizes}"'
-        extra_w = f' sizes="{sizes}"'
-    return (f'<picture><source type="image/webp" srcset="{webp}"{extra_w}>'
-            f'<img src="{jpg}"{extra_j} width="{w}" height="{h}" alt="{esc(alt)}" loading="{load}" decoding="async"></picture>')
+def picture(t, up, alt):
+    """The template's signature moment, webp with a jpg behind it."""
+    base = up + t["shots"]["moment"]
+    return (f'<picture><source type="image/webp" srcset="{base}.webp">'
+            f'<img src="{base}.jpg" width="1440" height="960" alt="{esc(alt)}" loading="lazy" decoding="async"></picture>')
 
 
-def card(t, href, up, pic_up, sizes, eager=False):
-    price = ""
-    if t["id"] in ("commons", "edition"):
-        base = money["edition"] if t["id"] == "edition" else PRICE_TEXT
-        price = f'<span class="tx-made">From {base}</span>'
-    return f'''<a class="tx-card" href="{up}{href}" data-id="{t['id']}" data-group="{t['group']}" data-alt="{pic_up}{t['shots']['phone']}" data-track="template_view" data-track-label="{t['id']}">
-          <span class="tx-shot">{picture(t, "card", pic_up, sizes, eager=eager)}</span>
-          <span class="tx-name">{esc(t['name'])}</span>
-          <span class="tx-for">{esc(t['for'])}</span>{price}
-        </a>'''
+def card(t, href, up, eager=False):
+    """A treatment C card: who it is for, then the template name."""
+    price = f"From {money['edition']}" if t["id"] == "edition" else ""
+    return shop_card(f"{up}{href}", screen(t["id"], up, eager), shop["templateMounts"][t["id"]],
+                     esc(t["for"]), esc(t["name"]), price,
+                     f' data-id="{t["id"]}" data-group="{t["group"]}" data-track="template_view" data-track-label="{t["id"]}"')
 
 
 def ld(obj):
@@ -125,8 +118,7 @@ weeks = one(r'<p class="tg-meta">(.*?)</p>', tier, "the Template tier's timing")
 if one(r'for="site-template">.*?<span class="sv-amt">(.*?)</span>', services, "the Template price") != PRICE_TEXT:
     raise SystemExit("build-templates: the Template price on services/ no longer matches PRICE")
 
-plugins = {slug: (name, price) for slug, price, name in re.findall(
-    r'data-buy="([\w-]+):single" data-price="(\d+)" data-name="([^"]+)"', read("plugins/index.html"))}
+plugins = {p["slug"]: (p["name"], p["one"]) for p in shop["plugins"]}
 
 WORDS = "no one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen".split()
 count = len(live)
@@ -154,10 +146,9 @@ def index_page():
     groups = "\n".join(
         f'        <button type="button" data-group="{g["id"]}" aria-pressed="false">{esc(g["name"])}</button>'
         for g in data["groups"])
-    cards = "\n        ".join(
-        card(t, page_path(t), "", "", "(min-width:1100px) 31vw, 47vw", eager=i < 3) for i, t in enumerate(live))
+    cards = "\n      ".join(card(t, page_path(t), "", eager=i < 3) for i, t in enumerate(live))
 
-    finder = {"templates": {t["id"]: {"name": t["name"]} for t in live}}
+    finder = {}
     types = {}
     for t in data["templates"]:
         for k in t["keywords"]:
@@ -188,34 +179,20 @@ def index_page():
          "a": "Tell me what you need and I’ll say which one comes closest. I can also design a site for you from a blank page."},
     ]
     main = f'''<!-- build:main -->
-    <header class="tx-hero">
-      <nav class="tx-crumbs" aria-label="Breadcrumb"><a href="shop/">Shop</a> <span aria-hidden="true">/</span> <span aria-current="page">Templates</span></nav>
-      <h1 class="sub-title tx-title">Website templates</h1>
-      <p class="tx-lede">Choose a design, try your own name and colours on it, and I’ll build it for you.</p>
-      <p class="tx-priceline"><strong>{PRICE_TEXT}</strong> <span>for any standard template, and extras have set prices.</span></p>
-    </header>
-
-    <section class="tx-browse" aria-label="Find a template">
-      <div class="tx-finder" id="txFinder" hidden>
-        <div class="se-sentence tx-sentence"><span id="txLead">I need a website for a</span>
-          <div class="tx-combo">
-            <label class="se-vh" for="txInput">Your type of business or group</label>
-            <input class="se-blank tx-input" id="txInput" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="txList" placeholder="plumber" autocomplete="off" autocapitalize="none" spellcheck="false">
-            <ul class="tx-list" id="txList" role="listbox" aria-label="Suggestions" hidden></ul>
-          </div>
-          <button class="tx-clear" id="txClear" type="button" hidden>Clear</button></div>
-      </div>
-      <div class="tx-groups" id="txGroups" role="group" aria-label="Show a group of templates" hidden>
+    {bar("templates", "")}
+    <div class="sh-pane">
+      <header class="sh-head">
+        <h1>Website templates</h1>
+        <p>{PRICE_TEXT} each, built for you in about 2 to 3 weeks.</p>
+      </header>
+      <div class="sh-filters" id="txGroups" role="group" aria-label="Filter templates" hidden>
         <button type="button" data-group="all" aria-pressed="true">All</button>
 {groups}
       </div>
-      <p class="tx-status" id="txStatus" role="status" aria-live="polite"></p>
-      <p class="tx-none" id="txNone" hidden>I haven’t got a template for that yet. <a id="txAsk" href="index.html#contact" data-track="template_enquiry" data-track-label="finder">Tell me about it</a> and I’ll say which one comes closest.</p>
-      <h2 class="se-vh">The templates</h2>
-      <div class="tx-grid" id="txGrid">
-        {cards}
+      <div class="sh-grid" id="txGrid">
+      {cards}
       </div>
-    </section>
+    </div>
 
     <section class="tx-sec tx-split" id="covers" aria-labelledby="txCoversTitle">
       <h2 class="tx-h2" id="txCoversTitle">What {PRICE_TEXT} covers</h2>
@@ -255,19 +232,20 @@ def index_page():
     <!-- /build:main -->'''
 
     new, a = re.subn(r"<!-- build:head -->.*?<!-- /build:head -->", lambda m: head, src, flags=re.S)
+    # the shop's own stylesheet and script, stamped; the templates ones restamped
+    new = re.sub(r'\n  <link rel="stylesheet" href="css/shop\.css[^"]*">|\n  <script src="js/shop\.js[^"]*" defer></script>', "", new)
+    for rel in ("css/style.css", "css/templates.css", "js/main.js", "js/templates.js"):
+        new = re.sub(re.escape(rel) + r'(\?v=[0-9a-f]+)?"', lambda m: stamp(rel) + '"', new)
+    new = re.sub(r'(<link rel="stylesheet" href="css/templates\.css[^"]*">)', lambda m: m.group(1) + f'\n  <link rel="stylesheet" href="{stamp("css/shop.css")}">', new)
+    new = re.sub(r'(<script src="js/templates\.js[^"]*" defer></script>)', lambda m: m.group(1) + f'\n  <script src="{stamp("js/shop.js")}" defer></script>', new)
+    new = new.replace('<main id="main">', '<main id="main" class="sh">')
     new, b = re.subn(r"<!-- build:main -->.*?<!-- /build:main -->", lambda m: main, new, flags=re.S)
     if a != 1 or b != 1:
         raise SystemExit("build-templates: templates.html has lost its build markers")
-    (ROOT / "templates.html").write_text(new, encoding="utf-8")
     return new
 
 
 # ---------- The template pages ----------
-def deeper(fragment):
-    """Point the site-root links in a copied fragment two folders up."""
-    return re.sub(r'\b(href|src)="(?!https?:|mailto:|tel:|data:|#|\.\./|/)([^"]*)"', r'\1="../../\2"', fragment)
-
-
 NEAR = {
     "toolbelt": ["storefront", "ledger", "counter"], "counter": ["pass", "storefront", "mirror"],
     "pass": ["counter", "lodge", "programme"], "fieldhouse": ["treatment-room", "mirror", "programme"],
@@ -345,18 +323,12 @@ def offers(t, url):
     return dict(offer, price=prices["standard"])
 
 
-def template_page(t, shell):
+def template_page(t):
     up = "../../"
     url = SITE + page_path(t)
     custom = t.get("custom")
     start = up + enquiry_link(t)
     demo = up + demo_link(t["demo"])
-
-    theme = one(r"(<script>\(function\(\)\{try.*?</script>)", shell, "the theme script")
-    links = "\n".join("  " + deeper(m) for m in re.findall(r'<link rel="(?:icon|apple-touch-icon|preload|stylesheet)"[^>]*>', shell))
-    body_top = deeper(one(r"<body>(.*?)<main id=\"main\">", shell, "the nav"))
-    body_end = deeper(one(r"</main>(.*?)<script src=", shell, "the footer"))
-    scripts = "\n".join("  " + deeper(m) for m in re.findall(r'<script src="[^"]+" defer></script>', shell))
 
     schema = [ld(crumbs_ld([("Home", ""), ("Templates", "templates.html"), (t["name"], page_path(t))])),
               ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -369,23 +341,15 @@ def template_page(t, shell):
 
     if custom:
         price, time = "from " + money["edition"], custom
-        summary = t["summary"]
-        included = summary
+        included = t["summary"]
     else:
         price, time = PRICE_TEXT, weeks
         included = covers + [esc(t["feature"]) + ", set up for you"]
         if t["id"] == "commons":
             included[1] = "6 pages or up to 12"
             time = "Choose your size below. The full 26-page version in the demo is quoted."
-        summary = [included[1] + ", with two rounds of changes", esc(t["feature"]),
-                   "Contact and enquiry forms, an hour of training and three months of Care"]
     note = t.get("priceNote", "").format_map(money)
-    price_note = f"<p>{esc(note)}</p>" if note else ""
-    pace = f' id="txPace" data-usual="{esc(weeks)}"' if time == weeks else ""
 
-    buttons = lambda extra, where: (
-        f'<a class="tx-btn tx-btn-solid{extra}" data-start href="{esc(start)}" data-track="template_enquiry" data-track-label="{t["id"]}{where}">Start with this one</a>\n'
-        f'          <a class="tx-btn tx-btn-line{extra}" data-try href="{esc(demo)}" data-track="demo_view" data-track-label="{t["id"]}{where}">Try it on</a>')
     if custom:
         how_long = "I’ll give you dates with the quote, once we know what you need."
         steps = ["Try the demo, then start with this one.", "Tell me what you need and I’ll give you a fixed price in writing.",
@@ -407,13 +371,13 @@ def template_page(t, shell):
         <ol class="tx-steps tx-steps-down">
 {chr(10).join(f"          <li>{x}</li>" for x in steps)}
         </ol>
-        <p><a class="tx-btn tx-btn-solid" data-start href="{esc(start)}" data-track="template_enquiry" data-track-label="{t["id"]}-steps">Start with this one</a></p>
+        <p><a class="sh-btn sh-btn-line" data-start href="{esc(start)}" data-track="template_enquiry" data-track-label="{t["id"]}-steps">Start with this one</a></p>
       </section>''']
     sig = t["signature"]
     sections.insert(1, f'''      <section aria-labelledby="txSig">
         <h2 class="tx-h2" id="txSig">{esc(sig["title"])}</h2>
         <p>{esc(sig["text"])}</p>
-        <figure class="tx-moment">{picture(t, "moment", up, "", alt=f"{t['name']} template demo: {sig['title'].lower()}")}</figure>
+        <figure class="tx-moment">{picture(t, up, f"{t['name']} template demo: {sig['title'].lower()}")}</figure>
       </section>''')
     if t["setups"]:
         items = "\n".join(
@@ -463,80 +427,62 @@ def template_page(t, shell):
         </div>
       </section>''')
 
-    near = "\n        ".join(card(n, page_path(n), up, up, "(min-width:1100px) 31vw, 47vw") for n in neighbours(t))
-    page = f'''<!DOCTYPE html>
-<html lang="en-NZ">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{esc(t["title"])}</title>
-  <meta name="description" content="{esc(t["description"])}">
-  <meta property="og:title" content="{esc(t["title"])}">
-  <meta property="og:description" content="{esc(t["description"])}">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Singh Studio">
-  <meta property="og:locale" content="en_NZ">
-  <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{SITE}{t["shots"]["desktop"]}.jpg">
-  <meta name="theme-color" content="#0c0b09">
-  <link rel="canonical" href="{url}">
-  <meta name="twitter:card" content="summary_large_image">
-{links}
-  {theme}
-  <noscript><style>[data-reveal]{{opacity:1;transform:none}}</style></noscript>
-{chr(10).join(schema)}
-</head>
-<body>{body_top}<main id="main">
-    <div class="tx-product">
-      <div class="tx-head">
-        <nav class="tx-crumbs" aria-label="Breadcrumb"><a href="{up}shop/">Shop</a> <span aria-hidden="true">/</span> <a href="{up}templates.html">Templates</a> <span aria-hidden="true">/</span> <span aria-current="page">{esc(t["name"])}</span></nav>
-        <p class="tx-label">{esc(t["name"])}</p>
-        <h1 class="tx-h1">{esc(t["h1"])}</h1>
-        <p class="tx-lede">{esc(t["description"])}</p>
-      </div>
-      <aside class="tx-buy" aria-label="Price and next step">
-        <div class="tx-cost">
-          <p class="tx-price" data-total>{price}</p>{price_note}
-          <p{pace}>{esc(time)}</p>
+    near = "\n        ".join(card(n, page_path(n), up) for n in neighbours(t))
+    if custom:
+        cost = f'<strong data-total>from {money["edition"]}</strong>'
+        when = esc(note)
+        pace = ""
+    elif t["id"] == "commons":
+        cost = f'<strong data-total>{PRICE_TEXT}</strong>'
+        when = esc(f"{COMMONS_SIZES}. {time}")
+        pace = ""
+    else:
+        cost = f'<strong data-total>{PRICE_TEXT}</strong>,'
+        when = ""
+        pace = f' <span id="txPace" data-usual="built for you in {weeks[0].lower() + weeks[1:]}.">built for you in {weeks[0].lower() + weeks[1:]}.</span>'
+    when = f'\n          <p class="sh-muted">{when}</p>' if when else ""
+
+    main = f'''    {bar("templates", up)}
+    <div class="sh-pane sh-one tx-product">
+      <a class="sh-back sh-link" href="{up}templates.html">All templates</a>
+      <div class="sh-split">
+        <div class="sh-mount" style="--mount:{shop["templateMounts"][t["id"]]}"><div class="sh-window" data-preview data-src="{up}templates/{t["id"]}/?embed=1" data-title="{esc(t["name"])} template with your business name"><img src="{up}shop/assets/stills/{t["id"]}.webp" alt="{esc(t["name"])} template home page: {esc(t["alt"])}" width="1920" height="2250"></div></div>
+        <div class="sh-info">
+          <h1>{esc(t["h1"])}</h1>
+          <p class="sh-muted">{esc(t["name"])}</p>
+          <p class="sh-cost sh-cap">{cost}{pace}</p>{when}
+          <div class="sh-field" hidden><label for="shBiz">See it with your business name</label><input id="shBiz" type="text" maxlength="40" autocomplete="organization" placeholder="Your business name"></div>
+          <a class="sh-btn sh-btn-red" data-start href="{esc(start)}" data-track="template_enquiry" data-track-label="{t["id"]}">Start with this one</a>
+          <a class="sh-link" data-try href="{esc(demo)}" data-track="demo_view" data-track-label="{t["id"]}">Open the full demo</a>
         </div>
-        <div class="tx-actions" id="txActions">
-          {buttons("", "")}
-        </div>
-        <div class="tx-summary">
-          <ul class="tx-list-lines">
-{chr(10).join(f"            <li>{s}</li>" for s in summary)}
-          </ul>
-          <a class="tx-a" href="#included">See what’s included</a>
-          <a class="tx-a" href="#txExtras">Add what you need</a>
-        </div>
-      </aside>
-      <div class="tx-media">
-        <div class="tx-desk">{picture(t, "card", up, "(min-width:960px) 62vw, 92vw", alt=f"{t['name']} template demo on a computer: {t['alt']}", eager=True)}</div>
-        <div class="tx-phone">{picture(t, "phone", up, "", alt=f"{t['name']} template demo on a phone", eager=True)}</div>
       </div>
       <div class="tx-body">
+        <p class="sh-lede">{esc(t["description"])}</p>
 {chr(10).join(sections)}
       </div>
-    </div>
 
-    <section class="tx-sec tx-near" aria-labelledby="txNear">
-      <h2 class="tx-h2" id="txNear">Other templates</h2>
-      <div class="tx-grid">
+      <section class="tx-near" aria-labelledby="txNear">
+        <h2 class="tx-h2" id="txNear">Other templates</h2>
+        <div class="sh-grid">
         {near}
-      </div>
-    </section>
-
-    <div class="tx-bar" id="txBar" hidden>
-          <strong data-total>{price}</strong>
-          {buttons("", "-bar")}
-    </div>
-  </main>{body_end}{scripts.lstrip()}
-</body>
-</html>
-'''
-    out = ROOT / OUT / t["slug"] / "index.html"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(page, encoding="utf-8")
+        </div>
+      </section>
+    </div>'''
+    head = [f'<title>{esc(t["title"])}</title>',
+            f'<meta name="description" content="{esc(t["description"])}">',
+            f'<meta property="og:title" content="{esc(t["title"])}">',
+            f'<meta property="og:description" content="{esc(t["description"])}">',
+            '<meta property="og:type" content="website">',
+            '<meta property="og:site_name" content="Singh Studio">',
+            '<meta property="og:locale" content="en_NZ">',
+            f'<meta property="og:url" content="{url}">',
+            f'<meta property="og:image" content="{SITE}{t["shots"]["desktop"]}.jpg">',
+            f'<link rel="canonical" href="{url}">',
+            '<meta name="twitter:card" content="summary_large_image">',
+            *[x.strip() for x in schema]]
+    return shop_common.page(up, head, main, extra_css=("css/templates.css",),
+                            scripts=("js/main.js", "js/templates.js", "js/shop.js"),
+                            note="Written by bin/build-templates.py. Edit that, then run it.")
 
 
 # ---------- llms.txt ----------
@@ -559,11 +505,13 @@ def llms():
     new, n = re.subn(r"- \[Website templates\]\(.*?\n(?:- \[Website template for .*?\n)*", lambda m: block, src)
     if n != 1:
         raise SystemExit("build-templates: could not find the templates entry in llms.txt")
-    (ROOT / "llms.txt").write_text(new, encoding="utf-8")
+    return new
 
 
-shell = index_page()
-for t in live:
-    template_page(t, shell)
-llms()
-print(f"templates.html + {count} template pages + llms.txt")
+# templates.html first: the template pages copy its nav and footer
+index = index_page()
+if "--check" not in sys.argv[1:]:
+    (ROOT / "templates.html").write_text(index, encoding="utf-8")
+pages = {"templates.html": index, "llms.txt": llms()}
+pages.update({page_path(t) + "index.html": template_page(t) for t in live})
+finish(pages)

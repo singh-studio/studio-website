@@ -1,130 +1,183 @@
-<!doctype html>
-<html lang="en-NZ" class="no-js" data-licence="single">
+<!DOCTYPE html>
+<!-- Written by bin/build-products.py from bin/shop-data.json. Edit those, then run it. -->
+<html lang="en-NZ">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Giving Kit: Appeal progress, gift levels and a pledge calculator for Squarespace · Singh Studio Plugins</title>
-<meta name="description" content="Show what you’ve raised as a bar or a thermometer, offer gift levels, and let people work out a pledge and what it really costs after tax. It’s one paste into a Code block, set up with a few numbers.">
-<link rel="canonical" href="https://www.singhstudio.co.nz/plugins/giving-kit/">
-<meta property="og:type" content="product">
-<meta property="og:site_name" content="Singh Studio Shop">
-<meta property="og:title" content="Giving Kit: Appeal progress, gift levels and a pledge calculator for Squarespace · Singh Studio Plugins">
-<meta property="og:description" content="Show what you’ve raised as a bar or a thermometer, offer gift levels, and let people work out a pledge and what it really costs after tax. It’s one paste into a Code block, set up with a few numbers.">
-<meta property="og:url" content="https://www.singhstudio.co.nz/plugins/giving-kit/">
-<meta property="og:image" content="https://www.singhstudio.co.nz/plugins/assets/img/og-giving-kit.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0c0b09">
-<script>(function(d){d.classList.remove('no-js');try{if(sessionStorage.getItem('ssp-licence')==='unlimited')d.setAttribute('data-licence','unlimited')}catch(e){}})(document.documentElement)</script>
-<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/switzer-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/store.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Giving Kit","description":"Show what you’ve raised as a bar or a thermometer, offer gift levels, and let people work out a pledge and what it really costs after tax. It’s one paste into a Code block, set up with a few numbers.","brand":{"@type":"Brand","name":"Singh Studio"},"image":"https://www.singhstudio.co.nz/plugins/assets/img/og-giving-kit.png","url":"https://www.singhstudio.co.nz/plugins/giving-kit/","category":"Squarespace plugin","offers":[{"@type":"Offer","name":"Single site","price":"29.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://www.singhstudio.co.nz/plugins/giving-kit/#pricing"},{"@type":"Offer","name":"Unlimited sites","price":"79.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://www.singhstudio.co.nz/plugins/giving-kit/#pricing"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Plugins","item":"https://www.singhstudio.co.nz/plugins/"},{"@type":"ListItem","position":2,"name":"Giving Kit","item":"https://www.singhstudio.co.nz/plugins/giving-kit/"}]}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c0b09">
+  <title>Giving Kit: Appeal progress, gift levels and a pledge calculator for Squarespace · Singh Studio Plugins</title>
+  <meta name="description" content="Show what you’ve raised as a bar or a thermometer, offer gift levels, and let people work out a pledge and what it really costs after tax. It’s one paste into a Code block, set up with a few numbers.">
+  <link rel="canonical" href="https://www.singhstudio.co.nz/plugins/giving-kit/">
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="Singh Studio Shop">
+  <meta property="og:title" content="Giving Kit: Appeal progress, gift levels and a pledge calculator for Squarespace · Singh Studio Plugins">
+  <meta property="og:description" content="Show what you’ve raised as a bar or a thermometer, offer gift levels, and let people work out a pledge and what it really costs after tax. It’s one paste into a Code block, set up with a few numbers.">
+  <meta property="og:url" content="https://www.singhstudio.co.nz/plugins/giving-kit/">
+  <meta property="og:image" content="https://www.singhstudio.co.nz/plugins/assets/img/og-giving-kit.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Giving Kit","description":"Show what you’ve raised as a bar or a thermometer, offer gift levels, and let people work out a pledge and what it really costs after tax. It’s one paste into a Code block, set up with a few numbers.","brand":{"@type":"Brand","name":"Singh Studio"},"image":"https://www.singhstudio.co.nz/plugins/assets/img/og-giving-kit.png","url":"https://www.singhstudio.co.nz/plugins/giving-kit/","category":"Squarespace plugin","offers":[{"@type":"Offer","name":"Single site","price":"29.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://www.singhstudio.co.nz/plugins/giving-kit/#pricing"},{"@type":"Offer","name":"Unlimited sites","price":"79.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://www.singhstudio.co.nz/plugins/giving-kit/#pricing"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Plugins","item":"https://www.singhstudio.co.nz/plugins/"},{"@type":"ListItem","position":2,"name":"Giving Kit","item":"https://www.singhstudio.co.nz/plugins/giving-kit/"}]}</script>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" href="../../assets/img/ss-logo.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/fonts/switzer-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/plex-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css?v=a217129f54">
+  <link rel="stylesheet" href="../../css/shop.css?v=fe54b3d22f">
+  <script>(function(){try{var s=localStorage.getItem("ss-theme");var h=+new Intl.DateTimeFormat("en-NZ",{hour:"numeric",hour12:false,timeZone:"Pacific/Auckland"}).format(new Date());document.documentElement.dataset.theme=s||(h>=7&&h<19?"light":"dark")}catch(e){document.documentElement.dataset.theme="dark"}})()</script>
+  <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
 </head>
-<body data-product="giving-kit" data-product-name="Giving Kit" data-price="29">
-<a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="mark" href="https://www.singhstudio.co.nz/" aria-label="Singh Studio home">S<span class="d">·</span><span class="s">/</span><span class="d">·</span>S</a>
-    <a class="mark-sub" href="/shop/">Shop</a>
-    <nav aria-label="Plugins"><a href="../"><span class="n">01</span>Plugins</a><a href="../bundle/"><span class="n">02</span>Bundle</a><a href="../guides/"><span class="n">03</span>Guides</a><a href="../docs/"><span class="n">04</span>Docs</a><a href="../support/"><span class="n">05</span>Support</a></nav>
-    <span class="clock" aria-hidden="true"></span>
-    <a class="btn btn--sm" href="../bundle/" data-track="bundle_click" data-track-label="header">Get all 6</a>
-  </div>
-</header>
-<main id="main">
+<body>
 
-  <section class="pdp-hero">
-    <div class="wrap">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Plugins</a><span aria-hidden="true">/</span><span aria-current="page">Giving Kit</span></nav>
-      <div class="pdp-grid">
-        <div class="pdp-main">
-          <p class="label"><b>Charities, schools and anyone running an appeal</b> · A Squarespace plugin</p>
-          <h1>Giving <em>Kit</em></h1>
-          <p class="pdp-lede">Appeal progress, gift levels and a pledge calculator for Squarespace.</p>
-          <p class="pdp-summary">Show what you’ve raised as a bar or a thermometer, offer gift levels, and let people work out a pledge and what it really costs after tax. It’s one paste into a Code block, set up with a few numbers.</p>
-          <ul class="ticks pdp-points"><li>Progress that counts up</li><li>What a gift really costs</li><li>Pledges over time</li></ul>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-slash">/</span><span class="cursor-label" id="cursorLabel"></span></div>
+
+  <header class="nav scrolled" id="nav">
+    <a class="nav-mark" href="../../index.html" aria-label="Singh Studio — home">
+      <span>S</span><span class="nm-dot">·</span><span class="nm-slash">/</span><span class="nm-dot">·</span><span>S</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../../work.html">Work</a>
+      <a href="../../services/">Services</a>
+      <a href="../../index.html#studio">Kris</a>
+      <a href="../../shop/">Shop</a>
+    </nav>
+    <div class="nav-right">
+      <span class="nav-clock" id="navClock" aria-hidden="true">NZ&nbsp;—&nbsp;00:00:00</span>
+      <a class="btn btn-solid btn-book" href="../../index.html#contact" data-cursor="GO" data-track="book_click" data-track-label="nav">Get in touch</a>
+      <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu-links" aria-label="Menu">
+      <a href="../../work.html">Work</a>
+      <a href="../../services/">Services</a>
+      <a href="../../index.html#studio">Kris</a>
+      <a href="../../shop/">Shop</a>
+      <a href="../../index.html#contact" class="menu-cta">Get in touch</a>
+    </nav>
+    <p class="menu-foot">Singh Studio, Aotearoa New Zealand<br>kris@singhstudio.co.nz</p>
+  </div>
+
+  <main id="main" class="sh">
+    <nav class="sh-bar" aria-label="Shop">
+      <div class="sh-bar-in">
+        <div class="sh-bar-set"><a href="../../templates.html">Templates</a><a href="../../plugins/" aria-current="page">Plugins</a><a href="../../shop/document-kits/">Document kits</a></div>
+        <div class="sh-bar-set"><a href="https://app.lemonsqueezy.com/my-orders" target="_blank" rel="noopener">Your downloads</a><a href="../../index.html#contact">Help</a></div>
+      </div>
+    </nav>
+    <div class="sh-pane sh-one" data-product="giving-kit" data-name="Giving Kit" data-price="29">
+      <a class="sh-back sh-link" href="../">All plugins</a>
+      <div class="sh-split sh-split-plug">
+        <div class="sh-info">
+          <h1>Giving Kit</h1>
+          <p class="sh-line">Appeal progress, gift levels and a pledge calculator.</p>
+          <ul class="sh-facts"><li>Progress bar or thermometer</li><li>Works out the cost after the donation tax credit</li><li>One-off, weekly, monthly or yearly gifts</li></ul>
+          <a class="sh-btn sh-btn-red" href="https://singhstudio.lemonsqueezy.com/checkout/custom/e2df6615-579a-4688-944b-c3aa1433a53f?signature=1d9293f33f3f67c409cc99353b8d9681a56537dd80577b78d6a2c612f3fc3201" data-buy="giving-kit" data-price="29">Buy for US$29</a>
+          <a class="sh-link sh-more" href="#features">Full details</a>
         </div>
-        <aside class="buybox rise" id="buybox" aria-label="Buy Giving Kit">
-          <p class="label">Choose a licence</p>
-          <div class="opts" role="group" aria-label="Licence"><button class="opt" type="button" data-set-licence="single" aria-pressed="true"><span class="opt-dot" aria-hidden="true"></span><span class="opt-name">One website</span><span class="opt-price">US$29</span></button><button class="opt" type="button" data-set-licence="unlimited" aria-pressed="false"><span class="opt-dot" aria-hidden="true"></span><span class="opt-name">Unlimited websites<small>For designers and agencies</small></span><span class="opt-price">US$79</span></button></div>
-          <div class="buybox-cta"><a class="btn lemonsqueezy-button t-single" href="https://singhstudio.lemonsqueezy.com/checkout/custom/e2df6615-579a-4688-944b-c3aa1433a53f?signature=1d9293f33f3f67c409cc99353b8d9681a56537dd80577b78d6a2c612f3fc3201" data-buy="giving-kit:single" data-price="29" data-name="Giving Kit">Buy for US$29</a><a class="btn lemonsqueezy-button t-unl" href="https://singhstudio.lemonsqueezy.com/checkout/custom/dcb825e9-4d78-4b31-862b-f06434a7bbfc?signature=469935e2a74a2a14548d4120388a64fba65d7db94b860b86b32d7e6ea5b45289" data-buy="giving-kit:unlimited" data-price="79" data-name="Giving Kit">Buy for US$79</a></div><a class="btn btn--ghost buybox-demo" href="#demo" data-track="demo_click" data-track-label="buybox">Try the live demo</a>
-          <ul class="ticks buybox-facts"><li>Pay once, with 1.x updates included</li><li>Works on Squarespace 7.0 and 7.1</li><li>Email me if it isn’t working on your site</li></ul><a class="buybox-bundle" href="../bundle/" data-track="bundle_click" data-track-label="giving-kit"><span><span class="t-single">Or get all 6 plugins for US$129 and save US$85</span><span class="t-unl">Or get all 6 for every site for US$299 and save US$255</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="install-link" href="mailto:kris@singhstudio.co.nz?subject=Install%20Giving%20Kit%20for%20me&amp;body=Hi%20Kris%2C%0A%0ACould%20you%20install%20Giving%20Kit%20on%20my%20site%3F%0A%0AMy%20website%3A%20%0AThe%20page%20I%E2%80%99d%20like%20it%20on%3A%20%0A%0AThanks!" data-track="install_click" data-track-label="Giving Kit">Prefer it done for you? I’ll install it for US$79.</a>
-        </aside>
+        <div class="sh-stagecol" id="demo">
+          <div class="sh-stage"><div class="sh-view" data-src="demo/?embed=1" data-title="Giving Kit demo"><img src="../../shop/assets/stills/plugin-giving-kit.webp" alt="Giving Kit on a website"></div></div>
+          <p class="sh-stage-note">This is the real plugin running on a made-up website. Try it.</p>
+          <button type="button" class="sh-btn sh-btn-line sh-try" data-demo="demo/?embed=1" data-title="Giving Kit" data-track="demo_click" data-track-label="buybox" hidden>Try the demo</button>
+        </div>
       </div>
-      <div class="hero-visual rise"><img src="../assets/img/giving-kit.jpg" alt="Giving Kit on a demo website" width="1280" height="800" fetchpriority="high"></div>
+      <section class="sh-sec" id="features" aria-labelledby="featuresTitle">
+        <h2 id="featuresTitle">What it does</h2>
+        <p>Appeal progress, gift levels and a pledge calculator for Squarespace. Show what you’ve raised as a bar or a thermometer, offer gift levels, and let people work out a pledge and what it really costs after tax. It’s one paste into a Code block, set up with a few numbers.</p>
+        <p>On your site it picks up your own fonts, colours and button shape.</p>
+        <p>For: charities, schools and anyone running an appeal.</p>
+        <div class="sh-two">
+          <div><h3>Progress that counts up</h3><p>The total, the percentage of your goal, donors and days to go, as a bar or a thermometer. It counts up once when someone first scrolls to it, fills in each milestone as the total passes it, and says Goal reached when you get there.</p></div>
+          <div><h3>What a gift really costs</h3><p>Turn on New Zealand’s donation tax credit and the calculator shows the third people get back and their real cost, using the same maths I built for the Peniel Trust Growth Fund. UK Gift Aid and Australian deductions are there too.</p></div>
+          <div><h3>Pledges over time</h3><p>One-off, weekly, fortnightly, monthly or yearly gifts over as many years as you allow, added up, with lines like “54 square metres of new roof” so people can picture what their gift does.</p></div>
+          <div><h3>Gift levels with Give buttons</h3><p>Cards for suggested gifts, with the one most people choose marked. Each button goes to your giving page with its own amount and frequency filled in, if your page can use them.</p></div>
+          <div><h3>Live numbers from a sheet</h3><p>Point it at a published Google Sheet and the total updates without anyone touching the website. If the sheet can’t be read, it quietly shows the numbers on the page instead.</p></div>
+          <div><h3>Looks like your site</h3><p>It takes your fonts, colours and button shape from the section it sits in, so it fits light, dark and coloured sections. A setup check at ?give=check explains anything that needs fixing in plain English.</p></div>
+        </div>
+      </section>
+      <section class="sh-sec" id="install" aria-labelledby="installTitle">
+        <h2 id="installTitle">Install</h2>
+        <p>One paste and about ten minutes. The download includes a step-by-step guide written for whoever looks after your website. <a href="../docs/giving-kit/">Read it before you buy</a>.</p>
+        <ol class="sh-steps">
+          <li>Add a Code block where you want the appeal and paste in the one file from the download.</li>
+          <li>Change the goal, the amount raised, the currency and your giving link on the first line, and add milestones or gift levels if you want them.</li>
+          <li>Open the live page with ?give=check on the end to see what Giving Kit found and anything worth fixing.</li>
+        </ol>
+        <p><strong>What you need:</strong> A Squarespace plan that runs JavaScript (Core, Plus or Advanced, or Business and Commerce on older plans), on version 7.0 or 7.1, and a page where people can give, such as a Squarespace donation page or Givealittle.</p>
+        <p><a class="sh-link" href="../docs/giving-kit/">Read the install guide</a></p>
+      </section>
+      <section class="sh-sec" id="faq" aria-labelledby="faqTitle">
+        <h2 id="faqTitle">Questions</h2>
+        <details class="sh-q"><summary>Does Giving Kit take the money?</summary><p>No. It sends people to the giving page you already use, such as a Squarespace donation page, Givealittle, PayPal or Stripe, with the amount and frequency in the link when that page can read them. The money side stays exactly where it is now.</p></details>
+        <details class="sh-q"><summary>Which tax rules does it know?</summary><p>New Zealand’s donation tax credit (a third back on gifts of $5 or more), UK Gift Aid (25% more to the charity) and Australian deductions (with an estimate at the donor’s tax rate, labelled as one). It shows none unless you turn one on, and the small print under the calculator says what the figures depend on.</p></details>
+        <details class="sh-q"><summary>Can the total update by itself?</summary><p>Yes, from a Google Sheet published to the web as CSV, with rows for raised, goal and donors. Google can take a few minutes to refresh a published sheet, and if it can’t be read Giving Kit uses the numbers on the page, so the appeal never shows an error.</p></details>
+        <details class="sh-q"><summary>Can I show just a thermometer?</summary><p>Yes. Each block can be the full appeal, the progress bar or thermometer, the calculator or the gift levels, and you can have several on one page, such as a thermometer at the top and a calculator further down.</p></details>
+        <details class="sh-q"><summary>What happens when we pass our goal?</summary><p>The bar stays full, a Goal reached badge appears and the percentage keeps counting, so it might say 112%. The setup check mentions it in case you’d like to raise the goal.</p></details>
+        <details class="sh-q"><summary>Can I link straight to a suggested pledge?</summary><p>Yes. Adding ?give=50-weekly-3y to the page address opens the calculator at $50 a week for three years, which is handy in a newsletter or an email to regular givers.</p></details>
+      </section>
+      <section class="sh-sec" id="pricing" aria-labelledby="pricingTitle">
+        <h2 id="pricingTitle">Licences and price</h2>
+        <p>A single payment with every 1.x update included. The unlimited licence is for designers and agencies who build sites for clients.</p>
+        <div class="sh-two">
+          <div><h3>Single site, US$29</h3><p>For one website.</p>
+            <ul><li>Use it on every page of one site</li><li>All 1.x updates by email</li><li>Install guide and email help</li><li>Email me if it’s not working on your site</li></ul></div>
+          <div><h3>Unlimited sites, US$79</h3><p>For designers and agencies.</p>
+            <ul><li>Use it on as many sites as you build or look after</li><li>Clients keep it when your work ends</li><li>All 1.x updates by email</li><li>Email me if it’s not working on a site</li></ul></div>
+        </div>
+        <noscript><p><a class="sh-link" href="https://singhstudio.lemonsqueezy.com/checkout/custom/dcb825e9-4d78-4b31-862b-f06434a7bbfc?signature=469935e2a74a2a14548d4120388a64fba65d7db94b860b86b32d7e6ea5b45289">Buy unlimited for US$79</a></p></noscript>
+        <p><a class="sh-inline" href="mailto:kris@singhstudio.co.nz?subject=Install%20Giving%20Kit%20for%20me&amp;body=Hi%20Kris%2C%0A%0ACould%20you%20install%20Giving%20Kit%20on%20my%20site%3F%0A%0AMy%20website%3A%20%0AThe%20page%20I%E2%80%99d%20like%20it%20on%3A%20%0A%0AThanks!" data-track="install_click" data-track-label="Giving Kit">Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so it looks full on day one.</a></p>
+        <p>Prices are in US dollars. Checkout shows your local currency and adds any tax that applies where you are.</p>
+        <p class="sh-links"><a href="../bundle/">All six plugins, US$129</a><a href="../licence/">Licence and terms</a><a href="../support/">Support</a><a href="../privacy/">Privacy</a></p>
+      </section>
     </div>
-  </section>
-  <section class="bone block" id="demo">
-    <div class="wrap">
-      <div class="head rise"><div><p class="label">Live demo</p><h2>Try it on a website <em>that doesn’t exist.</em></h2></div>
-        <p>Harbourlight is made up, but the plugin is the real thing, running the way it would on your site. Switch the section colours to see it take on a different look.</p></div>
-      <div class="demo-controls rise" role="group" aria-label="Demo controls"><button class="chip" type="button" data-demo-theme="light" aria-pressed="true">Light section</button><button class="chip" type="button" data-demo-theme="dark" aria-pressed="false">Dark section</button><button class="chip" type="button" data-demo-theme="warm" aria-pressed="false">Warm section</button></div>
-      <div class="frame rise" style="--h:1150px"><div class="frame-bar"><i></i><i></i><i></i><span>harbourlight.org</span></div><iframe id="demo-frame" src="demo/?embed=1" title="Giving Kit running on a demo website" loading="lazy"></iframe></div>
-      <p class="demo-note">On your site it picks up your own fonts, colours and button shape.</p>
-    </div>
-  </section>
-  <section class="block" id="features">
-    <div class="wrap">
-      <div class="features"><div class="feature rise"><span class="label">Giving Kit</span><h3>Progress that counts up</h3><p>The total, the percentage of your goal, donors and days to go, as a bar or a thermometer. It counts up once when someone first scrolls to it, fills in each milestone as the total passes it, and says Goal reached when you get there.</p></div><div class="feature rise"><span class="label">Giving Kit</span><h3>What a gift really costs</h3><p>Turn on New Zealand’s donation tax credit and the calculator shows the third people get back and their real cost, using the same maths I built for the Peniel Trust Growth Fund. UK Gift Aid and Australian deductions are there too.</p></div><div class="feature rise"><span class="label">Giving Kit</span><h3>Pledges over time</h3><p>One-off, weekly, fortnightly, monthly or yearly gifts over as many years as you allow, added up, with lines like “54 square metres of new roof” so people can picture what their gift does.</p></div><div class="feature rise"><span class="label">Giving Kit</span><h3>Gift levels with Give buttons</h3><p>Cards for suggested gifts, with the one most people choose marked. Each button goes to your giving page with its own amount and frequency filled in, if your page can use them.</p></div><div class="feature rise"><span class="label">Giving Kit</span><h3>Live numbers from a sheet</h3><p>Point it at a published Google Sheet and the total updates without anyone touching the website. If the sheet can’t be read, it quietly shows the numbers on the page instead.</p></div><div class="feature rise"><span class="label">Giving Kit</span><h3>Looks like your site</h3><p>It takes your fonts, colours and button shape from the section it sits in, so it fits light, dark and coloured sections. A setup check at ?give=check explains anything that needs fixing in plain English.</p></div></div>
-    </div>
-  </section>
-  <section class="bone block" id="install">
-    <div class="wrap">
-      <div class="head rise"><div><p class="label">Install</p><h2>One paste and <em>about ten minutes.</em></h2></div><p>The download includes a step-by-step guide written for whoever looks after your website. <a href="../docs/giving-kit/">Read it before you buy</a>.</p></div>
-      <div class="steps"><div class="step rise"><p>Add a Code block where you want the appeal and paste in the one file from the download.</p></div><div class="step rise"><p>Change the goal, the amount raised, the currency and your giving link on the first line, and add milestones or gift levels if you want them.</p></div><div class="step rise"><p>Open the live page with ?give=check on the end to see what Giving Kit found and anything worth fixing.</p></div></div>
-      <p class="req rise"><strong>What you need:</strong> A Squarespace plan that runs JavaScript (Core, Plus or Advanced, or Business and Commerce on older plans), on version 7.0 or 7.1, and a page where people can give, such as a Squarespace donation page or Givealittle.</p>
-    </div>
-  </section>
-  <section class="block" id="pricing">
-    <div class="wrap">
-      <div class="head rise"><div><p class="label">Pricing</p><h2>Paid for once, <em>and yours to keep.</em></h2></div><p>A single payment with every 1.x update included. The unlimited licence is for designers and agencies who build sites for clients.</p></div>
-      <div class="plans">
-        <div class="plan plan--main rise"><h3>Single site</h3><p class="price">US$29<small>once</small></p><p>For one website.</p>
-          <ul><li>Use it on every page of one site</li><li>All 1.x updates by email</li><li>Install guide and email help</li><li>Email me if it’s not working on your site</li></ul>
-          <a class="btn lemonsqueezy-button" href="https://singhstudio.lemonsqueezy.com/checkout/custom/e2df6615-579a-4688-944b-c3aa1433a53f?signature=1d9293f33f3f67c409cc99353b8d9681a56537dd80577b78d6a2c612f3fc3201" data-buy="giving-kit:single" data-price="29" data-name="Giving Kit">Buy for one site</a></div>
-        <div class="plan rise"><h3>Unlimited sites</h3><p class="price">US$79<small>once</small></p><p>For designers and agencies.</p>
-          <ul><li>Use it on as many sites as you build or look after</li><li>Clients keep it when your work ends</li><li>All 1.x updates by email</li><li>Email me if it’s not working on a site</li></ul>
-          <a class="btn btn--ghost lemonsqueezy-button" href="https://singhstudio.lemonsqueezy.com/checkout/custom/dcb825e9-4d78-4b31-862b-f06434a7bbfc?signature=469935e2a74a2a14548d4120388a64fba65d7db94b860b86b32d7e6ea5b45289" data-buy="giving-kit:unlimited" data-price="79" data-name="Giving Kit">Buy unlimited</a></div>
+    <dialog class="sh-panel" id="shPanel" aria-labelledby="shPanelTitle">
+      <div class="sh-panel-in">
+        <div class="sh-panel-top"><h2 id="shPanelTitle" tabindex="-1">Buy</h2><button type="button" class="sh-close" data-close>Close</button></div>
+        <div class="sh-panel-body" id="shPanelBody"></div>
       </div>
-      <div class="upsell rise"><p><strong>Want all 6?</strong> The whole library is US$129 for one site, which is US$85 less than buying them one at a time. Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so it looks full on day one.</p><a class="arrow" href="../bundle/" style="color:var(--bone)" data-track="bundle_click" data-track-label="giving-kit-pricing">See the bundle <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-      <p class="plans-note">Prices are in US dollars. Checkout shows your local currency and adds any tax that applies where you are.</p>
+    </dialog>
+    <script type="application/json" id="shData">{"items":{"giving-kit":{"name":"Giving Kit","kind":"plugin","one":29,"many":79,"checkout":{"single":"https://singhstudio.lemonsqueezy.com/checkout/custom/e2df6615-579a-4688-944b-c3aa1433a53f?signature=1d9293f33f3f67c409cc99353b8d9681a56537dd80577b78d6a2c612f3fc3201","unlimited":"https://singhstudio.lemonsqueezy.com/checkout/custom/dcb825e9-4d78-4b31-862b-f06434a7bbfc?signature=469935e2a74a2a14548d4120388a64fba65d7db94b860b86b32d7e6ea5b45289"},"pics":["../../shop/assets/stills/plugin-giving-kit.webp"],"steps":["Add a Code block where you want the appeal and paste in the one file from the download.","Change the goal, the amount raised, the currency and your giving link on the first line, and add milestones or gift levels if you want them.","Open the live page with ?give=check on the end to see what Giving Kit found and anything worth fixing."],"docs":"../../plugins/docs/giving-kit/"},"bundle":{"name":"All six plugins","kind":"bundle","one":129,"many":299,"checkout":{"single":"https://singhstudio.lemonsqueezy.com/checkout/custom/5da735da-5680-4eaf-96dd-ac245084c6b1?signature=0b00de52ffaff7eb304c50e74c82d871505a9c65fb20785c2e002499150abec0","unlimited":"https://singhstudio.lemonsqueezy.com/checkout/custom/c1431682-7b02-4ea6-a581-e5decc7f648f?signature=7a9410f8fae637864df7f2a5ebeec8d6617f68f2630f579e8fdb8b9419a3a0ba"},"pics":["../../shop/assets/stills/plugin-events-explorer.webp","../../shop/assets/stills/plugin-team-directory.webp","../../shop/assets/stills/plugin-resource-library.webp","../../shop/assets/stills/plugin-sermon-shelf.webp","../../shop/assets/stills/plugin-giving-kit.webp","../../shop/assets/stills/plugin-service-times.webp"],"docs":"../../plugins/docs/"}},"plans":["Basic","Core","Plus","Advanced","Personal","Business","Commerce Basic","Commerce Advanced","I’m not sure"],"fine":"Paid once, in US dollars. Tax is added at checkout if it applies. Digital purchases aren’t refundable."}</script>
+    <dialog class="sh-demo" id="shDemo" aria-labelledby="shDemoTitle">
+      <div class="sh-panel-top"><h2 id="shDemoTitle"></h2><button type="button" class="sh-close" data-close>Close</button></div>
+    </dialog>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <span class="footer-mark" aria-hidden="true">S·/·S</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../../work.html">Work</a>
+        <a href="../../services/">Services</a>
+        <a href="../../shop/">Shop</a>
+        <a href="../../index.html#studio">Kris</a>
+        <a href="../../index.html#contact">Contact</a>
+      </nav>
     </div>
-  </section>
-  <section class="bone block" id="faq">
-    <div class="wrap">
-      <div class="head rise"><div><p class="label">Questions</p><h2>The questions <em>people ask first.</em></h2></div></div>
-      <div class="faq rise"><details><summary>Does Giving Kit take the money?</summary><p>No. It sends people to the giving page you already use, such as a Squarespace donation page, Givealittle, PayPal or Stripe, with the amount and frequency in the link when that page can read them. The money side stays exactly where it is now.</p></details><details><summary>Which tax rules does it know?</summary><p>New Zealand’s donation tax credit (a third back on gifts of $5 or more), UK Gift Aid (25% more to the charity) and Australian deductions (with an estimate at the donor’s tax rate, labelled as one). It shows none unless you turn one on, and the small print under the calculator says what the figures depend on.</p></details><details><summary>Can the total update by itself?</summary><p>Yes, from a Google Sheet published to the web as CSV, with rows for raised, goal and donors. Google can take a few minutes to refresh a published sheet, and if it can’t be read Giving Kit uses the numbers on the page, so the appeal never shows an error.</p></details><details><summary>Can I show just a thermometer?</summary><p>Yes. Each block can be the full appeal, the progress bar or thermometer, the calculator or the gift levels, and you can have several on one page, such as a thermometer at the top and a calculator further down.</p></details><details><summary>What happens when we pass our goal?</summary><p>The bar stays full, a Goal reached badge appears and the percentage keeps counting, so it might say 112%. The setup check mentions it in case you’d like to raise the goal.</p></details><details><summary>Can I link straight to a suggested pledge?</summary><p>Yes. Adding ?give=50-weekly-3y to the page address opens the calculator at $50 a week for three years, which is handy in a newsletter or an email to regular givers.</p></details></div>
+    <nav class="footer-more" aria-label="More pages">
+      <a href="../../not-for-profit-websites/">Not-for-profit websites</a>
+      <a href="../../services/squarespace-websites/">Squarespace websites</a>
+      <a href="../../services/website-care/">Website care</a>
+      <a href="../../services/website-fix-and-refresh/">Fix and refresh</a>
+      <a href="../../services/communications/">Communications</a>
+      <a href="../../services/film-and-photography/">Film and photography</a>
+      <a href="../../services/podcast-production/">Podcasts</a>
+    </nav>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Singh Studio, Aotearoa New Zealand</span>
+      <a class="footer-mail" href="mailto:kris@singhstudio.co.nz" data-track="email_click">kris@singhstudio.co.nz</a>
+      <span class="footer-hint">Press <kbd>/</kbd> anywhere to start a conversation.</span>
+      <span class="footer-note">Designed and built by me.</span>
     </div>
-  </section>
-  <section class="block">
-    <div class="wrap">
-      <div class="head rise"><div><p class="label">More plugins</p><h2>Works well <em>alongside.</em></h2></div></div>
-      <div class="related"><a class="rise" href="../team-directory/" data-track="select_item" data-track-label="team-directory-related"><span class="related-top"><h3>Team Directory</h3><span class="related-price"><span class="t-single">US$39</span><span class="t-unl">US$99</span></span></span><p>A searchable staff and volunteer directory you edit like a blog post.</p></a><a class="rise" href="../resource-library/" data-track="select_item" data-track-label="resource-library-related"><span class="related-top"><h3>Resource Library</h3><span class="related-price"><span class="t-single">US$39</span><span class="t-unl">US$99</span></span></span><p>A searchable library of downloads, guides and videos, from one blog.</p></a><a class="rise" href="../events-explorer/" data-track="select_item" data-track-label="events-explorer-related"><span class="related-top"><h3>Events Explorer</h3><span class="related-price"><span class="t-single">US$39</span><span class="t-unl">US$99</span></span></span><p>Your Squarespace events with filters, a month calendar, maps and add to calendar.</p></a><a class="rise" href="../sermon-shelf/" data-track="select_item" data-track-label="sermon-shelf-related"><span class="related-top"><h3>Sermon Shelf</h3><span class="related-price"><span class="t-single">US$49</span><span class="t-unl">US$129</span></span></span><p>Your sermons blog, browsable by series, by book of the Bible and by speaker.</p></a><a class="rise" href="../service-times/" data-track="select_item" data-track-label="service-times-related"><span class="related-top"><h3>Service Times</h3><span class="related-price"><span class="t-single">US$19</span><span class="t-unl">US$49</span></span></span><p>Your next service, your weekly times and a “We’re live” banner for Squarespace.</p></a></div>
-    </div>
-  </section>
-  
-</main>
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <p class="big"><a href="/shop/" style="text-decoration:none">Singh Studio <em>Shop</em></a></p>
-      <nav aria-label="Footer"><a href="../team-directory/">Team Directory</a><a href="../resource-library/">Resource Library</a><a href="../events-explorer/">Events Explorer</a><a href="../sermon-shelf/">Sermon Shelf</a><a href="../giving-kit/">Giving Kit</a><a href="../service-times/">Service Times</a><a href="../bundle/">The whole library</a></nav>
-    </div>
-    <div class="foot-bottom">
-      <span>© 2026 Singh Studio, Aotearoa New Zealand</span>
-      <span><a href="../support/#downloads">Downloads</a> · <a href="../guides/">Guides</a> · <a href="../docs/">Docs</a> · <a href="../support/">Support</a> · <a href="../licence/">Licence &amp; terms</a> · <a href="../privacy/">Privacy</a> · <a href="../changelog/">Changelog</a></span>
-      <a href="mailto:kris@singhstudio.co.nz">kris@singhstudio.co.nz</a>
-    </div>
-  </div>
-</footer>
-<div class="buybar" inert aria-hidden="true">
-  <div class="wrap">
-    <p class="buybar-name"><strong>Giving Kit</strong><span class="t-single">US$29 · one website</span><span class="t-unl">US$79 · unlimited websites</span></p>
-    <div class="buybar-cta"><a class="btn btn--sm lemonsqueezy-button t-single" href="https://singhstudio.lemonsqueezy.com/checkout/custom/e2df6615-579a-4688-944b-c3aa1433a53f?signature=1d9293f33f3f67c409cc99353b8d9681a56537dd80577b78d6a2c612f3fc3201" data-buy="giving-kit:single" data-price="29" data-name="Giving Kit">Buy for US$29</a><a class="btn btn--sm lemonsqueezy-button t-unl" href="https://singhstudio.lemonsqueezy.com/checkout/custom/dcb825e9-4d78-4b31-862b-f06434a7bbfc?signature=469935e2a74a2a14548d4120388a64fba65d7db94b860b86b32d7e6ea5b45289" data-buy="giving-kit:unlimited" data-price="79" data-name="Giving Kit">Buy for US$79</a></div>
-  </div>
-</div>
-<script type="application/json" id="store-config">{"checkout":{"team-directory":{"single":"https://singhstudio.lemonsqueezy.com/checkout/custom/cc0fe12e-a1ab-4d7c-9ff9-5c11984bbf15?signature=57b1a8c36b0f289c5b14d3bf94bbd86129803d85c0370bbca8b1e97b375df7db","unlimited":"https://singhstudio.lemonsqueezy.com/checkout/custom/c7347255-39ee-4bc4-9d79-89a4fb098b12?signature=015f9327e96aa4747ada01fc1b480a9e17dd278273a5c34f78531fb8178534a1"},"resource-library":{"single":"https://singhstudio.lemonsqueezy.com/checkout/custom/495e41b1-b830-4fe1-8e65-a74d8ff47f44?signature=128369a5063bf0c774950f01df6fad21ce644fd63ce90934ffb65763ae7ff029","unlimited":"https://singhstudio.lemonsqueezy.com/checkout/custom/a45a5143-c326-4c17-83fa-c0dc86f7f822?signature=3dd6794c981da8ea16de6de6314e3f10f85cf6b9fa6cff265c994a9f0de6a19f"},"events-explorer":{"single":"https://singhstudio.lemonsqueezy.com/checkout/custom/ba53e624-c048-46d7-8d89-760fb7c0100e?signature=903d829e75ee795f42822141acbec2905089f2785c149887e43ae89bf5186eb9","unlimited":"https://singhstudio.lemonsqueezy.com/checkout/custom/e6dbf334-46fd-48f3-a451-c9c7a2d5f66b?signature=71ebd072b754fd58b65ff0c1e53c4fed25e8a230eba8f6229dea6d38610aa11a"},"sermon-shelf":{"single":"https://singhstudio.lemonsqueezy.com/checkout/custom/89d3d621-a1e6-4b17-b032-9623e427187b?signature=0bcc9616bb4abefbd73cc4adc2275033c5a679ed4b95c3e01fd63157147324f6","unlimited":"https://singhstudio.lemonsqueezy.com/checkout/custom/53a3a470-c2c3-4750-8a8e-ca5848a69d0c?signature=4735c4d33375b538088a98a757e8ab934907d188f2a9d71cb38ff8a318bc4434"},"giving-kit":{"single":"https://singhstudio.lemonsqueezy.com/checkout/custom/e2df6615-579a-4688-944b-c3aa1433a53f?signature=1d9293f33f3f67c409cc99353b8d9681a56537dd80577b78d6a2c612f3fc3201","unlimited":"https://singhstudio.lemonsqueezy.com/checkout/custom/dcb825e9-4d78-4b31-862b-f06434a7bbfc?signature=469935e2a74a2a14548d4120388a64fba65d7db94b860b86b32d7e6ea5b45289"},"service-times":{"single":"https://singhstudio.lemonsqueezy.com/checkout/custom/188ab8b0-e976-414b-aecf-8957762a009d?signature=39fbdb3cea7230fe99a94abadb668571db8fb36f7c0c380e83f32b8b989b4df1","unlimited":"https://singhstudio.lemonsqueezy.com/checkout/custom/e2b31af6-9910-4d40-a208-c9a712aa4256?signature=6af07c61e84a51100a1e32ae49272c062296ac2a1bf2def2b06af93389ce77ec"},"bundle":{"single":"https://singhstudio.lemonsqueezy.com/checkout/custom/5da735da-5680-4eaf-96dd-ac245084c6b1?signature=0b00de52ffaff7eb304c50e74c82d871505a9c65fb20785c2e002499150abec0","unlimited":"https://singhstudio.lemonsqueezy.com/checkout/custom/c1431682-7b02-4ea6-a581-e5decc7f648f?signature=7a9410f8fae637864df7f2a5ebeec8d6617f68f2630f579e8fdb8b9419a3a0ba"}},"email":"kris@singhstudio.co.nz","analytics":{"ga4":""}}</script>
-<script src="../assets/store.js" defer></script>
+  </footer>
+
+  <script src="../../js/main.js?v=dcdb3c16a4" defer></script>
+  <script src="../../js/shop.js?v=79c376f1c4" defer></script>
 </body>
 </html>
