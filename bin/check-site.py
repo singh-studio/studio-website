@@ -16,6 +16,8 @@ Checks:
   6. Tag balance         — HTMLParser stack-based balance check per page.
   7. node --check        — syntax-checks the site's JS files (skipped w/ warning if node absent).
   8. Template demos     — every page under templates/ has its own title and is noindex.
+  9. Shop page          — shop/index.html matches what bin/build-shop.py would write. It is
+                           also held to checks 1, 3, 4 and 6 like templates.html.
 
 Scope: only tracked/site files (root *.html, templates/*.html, website-templates/, css/, js/, assets/), via `git ls-files`
 when available, else a filesystem walk that still excludes .claude/, _incoming/, and dotfiles/dirs.
@@ -122,8 +124,10 @@ SERVICES_HTML = sorted(
 # One page per website template, written by bin/build-templates.py.
 WEBSITE_TEMPLATE_HTML = sorted(f for f in ALL_FILES if re.fullmatch(r"website-templates/[^/]+/index\.html", f))
 REDIRECT_PAGES = sorted(f for f in ALL_FILES if f in REDIRECT_HTML)
-ALL_HTML = ROOT_HTML + TEMPLATE_HTML + SERVICES_HTML + WEBSITE_TEMPLATE_HTML + REDIRECT_PAGES
-INDEXABLE_PAGES = sorted([f for f in ROOT_HTML if f not in NON_NAV_PAGES] + SERVICES_HTML + WEBSITE_TEMPLATE_HTML)
+# The shop front, written by bin/build-shop.py. The product pages under shop/ keep their own look.
+SHOP_HTML = [f for f in ALL_FILES if f == "shop/index.html"]
+ALL_HTML = ROOT_HTML + TEMPLATE_HTML + SERVICES_HTML + WEBSITE_TEMPLATE_HTML + SHOP_HTML + REDIRECT_PAGES
+INDEXABLE_PAGES = sorted([f for f in ROOT_HTML if f not in NON_NAV_PAGES] + SERVICES_HTML + WEBSITE_TEMPLATE_HTML + SHOP_HTML)
 NAV_PAGES = INDEXABLE_PAGES  # same set today; kept as a distinct name for clarity at call sites
 
 results = []  # list of (check_name, ok: bool, detail: str)
@@ -517,6 +521,9 @@ def check_feeds():
             # lists its own indexable pages in plugins/sitemap-plugins.xml; those are merged in.
             store = count_sitemap_urls(read(STORE_SITEMAP)) if STORE_SITEMAP in ALL_FILES_SET else 0
             store += count_sitemap_urls(read(SHOP_SITEMAP)) if SHOP_SITEMAP in ALL_FILES_SET else 0
+            # shop/index.html is already an indexable page, so don't count it twice.
+            if SHOP_HTML and SHOP_SITEMAP in ALL_FILES_SET:
+                store -= read(SHOP_SITEMAP).count(f"<loc>{CANONICAL_HOST}shop/</loc>")
             expected = len(INDEXABLE_PAGES) + store
             if count != expected:
                 problems.append(
@@ -638,6 +645,18 @@ def check_demos():
 
 
 # ========================================================================================
+# Check 9 — the shop page is current
+# ========================================================================================
+
+def check_shop_current():
+    proc = subprocess.run(
+        [sys.executable, "bin/build-shop.py", "--check"], cwd=ROOT, capture_output=True, text=True
+    )
+    ok = proc.returncode == 0
+    record("9. Shop page is current", ok, (proc.stdout + proc.stderr).strip())
+
+
+# ========================================================================================
 # Check 7 — node --check
 # ========================================================================================
 
@@ -676,6 +695,7 @@ def main():
     check_tag_balance()
     check_js_syntax()
     check_demos()
+    check_shop_current()
 
     name_w = max(len(name) for name, _, _ in results) + 2
     print("=" * (name_w + 10))
