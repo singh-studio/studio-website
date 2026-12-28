@@ -18,11 +18,7 @@ const CONFIG = {
   // enquiry form posts through their API from that moment. Until then the
   // form falls back to composing a structured email instead.
   web3formsKey: "824b0ab2-38a3-495a-9d44-074b13c574cd",
-  // GA4 measurement ID, e.g. "G-XXXXXXXXXX". Create the property at
-  // analytics.google.com and paste the ID here — gtag loads (with ads
-  // personalisation and signals off) from that moment. Empty = no
-  // analytics script is ever loaded.
-  ga4Id: "",
+  ga4Id: "G-5LGX3D6KPL",
   // Cloudflare Web Analytics beacon token. Empty = the beacon is never
   // loaded and no request is made.
   cfBeaconToken: "",
@@ -47,42 +43,99 @@ const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 let restoringFocus = false; // set while the lightbox hands focus back, so that never scrolls the light table
 
-/* ============================================================
-   TRACKING — provider-agnostic wrapper. No provider is loaded
-   yet (D1 pending); this must no-op safely until one is.
-   ============================================================ */
-
-/* Track — thin wrapper so the provider can change without touching call sites */
+/* Only production visitors who opt in load the Google tag. */
 const track = (name, props = {}) => {
   try {
-    if (window.gtag) gtag("event", name, props);
-    else if (window.plausible) plausible(name, { props });
-  } catch { /* analytics must never break the page */ }
+    if (window.gtag && !window["ga-disable-" + CONFIG.ga4Id]) window.gtag("event", name, props);
+  } catch { /* Analytics must never affect enquiry delivery. */ }
 };
 
-/* Delegated click tracking — one listener, not per-element */
 document.addEventListener("click", (e) => {
-  const el = e.target.closest("[data-track]");
-  if (el) track(el.dataset.track, { label: el.dataset.trackLabel || el.textContent.trim().slice(0, 60) });
+  const el = e.target.closest("[data-track], .lp-call, a[href^='mailto:']");
+  if (!el) return;
+  let name = el.dataset.track;
+  if (el.href === CONFIG.bookingUrl) name = "book_click";
+  else if (el.protocol === "mailto:") name = "email_click";
+  else if (name === "book_click") name = "enquiry_click";
+  const label = el.dataset.trackLabel || "site";
+  if (name === "demo_view" && /-(setup|colour)$/.test(label)) name = "demo_customise";
+  if (name) track(name, { label });
 });
 
-/* GA4 — loads only when CONFIG.ga4Id is set, from this one place, on all
-   pages. Privacy-tilted: IP anonymised, Google signals and ads
-   personalisation off. Empty id = zero analytics bytes shipped. */
 (() => {
-  if (!CONFIG.ga4Id) return;
-  const s = document.createElement("script");
-  s.async = true;
-  s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(CONFIG.ga4Id);
-  document.head.appendChild(s);
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function () { dataLayer.push(arguments); };
-  gtag("js", new Date());
-  gtag("config", CONFIG.ga4Id, {
-    anonymize_ip: true,
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false,
-  });
+  if (!CONFIG.ga4Id || !["www.singhstudio.co.nz", "singhstudio.co.nz"].includes(location.hostname)) return;
+  const key = "studio-analytics-v1";
+  const disabled = "ga-disable-" + CONFIG.ga4Id;
+  const choice = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  function enable() {
+    window[disabled] = false;
+    if (window.gtag) return;
+    const page = new URL(location.pathname, location.origin);
+    const query = new URLSearchParams(location.search);
+    for (const field of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
+      const value = query.get(field);
+      if (value && /^[a-z0-9_-]{1,80}$/i.test(value)) page.searchParams.set(field, value);
+    }
+    let origin = "";
+    try { origin = new URL(document.referrer).origin; } catch { /* direct */ }
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("consent", "default", {
+      analytics_storage: "granted", ad_storage: "denied",
+      ad_user_data: "denied", ad_personalization: "denied"
+    });
+    window.gtag("js", new Date());
+    window.gtag("config", CONFIG.ga4Id, {
+      page_location: page.href, page_referrer: origin,
+      allow_google_signals: false, allow_ad_personalization_signals: false
+    });
+    const script = document.createElement("script");
+    script.async = true;
+    script.referrerPolicy = "origin";
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + CONFIG.ga4Id;
+    document.head.appendChild(script);
+  }
+  function disable() {
+    window[disabled] = true;
+    for (const cookie of ["_ga", "_ga_" + CONFIG.ga4Id.slice(2)]) {
+      for (const domain of ["", "; Domain=singhstudio.co.nz"]) {
+        document.cookie = cookie + "=; Max-Age=0; Path=/" + domain;
+      }
+    }
+  }
+  const panel = document.createElement("section");
+  panel.setAttribute("aria-label", "Analytics cookies");
+  panel.style.cssText = "position:fixed;z-index:10000;bottom:14px;left:14px;width:min(388px,calc(100vw - 28px));max-height:80vh;overflow:auto;box-sizing:border-box;padding:18px;background:#fffdf7;color:#201e1b;border:1px solid #201e1b;box-shadow:0 5px 30px #0002;font:15px/1.45 system-ui";
+  panel.textContent = "May I use Google Analytics cookies to see how people find the studio, which work they view and what leads to enquiries and sales?";
+  const settings = document.createElement("button");
+  settings.type = "button";
+  settings.textContent = "Analytics cookies";
+  settings.style.cssText = "display:block;margin:1rem auto;padding:10px;font:inherit;font-size:14px;color:inherit;background:transparent;text-decoration:underline;cursor:pointer";
+  (document.querySelector("footer") || document.body).appendChild(settings);
+  settings.onclick = () => { panel.hidden = false; panel.querySelector("button").focus(); };
+  const actions = document.createElement("div");
+  actions.style.cssText = "display:flex;gap:10px;margin-top:14px";
+  for (const [value, label] of [["yes", "Allow"], ["no", "No thanks"]]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.style.cssText = "flex:1;min-height:44px;font:inherit;background:#201e1b;color:white;border:none;cursor:pointer";
+    button.onclick = () => {
+      try { localStorage.setItem(key, value); } catch { /* this page only */ }
+      panel.hidden = true;
+      if (value === "yes") enable();
+      else disable();
+    };
+    actions.appendChild(button);
+  }
+  panel.appendChild(actions);
+  document.body.appendChild(panel);
+  const saved = choice();
+  panel.hidden = !!saved || !!navigator.globalPrivacyControl;
+  if (saved === "yes") enable();
+  window.addEventListener("storage", e => { if (e.key === key && e.newValue !== "yes") disable(); });
 })();
 
 /* Cloudflare Web Analytics — loads only when CONFIG.cfBeaconToken is set,
@@ -984,7 +1037,7 @@ const makeEnquirySender = (form) => {
     try {
       await firstSuccess([viaEmail, viaHub]);
       submissionId = newId();
-      track("enquiry_submit", { label: fields.need + (fields.about ? " / " + fields.about : "") });
+      track("generate_lead");
       onSent(restore);
     } catch {
       err.textContent = "That didn’t send. Try again, or write to kris@singhstudio.co.nz.";

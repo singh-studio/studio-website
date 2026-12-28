@@ -225,10 +225,17 @@
     bind();
   }
   function item() { return { item_id: order.slug, item_name: order.item.name, item_variant: order.many ? 'unlimited' : 'single', price: price(), quantity: 1 }; }
+  var reportedOrders = new Set();
   function paid(e) {
     if (!e || e.event !== 'Checkout.Success') return;
     var o = e.data && e.data.order && e.data.order.data, at = (o && o.attributes) || {};
-    track('purchase', { transaction_id: o && o.id, currency: at.currency || 'USD', value: at.total ? at.total / 100 : undefined });
+    if (o && o.id && !at.test_mode && !reportedOrders.has(String(o.id))) {
+      reportedOrders.add(String(o.id));
+      var purchase = { transaction_id: String(o.id), currency: at.currency || 'USD' };
+      if (typeof at.total === 'number') purchase.value = at.total / 100;
+      if (order) purchase.items = [item()];
+      track('purchase', purchase);
+    }
     if (!order) return;
     var i = order.item, receipt = at.urls && at.urls.receipt;
     var html = '<p class="sh-bought">' + esc(i.name) + '</p><p>Your receipt and download link are in your email.</p>';
