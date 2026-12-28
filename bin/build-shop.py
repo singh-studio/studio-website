@@ -21,19 +21,19 @@ up = "../"
 
 cards = "\n      ".join([
     card(f"{up}templates.html", screen("counter", up, eager=True), shop["templateMounts"]["counter"],
-         "Website templates", "Choose a design and I’ll build it for you.", f"NZ${prices['standard']:,}"),
+         "Website templates", "Choose a design. Send your words and photos. I’ll set up the site in 2 to 3 weeks.", f"NZ${prices['standard']:,}"),
     card(f"{up}plugins/", drawing(plugins["events-explorer"]), plugins["events-explorer"]["mount"],
-         "Squarespace plugins", "Add a feature to the site you already have.",
+         "Squarespace plugins", "Try each plugin here. Check your Squarespace plan before you buy.",
          "From " + usd(min(p["one"] for p in shop["plugins"]))),
     card("document-kits/", cover(kits[0], up), kits[0]["mount"], "Document kits",
-         "Editable reports, handovers and proposals.", "From " + usd(min(k["price"] for k in kits))),
+         "Download an editable report, handover or proposal and make it your own.", "From " + usd(min(k["price"] for k in kits))),
 ])
 
 main = f'''    {bar("", up)}
     <div class="sh-pane">
       <header class="sh-head">
         <h1>Shop</h1>
-        <p>Websites set up for you, plus plugins and documents you can use yourself.</p>
+        <p>I build the website for you. Plugins and document kits are downloads you use yourself.</p>
       </header>
       <div class="sh-grid sh-front">
       {cards}

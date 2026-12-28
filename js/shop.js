@@ -22,6 +22,16 @@
   window.addEventListener('load', sizes);
   sizes();
 
+  var orders = $('.sh-orders');
+  if (orders) {
+    var support = $('.sh-support', orders);
+    var product = $('[data-product]');
+    if (product && product.dataset.name) support.href = '/index.html?about=' + encodeURIComponent('shop support - ' + product.dataset.name) + '#contact';
+    d.addEventListener('click', function (e) { if (!orders.contains(e.target)) orders.open = false; });
+    orders.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { orders.open = false; $('summary', orders).focus(); }
+    });
+  }
   /* analytics, as the plugin store sent them */
   var one = $('[data-product]');
   if (one) track('view_item', { currency: 'USD', value: +one.dataset.price || undefined, items: [{ item_id: one.dataset.product, item_name: one.dataset.name }] });
@@ -202,6 +212,21 @@
     if (v === 'I’m not sure') return 'You’ll find your plan under Billing in your Squarespace settings, or email me and I’ll check.';
     return 'Yes, plugins work on this plan.';
   }
+  function restrictedPlan() { return ['Basic', 'Personal', 'I’m not sure'].includes(chosenPlan); }
+  function syncPlan() {
+    var selector = $('#shPlan', body);
+    if (!selector) return; // Document kits have no Squarespace requirement.
+    var blocked = restrictedPlan();
+    var upsell = $('[data-bundle]', body);
+    if (upsell) upsell.hidden = blocked;
+    var pay = $('.sh-pay', body);
+    var check = $('.sh-check-plan', body);
+    pay.hidden = blocked;
+    check.hidden = !blocked;
+    var checkout = $('[data-checkout]', body);
+    if (blocked) checkout.removeAttribute('href');
+    else checkout.href = url();
+  }
   function buyForm() {
     var i = order.item, kit = i.kind === 'kit', bundle = i.kind === 'bundle';
     var pic = '<div class="sh-item-pic' + (bundle ? ' sh-item-six' : kit ? ' sh-item-kit' : '') + '">' +
@@ -218,10 +243,12 @@
         '</select><p class="sh-plan-out" aria-live="polite">' + planAnswer(chosenPlan) + '</p></div>';
       if (!bundle && DATA.items.bundle) html += '<button type="button" class="sh-link sh-upsell" data-bundle>Or get all six for ' + usd(order.many ? DATA.items.bundle.many : DATA.items.bundle.one) + '</button>';
     }
+    if (!kit) html += '<a class="sh-link sh-check-plan" hidden href="/index.html?about=' + encodeURIComponent(i.name + ' plan check') + '#contact">Ask Kris to check my plan</a>';
     html += '<div class="sh-pay"><p class="sh-total" aria-live="polite"><span>Total</span><b>' + usd(price()) + '</b></p>' +
       '<a class="sh-btn sh-btn-red sh-wide lemonsqueezy-button" data-checkout href="' + url() + '">Go to checkout</a>' +
       '<p class="sh-fine">' + DATA.fine + '</p></div>';
     step(bundle ? 'Buy all six plugins' : kit ? 'Buy this kit' : 'Buy this plugin', html);
+    syncPlan();
     bind();
   }
   function item() { return { item_id: order.slug, item_name: order.item.name, item_variant: order.many ? 'unlimited' : 'single', price: price(), quantity: 1 }; }
@@ -254,6 +281,7 @@
 
   d.addEventListener('click', function (e) {
     var buy = e.target.closest('a[data-buy]');
+    if (buy && restrictedPlan() && DATA.items[buy.dataset.buy]?.kind !== 'kit') e.preventDefault();
     if (!buy || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var slug = buy.dataset.buy, it = DATA.items[slug];
     if (!it) return;
@@ -280,6 +308,7 @@
     if (e.target.id === 'shPlan') {
       chosenPlan = e.target.value;
       $('.sh-plan-out', body).textContent = planAnswer(chosenPlan);
+      syncPlan();
       return;
     }
     if (e.target.name !== 'lic') return;
@@ -288,7 +317,8 @@
     track('select_licence', { licence: e.target.value });
     var link = $('[data-checkout]', body), fresh = link.cloneNode(true);
     fresh.setAttribute('href', url());
-    link.replaceWith(fresh); /* a new element, so the overlay binds to the new link */
+    link.replaceWith(fresh);
+    syncPlan(); /* a new element, so the overlay binds to the new link */
     bind();
     $('.sh-total b', body).textContent = usd(price());
     var u = $('[data-bundle]', body);

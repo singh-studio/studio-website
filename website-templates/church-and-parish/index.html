@@ -105,9 +105,9 @@
   <link rel="preload" href="../../assets/fonts/switzer-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/plex-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../css/style.css?v=b27537c2a7">
+  <link rel="stylesheet" href="../../css/style.css?v=2579ad038a">
   <link rel="stylesheet" href="../../css/templates.css?v=ccdc2791cd">
-  <link rel="stylesheet" href="../../css/shop.css?v=fe54b3d22f">
+  <link rel="stylesheet" href="../../css/shop.css?v=2866903c7a">
   <script>(function(){try{var s=localStorage.getItem("ss-theme");var h=+new Intl.DateTimeFormat("en-NZ",{hour:"numeric",hour12:false,timeZone:"Pacific/Auckland"}).format(new Date());document.documentElement.dataset.theme=s||(h>=7&&h<19?"light":"dark")}catch(e){document.documentElement.dataset.theme="dark"}})()</script>
   <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
 </head>
@@ -151,19 +151,23 @@
   <main id="main" class="sh">
     <nav class="sh-bar" aria-label="Shop">
       <div class="sh-bar-in">
-        <div class="sh-bar-set"><a href="../../templates.html" aria-current="page">Templates</a><a href="../../plugins/">Plugins</a><a href="../../shop/document-kits/">Document kits</a></div>
-        <div class="sh-bar-set"><a href="https://app.lemonsqueezy.com/my-orders" target="_blank" rel="noopener">Your downloads</a><a href="../../index.html#contact">Help</a></div>
+        <div class="sh-bar-set"><a href="../../templates.html" aria-current="page">Templates</a><a href="../../plugins/">Plugins</a><a href="../../shop/document-kits/">Kits</a></div>
+        <details class="sh-orders"><summary>Orders &amp; help</summary>
+          <div><p>Use the email address you used at checkout to find your files.</p>
+          <a href="https://app.lemonsqueezy.com/my-orders" target="_blank" rel="noopener">Your downloads</a>
+          <a class="sh-support" href="../../index.html?about=shop%20support%20-%20Template#contact">Ask about an order</a></div>
+        </details>
       </div>
     </nav>
     <div class="sh-pane sh-one tx-product">
       <a class="sh-back sh-link" href="../../templates.html">All templates</a>
       <div class="sh-split">
-        <div class="sh-mount" style="--mount:#cbd5ee"><div class="sh-window" data-preview data-src="../../templates/chapel/?embed=1" data-title="Chapel template with your business name"><img src="../../shop/assets/stills/chapel.webp" alt="Chapel template home page: a church website with Sunday 10am in very large white type on blue beside a photograph of a white timber hall" width="1920" height="2250"></div></div>
+        <div class="sh-mount" style="--mount:#cbd5ee"><div class="sh-window" data-preview data-src="../../templates/chapel/?embed=1" data-title="Chapel template with your church or parish name"><img src="../../shop/assets/stills/chapel.webp" alt="Chapel template home page: a church website with Sunday 10am in very large white type on blue beside a photograph of a white timber hall" width="1920" height="2250"></div></div>
         <div class="sh-info">
           <h1>Website template for churches and parishes</h1>
           <p class="sh-muted">Chapel</p>
           <p class="sh-cost sh-cap"><strong data-total>NZ$3,500</strong>, <span id="txPace" data-usual="built for you in about 2 to 3 weeks.">built for you in about 2 to 3 weeks.</span></p>
-          <div class="sh-field" hidden><label for="shBiz">See it with your business name</label><input id="shBiz" type="text" maxlength="40" autocomplete="organization" placeholder="Your business name"></div>
+          <div class="sh-field" hidden><label for="shBiz">See it with your church or parish name</label><input id="shBiz" type="text" maxlength="40" autocomplete="organization" placeholder="Your church or parish name"></div>
           <a class="sh-btn sh-btn-red" data-start href="../../index.html?about=Chapel%20template#contact" data-track="template_enquiry" data-track-label="chapel">Start with this one</a>
           <a class="sh-link" data-try href="../../templates/chapel/" data-track="demo_view" data-track-label="chapel">Open the full demo</a>
         </div>
@@ -330,8 +334,8 @@
     </div>
   </footer>
 
-  <script src="../../js/main.js?v=843ff0bb5e" defer></script>
+  <script src="../../js/main.js?v=10e158065e" defer></script>
   <script src="../../js/templates.js?v=43c314b804" defer></script>
-  <script src="../../js/shop.js?v=eaacabced3" defer></script>
+  <script src="../../js/shop.js?v=2d300592c5" defer></script>
 </body>
 </html>

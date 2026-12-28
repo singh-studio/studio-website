@@ -67,6 +67,7 @@ def plugins_index():
       </div>
       <div class="sh-bundle" id="bundle">
         <div><h2>All six plugins, {usd(bundle["one"])}</h2><p>{bundle["line"]}</p></div>
+        <p class="sh-requires">Requires Squarespace Core or higher, or a legacy plan with JavaScript. Basic and Personal won’t run this plugin.</p>
         {buy_link("bundle", bundle["checkout"], "Buy all six", bundle["one"], "sh-btn sh-btn-line")}
       </div>
 {section("install", "How to install", install)}
@@ -115,6 +116,7 @@ def plugin_page(p):
           <h1>{p["name"]}</h1>
           <p class="sh-line">{p["line"]}</p>
           {facts(p["facts"])}
+          <p class="sh-requires">Requires Squarespace Core or higher, or a legacy plan with JavaScript. Basic and Personal won’t run this plugin.</p>
           {buy_link(slug, p["checkout"], "Buy for " + usd(p["one"]), p["one"])}
           <a class="sh-link sh-more" href="#features">Full details</a>
         </div>
@@ -158,6 +160,7 @@ def bundle_page():
           <p class="sh-line">{b["line"]}</p>
           {facts(b["boxFacts"])}
           <p class="sh-cost">{usd(b["one"])}</p>
+          <p class="sh-requires">Requires Squarespace Core or higher, or a legacy plan with JavaScript. Basic and Personal won’t run this plugin.</p>
           {buy_link("bundle", b["checkout"], "Buy all six", b["one"])}
         </div>
       </div>

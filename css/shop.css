@@ -250,3 +250,21 @@ html.sh-locked { overflow: hidden; }
   .sh-pane, .sh-panel[open] { animation: none !important; }
   .sh *, .sh-panel *, .sh-demo * { transition: none !important; }
 }
+
+.sh-panel-body [hidden] { display: none !important; }
+.sh-check-plan { align-self: flex-start; margin-block: 1rem; }
+.sh-requires { color: var(--copy); font-size: .94rem; line-height: 1.5; }
+.sh-split-plug .sh-requires { order: 3; }
+.sh-bar-in, .sh-bar-in:not(.at-end) { overflow: visible; -webkit-mask-image:none; mask-image:none; }
+.sh-orders { position:relative; margin-left:auto; }
+.sh-orders summary { cursor:pointer; list-style:none; display:flex; align-items:center; height:50px; font-size:15px; font-weight:500; }
+.sh-orders summary::-webkit-details-marker { display:none; }
+.sh-orders summary::after { content:"+"; margin-left:.4rem; }
+.sh-orders[open] summary::after { content:"−"; }
+.sh-orders div { position:absolute; right:0; width:min(19rem,90vw); background:var(--ink); border:1px solid var(--hairline); padding:1.25rem; box-shadow:0 1rem 2rem #0002; }
+.sh-orders div a { display:flex; text-decoration:underline; text-underline-offset:.25em; height:auto; min-height:44px; }
+@media(max-width: 540px) {
+  .sh-bar-in { padding:0 .8rem; gap:.25rem; }
+  .sh-bar-set { gap:clamp(.45rem,3vw,1rem); }
+  .sh-bar a, .sh-orders summary { font-size:clamp(.78rem,3.5vw,.94rem); min-width:0; }
+}

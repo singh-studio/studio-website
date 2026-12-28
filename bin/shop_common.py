@@ -59,13 +59,18 @@ def deeper(fragment, up):
 def bar(current, up):
     """current is templates, plugins or kits; "" for the shop front."""
     links = [("templates", "Templates", "templates.html"), ("plugins", "Plugins", "plugins/"),
-             ("kits", "Document kits", "shop/document-kits/")]
+             ("kits", "Kits", "shop/document-kits/")]
     here = "".join(f'<a href="{up}{href}"' + (' aria-current="page"' if k == current else "") + f">{name}</a>"
                    for k, name, href in links)
+    help_name = {"plugins": "Plugin", "templates": "Template", "kits": "Document kit"}.get(current, "Order")
     return f'''<nav class="sh-bar" aria-label="Shop">
       <div class="sh-bar-in">
         <div class="sh-bar-set">{here}</div>
-        <div class="sh-bar-set"><a href="{DOWNLOADS}" target="_blank" rel="noopener">Your downloads</a><a href="{up}index.html#contact">Help</a></div>
+        <details class="sh-orders"><summary>Orders &amp; help</summary>
+          <div><p>Use the email address you used at checkout to find your files.</p>
+          <a href="{DOWNLOADS}" target="_blank" rel="noopener">Your downloads</a>
+          <a class="sh-support" href="{up}index.html?about=shop%20support%20-%20{help_name.replace(' ', '%20')}#contact">Ask about an order</a></div>
+        </details>
       </div>
     </nav>'''
 

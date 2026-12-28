@@ -25,7 +25,7 @@
   <link rel="preload" href="../assets/fonts/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/plex-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <script>(function(){try{var s=localStorage.getItem("ss-theme");var h=+new Intl.DateTimeFormat("en-NZ",{hour:"numeric",hour12:false,timeZone:"Pacific/Auckland"}).format(new Date());document.documentElement.dataset.theme=s||(h>=7&&h<19?"light":"dark")}catch(e){document.documentElement.dataset.theme="dark"}})()</script>
-  <link rel="stylesheet" href="../css/style.css?v=b27537c2a7">
+  <link rel="stylesheet" href="../css/style.css?v=2579ad038a">
   <noscript><style>[data-reveal]{opacity:1;transform:none}.ht-inner{transform:none}</style></noscript>
   <script type="application/ld+json">
   {
@@ -72,7 +72,7 @@
             },
             {
               "@type": "Offer",
-              "name": "Template site",
+              "name": "Studio Site",
               "description": "A Squarespace template set up with your colours, type and logo, up to 6 pages, with three months of Care.",
               "priceCurrency": "NZD",
               "priceSpecification": {
@@ -83,7 +83,7 @@
             },
             {
               "@type": "Offer",
-              "name": "Designed site",
+              "name": "Signature site",
               "description": "A site designed for you from a blank page, up to 12 pages, with your content written together and three months of Care.",
               "priceCurrency": "NZD",
               "priceSpecification": {
@@ -94,7 +94,7 @@
             },
             {
               "@type": "Offer",
-              "name": "Bespoke site",
+              "name": "Experiences site",
               "description": "A bigger site with custom features, pages scoped together and three months of Care Plus.",
               "priceCurrency": "NZD",
               "priceSpecification": {
@@ -199,7 +199,7 @@
             "name": "Can we start small?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. A fix or a Template site is a good first step, and you can build from there."
+              "text": "Yes. A fix or a Studio Site is a good first step, and you can build from there."
             }
           },
           {
@@ -231,7 +231,7 @@
             "name": "Do you have a charity rate?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "My prices are set with charities and trusts in mind, so there isn’t a separate rate. Starting with a fix or a Template site keeps the first step small."
+              "text": "My prices are set with charities and trusts in mind, so there isn’t a separate rate. Starting with a fix or a Studio Site keeps the first step small."
             }
           }
         ]
@@ -303,14 +303,56 @@
         <span class="ht-line" aria-hidden="true"><span class="ht-inner">Services</span></span>
         <span class="ht-line" aria-hidden="true"><span class="ht-inner"><em class="ht-slash">/</em>and prices</span></span>
       </h1>
-      <p class="sub-lede">I design and build websites, usually on Squarespace so your team can update them, or on the platform you already use. I also do communications, film, photography and audio. All of my prices are below, and every new site includes three months of care.</p>
-      <figure class="sub-quote"><blockquote><p>“His patient approach and clear advice make the process easy and saves time in the long run.”</p></blockquote><figcaption>Kirsty, Future Partners</figcaption></figure>
+      <p class="sub-lede">Tell me what you’re working on. I’ll reply within one business day, or you can put together an estimate here for your next board meeting.</p>
     </header>
+
+    <nav class="studio-paths" aria-label="What do you need?">
+      <a href="#websites"><strong>Build a website</strong><span>Compare three approaches from NZ$3,500</span></a>
+      <a href="website-care/"><strong>Look after my site</strong><span>Monthly care from NZ$150</span></a>
+      <a href="website-fix-and-refresh/"><strong>Fix or refresh my site</strong><span>NZ$750 for a fix · Refresh from NZ$2,500</span></a>
+      <a href="#production"><strong>Make a film or campaign</strong><span>Writing, photography and audio from NZ$950 a day</span></a>
+      <a href="../shop/"><strong>Browse the shop</strong><span>Templates, plugins and document kits</span></a>
+      <a href="../index.html#contact"><strong>Ask Kris</strong><span>Send a short enquiry or book a call</span></a>
+    </nav>
+
+    <section class="studio-range" id="websites" aria-labelledby="range-title">
+      <p class="eyebrow"><span class="red">/</span> Websites</p>
+      <h2 id="range-title">Where do you want to start?</h2>
+      <div class="studio-options">
+        <article>
+          <a class="studio-example" href="../website-templates/church-and-parish/" data-track="example_open" data-track-label="template"><img src="../shop/assets/stills/chapel.webp" alt="Chapel website preview" loading="lazy"><span>Try Chapel with your parish name</span></a>
+          <h3>Studio Sites</h3><strong>NZ$3,500 · 2–3 weeks</strong>
+          <p>Have your words and photos ready? Choose a layout and I’ll build up to six pages, then show you how to update them.</p>
+          <a href="?q=template#start" class="btn btn-ghost" data-track="service_choice" data-track-label="template">Choose Studio Sites</a>
+        </article>
+        <article>
+          <a class="studio-example" href="../case-peniel.html" data-track="example_open" data-track-label="designed"><img src="../assets/img/case-peniel-home.webp" alt="Peniel Trust website" loading="lazy"><span>Read the Peniel Trust brief</span></a>
+          <h3>Signature</h3><strong>NZ$7,500 · 5–7 weeks</strong>
+          <p>If the hardest part is explaining what you do, we’ll start there. We’ll write the pages together and I’ll design up to twelve from scratch.</p>
+          <a href="?q=designed#start" class="btn btn-solid" data-track="service_choice" data-track-label="designed">Choose Signature</a>
+        </article>
+        <article>
+          <a class="studio-example" href="../case-futurepartners.html#atlas" data-track="example_open" data-track-label="bespoke"><img src="../assets/img/fp-atlas.webp" alt="Future Partners interactive map" loading="lazy"><span>See the Future Partners atlas</span></a>
+          <h3>Experiences</h3><strong>From NZ$15,000 · 8–14 weeks</strong>
+          <p>What could someone learn by exploring your work? We’ll sketch the interaction, try it on a phone and build the site around it.</p>
+          <a href="?q=bespoke#start" class="btn btn-ghost" data-track="service_choice" data-track-label="bespoke">Choose Experiences</a>
+        </article>
+      </div>
+      <p class="range-note">Each website comes with three months of care. You pay your platform and domain fees directly. The examples show how I work. I’ll price any custom features, including donation receipts, in your written proposal.</p>
+      <a class="studio-text" href="#start">Compare inclusions and estimate my project</a>
+    </section>
+
+    <nav id="production" class="studio-production" aria-label="Creative services">
+      <h2>Planning a campaign?</h2>
+      <a href="communications/">Writing and strategy</a>
+      <a href="film-and-photography/">Film and photography</a>
+      <a href="podcast-production/">Podcasts and audio</a>
+    </nav>
 
     <!-- /01 Build your enquiry -->
     <section class="sv-sec sv-start" id="start" aria-labelledby="h-cfg">
       <h2 class="sv-h2" id="h-cfg" tabindex="-1"><span class="red">/</span> Build your enquiry</h2>
-      <p class="se-lead cfg-lead" id="cfgLead">Choose what you need, then send it to me.</p>
+      <p class="se-lead cfg-lead" id="cfgLead">Choose a website below, or <a class="studio-text" href="../index.html#contact">send a short enquiry</a>.</p>
 
       <form class="se-form" id="enquiryForm" novalidate aria-label="Enquiry">
         <input type="hidden" name="access_key" value="">
@@ -339,9 +381,9 @@
                       <input class="opt-in" type="radio" name="site" id="site-template" value="template" aria-describedby="sd-template">
                       <div class="opt-card">
                         
-                        <label class="opt-lab" for="site-template"><span class="opt-ind" aria-hidden="true"></span><span class="opt-name">Template</span><span class="sv-price"><span class="sv-amt">NZ$3,500</span></span></label>
+                        <label class="opt-lab" for="site-template"><span class="opt-ind" aria-hidden="true"></span><span class="opt-name">Studio Sites</span><span class="sv-price"><span class="sv-amt">NZ$3,500</span></span></label>
                         <div class="opt-desc" id="sd-template">
-                          <p class="tg-tag">For small teams who need a good site quickly.</p>
+                          <p class="tg-tag">You have the words and photos. I’ll fit them to a layout you choose.</p>
                           <div class="opt-more"><button class="opt-more-btn" type="button" aria-expanded="false" aria-controls="om-template">What’s included</button><div class="opt-more-body" id="om-template"><ul class="sv-list">
                             <li>A Squarespace template set up with your colours, type and logo</li>
                             <li>Up to 6 pages</li>
@@ -356,13 +398,13 @@
                       </div>
                     </div>
 
-                    <div class="opt is-rec has-band">
-                      <input class="opt-in" type="radio" name="site" id="site-designed" value="designed" aria-describedby="sd-designed band-designed" checked>
-                      <div class="opt-card"><span class="opt-band" id="band-designed"><span>Recommended</span><span class="opt-band-x">What I’d suggest for most organisations</span></span>
+                    <div class="opt">
+                      <input class="opt-in" type="radio" name="site" id="site-designed" value="designed" aria-describedby="sd-designed">
+                      <div class="opt-card">
                         
-                        <label class="opt-lab" for="site-designed"><span class="opt-ind" aria-hidden="true"></span><span class="opt-name">Designed</span><span class="sv-price"><span class="sv-amt">NZ$7,500</span></span></label>
+                        <label class="opt-lab" for="site-designed"><span class="opt-ind" aria-hidden="true"></span><span class="opt-name">Signature</span><span class="sv-price"><span class="sv-amt">NZ$7,500</span></span></label>
                         <div class="opt-desc" id="sd-designed">
-                          <p class="tg-tag">For organisations that want a site designed for them.</p>
+                          <p class="tg-tag">You need help deciding what to say and how the site should work.</p>
                           <p class="opt-up"><span>We start by working out what you want people to know and do, then I design each page to suit.</span></p>
                           <div class="opt-more"><button class="opt-more-btn" type="button" aria-expanded="false" aria-controls="om-designed">What’s included</button><div class="opt-more-body" id="om-designed"><ul class="sv-list">
                             <li>Designed for you from a blank page</li>
@@ -382,12 +424,12 @@
                       <input class="opt-in" type="radio" name="site" id="site-bespoke" value="bespoke" aria-describedby="sd-bespoke">
                       <div class="opt-card">
                         
-                        <label class="opt-lab" for="site-bespoke"><span class="opt-ind" aria-hidden="true"></span><span class="opt-name">Bespoke</span><span class="sv-price"><span class="sv-from">From</span><span class="sv-amt">NZ$15,000</span></span></label>
+                        <label class="opt-lab" for="site-bespoke"><span class="opt-ind" aria-hidden="true"></span><span class="opt-name">Experiences</span><span class="sv-price"><span class="sv-from">From</span><span class="sv-amt">NZ$15,000</span></span></label>
                         <div class="opt-desc" id="sd-bespoke">
-                          <p class="tg-tag">For larger sites that need custom features.</p>
-                          <p class="opt-up"><span>Custom features like giving with receipts or a team finder, and video walkthroughs so your team can run it.</span></p>
+                          <p class="tg-tag">People need to explore a place, choose a product or make a gift.</p>
+                          <p class="opt-up"><span>We’ll plan that journey together and test it on a phone before building the full site.</span></p>
                           <div class="opt-more"><button class="opt-more-btn" type="button" aria-expanded="false" aria-controls="om-bespoke">What’s included</button><div class="opt-more-body" id="om-bespoke"><ul class="sv-list">
-                            <li>Everything in Designed</li>
+                            <li>Everything in Signature</li>
                             <li>Custom features, like giving with receipts, a team finder or a resource library</li>
                             <li>Pages scoped together</li>
                             <li>Video walkthroughs for your team</li>
@@ -473,7 +515,7 @@
                   </div>
 
                   <div class="cfg-block" id="paceBespoke" hidden>
-                    <p class="cfg-intro">Bespoke timing is set together. Rush is available on request.</p>
+                    <p class="cfg-intro">Experiences timing is set together. Rush is available on request.</p>
                     <label class="sv-chip"><input class="se-vh" type="checkbox" name="talkRush" id="talkRush"><span class="sv-chip-box"><span class="sv-chip-state" aria-hidden="true">✓</span>I’d like to talk about a rush</span></label>
                   </div>
                   <p class="cfg-body">I take one rush build at a time.</p>
@@ -535,7 +577,7 @@
                       </div>
                     </div>
                   </div>
-                  <p class="cfg-note">Care carries on monthly unless you stop it. I’ll remind you two weeks before the first charge.</p>
+                  <p class="cfg-note" id="careBilling" hidden>Care carries on monthly unless you stop it. I’ll remind you two weeks before the first charge.</p>
                 </fieldset>
               </div>
             </div>
@@ -629,14 +671,16 @@
 
               <ul class="pb" id="pbList"></ul>
               <div class="pb-total" id="pbTotal" aria-live="polite"></div>
-              <p class="sum-fine" id="exLine" hidden>Extras are quoted on the call.</p>
+              <p class="sum-fine" id="platformNote" hidden>I’ll check your platform before I confirm the price.</p>
+              <p class="sum-fine" id="exLine" hidden>Extras are separate. We’ll agree the days and cost before you commit.</p>
               <p class="sum-fine" id="sqLine" hidden>Plus your Squarespace plan, paid to them, about NZ$228 a year.</p>
-              <button class="cc-alt sv-save" type="button" id="svSave" hidden>Save this as a quote</button>
+              <button class="cc-alt sv-save" type="button" id="svSave" hidden>Save or print estimate</button>
 
               <label class="se-more" id="seMore" hidden><span>A note (optional)</span><textarea name="message" rows="3"></textarea></label>
 
+              <p class="form-progress" id="formProgress" aria-live="polite"></p>
               <div class="se-actions">
-                <button class="btn btn-solid" type="submit" id="seSend"><span id="seSendLabel">4 gaps to go</span></button>
+                <button class="btn btn-solid" type="submit" id="seSend"><span id="seSendLabel">Send enquiry</span></button>
                 <button class="cc-alt se-addnote" type="button" id="seAddNote" aria-expanded="false" aria-controls="seMore">Add a note</button>
                 <a class="cc-alt" id="bookBtn" href="mailto:kris@singhstudio.co.nz">Or book a call</a>
               </div>
@@ -659,7 +703,7 @@
 
               <div class="sn-actions">
                 <a class="btn btn-solid" id="gcBookSent" href="mailto:kris@singhstudio.co.nz" target="_blank" rel="noopener">Book the 20-minute call now</a>
-                <button class="cc-alt" type="button" id="snSave">Save your quote</button>
+                <button class="cc-alt" type="button" id="snSave">Save your estimate</button>
               </div>
 
               <div class="sn-next">
@@ -692,9 +736,9 @@
           <div class="sheet-head"><h2 class="sheet-h" id="sh-compare-h" tabindex="-1" autofocus>Compare all three</h2><button class="sheet-x" type="button" data-sheet-close>Close</button></div>
           <div class="sheet-body">
             <table class="cmp-table">
-                        <caption class="se-vh">Compare Template, Designed and Bespoke</caption>
+                        <caption class="se-vh">Compare Studio Sites, Signature and Experiences</caption>
                         <thead>
-                          <tr><th scope="col" class="cmp-corner"><span class="se-vh">Feature</span></th><th scope="col">Template</th><th scope="col">Designed</th><th scope="col">Bespoke</th></tr>
+                          <tr><th scope="col" class="cmp-corner"><span class="se-vh">Feature</span></th><th scope="col">Studio Sites</th><th scope="col">Signature</th><th scope="col">Experiences</th></tr>
                         </thead>
                         <tbody>
                           <tr><th scope="row">Price</th><td>NZ$3,500</td><td>NZ$7,500</td><td>From NZ$15,000</td></tr>
@@ -706,7 +750,7 @@
                           <tr><th scope="row">Care included</th><td>3 months</td><td>3 months</td><td>3 months Plus</td></tr>
                           <tr><th scope="row">Time</th><td>2 to 3 weeks</td><td>5 to 7 weeks</td><td>8 to 14 weeks</td></tr>
                           <tr><th scope="row">Rush</th><td>1 to 2 weeks</td><td>3 to 4 weeks</td><td>On request</td></tr>
-                          <tr class="cmp-pick"><th scope="row"><span class="se-vh">Choose a site</span></th><td><button class="cmp-choose" type="button" data-cmp-pick="template">Choose<span class="se-vh"> Template</span></button></td><td><button class="cmp-choose" type="button" data-cmp-pick="designed">Choose<span class="se-vh"> Designed</span></button></td><td><button class="cmp-choose" type="button" data-cmp-pick="bespoke">Choose<span class="se-vh"> Bespoke</span></button></td></tr>
+                          <tr class="cmp-pick"><th scope="row"><span class="se-vh">Choose a site</span></th><td><button class="cmp-choose" type="button" data-cmp-pick="template">Choose<span class="se-vh"> Studio Sites</span></button></td><td><button class="cmp-choose" type="button" data-cmp-pick="designed">Choose<span class="se-vh"> Signature</span></button></td><td><button class="cmp-choose" type="button" data-cmp-pick="bespoke">Choose<span class="se-vh"> Experiences</span></button></td></tr>
                         </tbody>
                       </table>
           </div>
@@ -733,7 +777,7 @@
                     </div>
                   </div>
             <div class="sheet-qa"><h3>What if none of these suit us?</h3><p>Tell me what you need and I’ll give you a fixed price in writing. The tiers are a starting point.</p></div>
-            <div class="sheet-qa"><h3>Can we start small?</h3><p>Yes. A fix or a Template site is a good first step, and you can build from there.</p></div>
+            <div class="sheet-qa"><h3>Can we start small?</h3><p>Yes. A fix or a Studio Site is a good first step, and you can build from there.</p></div>
             <p class="sheet-link"><a class="cfg-link" href="../index.html#work">See my work first</a></p>
           </div>
         </dialog>
@@ -773,7 +817,7 @@
           <div class="sheet-head"><h2 class="sheet-h" id="sh-rq-h" tabindex="-1" autofocus>Questions</h2><button class="sheet-x" type="button" data-sheet-close>Close</button></div>
           <div class="sheet-body" id="faq">
             <div class="sheet-qa"><h3>Is GST included?</h3><p>I’m not GST-registered, so the price you see is the price you pay.</p></div>
-            <div class="sheet-qa"><h3>Do you have a charity rate?</h3><p>My prices are set with charities and trusts in mind, so there isn’t a separate rate. Starting with a fix or a Template site keeps the first step small.</p></div>
+            <div class="sheet-qa"><h3>Do you have a charity rate?</h3><p>My prices are set with charities and trusts in mind, so there isn’t a separate rate. Starting with a fix or a Studio Site keeps the first step small.</p></div>
             <div class="sheet-qa"><h3>Do you work outside Wellington?</h3><p>Yes, anywhere in New Zealand and further. Most of the work happens on video calls, and I’m happy to meet in person around <a class="cc-link" href="../not-for-profit-websites/#wellington">Wellington</a>.</p></div>
           </div>
         </dialog>
@@ -833,7 +877,7 @@
           <p class="sd-mono">Singh Studio · Wellington, Aotearoa</p>
         </div>
         <div class="sd-meta sd-mono">
-          <p class="sd-ink">Quote summary</p>
+          <p class="sd-ink">Project estimate</p>
           <p id="sdRef"></p>
           <p id="sdDate"></p>
         </div>
@@ -891,6 +935,6 @@
     </div>
   </article>
 
-<script src="../js/main.js?v=843ff0bb5e" defer></script>
+<script src="../js/main.js?v=10e158065e" defer></script>
 </body>
 </html>

@@ -159,8 +159,8 @@
   <link rel="preload" href="../assets/fonts/switzer-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/plex-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=b27537c2a7">
-  <link rel="stylesheet" href="../css/shop.css?v=fe54b3d22f">
+  <link rel="stylesheet" href="../css/style.css?v=2579ad038a">
+  <link rel="stylesheet" href="../css/shop.css?v=2866903c7a">
   <script>(function(){try{var s=localStorage.getItem("ss-theme");var h=+new Intl.DateTimeFormat("en-NZ",{hour:"numeric",hour12:false,timeZone:"Pacific/Auckland"}).format(new Date());document.documentElement.dataset.theme=s||(h>=7&&h<19?"light":"dark")}catch(e){document.documentElement.dataset.theme="dark"}})()</script>
   <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
 </head>
@@ -204,27 +204,31 @@
   <main id="main" class="sh">
     <nav class="sh-bar" aria-label="Shop">
       <div class="sh-bar-in">
-        <div class="sh-bar-set"><a href="../templates.html">Templates</a><a href="../plugins/">Plugins</a><a href="../shop/document-kits/">Document kits</a></div>
-        <div class="sh-bar-set"><a href="https://app.lemonsqueezy.com/my-orders" target="_blank" rel="noopener">Your downloads</a><a href="../index.html#contact">Help</a></div>
+        <div class="sh-bar-set"><a href="../templates.html">Templates</a><a href="../plugins/">Plugins</a><a href="../shop/document-kits/">Kits</a></div>
+        <details class="sh-orders"><summary>Orders &amp; help</summary>
+          <div><p>Use the email address you used at checkout to find your files.</p>
+          <a href="https://app.lemonsqueezy.com/my-orders" target="_blank" rel="noopener">Your downloads</a>
+          <a class="sh-support" href="../index.html?about=shop%20support%20-%20Order#contact">Ask about an order</a></div>
+        </details>
       </div>
     </nav>
     <div class="sh-pane">
       <header class="sh-head">
         <h1>Shop</h1>
-        <p>Websites set up for you, plus plugins and documents you can use yourself.</p>
+        <p>I build the website for you. Plugins and document kits are downloads you use yourself.</p>
       </header>
       <div class="sh-grid sh-front">
       <a class="sh-card" href="../templates.html">
         <span class="sh-art" style="--mount:#e3d6c3" aria-hidden="true"><img class="sh-screen" src="../shop/assets/cards/counter.webp" alt="" width="900" height="1055" loading="eager" decoding="async"></span>
-        <span class="sh-t"><span class="sh-title">Website templates</span><span class="sh-sub">Choose a design and I’ll build it for you.</span><span class="sh-price">NZ$3,500</span></span>
+        <span class="sh-t"><span class="sh-title">Website templates</span><span class="sh-sub">Choose a design. Send your words and photos. I’ll set up the site in 2 to 3 weeks.</span><span class="sh-price">NZ$3,500</span></span>
       </a>
       <a class="sh-card" href="../plugins/">
         <span class="sh-art" style="--mount:#bfd6d3" aria-hidden="true"><svg class="sh-draw" viewBox="0 0 200 180" aria-hidden="true"><rect x="20" y="22" width="160" height="152" fill="#f5f1e8"/><rect x="20" y="22" width="160" height="40" fill="#1f5560"/><rect x="55" y="8" width="10" height="30" fill="#e3b866"/><rect x="135" y="8" width="10" height="30" fill="#e3b866"/><text x="100" y="146" text-anchor="middle" font-family="Switzer, sans-serif" font-size="82" font-weight="600" letter-spacing="-3" fill="#1f5560">21</text></svg></span>
-        <span class="sh-t"><span class="sh-title">Squarespace plugins</span><span class="sh-sub">Add a feature to the site you already have.</span><span class="sh-price">From US$19</span></span>
+        <span class="sh-t"><span class="sh-title">Squarespace plugins</span><span class="sh-sub">Try each plugin here. Check your Squarespace plan before you buy.</span><span class="sh-price">From US$19</span></span>
       </a>
       <a class="sh-card" href="document-kits/">
         <span class="sh-art" style="--mount:#d9c3b3" aria-hidden="true"><img class="sh-cover tall" src="../shop/assets/small-charity-impact-kit/cover.jpg" alt="" loading="lazy" decoding="async"></span>
-        <span class="sh-t"><span class="sh-title">Document kits</span><span class="sh-sub">Editable reports, handovers and proposals.</span><span class="sh-price">From US$39</span></span>
+        <span class="sh-t"><span class="sh-title">Document kits</span><span class="sh-sub">Download an editable report, handover or proposal and make it your own.</span><span class="sh-price">From US$39</span></span>
       </a>
       </div>
       <p class="sh-helpme">Not sure which one you need? <a class="sh-link" href="../index.html#contact" data-track="book_click" data-track-label="shop-close">Get in touch</a></p>
@@ -259,8 +263,8 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=843ff0bb5e" defer></script>
-  <script src="../js/shop.js?v=eaacabced3" defer></script>
+  <script src="../js/main.js?v=10e158065e" defer></script>
+  <script src="../js/shop.js?v=2d300592c5" defer></script>
   <script>(function(){var c=new URLSearchParams(location.search).get("category"),h=location.hash.slice(1),to=h==="templates"?"../templates.html":h==="plugins"?"../plugins/":h==="kits"||c==="templates"?"document-kits/":c==="plugins"?"../plugins/":"";if(to)location.replace(to)})()</script>
 </body>
 </html>

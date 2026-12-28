@@ -4,8 +4,8 @@
 
 ## Services
 
-- [Websites for charities, trusts and churches](https://www.singhstudio.co.nz/not-for-profit-websites/): Website design and build for not-for-profits across New Zealand, from NZ$3,500 for a Template site and NZ$7,500 for a Designed site.
-- [Squarespace websites](https://www.singhstudio.co.nz/services/squarespace-websites/): Squarespace sites your own team can run, at Template NZ$3,500, Designed NZ$7,500 or Bespoke from NZ$15,000.
+- [Websites for charities, trusts and churches](https://www.singhstudio.co.nz/not-for-profit-websites/): Website design and build for not-for-profits across New Zealand, from NZ$3,500 for a Studio Site and NZ$7,500 for a Signature site.
+- [Squarespace websites](https://www.singhstudio.co.nz/services/squarespace-websites/): Squarespace sites your own team can run, at Studio Sites NZ$3,500, Signature NZ$7,500 or Experiences from NZ$15,000.
 - [Website care](https://www.singhstudio.co.nz/services/website-care/): Monthly care once the site is live, from NZ$150 a month.
 - [Website fix and refresh](https://www.singhstudio.co.nz/services/website-fix-and-refresh/): A website fix is NZ$750 and a Refresh of an existing site starts at NZ$2,500.
 - [Communications](https://www.singhstudio.co.nz/services/communications/): Communications work from NZ$950 a day.
@@ -17,9 +17,9 @@
 
 All prices are in New Zealand dollars.
 
-- Template website: NZ$3,500
-- Designed website: NZ$7,500
-- Bespoke website: from NZ$15,000
+- Studio Sites: NZ$3,500
+- Signature: NZ$7,500
+- Experiences: from NZ$15,000
 - Rush build: add 30% of the base price before extras
 - Care: NZ$150 a month
 - Care Plus: NZ$450 a month

@@ -23,8 +23,8 @@
   <link rel="preload" href="../../assets/fonts/switzer-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/plex-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../css/style.css?v=b27537c2a7">
-  <link rel="stylesheet" href="../../css/shop.css?v=fe54b3d22f">
+  <link rel="stylesheet" href="../../css/style.css?v=2579ad038a">
+  <link rel="stylesheet" href="../../css/shop.css?v=2866903c7a">
   <script>(function(){try{var s=localStorage.getItem("ss-theme");var h=+new Intl.DateTimeFormat("en-NZ",{hour:"numeric",hour12:false,timeZone:"Pacific/Auckland"}).format(new Date());document.documentElement.dataset.theme=s||(h>=7&&h<19?"light":"dark")}catch(e){document.documentElement.dataset.theme="dark"}})()</script>
   <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
 </head>
@@ -68,8 +68,12 @@
   <main id="main" class="sh">
     <nav class="sh-bar" aria-label="Shop">
       <div class="sh-bar-in">
-        <div class="sh-bar-set"><a href="../../templates.html">Templates</a><a href="../../plugins/" aria-current="page">Plugins</a><a href="../../shop/document-kits/">Document kits</a></div>
-        <div class="sh-bar-set"><a href="https://app.lemonsqueezy.com/my-orders" target="_blank" rel="noopener">Your downloads</a><a href="../../index.html#contact">Help</a></div>
+        <div class="sh-bar-set"><a href="../../templates.html">Templates</a><a href="../../plugins/" aria-current="page">Plugins</a><a href="../../shop/document-kits/">Kits</a></div>
+        <details class="sh-orders"><summary>Orders &amp; help</summary>
+          <div><p>Use the email address you used at checkout to find your files.</p>
+          <a href="https://app.lemonsqueezy.com/my-orders" target="_blank" rel="noopener">Your downloads</a>
+          <a class="sh-support" href="../../index.html?about=shop%20support%20-%20Plugin#contact">Ask about an order</a></div>
+        </details>
       </div>
     </nav>
     <div class="sh-pane sh-one" data-product="team-directory" data-name="Team Directory" data-price="39">
@@ -79,6 +83,7 @@
           <h1>Team Directory</h1>
           <p class="sh-line">A searchable staff and volunteer directory, edited like a blog.</p>
           <ul class="sh-facts"><li>Search by name, role, skill or language</li><li>Filter by team and place</li><li>Grid, list or grouped by team</li></ul>
+          <p class="sh-requires">Requires Squarespace Core or higher, or a legacy plan with JavaScript. Basic and Personal won’t run this plugin.</p>
           <a class="sh-btn sh-btn-red" href="https://singhstudio.lemonsqueezy.com/checkout/custom/cc0fe12e-a1ab-4d7c-9ff9-5c11984bbf15?signature=57b1a8c36b0f289c5b14d3bf94bbd86129803d85c0370bbca8b1e97b375df7db" data-buy="team-directory" data-price="39">Buy for US$39</a>
           <a class="sh-link sh-more" href="#features">Full details</a>
         </div>
@@ -177,7 +182,7 @@
     </div>
   </footer>
 
-  <script src="../../js/main.js?v=843ff0bb5e" defer></script>
-  <script src="../../js/shop.js?v=eaacabced3" defer></script>
+  <script src="../../js/main.js?v=10e158065e" defer></script>
+  <script src="../../js/shop.js?v=2d300592c5" defer></script>
 </body>
 </html>

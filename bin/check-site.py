@@ -704,6 +704,11 @@ def main():
     check_js_syntax()
     check_demos()
     check_shop_current()
+    # Catch both authored glyphs and escaped variants in generated pages.
+    diagonal = re.compile(r"\u2197|\\(?:u|0{0,2})2197|&#(?:x2197|8599);|&nearr;", re.I)
+    bad_arrows = [f for f in sorted(ALL_FILES)
+                  if f.endswith((".html", ".css", ".js")) and diagonal.search(read(f))]
+    record("10. Cross-device link cues", not bad_arrows, ", ".join(bad_arrows))
 
     name_w = max(len(name) for name, _, _ in results) + 2
     print("=" * (name_w + 10))

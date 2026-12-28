@@ -324,6 +324,7 @@ def offers(t, url):
 
 
 def template_page(t):
+    identity = {"chapel": "church or parish name", "commons": "organisation name"}.get(t["id"], "business name")
     up = "../../"
     url = SITE + page_path(t)
     custom = t.get("custom")
@@ -446,12 +447,12 @@ def template_page(t):
     <div class="sh-pane sh-one tx-product">
       <a class="sh-back sh-link" href="{up}templates.html">All templates</a>
       <div class="sh-split">
-        <div class="sh-mount" style="--mount:{shop["templateMounts"][t["id"]]}"><div class="sh-window" data-preview data-src="{up}templates/{t["id"]}/?embed=1" data-title="{esc(t["name"])} template with your business name"><img src="{up}shop/assets/stills/{t["id"]}.webp" alt="{esc(t["name"])} template home page: {esc(t["alt"])}" width="1920" height="2250"></div></div>
+        <div class="sh-mount" style="--mount:{shop["templateMounts"][t["id"]]}"><div class="sh-window" data-preview data-src="{up}templates/{t["id"]}/?embed=1" data-title="{esc(t["name"])} template with your {identity}"><img src="{up}shop/assets/stills/{t["id"]}.webp" alt="{esc(t["name"])} template home page: {esc(t["alt"])}" width="1920" height="2250"></div></div>
         <div class="sh-info">
           <h1>{esc(t["h1"])}</h1>
           <p class="sh-muted">{esc(t["name"])}</p>
           <p class="sh-cost sh-cap">{cost}{pace}</p>{when}
-          <div class="sh-field" hidden><label for="shBiz">See it with your business name</label><input id="shBiz" type="text" maxlength="40" autocomplete="organization" placeholder="Your business name"></div>
+          <div class="sh-field" hidden><label for="shBiz">See it with your {identity}</label><input id="shBiz" type="text" maxlength="40" autocomplete="organization" placeholder="Your {identity}"></div>
           <a class="sh-btn sh-btn-red" data-start href="{esc(start)}" data-track="template_enquiry" data-track-label="{t["id"]}">Start with this one</a>
           <a class="sh-link" data-try href="{esc(demo)}" data-track="demo_view" data-track-label="{t["id"]}">Open the full demo</a>
         </div>

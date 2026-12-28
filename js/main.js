@@ -59,7 +59,7 @@ document.addEventListener("click", (e) => {
   else if (name === "book_click") name = "enquiry_click";
   const label = el.dataset.trackLabel || "site";
   if (name === "demo_view" && /-(setup|colour)$/.test(label)) name = "demo_customise";
-  if (name) track(name, { label });
+  if (name) track(name, name === "service_choice" ? { service: label } : { label });
 });
 
 (() => {
@@ -121,7 +121,7 @@ document.addEventListener("click", (e) => {
   settings.onclick = () => {
     returnFocus = true;
     panel.hidden = false;
-    panel.querySelector("button").focus({ preventScroll: true });
+    panel.querySelector("button").focus();
   };
   const actions = document.createElement("div");
   actions.className = "cookie-actions";
@@ -133,14 +133,18 @@ document.addEventListener("click", (e) => {
     button.onclick = () => {
       try { localStorage.setItem(key, value); } catch { /* this page only */ }
       panel.hidden = true;
-      if (returnFocus) settings.focus({ preventScroll: true });
+      if (returnFocus) settings.focus();
       if (value === "yes") enable();
       else disable();
     };
     actions.appendChild(button);
   }
   panel.appendChild(actions);
-  document.body.appendChild(panel);
+  // Keep consent in the document. Never cover a quote, form or shopping action.
+  const anchor = document.querySelector(".hero, main > header, main > section, .sh-head");
+  if (anchor) anchor.after(panel);
+  else if (footer) footer.before(panel);
+  else document.body.appendChild(panel);
   const saved = choice();
   panel.hidden = !!saved || !!navigator.globalPrivacyControl;
   if (saved === "yes") enable();
@@ -1135,7 +1139,18 @@ const makeEnquirySender = (form) => {
   } catch { /* no URL API, no context */ }
   const ctx = document.getElementById("gcCtx");
   const ctxText = document.getElementById("gcCtxText");
-  const applyAbout = () => { if (about && /template/i.test(about)) f.need.value = "a template build"; };
+  // A route supplies a useful starting point, never a locked choice.
+  const prompts = [
+    [/^website care/i, "website care", "Which site do you look after? Share the address, platform and first job on your list."],
+    [/plan check|shop support/i, "shop support", "Which product do you need help with? Leave out passwords and payment details."],
+    [/film|photography/i, "photos or film", "Where will people see it, and when do you need it?"],
+    [/podcast|audio/i, "audio or music", "Who are you recording, and what help do you need?"],
+    [/communications/i, "help with strategy and comms", "Who do you need to reach, and what do you want them to do?"],
+    [/template/i, "a template build"],
+    [/website|case$/i, "a new website"]
+  ];
+  const prompt = prompts.find(([pattern]) => pattern.test(about));
+  const applyAbout = () => { if (prompt) f.need.value = prompt[1]; };
   // Template setup and priced choices are plain text. Only extras allow dollars.
   const params = new URLSearchParams(location.search);
   const look = (params.get("look") || "")
@@ -1179,18 +1194,19 @@ const makeEnquirySender = (form) => {
   }
   fitAll();
 
-  // Send button counts the gaps left; the arrow appears only when all are filled
+  // Keep the action stable while updating progress separately.
   const keys = ["name", "need", "timing", "email"];
   const cursor = document.getElementById("seCursor");
   let cursorGone = false;
   const dropCursor = () => { cursorGone = true; if (cursor) { cursor.classList.remove("on"); cursor.remove(); } };
   const updateCount = () => {
-    const left = keys.filter((k) => f[k].value.trim() === "").length;
+    const left = keys.filter((k) => !f[k].value.trim() || (k === "email" && !emailOk(f.email.value.trim()))).length;
     // looked up each time: the button's markup is replaced while sending
     // Only write when the words change: Safari fires "change" on blur, mid-press
     // on Send, and replacing the label's text then swallows the click
     const label = document.getElementById("seSendLabel");
-    const text = left === 0 ? "Send it " : left + (left === 1 ? " gap" : " gaps") + " to go";
+    const text = "Send enquiry";
+    document.getElementById("formProgress").textContent = left ? left + (left === 1 ? " detail left" : " details left") : "Ready to send";
     if (label.textContent !== text) label.textContent = text;
     const arrow = btn.querySelector(".btn-arrow");
     if (left === 0 && !arrow) {
@@ -1225,6 +1241,10 @@ const makeEnquirySender = (form) => {
     addNote.setAttribute("aria-expanded", "true");
     addNote.hidden = true;
   };
+  if (prompt && prompt[2]) {
+    showNote();
+    more.querySelector("span").textContent = prompt[2] + " (optional)";
+  }
   if (extras.includes("plus something to quote")) showNote();
   if (/template/i.test(about)) {
     try {
@@ -1337,9 +1357,9 @@ const makeEnquirySender = (form) => {
   var done = false;
 
   var TIERS = {
-    template: { name: "Template", price: 3500, std: "About 2 to 3 weeks", rush: "About 1 to 2 weeks" },
-    designed: { name: "Designed", price: 7500, std: "About 5 to 7 weeks", rush: "About 3 to 4 weeks" },
-    bespoke: { name: "Bespoke", price: 15000, from: true, std: "About 8 to 14 weeks" }
+    template: { name: "Studio Sites", price: 3500, std: "About 2 to 3 weeks", rush: "About 1 to 2 weeks" },
+    designed: { name: "Signature", price: 7500, std: "About 5 to 7 weeks", rush: "About 3 to 4 weeks" },
+    bespoke: { name: "Experiences", price: 15000, from: true, std: "About 8 to 14 weeks" }
   };
   var CARES = {
     care: { name: "Care", month: 150 },
@@ -1348,7 +1368,7 @@ const makeEnquirySender = (form) => {
     none: { name: "No care" }
   };
   var SITE_WORDS = {
-    template: "a Template site", designed: "a Designed site", bespoke: "a Bespoke site",
+    template: "a Studio Site", designed: "a Signature site", bespoke: "an Experiences site",
     refresh: "a refresh of our current site",
     fix: "a website fix", words: "help with words, film or audio", unsure: "help working out what I need"
   };
@@ -1365,7 +1385,7 @@ const makeEnquirySender = (form) => {
   var PLATFORM_WORDS = { squarespace: "on Squarespace", current: "on the platform we already use", choose: "on whichever platform suits" };
   /* short labels for the enquiry's "need" line */
   var SITE_SHORT = {
-    template: "Template site", designed: "Designed site", bespoke: "Bespoke site", refresh: "Refresh",
+    template: "Studio Site", designed: "Signature site", bespoke: "Experiences site", refresh: "Refresh",
     fix: "Website fix", words: "Words, film or audio", unsure: "Not sure yet"
   };
   var PLATFORM_SHORT = { squarespace: "Squarespace", current: "Current platform", choose: "Platform to choose" };
@@ -1391,7 +1411,7 @@ const makeEnquirySender = (form) => {
       name: f.name.value.trim(), email: f.email.value.trim(), talk: talk.checked
     };
   }
-  /* Template is always Squarespace; Designed and Bespoke only when chosen */
+  /* Template is always Squarespace; Signature and Experiences only when chosen */
   function sqPath(s) { return s.site === "template" || (s.hasPlat && s.platform === "squarespace"); }
 
   /* blanks size to their content (mirror span), as on the home page */
@@ -1459,14 +1479,15 @@ const makeEnquirySender = (form) => {
     if (s.rushable && !s.pace) g.push("pace");
     if (s.careOn && !s.care) g.push("care");
     if (s.site !== "unsure" && !s.timing) g.push("timing");
-    if (!s.email) g.push("email");
+    if (!emailOk(s.email)) g.push("email");
     return g;
   }
   /* send button counts the gaps left; write the label only when its text changes (Safari) */
   function updateCount(s) {
     var left = gaps(s).length;
     var label = $("#seSendLabel");
-    var text = left === 0 ? "Send it " : left + (left === 1 ? " gap" : " gaps") + " to go";
+    var text = "Send enquiry";
+    setText($("#formProgress"), left ? left + (left === 1 ? " detail left" : " details left") : "Ready to send");
     if (label.textContent !== text) label.textContent = text;
     var arrow = btn.querySelector(".btn-arrow");
     if (left === 0 && !arrow) {
@@ -1579,20 +1600,20 @@ const makeEnquirySender = (form) => {
     var t = s.tier, rushOn = s.rushable && s.pace === "rush";
     var otherPlat = s.hasPlat && s.platform && s.platform !== "squarespace";
     if (s.site === "bespoke") {
-      rows.push(["Bespoke site", "From " + money(t.price)]);
-      if (otherPlat) rows.push(["Other platforms", "Price confirmed on a call"]);
+      rows.push(["Experiences site", "From " + money(t.price)]);
+      if (otherPlat) rows.push(["Platform", "Price to confirm"]);
       if (s.talk) rows.push(["Rush", "Quoted on request"]);
       if (careRow) rows.push(careRow);
       extraRows.forEach(function (r) { rows.push(r); });
       return { rows: rows, total: { text: "From NZ$15,000, most land between NZ$15,000 and NZ$30,000" } };
     }
-    rows.push([t.name + " site", money(t.price)]);
-    if (otherPlat) rows.push(["Other platforms", "Price confirmed on a call"]);
+    rows.push([(s.site === "template" ? "Studio Site" : t.name + " site"), money(t.price)]);
+    if (otherPlat) rows.push(["Platform", "Price to confirm"]);
     var add = Math.round(t.price * 0.3);
     if (rushOn) rows.push(["Rush", "+" + money(add)]);
     if (careRow) rows.push(careRow);
     extraRows.forEach(function (r) { rows.push(r); });
-    return { rows: rows, total: { label: "Total to build", amount: money(t.price + (rushOn ? add : 0)) } };
+    return { rows: rows, total: { label: "Build estimate", amount: money(t.price + (rushOn ? add : 0)) } };
   }
   var pbList = $("#pbList"), pbTotal = $("#pbTotal");
   function paintQuote(s) {
@@ -1689,7 +1710,7 @@ const makeEnquirySender = (form) => {
   /* the printable quote: one A4 page filled from the same choices, shown only when printing */
   var docEl = $("#svDoc"), docRef = "";
   var DOC_TITLES = {
-    designed: ["Designed", "Website"], template: ["Template", "Website"], bespoke: ["Bespoke", "Website"],
+    designed: ["Signature", "Website"], template: ["Studio", "Sites"], bespoke: ["Experiences", "Website"],
     refresh: ["Website", "Refresh"], fix: ["Website", "Fix"], words: ["Words, film", "and audio"], unsure: ["Let’s work", "it out"]
   };
   var DOC_STEPS = ["Meet", "Scope", "Build", "Care"];
@@ -1730,69 +1751,19 @@ const makeEnquirySender = (form) => {
       n.total = ["Price", "On a call"]; n.note = "We’ll work it out together.";
     } else if (s.site === "refresh") {
       n.rows.push(["Refresh", "From NZ$2,500"]);
-      n.total = ["Total to build", "From NZ$2,500"]; n.note = "On the platform you already use.";
+      n.total = ["Build estimate", "From NZ$2,500"]; n.note = "On the platform you already use.";
     } else {
       n.rows = q.rows.filter(function (r) { return !/ a month$/.test(r[1]) && r[1] !== EXTRA_PRICE; });
       if (s.site === "bespoke") {
-        n.total = ["Total to build", "From NZ$15,000"]; n.note = "Most land between NZ$15,000 and NZ$30,000.";
+        n.total = ["Build estimate", "From NZ$15,000"]; n.note = "Most land between NZ$15,000 and NZ$30,000.";
         n.timing = TIERS.bespoke.std;
       } else {
         n.total = [q.total.label, q.total.amount];
         n.timing = s.pace === "rush" ? s.tier.rush + " (rush)" : s.tier.std + (s.pace ? " (standard)" : "");
       }
     }
-    return n;
-  }
-  function paintDoc() {
-    var s = state(), q = quote(s), sp = slotSpecs(s);
-    if (!docRef) {
-      var ymd = nzDate({ year: "2-digit", month: "2-digit", day: "2-digit" }), code = "";
-      if (ymd) ymd.formatToParts(new Date()).forEach(function (p) { if (p.type === "year" || p.type === "month" || p.type === "day") code += p.value; });
-      var hex = Math.floor(Math.random() * 65536).toString(16).toUpperCase();
-      docRef = "SS-" + (code || "000000") + "-" + ("0000" + hex).slice(-4);
-    }
-    var dfmt = nzDate({ day: "numeric", month: "long", year: "numeric" });
-    setText($("#sdRef"), "Ref " + docRef);
-    setText($("#sdDate"), "Prepared " + (dfmt ? dfmt.format(new Date()) : new Date().toDateString()));
-
-    var T = DOC_TITLES[s.site] || ["Quote", "Summary"];
-    setText($("#sdT1"), T[0]);
-    var t2 = $("#sdT2"); t2.textContent = "";
-    mk("span", "sd-sl", "/", t2); t2.appendChild(document.createTextNode(T[1]));
-
-    var who = $("#sdFor"); who.textContent = "";
-    if (s.name) mk("p", "sd-name", s.name, who); else mk("p", "sd-blank", "Your name", who);
-    if (s.email) mk("p", "sd-sub", s.email, who); else mk("p", "sd-blank", "Your email", who);
-
-    var parts = [sp.site, sp.plat, sp.pace, sp.care, sp.extra, sp.time].filter(function (x) { return x && x.filled; });
-    $("#sdWords").hidden = !parts.length;
-    setText($("#sdSentence"), parts.length ? "I’d like " + parts.map(function (x, i) { return (i ? x.prefix : "") + x.text; }).join("") + "." : "");
-
-    var inc = $("#sdInc"); inc.textContent = "";
-    if (s.tier) docList(inc, liTexts("#sd-" + s.site + " .sv-list"));
-    else if (s.site === "fix") mk("p", "sd-para", FIX_TEXT, inc);
-    else if (s.site === "refresh") mk("p", "sd-para", "Improve the site you have, on the platform you already use.", inc);
-    else if (s.site === "words") {
-      EXTRA_KEYS.forEach(function (k) {
-        var d = mk("div", "sd-item", null, inc);
-        mk("h3", "", $("#extra-" + k).closest(".opt").querySelector(".opt-name").textContent.trim(), d);
-        mk("p", "", $("#xd-" + k + " .opt-line").textContent.trim(), d);
-      });
-    } else if (s.site === "unsure") {
-      n.total = ["Price", "On a call"]; n.note = "We’ll work it out together.";
-    } else if (s.site === "refresh") {
-      n.rows.push(["Refresh", "From NZ$2,500"]);
-      n.total = ["Total to build", "From NZ$2,500"]; n.note = "On the platform you already use.";
-    } else {
-      n.rows = q.rows.filter(function (r) { return !/ a month$/.test(r[1]) && r[1] !== EXTRA_PRICE; });
-      if (s.site === "bespoke") {
-        n.total = ["Total to build", "From NZ$15,000"]; n.note = "Most land between NZ$15,000 and NZ$30,000.";
-        n.timing = TIERS.bespoke.std;
-      } else {
-        n.total = [q.total.label, q.total.amount];
-        n.timing = s.pace === "rush" ? s.tier.rush + " (rush)" : s.tier.std + (s.pace ? " (standard)" : "");
-      }
-    }
+    if (s.site === "designed" && s.platform !== "squarespace") n.note = "Based on Squarespace. Platform and price to confirm.";
+    if (s.extras.length) n.note += " Extras are priced separately.";
     return n;
   }
   function paintDoc() {
@@ -1823,7 +1794,7 @@ const makeEnquirySender = (form) => {
     var inc = $("#sdInc"); inc.textContent = "";
     if (s.tier) {
       var incItems = liTexts("#sd-" + s.site + " .sv-list");
-      if (s.site === "bespoke") incItems = liTexts("#sd-designed .sv-list").concat(incItems.filter(function (t) { return !/^Everything in Designed/i.test(t); }));
+      if (s.site === "bespoke") incItems = liTexts("#sd-designed .sv-list").concat(incItems.filter(function (t) { return !/^Everything in Signature/i.test(t); }));
       docList(inc, incItems);
     }
     else if (s.site === "fix") mk("p", "sd-para", FIX_TEXT, inc);
@@ -1863,8 +1834,7 @@ const makeEnquirySender = (form) => {
     if (N.timing) { mk("p", "sd-mono sd-lab", "Timing", tm); mk("p", "sd-tv", N.timing, tm); }
 
     var know = $("#sdKnow"); know.textContent = "";
-    ["Half when we start, half at launch."]
-      .concat(["The site and domain are in your name, and you own everything written for it."])
+    (s.tier ? ["Half when we start, half at launch.", "The site and domain are in your name, and you own everything written for it."] : [])
       .concat(sqPath(s) ? [SQ_LINE] : [])
       .concat(["Prices in NZ dollars. Singh Studio is not GST-registered."])
       .forEach(function (t) { mk("li", "", t, know); });
@@ -1924,13 +1894,14 @@ const makeEnquirySender = (form) => {
       var logo = $("#sdLogo");
       if (logo && logo.decode) await logo.decode();
     } catch (e) { /* print anyway */ }
+    track("estimate_print_open", { service: state().site });
     window.print();
   };
   $("#svSave").addEventListener("click", saveQuote);
   $("#snSave").addEventListener("click", saveQuote);
 
   /* phone and tablet bar: the choice and total on the left, Next on the right, on steps 1 to 5 */
-  var bar = $("#svBar"), goBtn = $("#svBarGo"), inBuilder = false;
+  var bar = $("#svBar"), goBtn = $("#svBarGo");
   /* two lines: the choice, then its price */
   function barLabel(s) {
     if (!s.site) return null;
@@ -1939,23 +1910,22 @@ const makeEnquirySender = (form) => {
     if (s.site === "words") return ["Words, film or audio", "From NZ$950 a day"];
     if (s.site === "unsure") return ["Help working it out", ""];
     var t = s.tier;
-    var xs = s.extras.length ? " + " + s.extras.map(function (k) { return EXTRAS[k].short; }).join(", ") : "";
-    if (s.site === "bespoke") return ["Bespoke" + xs, "From " + money(t.price)];
+    var xs = s.extras.length ? " · extras separate" : "";
+    if (s.site === "bespoke") return ["Experiences" + xs, "From " + money(t.price)];
     var rushOn = s.pace === "rush";
-    return [t.name + (rushOn ? ", rush" : "") + xs, money(t.price + (rushOn ? Math.round(t.price * 0.3) : 0))];
+    return [t.name + (rushOn ? ", rush" : "") + xs, "Est. " + money(t.price + (rushOn ? Math.round(t.price * 0.3) : 0))];
   }
   var barName = $("#svBarName"), barPrice = $("#svBarPrice");
   function paintBar(s) {
     var t = barLabel(s);
     setText(barName, t ? t[0] : "Choose a website"); setText(barPrice, t ? t[1] : "");
     $("#svBarText").classList.toggle("is-empty", !t);
-    bar.classList.toggle("on", flow && cur < 7 && inBuilder && !done);
+    bar.classList.toggle("on", flow && cur < 7 && !done);
   }
   /* the back-to-top button would sit on the sticky panel, so it steps aside while the configurator is in view */
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (es) { document.body.classList.toggle("sv-cfg-view", es[0].isIntersecting); }, { threshold: 0 }).observe(root);
-    new IntersectionObserver(function (es) { inBuilder = es[0].isIntersecting; paintBar(state()); }, { rootMargin: "-62% 0px -72px 0px", threshold: 0 }).observe(root);
-  } else { inBuilder = true; }
+  }
 
   /* ---- phone and tablet: one step at a time ---- */
   var flowMQ = window.matchMedia("(max-width: 1023.98px)");
@@ -1971,7 +1941,8 @@ const makeEnquirySender = (form) => {
     if (n === 2) return !!s.platform;
     if (n === 3) return s.rushable ? !!s.pace : true;
     if (n === 4) return !!s.care;
-    return true; /* extras (5) and timing (6) never block Next */
+    if (n === 6) return !!s.timing || s.site === "unsure";
+    return true;
   }
   function stepAfter(s, from, dir) {
     var v = visSteps(s), i = v.indexOf(from);
@@ -1982,7 +1953,7 @@ const makeEnquirySender = (form) => {
   function entryStep(s) {
     if (!s.site) return 1;
     var v = visSteps(s);
-    for (var i = 0; i < v.length; i++) if (v[i] <= 4 && !stepDone(v[i], s)) return v[i];
+    for (var i = 0; i < v.length; i++) if (v[i] <= 6 && !stepDone(v[i], s)) return v[i];
     return 7;
   }
   function paintFlow(s) {
@@ -2078,6 +2049,7 @@ const makeEnquirySender = (form) => {
     try { history.pushState({ svStep: n, svDepth: ((st && st.svDepth) || 0) + 1 }, "", urlNow()); } catch (e) { /* ignore */ }
   }
   function stepTo(n) {
+    track("estimate_step", { step_number: n, service: state().site || "undecided" });
     showStep(n, { scroll: true, focus: true });
     pushStep(n);
   }
@@ -2146,7 +2118,11 @@ const makeEnquirySender = (form) => {
   });
   form.addEventListener("click", function (e) {
     var o = e.target.closest("[data-sheet]");
-    if (o) { openSheet(o.getAttribute("data-sheet"), o); return; }
+    if (o) {
+      if (o.dataset.sheet === "sh-compare") track("tier_compare");
+      openSheet(o.dataset.sheet, o);
+      return;
+    }
     var x = e.target.closest("[data-sheet-close]");
     if (x) closeSheet(x.closest("dialog"));
   });
@@ -2156,6 +2132,7 @@ const makeEnquirySender = (form) => {
       var r = $("#site-" + b.getAttribute("data-cmp-pick"));
       if (!r) return;
       r.checked = true;
+      track("service_choice", { service: r.value });
       dropCursor(); clearInvalid(r); render(); syncUrl();
       closeSheet($("#sh-compare"), r);
       var card = r.closest(".opt");
@@ -2204,6 +2181,9 @@ const makeEnquirySender = (form) => {
     var q = paintQuote(s);
     $("#sqLine").hidden = !sqPath(s);
     $("#exLine").hidden = !s.extras.length;
+    $("#platformNote").hidden = !s.hasPlat || s.platform === "squarespace";
+    setText($("#platformNote"), (s.site === "designed" ? "This estimate assumes Squarespace. " : "") + "I’ll check your platform before I confirm the price.");
+    $("#careBilling").hidden = !s.care || s.care === "none";
     paintSecState(s);
     $("#svSave").hidden = !s.site;
     updateCount(s);
@@ -2251,6 +2231,7 @@ const makeEnquirySender = (form) => {
     if (!t || !t.name) return;
     dropCursor();
     clearInvalid(t);
+    if (t.name === "site" && e.type === "change") track("service_choice", { service: t.value });
     var opened = render();
     if (t.type !== "text" && t.type !== "email" && t.type !== "textarea") syncUrl();
     /* a pick in the other-ways sheet closes it after a tap, click, Space or Enter, but not while arrowing through the options */
@@ -2285,6 +2266,7 @@ const makeEnquirySender = (form) => {
     b.addEventListener("click", function () {
       var r = $("#site-" + b.getAttribute("data-pick-site"));
       r.checked = true;
+      track("service_choice", { service: r.value });
       dropCursor(); clearInvalid(r); render(); syncUrl(); goForm();
     });
   });
@@ -2331,7 +2313,6 @@ const makeEnquirySender = (form) => {
     e.preventDefault();
     if (sender.blocked(btn)) return; // already sending, or the honeypot is ticked
     var s = state(), bad = gaps(s);
-    if (s.email && !emailOk(s.email) && bad.indexOf("email") < 0) bad.push("email");
     $$("[aria-invalid]", form).forEach(function (el) { el.removeAttribute("aria-invalid"); });
     $$("fieldset[data-invalid]", form).forEach(function (el) { el.removeAttribute("data-invalid"); });
     if (bad.length) {
@@ -2387,7 +2368,7 @@ const makeEnquirySender = (form) => {
   var fromCode = applyQ() === true;
   render();
   wrapSentence(flow);
-  /* a saved code opens where its answers run out; the Designed default always opens on step 1 */
+  /* a saved code opens where its answers run out; a fresh visit always opens on step 1 */
   if (flow) {
     var s0 = state(), step0 = s0.site && fromCode ? entryStep(s0) : 1;
     showStep(step0, { initial: true });
