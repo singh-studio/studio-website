@@ -2,7 +2,7 @@
 """Rebuild sitemap.xml from the .html files in the repo.
 
 Skips _planning, bin, node_modules, _incoming, demo folders, 404 pages and any
-page containing noindex. lastmod is the file's last git commit date, or today's
+page containing noindex or a meta refresh redirect. lastmod is the file's last git commit date, or today's
 date when the file has uncommitted changes (or no commit yet).
 """
 import datetime
@@ -32,7 +32,8 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
         full = os.path.join(dirpath, fn)
         rel = os.path.relpath(full, ROOT).replace(os.sep, "/")
         with open(full, encoding="utf-8", errors="replace") as fh:
-            if "noindex" in fh.read():
+            html = fh.read()
+            if "noindex" in html or 'http-equiv="refresh"' in html:
                 continue
         if fn == "index.html":
             d = os.path.dirname(rel)

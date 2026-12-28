@@ -37,8 +37,8 @@ from urllib.parse import urlsplit
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Pages exempt from nav/indexability checks.
-NON_NAV_PAGES = {"404.html", "together.html"}  # together.html is now a noindex redirect to services/
-# Noindex redirect stubs in subfolders (charity-websites/ and web-design-wellington/ now point at
+NON_NAV_PAGES = {"404.html", "together.html"}  # together.html is now a redirect to services/
+# Redirect stubs in subfolders (charity-websites/ and web-design-wellington/ now point at
 # not-for-profit-websites/). Like together.html they are scanned for links and tag balance but
 # are not nav pages and not indexable.
 REDIRECT_HTML = ("charity-websites/index.html", "web-design-wellington/index.html")
