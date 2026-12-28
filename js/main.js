@@ -107,24 +107,33 @@ document.addEventListener("click", (e) => {
   }
   const panel = document.createElement("section");
   panel.setAttribute("aria-label", "Analytics cookies");
-  panel.style.cssText = "position:fixed;z-index:10000;bottom:14px;left:14px;width:min(388px,calc(100vw - 28px));max-height:80vh;overflow:auto;box-sizing:border-box;padding:18px;background:#fffdf7;color:#201e1b;border:1px solid #201e1b;box-shadow:0 5px 30px #0002;font:15px/1.45 system-ui";
-  panel.textContent = "May I use Google Analytics cookies to see how people find the studio, which work they view and what leads to enquiries and sales?";
+  panel.className = "cookie-bar";
+  panel.id = "studio-cookie-options";
+  panel.textContent = "Can I use Google Analytics cookies to see which pages you visit?";
   const settings = document.createElement("button");
   settings.type = "button";
-  settings.textContent = "Analytics cookies";
-  settings.style.cssText = "display:block;margin:1rem auto;padding:10px;font:inherit;font-size:14px;color:inherit;background:transparent;text-decoration:underline;cursor:pointer";
-  (document.querySelector("footer") || document.body).appendChild(settings);
-  settings.onclick = () => { panel.hidden = false; panel.querySelector("button").focus(); };
+  settings.className = "cookie-settings";
+  settings.textContent = "Cookie settings";
+  settings.setAttribute("aria-controls", panel.id);
+  const footer = document.querySelector("footer.footer .footer-bottom");
+  footer?.appendChild(settings);
+  let returnFocus = false;
+  settings.onclick = () => {
+    returnFocus = true;
+    panel.hidden = false;
+    panel.querySelector("button").focus({ preventScroll: true });
+  };
   const actions = document.createElement("div");
-  actions.style.cssText = "display:flex;gap:10px;margin-top:14px";
+  actions.className = "cookie-actions";
   for (const [value, label] of [["yes", "Allow"], ["no", "No thanks"]]) {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = label;
-    button.style.cssText = "flex:1;min-height:44px;font:inherit;background:#201e1b;color:white;border:none;cursor:pointer";
+    button.className = "cookie-choice";
     button.onclick = () => {
       try { localStorage.setItem(key, value); } catch { /* this page only */ }
       panel.hidden = true;
+      if (returnFocus) settings.focus({ preventScroll: true });
       if (value === "yes") enable();
       else disable();
     };
