@@ -124,6 +124,7 @@ SERVICES_HTML = sorted(
     if f.endswith("/index.html")
     and f not in REDIRECT_HTML
     and (f == "services/index.html" or f == "not-for-profit-websites/index.html"
+         or f == "charity-website-cost/index.html"
          or re.fullmatch(r"services/[^/]+/index\.html", f))
 )
 # One page per website template, written by bin/build-templates.py.
