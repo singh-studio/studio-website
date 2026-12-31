@@ -62,7 +62,8 @@ function templateTotal(prices, { size, page, checked = [], other = false } = {})
     if (!(key in prices) || (large && key === "rush")) continue; // a price of 0 is quoted for each job
     items.push({ key, cost: prices[key] });
   }
-  const base = large ? prices.commons12 : prices.edition || prices.standard;
+  const base = large ? prices.commons12 : prices.standard;
+  if (!base) return { total: "by quote", items, pages, large, quote: true }; // nothing published to add up
   const amount = items.reduce((sum, item) => sum + item.cost, base);
   const quoted = other || items.some(item => item.key === "photos");
   const total = "from NZ$" + amount.toLocaleString("en-NZ") + (quoted ? " plus something to quote" : "");
@@ -97,7 +98,7 @@ function initTemplateExtras() {
       if (result.large) rush.checked = false;
       if (pace) pace.textContent = rush.checked ? "rush, about half the usual time." : pace.dataset.usual;
     }
-    totals.forEach(el => {
+    if (!result.quote) totals.forEach(el => {
       // on its own line the price starts a sentence; after "Total" it does not
       const text = el.id === "txTotal" ? result.total : result.total.replace("from", "From");
       if (el.textContent !== text) el.textContent = text;

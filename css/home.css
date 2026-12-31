@@ -473,9 +473,20 @@ html.hp:not(.snapping) #work{scroll-margin-top:var(--hdr)}
 /* ---------- entrance: once, quick, small ---------- */
 .hp.motion [data-rise]{opacity:var(--in,0);transform:translate3d(0,calc((1 - var(--in,0))*16px),0)}
 /* ---------- the portrait move ---------- */
-.hp.move .hero{height:calc(var(--svh,100svh)*1.75)}
-.hp.move .pin{position:sticky;top:0}
-.hp.move .say{margin-top:calc(var(--svh,100svh)*-1);z-index:5;pointer-events:none}
+/* the studio stays put until the sentence is done, and the sentence waits in place over it from the very top, off to
+   the left. Neither is ever carried by the page while it moves, so nothing has to be pushed back into line */
+.hp.move .hero{height:calc(var(--svh,100svh)*(1.75 + var(--hold)))}
+.hp.move .pin{position:sticky;top:0;width:100%;background:var(--fw)}
+.hp .ground{display:none}
+.hp.move .ground{display:block;position:absolute;inset:0;background:#d9d4cd;will-change:opacity}
+/* iPhone Safari colours its bar from any pinned layer that reaches the bottom edge, then keeps that colour for the whole
+   page. So on touch screens the pinned layers stop a little short, and the floor melts into the same colour behind */
+@media (hover:none) and (pointer:coarse){
+  .hp.move .pin{clip-path:inset(0 0 calc(100% - var(--svh,100svh) + 6px) 0)}
+  .hp.move .say-stick{clip-path:inset(0 0 6px 0)}
+  .hp.move .floor::after{content:"";position:absolute;left:0;right:0;bottom:calc(var(--lvh,100lvh) - var(--svh,100svh) + 6px);height:110px;background:linear-gradient(rgb(217 212 205/0),rgb(217 212 205))}
+}
+.hp.move .say{height:calc(var(--svh,100svh)*(1.75 + var(--hold)));margin-top:calc(var(--svh,100svh)*(-1.75 - var(--hold)));z-index:5;pointer-events:none;overflow:clip}
 .hp.move .say-stick{position:sticky;top:0;height:var(--svh,100svh);min-height:600px}
 .hp.move .say-act a{pointer-events:auto}
 /* ---------- narrow and tall ---------- */

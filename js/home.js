@@ -107,6 +107,10 @@ function turnTo(p, ph) {
     });
   });
 }
+/* iPhone Safari: the page shows below the studio, behind its bar. A sheet of the floor's own colour lies there and
+   fades with the studio, which is taken away once it can't be seen */
+const finger = matchMedia('(hover:none) and (pointer:coarse)').matches, pin = $('.pin'), ground = document.createElement('i');
+ground.className = 'ground'; ground.setAttribute('aria-hidden', 'true'); hero.prepend(ground);
 let lampOn = () => {};
 function frame(now, snap) {
   const y = scrollY, dt = Math.min(64, now - last || 16); last = now;
@@ -125,17 +129,21 @@ function frame(now, snap) {
 
   if (move) {
     const p = clamp(sy / T);
-    const push = span(p, 0, .5), go = span(p, .26, .9), up = span(p, .06, .48), out = span(p, .02, .22);
+    const push = span(p, 0, .5), go = span(p, .24, .84), up = span(p, .06, .48), out = span(p, .02, .22);
     const k = 1 + .14 * push + .14 * go, dx = go * W * (phone ? 1.15 : .8);
     krisCam.style.transform = `translate3d(${dx}px,0,0) scale(${k})`;
-    room.style.opacity = 1 - span(p, .72, .98);
+    /* gone by the time the page moves on, however far behind a hard flick has left the move */
+    const lit = Math.min(1 - span(p, .54, .88), 1 - span((y - T) / (hold || 1), .2, .8));
+    room.style.opacity = ground.style.opacity = lit;
+    pin.style.visibility = lit > 0 ? '' : 'hidden'; pin.style.position = lit > 0 ? '' : 'absolute';
     name.style.transform = `translate3d(0,${-up * H * .95}px,0)`;
-    /* the words sit below and beside him, so they leave downward and never cross his face */
-    intro.style.transform = `translate3d(0,${out * H * .34}px,0)`;
-    intro.style.opacity = 1 - out;
+    /* the words sit below and beside him, so they leave downward and never cross his face. On a phone there is no
+       room below, so they fade where they are */
+    intro.style.transform = `translate3d(0,${out * (finger ? 8 : H * .34)}px,0)`;
+    intro.style.opacity = 1 - (finger ? span(out, 0, .7) : out);
     intro.style.visibility = out >= 1 ? 'hidden' : '';
-    const still = T - y, arrive = span(p, .28, .92);
-    sayIn.style.transform = `translate3d(${-(1 - arrive) * W}px,${still > 0 ? -still : 0}px,0)`;
+    const arrive = span(p, .28, .92);
+    sayIn.style.transform = `translate3d(${-(1 - arrive) * W}px,0,0)`;
   }
 
   /* the words light one by one with the scroll, while the sentence holds still */
@@ -316,9 +324,10 @@ function layout() {
   move = motion && H >= 560;
   root.classList.toggle('move', move);
   [room, krisCam, name, intro, sayIn].forEach(e => { e.style.cssText = ''; });
+  pin.style.cssText = ground.style.cssText = '';
   /* the sentence holds only where all of it fits the screen */
   say.classList.toggle('hold', motion && (move || sayIn.offsetHeight <= H - hdr - 20));
-  T = hero.offsetHeight - H;
+  T = H * .75;                                    /* the length of the move; the rest of the opening is the sentence */
   snapping = false; root.classList.remove('snapping');
   fit();
   /* snapping: touch screens only, and only when every panel holds its content at this size */
@@ -329,7 +338,7 @@ function layout() {
 }
 /* ---------- the stops: one marker for each panel, plus a tall one above and below so the rest scrolls freely ---------- */
 function stops() {
-  hold = say.classList.contains('hold') ? say.offsetHeight - stick.offsetHeight : 0;
+  hold = say.classList.contains('hold') ? say.offsetHeight - stick.offsetHeight - (move ? T : 0) : 0;
   sayTop = move ? T : docTop(say);
   first = panelTop(0);
   restAt = snapping ? docTop(after) - hdr : Infinity; loosen(scrollY); kick();

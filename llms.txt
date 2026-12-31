@@ -1,6 +1,6 @@
 # Singh Studio
 
-> Singh Studio is a multidisciplinary creative studio in Wellington, New Zealand, run by Kris Singh. Its main work is websites, supported by communications, film, photography and audio, for organisations and businesses, including many charities, churches and not-for-profits. Websites are built on Squarespace or as custom sites, depending on what suits the team. He works with organisations across New Zealand, meets in person around Wellington, and publishes his prices so you know where you stand before you talk.
+> Singh Studio is a multidisciplinary creative studio in Wellington, New Zealand, run by Kris Singh. Its main work is websites, from NZ$3,500, supported by communications, AI and automation, film, photography and audio, for organisations and businesses, including many charities, churches and not-for-profits. Websites are built on Squarespace or as custom sites, depending on what suits the team. He works with organisations across New Zealand, meets in person around Wellington, and publishes his prices so you know where you stand before you talk.
 
 ## Websites
 
@@ -64,7 +64,7 @@ All prices are in New Zealand dollars.
 - [Website template for community groups and charities](https://www.singhstudio.co.nz/website-templates/community-and-charity/): Commons, from NZ$3,500 for 6 pages or from NZ$7,500 for up to 12. The full 26-page version in the demo is quoted.
 - [Website template for churches and parishes](https://www.singhstudio.co.nz/website-templates/church-and-parish/): Chapel, from NZ$3,500.
 - [Website template for early learning centres](https://www.singhstudio.co.nz/website-templates/early-learning/): Sandpit, from NZ$3,500.
-- [Website template for news and publishing](https://www.singhstudio.co.nz/website-templates/news-and-publishing/): Edition, from NZ$15,000, built in Astro with Sanity.
+- [Website template for news and publishing](https://www.singhstudio.co.nz/website-templates/news-and-publishing/): Edition, by quote, built in Astro with Sanity.
 - [Website template for accountants and professional practices](https://www.singhstudio.co.nz/website-templates/accountant-and-professional/): Ledger, from NZ$3,500.
 - [Website template for small shops](https://www.singhstudio.co.nz/website-templates/small-shop/): Storefront, from NZ$3,500 including the online shop.
 - [Website template for photographers and portfolios](https://www.singhstudio.co.nz/website-templates/photographer-and-portfolio/): Folio, from NZ$3,500.

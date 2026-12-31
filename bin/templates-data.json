@@ -2,7 +2,6 @@
  "prices": {
   "standard": 3500,
   "commons12": 7500,
-  "edition": 15000,
   "page": 220,
   "bookings": 475,
   "donations": 475,
@@ -1600,7 +1599,7 @@
    "for": "News, essays and members’ magazines",
    "h1": "Website template for news and publishing",
    "title": "Website template for news and publishing | Singh Studio",
-   "description": "A website for news, essays or a members’ magazine, built in Astro with Sanity for your editors, from {edition}.",
+   "description": "A website for news, essays or a members’ magazine, built in Astro with Sanity for your editors, priced by quote.",
    "demo": "templates/edition/",
    "shots": {
     "desktop": "assets/img/templates/edition-1920",

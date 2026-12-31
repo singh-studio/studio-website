@@ -102,4 +102,50 @@ label.tx-row:has(input:not([hidden])) { cursor: pointer; }
   .tx-pages { flex-wrap: wrap; row-gap: 0; padding-top: 8px; }
   .tx-step { order: 1; flex-basis: 100%; }
 }
-#covers .tx-list-lines { margin-top: 16px; }
+
+/* ---------- The Sites package ---------- */
+/* what's included: the subject first, what you get beside it */
+.tx-spec { margin-top: 22px; }
+.tx-spec > div { display: grid; grid-template-columns: minmax(0, 6.2em) minmax(0, 1fr); gap: 4px 18px; padding: 13px 0; border-top: 1px solid rgba(20, 18, 16, .2); line-height: 1.45; }
+.tx-spec > div:last-child { border-bottom: 1px solid rgba(20, 18, 16, .2); }
+.tx-spec dt { font-weight: 700; line-height: 1.45; }
+.tx-spec dd { margin: 0; max-width: 34em; text-wrap: pretty; }
+@media (min-width: 600px) { .tx-spec > div { grid-template-columns: minmax(0, 11em) minmax(0, 1fr); } }
+
+/* a lead line and one sentence, set apart by space only */
+.tx-pairs { list-style: none; display: grid; gap: 20px 32px; margin-top: 36px; align-content: start; }
+.tx-pairs li { max-width: 30em; text-wrap: pretty; }
+.tx-pairs strong { display: block; font-weight: 700; font-size: 19px; line-height: 1.3; }
+
+.tx-pkg {
+  --tx-sites: #d5cdc2; --tx-red-text: #94200f;
+  background: var(--tx-sites); color: #141210; padding: clamp(3rem, 7vw, 6rem) var(--pad); scroll-margin-top: 4rem;
+}
+.tx-pkg .tx-h2 { max-width: 16em; text-wrap: balance; }
+.tx-pkg-lede { font-weight: 600; font-size: clamp(20px, 2vw, 27px); line-height: 1.3; text-wrap: balance; }
+.tx-pkg .tx-spec { margin-top: 0; }
+.tx-pkg-cols { display: grid; gap: 48px clamp(2rem, 6vw, 6rem); margin-top: clamp(28px, 4vw, 52px); }
+.tx-more h3 { font-size: clamp(22px, 2vw, 28px); margin-bottom: 14px; }
+.tx-more ul { list-style: none; }
+.tx-more li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 5px 0; line-height: 1.3; }
+.tx-more li strong { flex: none; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tx-more p { margin-top: 16px; max-width: 34em; font-size: 16px; }
+.tx-more p + p { margin-top: 8px; }
+.tx-more p .tx-a { display: inline-block; padding: 6px 0 2px; }
+@media (max-width: 359px) { .tx-more li { font-size: 15px; gap: 10px; } }
+@media (min-width: 600px) { .tx-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) {
+  .tx-pkg-cols { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
+}
+
+.tx-demo-note { margin-top: 24px; font-size: 14px; color: var(--mute); }
+#main.sh > .sh-pane:has(.tx-demo-note) { padding-bottom: clamp(48px, 7vw, 96px); }
+
+/* Signature's price and link as two lines; the three steps */
+#main .tx-sig .tx-a { display: inline-block; border: 0; text-decoration: none; }
+.tx-sig strong { display: block; margin: 8px 0 6px; font-weight: 800; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+.tx-sig span { border-bottom: 1.5px solid currentColor; font-weight: 600; }
+html.in #main .tx-steps.tx-steps-big { display: grid; gap: 0 40px; margin-top: 18px; }
+html.in #main .tx-steps.tx-steps-big li, html.in #main .tx-steps.tx-steps-big li:last-child { display: grid; grid-template-columns: 1.1em minmax(0, 1fr); gap: 12px; padding: 13px 0; border: 0; border-top: 1px solid rgba(20, 18, 16, .2); font-weight: 600; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.35; text-wrap: pretty; }
+html.in #main .tx-steps.tx-steps-big li::before { content: counter(tx); color: var(--tx-red-text); font-weight: 700; }
+@media (min-width: 800px) { html.in #main .tx-steps.tx-steps-big { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

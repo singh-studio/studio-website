@@ -87,9 +87,8 @@ def picture(t, up, alt):
 
 def card(t, href, up, eager=False, first=False):
     """A treatment C card: who it is for, then the template name."""
-    price = f"From {money['edition']}" if t["id"] == "edition" else ""
     return shop_card(f"{up}{href}", screen(t["id"], up, eager, first), shop["templateMounts"][t["id"]],
-                     esc(t["for"]), esc(t["name"]), price,
+                     esc(t["for"]), esc(t["name"]), "",
                      f' data-id="{t["id"]}" data-group="{t["group"]}" data-track="template_view" data-track-label="{t["id"]}"')
 
 
@@ -112,15 +111,23 @@ def faq_html(pairs):
 
 # ---------- The Sites package ----------
 # templates.html is the Sites page, so what the package holds is kept here.
-covers = [
-    "A Squarespace template set up with your colours, type and logo",
-    "Up to 6 pages",
-    "Two rounds of design changes",
-    "You send your text and photos, and I add them",
-    "Contact and enquiry forms",
-    "An hour of training",
-    "Three months of Care",
-]
+PAGES = "Up to 6, designed for phones and larger screens."
+
+
+def package(pages, feature):
+    """What a Sites website includes: the subject first, then what you get."""
+    return [
+        ("Pages", pages),
+        ("Your look", "A Squarespace template set up with your colours, type and logo."),
+        ("Words and photos", "You send them and I add them."),
+        ("Forms", "Contact and enquiry forms, set up and tested."),
+        ("Special feature", feature),
+        ("Changes", "Two rounds before it goes live."),
+        ("Training", "One hour on how to edit your site."),
+        ("Care", "Three months after launch, with monthly checks, software updates and up to an hour of changes a month."),
+    ]
+
+
 weeks = "About 2 to 3 weeks"
 
 plugins = {p["slug"]: (p["name"], p["one"]) for p in shop["plugins"]}
@@ -130,12 +137,19 @@ count = len(live)
 count_word = WORDS[count] if count < len(WORDS) else str(count)
 
 
+def spec(items):
+    rows = "\n".join(f"          <div><dt>{lead}</dt><dd>{text}</dd></div>" for lead, text in items)
+    return f'''        <dl class="tx-spec">
+{rows}
+        </dl>'''
+
+
 # ---------- templates.html ----------
 def index_page():
     src = read("templates.html")
     title = "Website templates for charities and small business | Singh Studio"
-    desc = (f"Try {count_word} website templates. Standard builds start from {PRICE_TEXT}, Commons from {PRICE_TEXT} "
-            f"and Edition from {money['edition']}.")
+    desc = (f"Try {count_word} website templates. Standard builds start from {PRICE_TEXT} "
+            f"and Commons from {PRICE_TEXT}.")
     item_list = {"@context": "https://schema.org", "@type": "ItemList", "name": "Singh Studio website templates",
                  "itemListElement": [{"@type": "ListItem", "position": i, "name": t["name"], "url": SITE + page_path(t)}
                                      for i, t in enumerate(live, 1)]}
@@ -183,6 +197,11 @@ def index_page():
         {"q": "What if none of these fit?",
          "a": "Tell me what you need and I’ll say which one comes closest. I can also design a site for you from a blank page."},
     ]
+    feature = ("Whatever makes your template different, such as a stay planner "
+               "or a price finder, set up for you.")
+    more = "\n".join(f"            <li><span>{label}</span> <strong>{extra_price(key)}</strong></li>"
+                     for key, label in EXTRAS.items())
+
     main = f'''<!-- build:main -->
     <div class="sh-pane">
       <header class="sh-head">
@@ -197,21 +216,22 @@ def index_page():
       <div class="sh-grid" id="txGrid">
       {cards}
       </div>
+      <p class="tx-demo-note">The businesses, people, reviews and prices in the demos are made up.</p>
     </div>
 
-    <section class="tx-sec tx-split" id="covers" aria-labelledby="txCoversTitle">
+    <section class="tx-pkg" id="covers" aria-labelledby="txCoversTitle">
       <h2 class="tx-h2" id="txCoversTitle">What the Sites package covers</h2>
-      <div>
-        <p>It starts from {PRICE_TEXT} and takes 2 to 3 weeks.</p>
-        <ul class="tx-list-lines">
-{chr(10).join(f"          <li>{c}</li>" for c in covers)}
-          <li>The special feature in your template, set up for you</li>
-        </ul>
-        <h3 class="tx-h3">What costs extra?</h3>
-        <p>You supply the text and photos. Extra pages, photography, writing and connections to booking or payment services are optional. Choose a design to see its prices before you enquire. Hosting, your domain and software subscriptions are separate. <a class="tx-a" href="websites/#editing">See editing and support prices</a></p>
-        <p>You pay Squarespace separately for your plan.</p>
-        <p>The businesses, people, reviews and prices in the demos are made up.</p>
-        <p>For something bigger, see <a class="tx-a" href="websites/">website prices</a>.</p>
+      <p class="tx-pkg-lede">From {PRICE_TEXT}, ready in 2 to 3 weeks.</p>
+      <div class="tx-pkg-cols">
+{spec(package(PAGES, feature))}
+        <div class="tx-more">
+          <h3>If you need more</h3>
+          <ul>
+{more}
+          </ul>
+          <p>Hosting, your domain and software subscriptions, including your Squarespace plan, are paid separately.</p>
+          <p><a class="tx-a" href="websites/#editing">See editing and support prices</a></p>
+        </div>
       </div>
     </section>
 
@@ -220,13 +240,13 @@ def index_page():
       <div>
         <p>A lodge with a few rooms to show can start with <a class="tx-a" href="templates/lodge/">Lodge</a>. If it also runs retreats and hosts weddings, each kind of guest needs different photos, prices and questions answered.</p>
         <p>Signature gives you up to twice as many pages and a layout designed from scratch. A couple can compare ceremony spaces while a retreat organiser checks room sizes and catering.</p>
-        <p><a class="tx-a" href="signature/"><strong>Signature · from {money["commons12"]}</strong> Explore Signature</a></p>
+        <p class="tx-sig"><a class="tx-a" href="signature/"><strong>Signature, from {money["commons12"]}</strong> <span>Explore Signature</span></a></p>
       </div>
     </section>
 
     <section class="tx-sec" aria-labelledby="txHowTitle">
       <h2 class="tx-h2" id="txHowTitle">How it works</h2>
-      <ol class="tx-steps">
+      <ol class="tx-steps tx-steps-big">
         <li>Choose a template and try it on.</li>
         <li>Send me your text and photos.</li>
         <li>I build it, you have two rounds of changes, and it goes live.</li>
@@ -290,7 +310,8 @@ def extra_price(key):
 
 def extras_section(t, price):
     # Without JS the labels and prices stay visible as a plain list.
-    keys = ["edition" if t["id"] == "edition" else "standard", *t["extras"]]
+    custom = t.get("custom")
+    keys = [*([] if custom else ["standard"]), *t["extras"]]
     rows = []
     if t["id"] == "commons":
         keys.append("commons12")
@@ -318,6 +339,8 @@ def extras_section(t, price):
             <span>{EXTRAS[key]}</span><strong>{extra_price(key)}</strong>
           </label>''')
     amounts = esc(json.dumps({k: prices[k] for k in keys}))
+    total = "" if custom else f'''
+        <p class="tx-total" hidden data-control aria-live="polite" aria-atomic="true">Total <strong id="txTotal" data-total>{price}</strong></p>'''
     return f'''      <section id="txExtras" aria-labelledby="txAdd" data-prices="{amounts}">
         <h2 class="tx-h2" id="txAdd">Add what you need</h2>
         <fieldset class="tx-options">
@@ -326,8 +349,7 @@ def extras_section(t, price):
           <label class="tx-other" for="txOther">Something else in mind?</label>
           <p id="txRate">{QUOTE}</p>
           <textarea hidden data-control id="txOther" rows="2" maxlength="300" aria-describedby="txRate"></textarea>
-        </fieldset>
-        <p class="tx-total" hidden data-control aria-live="polite" aria-atomic="true">Total <strong id="txTotal" data-total>{price}</strong></p>
+        </fieldset>{total}
       </section>'''
 
 
@@ -337,8 +359,8 @@ def from_price(key):
 
 def offers(t, url):
     offer = {"@type": "Offer", "priceCurrency": "NZD", "url": url}
-    if t["id"] == "edition":
-        return dict(offer, priceSpecification=from_price("edition"))
+    if t.get("custom"):
+        return {"@type": "Offer", "url": url}
     if t["id"] == "commons":
         return [dict(offer, name="6 pages", priceSpecification=from_price("standard")),
                 dict(offer, name="Up to 12 pages", priceSpecification=from_price("commons12"))]
@@ -363,13 +385,10 @@ def template_page(t):
                          "offers": offers(t, url)}))
 
     if custom:
-        price, time = "From " + money["edition"], custom
-        included = t["summary"]
+        price, time = "By quote", custom
     else:
         price, time = "From " + PRICE_TEXT, weeks
-        included = covers + [esc(t["feature"]) + ", set up for you"]
         if t["id"] == "commons":
-            included[1] = "6 pages or up to 12"
             time = "Choose your size below. The full 26-page version in the demo is quoted."
     note = t.get("priceNote", "").format_map(money)
 
@@ -382,13 +401,18 @@ def template_page(t):
                     else f"{weeks}. A rush job takes about half the time.")
         steps = ["Try the demo, then start with this one.", "Send me your text and photos.",
                  "I build it, you have two rounds of changes, and it goes live."]
-    inc = "\n".join(f"          <li>{x}</li>" for x in included)
+    if custom:
+        rows = "\n".join(f"          <li><span>{esc(x)}</span></li>" for x in t["summary"])
+        inc = f'''        <ul class="tx-pairs">
+{rows}
+        </ul>'''
+    else:
+        pages = "Up to 6, or up to 12 in the larger size, designed for phones and larger screens." if t["id"] == "commons" else PAGES
+        inc = spec(package(pages, esc(t["feature"]) + ", set up for you."))
     sections = [f'''      <section aria-labelledby="txDoes"><h2 class="tx-h2" id="txDoes">{esc(t["does"]["title"])}</h2>
         <p>{esc(t["does"]["text"])}</p>
       </section>''', f'''      <section id="included" aria-labelledby="txInc"><h2 class="tx-h2" id="txInc">What’s included</h2>
-        <ul class="tx-list-lines">
 {inc}
-        </ul>
       </section>''', extras_section(t, price), f'''      <section aria-labelledby="txStart"><h2 class="tx-h2" id="txStart">How long it takes and how to start</h2>
         <p>{esc(how_long)}</p>
         <ol class="tx-steps tx-steps-down">
@@ -452,7 +476,7 @@ def template_page(t):
 
     near = "\n        ".join(card(n, page_path(n), up) for n in neighbours(t))
     if custom:
-        cost = f'<strong data-total>From {money["edition"]}</strong>'
+        cost = f'<strong data-total>{price}</strong>'
         when = esc(note)
         pace = ""
     elif t["id"] == "commons":
@@ -516,7 +540,7 @@ def llms():
     for t in live:
         cost = "from " + PRICE_TEXT
         if t["id"] == "edition":
-            cost = f"from {money['edition']}, built in Astro with Sanity"
+            cost = "by quote, built in Astro with Sanity"
         elif t["id"] == "commons":
             cost = COMMONS_SIZES + ". The full 26-page version in the demo is quoted"
         elif t["id"] == "storefront":
