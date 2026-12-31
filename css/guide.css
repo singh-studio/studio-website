@@ -1,0 +1,71 @@
+/* The buyer's guides. Loaded after inner.css; everything sits under main.guide-page. */
+html.in main.guide-page .sub-hero .g-intro{max-width:36em;margin-top:20px;font-size:var(--t-body);line-height:1.6;color:var(--copy)}
+html.in main.guide-page .g-byline{margin-top:24px;font-size:15px;line-height:1.5;color:var(--mute)}
+html.in main.guide-page .g-layout{padding:0 var(--pad) clamp(56px,9vh,96px)}
+html.in main.guide-page .g-toc{max-width:36em;padding:20px 0;border-block:1px solid var(--hairline);font-size:var(--t-body);line-height:1.4}
+html.in main.guide-page .g-toc p{font-weight:700;color:var(--bone);margin-bottom:6px}
+html.in main.guide-page .g-toc ul{list-style:none;margin:0;padding:0}
+html.in main.guide-page .g-toc a{display:flex;align-items:center;min-height:44px;color:var(--copy);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--hairline)}
+html.in main.guide-page .g-toc a:hover{text-decoration-color:currentColor}
+html.in main.guide-page .g-col{min-width:0;max-width:62rem;font-size:var(--t-body);line-height:1.6;color:var(--copy)}
+html.in main.guide-page .g-col section{margin:0;padding:clamp(48px,7vh,72px) 0 0}
+html.in main.guide-page .g-col h2{max-width:22em;margin:0 0 20px;font-family:var(--font-display);font-size:var(--t-price);line-height:1.12;letter-spacing:var(--ls-head);color:var(--bone);scroll-margin-top:24px}
+html.in main.guide-page .g-col :is(p,ul,ol,dl){max-width:36em;margin:0;text-wrap:pretty}
+html.in main.guide-page .g-col section>*+*:not(h2){margin-top:18px}
+html.in main.guide-page .g-col h2+*{margin-top:0}
+html.in main.guide-page .g-col :is(strong,dt){font-weight:700;color:var(--bone)}
+html.in main.guide-page .g-col ul{list-style:disc;padding-left:1.25em}
+html.in main.guide-page .g-col ol{list-style:decimal;padding-left:1.4em}
+html.in main.guide-page .g-col li+li{margin-top:12px}
+html.in main.guide-page .g-col dl>div+div{margin-top:18px}
+html.in main.guide-page .g-col dd{margin:2px 0 0}
+html.in main.guide-page .g-col a{color:var(--bone);text-decoration:underline;text-underline-offset:4px;overflow-wrap:break-word}
+
+/* tables */
+html.in main.guide-page .g-table{width:100%;border-collapse:collapse;text-align:left;line-height:1.45}
+html.in main.guide-page .g-table :is(th,td){padding:14px 24px 14px 0;border-bottom:1px solid var(--hairline);vertical-align:top;text-align:left}
+html.in main.guide-page .g-table thead th{border-bottom-color:var(--bone);font-weight:700;color:var(--bone)}
+html.in main.guide-page .g-table tbody th{font-weight:600;color:var(--bone)}
+html.in main.guide-page .g-table :is(tr>:last-child){padding-right:0}
+@media (min-width:701px){
+  html.in main.guide-page .g-cols3 tbody th{width:38%}
+  html.in main.guide-page .g-cols3 td:nth-child(2){width:27%}
+  html.in main.guide-page .g-cols2 tbody th{width:50%}
+}
+html.in main.guide-page .g-sr,html.in main.guide-page .g-table.g-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media (min-width:1100px){
+  html.in main.guide-page .g-layout{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);column-gap:clamp(48px,6vw,112px);align-items:start}
+  html.in main.guide-page .g-toc{position:sticky;top:calc(var(--hdr0) + 24px);margin-top:clamp(48px,7vh,72px);max-height:calc(100vh - var(--hdr0) - 48px);overflow:auto;font-size:16px;border-bottom:0}
+  html.in main.guide-page .g-toc a{min-height:36px;padding-block:4px}
+}
+
+@media (max-width:700px){
+  html.in main.guide-page .g-table,html.in main.guide-page .g-table :is(tbody,tr,th,td){display:block;width:auto}
+  html.in main.guide-page .g-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  html.in main.guide-page .g-table tr{padding:16px 0;border-bottom:1px solid var(--hairline)}
+  html.in main.guide-page .g-table tbody{border-top:1px solid var(--bone)}
+  html.in main.guide-page .g-table tbody :is(th,td){width:auto;padding:0;border:0}
+  html.in main.guide-page .g-table td{margin-top:6px}
+  html.in main.guide-page .g-table td[data-label]::before{content:attr(data-label);display:block;font-size:14px;color:var(--mute)}
+}
+
+/* price ranges */
+html.in main.guide-page .g-chart{max-width:none;margin:0 0 40px}
+html.in main.guide-page .g-row{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:baseline;gap:8px 16px}
+html.in main.guide-page .g-row+.g-row{margin-top:20px}
+html.in main.guide-page .g-name{font-weight:600;color:var(--bone)}
+html.in main.guide-page .g-val{text-align:right;font-variant-numeric:tabular-nums}
+html.in main.guide-page .g-track{grid-column:1/-1;position:relative;display:block;height:16px;background:rgba(20,18,16,.07);border-radius:4px;overflow:hidden}
+html.in main.guide-page .g-bar{position:absolute;inset-block:0;background:var(--bone);border-radius:4px}
+html.in main.guide-page .g-usual .g-bar{background:var(--red-btn)}
+html.in main.guide-page .g-open .g-bar{background:linear-gradient(90deg,var(--bone) 70%,rgba(20,18,16,.12));border-start-end-radius:0;border-end-end-radius:0}
+html.in main.guide-page .g-axis{position:relative;height:24px;margin-top:10px;font-size:14px;line-height:24px;color:var(--mute);font-variant-numeric:tabular-nums}
+html.in main.guide-page .g-axis span{position:absolute;transform:translateX(-50%)}
+html.in main.guide-page .g-axis span:first-child{transform:none}
+html.in main.guide-page .g-chart figcaption{max-width:36em;margin-top:12px;font-size:15px;line-height:1.5;color:var(--mute)}
+@media (max-width:700px){
+  html.in main.guide-page .g-row{grid-template-columns:1fr;gap:2px}
+  html.in main.guide-page .g-val{text-align:left}
+  html.in main.guide-page .g-track{margin-top:6px}
+}

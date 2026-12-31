@@ -138,7 +138,7 @@ PRODUCT_HTML = sorted(f for f in ALL_FILES if re.fullmatch(
     r"plugins/(index\.html|(bundle|team-directory|resource-library|events-explorer|sermon-shelf|giving-kit|service-times)/index\.html)"
     r"|shop/[a-z-]+-kit/index\.html", f))
 # The website offer (the hub and the two larger packages), the NDCU case study and the privacy page.
-OFFER_HTML = [f for f in ALL_FILES if f in ("websites/index.html", "signature/index.html", "experience/index.html", "ndcu/index.html", "privacy/index.html")]
+OFFER_HTML = [f for f in ALL_FILES if f in ("websites/index.html", "signature/index.html", "experience/index.html", "ndcu/index.html", "privacy/index.html", "guides/website-costs-nz/index.html")]
 # The estimate, the demos and the concept shows stay out of search: links, tag balance and noindex.
 UNLISTED_HTML = sorted(f for f in ALL_FILES if f.endswith(".html") and f.startswith(("estimate/", "demo/", "shows/")))
 ALL_HTML = (ROOT_HTML + TEMPLATE_HTML + SERVICES_HTML + WEBSITE_TEMPLATE_HTML + SHOP_HTML + PRODUCT_HTML + REDIRECT_PAGES

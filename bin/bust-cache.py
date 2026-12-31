@@ -35,7 +35,7 @@ ASSETS = [rel for rel in dict.fromkeys((
     "css/shop.css", "js/shop.js",
     "css/websites.css", "js/websites.js", "js/estimate.js", "js/showcase.js",
     "css/signature.css", "css/experience.css",
-    "css/home.css", "js/home.js", "css/inner.css", "css/kris.css",
+    "css/home.css", "js/home.js", "css/inner.css", "css/kris.css", "css/guide.css",
     *loaded_js(),
 )) if (ROOT / rel).exists()]
 
