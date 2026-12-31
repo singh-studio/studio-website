@@ -120,7 +120,8 @@ document.addEventListener("click", (e) => {
   settings.innerHTML = '<span class="ft-wide">Cookie settings</span><span class="ft-narrow">Cookies</span>';
   settings.setAttribute("aria-controls", panel.id);
   const footer = document.querySelector("footer.footer .footer-bottom");
-  footer?.appendChild(settings);
+  // "Back to top" stays last, in the bottom right corner
+  footer?.insertBefore(settings, footer.querySelector(".ft-top"));
   let returnFocus = false;
   settings.onclick = () => {
     returnFocus = true;

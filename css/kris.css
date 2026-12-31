@@ -78,9 +78,9 @@ html.in body .kp h5{font-weight:800;font-size:clamp(22px,1.9vw,30px);line-height
 .kp-sheets a{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border:1px solid #141210;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none}
 .kp-sheets a:hover{background:#141210;color:#fff}
 
-.kp-crisis{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr)}
-.kp-crisis .kp-copy{display:flex;flex-direction:column;justify-content:space-between;gap:36px;padding:56px var(--pad)}
-html.in body .kp .kp-crisis h3{font-size:clamp(36px,4.2vw,72px)}
+.kp-crisis{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.kp-crisis .kp-copy{display:flex;flex-direction:column;justify-content:center;gap:40px;padding:56px var(--pad)}
+html.in body .kp .kp-crisis h3{font-size:clamp(36px,6.1vw,116px)}
 .kp .kp-storm{container-type:size}
 /* keep the whole crate (from 28% across the photo) clear of the panel */
 .kp .kp-storm img{object-position:min(0px,max(100cqw - 177.4cqh,-46cqh)) 50%}
@@ -179,6 +179,7 @@ html.in body #main .kp-news-link{justify-self:start;display:inline-flex;align-it
   .kp-net li::before{top:14px;left:3px;width:22px;height:22px}
   .kp-net figcaption{margin-top:20px}
   .kp-crisis{display:flex;flex-direction:column}
+  .kp .kp-crisis.kp-screen{min-height:0}
   .kp .kp-storm{order:-1;flex:none;height:min(56svh,460px)}
   .kp-crisis .kp-copy{justify-content:flex-start;gap:20px}
 }
@@ -339,10 +340,10 @@ html.in body .kp .kp-quals h3{font-size:clamp(24px,2.2vw,34px);font-weight:800;l
 }
 .kp .kp-dir.kp-screen{min-height:0}
 .kp .kp-dir .kp-copy{padding-top:clamp(56px,10vh,112px)}
-.kp .kp-sheets{flex:none;aspect-ratio:4/5;overflow:hidden;position:relative;background:#f4b8a5}
-.kp .kp-sheets img{position:absolute;height:auto;box-shadow:0 6px 24px rgba(20,18,16,.22)}
-.kp .kp-sheets img:first-child{width:66%;top:9%;left:46%}
-.kp .kp-sheets img:last-child{width:62%;top:30%;left:10%}
+.kp .kp-guide{flex:none;aspect-ratio:4/5;overflow:hidden;position:relative;background:#f4b8a5}
+.kp .kp-guide img{position:absolute;height:auto;box-shadow:0 6px 24px rgba(20,18,16,.22)}
+.kp .kp-guide img:first-child{width:66%;top:9%;left:46%}
+.kp .kp-guide img:last-child{width:62%;top:30%;left:10%}
 .kp .kp-t-poster img{object-position:50% 0}
 
 /* ---------- AI for organisations ---------- */
