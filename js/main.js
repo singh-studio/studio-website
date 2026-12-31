@@ -117,7 +117,7 @@ document.addEventListener("click", (e) => {
   const settings = document.createElement("button");
   settings.type = "button";
   settings.className = "cookie-settings";
-  settings.textContent = "Cookie settings";
+  settings.innerHTML = '<span class="ft-wide">Cookie settings</span><span class="ft-narrow">Cookies</span>';
   settings.setAttribute("aria-controls", panel.id);
   const footer = document.querySelector("footer.footer .footer-bottom");
   footer?.appendChild(settings);

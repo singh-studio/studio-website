@@ -340,6 +340,7 @@ _LINK_BLOCK_RE = {
     "nav": re.compile(r'<nav class="nav-links".*?</nav>', re.DOTALL),
     "menu": re.compile(r'<nav class="menu-links".*?</nav>', re.DOTALL),
     "footer": re.compile(r'<nav class="footer-links".*?</nav>', re.DOTALL),
+    "phone footer": re.compile(r'<nav class="ft-short".*?</nav>', re.DOTALL),
 }
 _A_TAG_RE = re.compile(r"<a\b[^>]*>(.*?)</a>", re.DOTALL)
 # The nav/menu markup prefixes each link with a purely-numeric order marker, e.g.
@@ -365,6 +366,7 @@ EXPECTED_MENU = ["Work", "Websites", "Services", "Kris", "Get in touch"]
 EXPECTED_FOOTER = ["Website options", "Not-for-profits", "Squarespace", "Website care", "Fix and refresh",
                    "Communications", "AI and apps", "Film and photography", "Audio",
                    "Work", "Kris", "Plugins and kits", "Contact"]
+EXPECTED_PHONE_FOOTER = ["Work", "Websites", "Services", "Shop", "Kris", "Contact"]
 
 
 def check_nav_consistency():
@@ -375,6 +377,7 @@ def check_nav_consistency():
             ("nav", _LINK_BLOCK_RE["nav"], EXPECTED_NAV),
             ("menu", _LINK_BLOCK_RE["menu"], EXPECTED_MENU),
             ("footer", _LINK_BLOCK_RE["footer"], EXPECTED_FOOTER),
+            ("phone footer", _LINK_BLOCK_RE["phone footer"], EXPECTED_PHONE_FOOTER),
         ):
             m = rx.search(html)
             if not m:

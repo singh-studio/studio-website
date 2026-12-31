@@ -114,7 +114,7 @@ def shell():
 
 def with_cta(end):
     """The footer's contact band, pointing where the footer's own Contact link does."""
-    href = one(r'<a href="([^"]*)">Contact</a>', end, "the footer's Contact link")
+    href = one(r'<li><a href="([^"]*)">Contact</a>', end, "the footer's Contact link")
     return end.replace('<footer class="footer">', f'''<footer class="footer">
     <div class="ft-cta">
       <h2>Have something in mind?</h2>
