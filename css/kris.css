@@ -373,3 +373,5 @@ html.in body #main .kp-ai .btn{background:#fff!important;border-color:#fff!impor
   .kp-flow.kp-go li:nth-child(2){transition-delay:.35s}.kp-flow.kp-go li:nth-child(3){transition-delay:.7s}
   .kp .kp-flow.kp-go li:nth-child(2)::after{transition-delay:.55s}
 }
+.kp .kp-t-film img{height:110%;object-position:52% 0}
+@media (max-width:760px){.kp .kp-t-film img{height:108%;object-position:54.5% 0}}
