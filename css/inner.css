@@ -411,9 +411,8 @@ html.in body .sh-bar .sh-orders summary{min-height:44px;font-size:16px;font-weig
 html.in body :is(main,#_) .sh-bar .sh-orders summary{min-height:44px;font-size:16px;font-weight:500;letter-spacing:0}
 
 /* the shop's picture pager and the buying panel's close are second buttons too */
-html.in body :is(main,#_) :is(.sh-pager button,button.sh-close){display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 var(--btn-px);border:1px solid var(--bone);border-radius:var(--btn-r);background:transparent;color:var(--bone);font:600 16px/1.25 var(--font-display);text-decoration:none;transition:background-color var(--m-hover) var(--m-ease), color var(--m-hover) var(--m-ease)}
-html.in body :is(main,#_) :is(.sh-pager button,button.sh-close):hover:not(:disabled){background:var(--bone);color:var(--ink)}
-html.in body :is(main,#_) .sh-pager button:disabled{opacity:.4;cursor:default}
+html.in body :is(main,#_) :is(button.sh-close){display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 var(--btn-px);border:1px solid var(--bone);border-radius:var(--btn-r);background:transparent;color:var(--bone);font:600 16px/1.25 var(--font-display);text-decoration:none;transition:background-color var(--m-hover) var(--m-ease), color var(--m-hover) var(--m-ease)}
+html.in body :is(main,#_) :is(button.sh-close):hover:not(:disabled){background:var(--bone);color:var(--ink)}
 html.in body :is(main,#_) .open-comms .btn-solid{background:#141210;border-color:#141210;color:#f2eee8!important}
 html.in body :is(main,#_) .open-comms .btn-solid:hover{background:#3a332e;border-color:#3a332e}
 /* the header button is the homepage's */

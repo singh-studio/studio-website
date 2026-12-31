@@ -58,12 +58,11 @@ def deeper(fragment, up):
 
 
 def bar(current, up):
-    """current is templates, plugins or kits; "" for the shop front."""
-    links = [("templates", "Templates", "templates.html"), ("plugins", "Plugins", "plugins/"),
-             ("kits", "Kits", "shop/document-kits/")]
+    """current is templates or plugins; "" for the shop front."""
+    links = [("templates", "Templates", "templates.html"), ("plugins", "Plugins", "plugins/")]
     here = "".join(f'<a href="{up}{href}"' + (' aria-current="page"' if k == current else "") + f">{name}</a>"
                    for k, name, href in links)
-    help_name = {"plugins": "Plugin", "templates": "Template", "kits": "Document kit"}.get(current, "Order")
+    help_name = {"plugins": "Plugin", "templates": "Template"}.get(current, "Order")
     return f'''<nav class="sh-bar" aria-label="Shop">
       <div class="sh-bar-in">
         <div class="sh-bar-set">{here}</div>
@@ -91,11 +90,6 @@ def screen(template_id, up, eager=False, first=False):
     return (f'<img class="sh-screen" src="{base}.webp" srcset="{base}-560.webp 560w, {base}.webp 900w" '
             f'sizes="(max-width: 700px) 72vw, (max-width: 1099px) 35vw, (max-width: 1700px) 24vw, 420px" alt="" width="900" height="1055" '
             f'loading="{load}"{priority} decoding="async">')
-
-
-def cover(kit, up):
-    tall = " tall" if kit["slug"] == "small-charity-impact-kit" else ""
-    return f'<img class="sh-cover{tall}" src="{up}shop/assets/{kit["slug"]}/{kit["pages"][0][0]}.jpg" alt="" loading="lazy" decoding="async">'
 
 
 def drawing(plugin):
@@ -174,11 +168,6 @@ def buy_data(slugs, up):
                          "checkout": b["checkout"],
                          "pics": [f"{up}shop/assets/stills/plugin-{p['slug']}.webp" for p in shop["plugins"]],
                          "docs": f"{up}plugins/docs/"}
-    for k in shop["kits"]:
-        if k["slug"] in slugs:
-            out[k["slug"]] = {"name": k["name"], "kind": "kit", "one": k["price"], "checkout": k["checkout"],
-                              "pics": [f"{up}shop/assets/{k['slug']}/{k['pages'][0][0]}.jpg"],
-                              "licence": k["licence"], "files": k["files"]}
     return out
 
 

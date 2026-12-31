@@ -16,7 +16,7 @@ C = {
  "websites": ("websites/index.html", "fan", "Websites", "Designed, written and built in Wellington", None, {"pics": [T % "chapel", "signature/screens/margin-home.webp", T % "pass"]}),
  "guide-website-costs": ("guides/website-costs-nz/index.html", "bars", "What a website costs in New Zealand", "A buyer’s guide", None, {}),
  "ready-made": ("templates.html", "fan", "Website templates", "Ready-made sites, set up with your content", None, {"pics": [T % "commons", T % "lodge", T % "counter"]}),
- "shop": ("shop/index.html", "fan", "Shop", "Website templates, plugins and document kits", None, {"pics": [T % "folio", T % "storefront", T % "edition"]}),
+ "shop": ("shop/index.html", "fan", "Shop", "Website templates and plugins", None, {"pics": [T % "folio", T % "storefront", T % "edition"]}),
  "signature": ("signature/index.html", "shot", "Signature", "An original website, designed around you", "signature/screens/margin-home.webp", {"dark": 1}),
  "experience": ("experience/index.html", "photo", "Experience", "Custom interactive websites", "assets/img/home/lamp-wide-on.webp", {"pos": "70% 60%", "noscrim": 1}),
  "work": ("work.html", "photo", "The work", "Websites, apps, audio and photography", "assets/img/home/bridge-2560.webp", {"pos": "50% 62%"}),
@@ -40,14 +40,10 @@ C = {
  "case-rhythms": ("case-rhythms.html", "photo", "The Rhythms Podcast", "", W % "rhythms", {"half": 1, "pos": "67% 0%", "panel": 740}),
  "case-wcn": ("case-wcn.html", "photo", "Wellington Church Network", "Website", W % "wcn", {"pos": "50% 60%"}),
  "case-ndcu": ("ndcu/index.html", "photo", "NDCU", "Brand identity and website", "assets/img/home/ndcu-sea-2560.webp", {"pos": "50% 45%"}),
- "kit-sponsorship": ("shop/community-event-sponsorship-kit/index.html", "shot", "Event Sponsorship Kit", "", "shop/assets/community-event-sponsorship-kit/cover.jpg", {"ar": "4/3", "size": 74}),
- "kit-impact": ("shop/small-charity-impact-kit/index.html", "shot", "Small Charity Impact Kit", "", "shop/assets/small-charity-impact-kit/product-preview.jpg", {"ar": "4/3"}),
- "kit-handover": ("shop/website-handover-kit/index.html", "shot", "Website Handover Kit", "", "shop/assets/website-handover-kit/website-handover-kit.jpg", {"ar": "4/3"}),
- "kits": ("shop/document-kits/index.html", "shot", "Document kits", "Ready to edit and send", "shop/assets/small-charity-impact-kit/product-preview.jpg", {"ar": "4/3"}),
 }
 for slug, pic, title in [("accommodation","lodge","Accom&shy;modation"),("accountant-and-professional","ledger","Accountants and advisers"),("builder-and-trades","toolbelt","Builders and trades"),("cafe-and-food","counter","Cafés and food"),("church-and-parish","chapel","Churches and parishes"),("community-and-charity","commons","Community and charity"),("conference-and-events","programme","Conferences and events"),("early-learning","sandpit","Early learning"),("health-clinic","treatment-room","Health clinics"),("news-and-publishing","edition","News and publishing"),("personal-trainer-and-gym","fieldhouse","Trainers and gyms"),("photographer-and-portfolio","folio","Photo&shy;graphers"),("restaurant-and-takeaway","pass","Restaurants and takeaways"),("salon-and-barber","mirror","Salons and barbers"),("small-shop","storefront","Small shops")]:
     C["template-" + slug] = (f"website-templates/{slug}/index.html", "shot", title, "Website template", T % pic, {"size": 72 if "&shy;" in title or "Restaurants" in title or "Accountants" in title or "Conferences" in title else 80})
-SAME = {"privacy/index.html": "home", "shop/licences/index.html": "shop"}
+SAME = {"privacy/index.html": "home"}
 
 CSS = """@font-face{font-family:Sw;src:url(/assets/fonts/switzer-variable.woff2);font-weight:100 900}
 *{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;position:relative;background:#ebe8e5;color:#141210;font-family:Sw;-webkit-font-smoothing:antialiased}

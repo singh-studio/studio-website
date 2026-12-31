@@ -1,24 +1,22 @@
 #!/usr/bin/env python3
-"""Write the plugin pages, the document kits page and the kit pages.
+"""Write the plugin pages.
 
     python3 bin/build-products.py           # write the pages
     python3 bin/build-products.py --check   # exit 1 if any page is out of date
 
-Written: plugins/index.html, plugins/<slug>/ (six), plugins/bundle/,
-shop/document-kits/ and shop/<kit>/ (three). Product facts, prices, checkout
-links, steps, features, questions and head tags are all in bin/shop-data.json.
+Written: plugins/index.html, plugins/<slug>/ (six) and plugins/bundle/.
+Product facts, prices, checkout links, steps, features, questions and head tags are all in bin/shop-data.json.
 The nav and footer are copied from templates.html. The demos, docs, guides,
 licence, privacy and support pages are not touched.
 
 These replace the pages the plugin store build (Plugins/store) used to write
 into plugins/, so do not sync that build over the top of them.
 """
-from shop_common import SITE, bar, buy_link, card, cover, drawing, esc, finish, ld, page, panel, shop, usd
+from shop_common import SITE, bar, buy_link, card, drawing, esc, finish, ld, page, panel, shop, usd
 
 NOTE = "Written by bin/build-products.py from bin/shop-data.json. Edit those, then run it."
 plugins = shop["plugins"]
 bundle = shop["bundle"]
-kits = shop["kits"]
 
 
 def make(up, head, main, cta=False):
@@ -170,77 +168,6 @@ def bundle_page():
     return make(up, b["head"], main, cta=True)
 
 
-# ---------- shop/document-kits/ ----------
-def kits_index():
-    up = "../../"
-    title = "Document kits | Singh Studio"
-    low = usd(min(k["price"] for k in kits))
-    desc = f"Editable reports, handovers and proposals from {low}. Fill them in yourself in Word, PowerPoint and Excel."
-    url = SITE + "shop/document-kits/"
-    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": i, "name": n, "item": SITE + u}
-        for i, (n, u) in enumerate([("Home", ""), ("Shop", "shop/"), ("Document kits", "shop/document-kits/")], 1)]}
-    image = f"{SITE}shop/assets/{kits[0]['slug']}/{kits[0]['pages'][0][0]}.jpg"
-    head = [f"<title>{title}</title>", f'<meta name="description" content="{desc}">',
-            f'<link rel="canonical" href="{url}">', '<meta property="og:type" content="website">',
-            '<meta property="og:site_name" content="Singh Studio">', f'<meta property="og:title" content="{title}">',
-            f'<meta property="og:description" content="{desc}">', f'<meta property="og:url" content="{url}">',
-            f'<meta property="og:image" content="{image}">',
-            '<meta name="twitter:card" content="summary_large_image">',
-            ld(crumbs)]
-    cards = "\n      ".join(
-        card(f"../{k['slug']}/", cover(k, up), k["mount"], k["name"], k["short"], usd(k["price"]),
-             f' data-track="shop_view" data-track-label="{k["slug"]}"') for k in kits)
-    main = f'''    {bar("kits", up)}
-    <div class="sh-pane">
-      <header class="sh-head">
-        <h1>Document kits</h1>
-        <p>Fill them in yourself in Word, PowerPoint and Excel.</p>
-      </header>
-      <div class="sh-grid">
-      {cards}
-      </div>
-    </div>'''
-    return make(up, head, main, cta=True)
-
-
-# ---------- shop/<kit>/ ----------
-def kit_page(k):
-    up = "../../"
-    pics = "".join(
-        f'<img src="../assets/{k["slug"]}/{name}.jpg" alt="{esc(alt)}"' + (' loading="lazy" hidden' if i else "") + ">"
-        for i, (name, alt) in enumerate(k["pages"]))
-    specs = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in k["specs"])
-    details = "\n".join(
-        section(anchor, s["title"], "        " + s["html"].replace('href="/shop/licences/"', 'href="../licences/"'))
-        for anchor, s in zip(("included", "software", "licence", "before"), k["sections"]))
-    main = f'''    {bar("kits", up)}
-    <div class="sh-pane sh-one" data-product="{k["slug"]}" data-name="{esc(k["name"])}" data-price="{k["price"]}">
-      {back("../document-kits/", "All kits")}
-      <div class="sh-split">
-        <div class="sh-viewer">
-          <div class="sh-mount sh-mount-kit" style="--mount:{k["mount"]}">{pics}</div>
-          <div class="sh-pager" hidden><button type="button" data-step="-1">Previous</button><span aria-live="polite">1 of {len(k["pages"])}</span><button type="button" data-step="1">Next</button></div>
-          <p class="sh-stage-note">{k["previewNote"]}</p>
-        </div>
-        <div class="sh-info">
-          <h1>{k["name"]}</h1>
-          <p class="sh-line">{k["line"]}</p>
-          <p class="sh-muted">{k["files"]}</p>
-          <p class="sh-muted">{k["licence"]}</p>
-          {buy_link(k["slug"], k["checkout"], "Buy for " + usd(k["price"]), k["price"])}
-          <a class="sh-link" href="#included">What’s in it</a>
-          <p class="sh-muted">{k["purchaseNote"]}</p>
-          <dl class="sh-specs">{specs}</dl>
-        </div>
-      </div>
-{details}
-    </div>{panel([k["slug"]], up)}'''
-    return make(up, k["head"], main, cta=True)
-
-
-pages = {"plugins/index.html": plugins_index(), "plugins/bundle/index.html": bundle_page(),
-         "shop/document-kits/index.html": kits_index()}
+pages = {"plugins/index.html": plugins_index(), "plugins/bundle/index.html": bundle_page()}
 pages.update({f"plugins/{p['slug']}/index.html": plugin_page(p) for p in plugins})
-pages.update({f"shop/{k['slug']}/index.html": kit_page(k) for k in kits})
 finish(pages)

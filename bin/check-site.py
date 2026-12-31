@@ -17,9 +17,9 @@ Checks:
   7. node --check        — syntax-checks the site's JS files (skipped w/ warning if node absent).
   8. Template demos     — every page under templates/ has its own title and is noindex.
   9. Shop pages         — bin/build-shop.py, build-templates.py, build-products.py and build-help.py each have
-                           nothing left to write (--check). shop/index.html and
-                           shop/document-kits/ are held to checks 1, 3, 4 and 6 like
-                           templates.html; the plugin and kit pages to 1, 3 and 6 (their
+                           nothing left to write (--check). shop/index.html is
+                           held to checks 1, 3, 4 and 6 like templates.html;
+                           the plugin pages to 1, 3 and 6 (their
                            head tags are the ones they have always had).
 
 Scope: only tracked/site files (root *.html, templates/*.html, website-templates/, css/, js/, assets/), via `git ls-files`
@@ -44,7 +44,9 @@ NON_NAV_PAGES = {"404.html", "home.html", "together.html", "thoughts.html", "tho
 # Redirect stubs in subfolders (charity-websites/ and web-design-wellington/ now point at
 # not-for-profit-websites/). Like together.html they are scanned for links and tag balance but
 # are not nav pages and not indexable.
-REDIRECT_HTML = ("charity-websites/index.html", "web-design-wellington/index.html", "services/podcast-production/index.html")
+REDIRECT_HTML = ("charity-websites/index.html", "web-design-wellington/index.html", "services/podcast-production/index.html",
+                 "shop/document-kits/index.html", "shop/small-charity-impact-kit/index.html",
+                 "shop/website-handover-kit/index.html", "shop/community-event-sponsorship-kit/index.html", "shop/licences/index.html")
 
 # The plugin store's own sitemap, merged into sitemap.xml (see check 5).
 STORE_SITEMAP = "plugins/sitemap-plugins.xml"
@@ -132,13 +134,12 @@ SERVICES_HTML = sorted(
 # One page per website template, written by bin/build-templates.py.
 WEBSITE_TEMPLATE_HTML = sorted(f for f in ALL_FILES if re.fullmatch(r"website-templates/[^/]+/index\.html", f))
 REDIRECT_PAGES = sorted(f for f in ALL_FILES if f in REDIRECT_HTML)
-# The shop front (bin/build-shop.py) and the document kits page (bin/build-products.py).
-SHOP_HTML = [f for f in ALL_FILES if f in ("shop/index.html", "shop/document-kits/index.html")]
-# Plugin and kit pages (bin/build-products.py) and plugin help pages (bin/build-help.py). Listed in the store sitemaps.
+# The shop front (bin/build-shop.py).
+SHOP_HTML = [f for f in ALL_FILES if f in ("shop/index.html",)]
+# Plugin pages (bin/build-products.py) and plugin help pages (bin/build-help.py). Listed in the store sitemaps.
 PRODUCT_HTML = sorted(f for f in ALL_FILES if re.fullmatch(
     r"plugins/(index\.html|(bundle|team-directory|resource-library|events-explorer|sermon-shelf|giving-kit|service-times)/index\.html)"
-    r"|plugins/(changelog|docs|guides|licence|privacy|support)/index\.html|plugins/guides/[a-z-]+/index\.html"
-    r"|shop/[a-z-]+-kit/index\.html", f))
+    r"|plugins/(changelog|docs|guides|licence|privacy|support)/index\.html|plugins/guides/[a-z-]+/index\.html", f))
 # The website offer (the hub and the two larger packages), the NDCU case study and the privacy page.
 OFFER_HTML = [f for f in ALL_FILES if f in ("websites/index.html", "signature/index.html", "experience/index.html", "ndcu/index.html", "privacy/index.html", "guides/website-costs-nz/index.html")]
 # The estimate, the demos and the concept shows stay out of search: links, tag balance and noindex.
@@ -366,7 +367,7 @@ EXPECTED_NAV = ["Work", "Websites", "Services", "Kris"]  # Shop lives in the foo
 EXPECTED_MENU = ["Work", "Websites", "Services", "Kris", "Get in touch"]
 EXPECTED_FOOTER = ["Website options", "Not-for-profits", "Squarespace", "Website care", "Fix and refresh",
                    "Communications", "AI and apps", "Film and photography", "Audio",
-                   "Work", "Kris", "Plugins and kits", "Contact"]
+                   "Work", "Kris", "Shop", "Contact"]
 EXPECTED_PHONE_FOOTER = ["Work", "Websites", "Services", "Shop", "Kris", "Contact"]
 
 
@@ -548,7 +549,7 @@ def check_sitemap():
             # lists its own indexable pages in plugins/sitemap-plugins.xml; those are merged in.
             store = count_sitemap_urls(read(STORE_SITEMAP)) if STORE_SITEMAP in ALL_FILES_SET else 0
             store += count_sitemap_urls(read(SHOP_SITEMAP)) if SHOP_SITEMAP in ALL_FILES_SET else 0
-            # the shop front and kits page are already indexable pages, so don't count them twice.
+            # the shop front is already an indexable page, so don't count them twice.
             if SHOP_HTML and SHOP_SITEMAP in ALL_FILES_SET:
                 store -= sum(read(SHOP_SITEMAP).count(f"<loc>{CANONICAL_HOST}{p[:-len('index.html')]}</loc>") for p in SHOP_HTML)
             expected = len(INDEXABLE_PAGES) + store

@@ -1,5 +1,5 @@
 /* The shop pages: the buying panel, the Lemon Squeezy checkout, the name preview
-   on a template page, the plugin demo and the kit page viewer.
+   on a template page and the plugin demo.
    Every page is complete without this: buy buttons are real checkout links. */
 (function () {
   'use strict';
@@ -117,28 +117,6 @@
     run();
   })();
 
-  /* ---------- kit pages, one at a time ---------- */
-  var pager = $('.sh-pager');
-  if (pager) (function () {
-    var pics = $$('.sh-mount-kit img'), count = $('span', pager), prev = $('[data-step="-1"]', pager), next = $('[data-step="1"]', pager);
-    var at = 0, last = pics.length - 1;
-    pager.hidden = false;
-    function mark(i) {
-      at = i;
-      pics.forEach(function (p, n) { p.hidden = n !== i; });
-      count.textContent = (i + 1) + ' of ' + pics.length;
-      /* move focus before disabling the button that holds it */
-      if (i === 0 && d.activeElement === prev) { next.disabled = false; next.focus(); }
-      if (i === last && d.activeElement === next) { prev.disabled = false; prev.focus(); }
-      prev.disabled = i === 0;
-      next.disabled = i === last;
-    }
-    mark(0);
-    [prev, next].forEach(function (b) {
-      b.addEventListener('click', function () { mark(Math.max(0, Math.min(last, at + Number(b.dataset.step)))); });
-    });
-  })();
-
   /* ---------- dialogs ---------- */
   var panel = $('#shPanel'), demoBox = $('#shDemo'), opener = null;
   function show(dlg, from) {
@@ -219,7 +197,7 @@
   function restrictedPlan() { return ['Basic', 'Personal', 'I’m not sure'].includes(chosenPlan); }
   function syncPlan() {
     var selector = $('#shPlan', body);
-    if (!selector) return; // Document kits have no Squarespace requirement.
+    if (!selector) return;
     var blocked = restrictedPlan();
     var upsell = $('[data-bundle]', body);
     if (upsell) upsell.hidden = blocked;
@@ -232,26 +210,22 @@
     else checkout.href = url();
   }
   function buyForm() {
-    var i = order.item, kit = i.kind === 'kit', bundle = i.kind === 'bundle';
-    var pic = '<div class="sh-item-pic' + (bundle ? ' sh-item-six' : kit ? ' sh-item-kit' : '') + '">' +
+    var i = order.item, bundle = i.kind === 'bundle';
+    var pic = '<div class="sh-item-pic' + (bundle ? ' sh-item-six' : '') + '">' +
       i.pics.map(function (p) { return '<img src="' + p + '" alt="">'; }).join('') + '</div>';
     var html = '<div class="sh-item">' + pic + '<p class="sh-item-name">' + esc(i.name) + '</p></div>';
-    if (kit) {
-      html += '<dl class="sh-terms"><div><dt>Licence</dt><dd>' + esc(i.licence) + '</dd></div><div><dt>Files</dt><dd>' + esc(i.files) + '</dd></div></dl>';
-    } else {
-      html += '<fieldset><legend>How many websites?</legend>' +
-        '<label class="sh-opt"><input type="radio" name="lic" value="single"' + (order.many ? '' : ' checked') + '><span>One website</span><b>' + usd(i.one) + '</b></label>' +
-        '<label class="sh-opt"><input type="radio" name="lic" value="unlimited"' + (order.many ? ' checked' : '') + '><span>Unlimited websites<small>For designers and agencies</small></span><b>' + usd(i.many) + '</b></label></fieldset>' +
-        '<div class="sh-field"><label for="shPlan">Will it work on my Squarespace plan?</label><select id="shPlan"><option value="">Choose your plan</option>' +
-        DATA.plans.map(function (p) { return '<option' + (p === chosenPlan ? ' selected' : '') + '>' + p + '</option>'; }).join('') +
-        '</select><p class="sh-plan-out" aria-live="polite">' + planAnswer(chosenPlan) + '</p></div>';
-      if (!bundle && DATA.items.bundle) html += '<button type="button" class="sh-link sh-upsell" data-bundle>Or get all six for ' + usd(order.many ? DATA.items.bundle.many : DATA.items.bundle.one) + '</button>';
-    }
-    if (!kit) html += '<a class="sh-link sh-check-plan" hidden href="/index.html?about=' + encodeURIComponent(i.name + ' plan check') + '#contact">Ask Kris to check my plan</a>';
+    html += '<fieldset><legend>How many websites?</legend>' +
+      '<label class="sh-opt"><input type="radio" name="lic" value="single"' + (order.many ? '' : ' checked') + '><span>One website</span><b>' + usd(i.one) + '</b></label>' +
+      '<label class="sh-opt"><input type="radio" name="lic" value="unlimited"' + (order.many ? ' checked' : '') + '><span>Unlimited websites<small>For designers and agencies</small></span><b>' + usd(i.many) + '</b></label></fieldset>' +
+      '<div class="sh-field"><label for="shPlan">Will it work on my Squarespace plan?</label><select id="shPlan"><option value="">Choose your plan</option>' +
+      DATA.plans.map(function (p) { return '<option' + (p === chosenPlan ? ' selected' : '') + '>' + p + '</option>'; }).join('') +
+      '</select><p class="sh-plan-out" aria-live="polite">' + planAnswer(chosenPlan) + '</p></div>';
+    if (!bundle && DATA.items.bundle) html += '<button type="button" class="sh-link sh-upsell" data-bundle>Or get all six for ' + usd(order.many ? DATA.items.bundle.many : DATA.items.bundle.one) + '</button>';
+    html += '<a class="sh-link sh-check-plan" hidden href="/index.html?about=' + encodeURIComponent(i.name + ' plan check') + '#contact">Ask Kris to check my plan</a>';
     html += '<div class="sh-pay"><p class="sh-total" aria-live="polite"><span>Total</span><b>' + usd(price()) + '</b></p>' +
       '<a class="sh-btn sh-btn-red sh-wide lemonsqueezy-button" data-checkout href="' + url() + '">Go to checkout</a>' +
       '<p class="sh-fine">' + DATA.fine + '</p></div>';
-    step(bundle ? 'Buy all six plugins' : kit ? 'Buy this kit' : 'Buy this plugin', html);
+    step(bundle ? 'Buy all six plugins' : 'Buy this plugin', html);
     syncPlan();
     bind();
   }
@@ -285,12 +259,12 @@
 
   d.addEventListener('click', function (e) {
     var buy = e.target.closest('a[data-buy]');
-    if (buy && restrictedPlan() && DATA.items[buy.dataset.buy]?.kind !== 'kit') e.preventDefault();
+    if (buy && restrictedPlan()) e.preventDefault();
     if (!buy || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var slug = buy.dataset.buy, it = DATA.items[slug];
     if (!it) return;
     e.preventDefault();
-    order = { slug: slug, item: it, many: it.kind !== 'kit' && licence() };
+    order = { slug: slug, item: it, many: licence() };
     buyForm();
     show(panel, buy);
     heading.focus({ preventScroll: true });
