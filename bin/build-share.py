@@ -12,7 +12,7 @@ SV = "assets/img/services/"
 # name: (page, kind, title, line, picture, options)
 C = {
  "home": ("index.html", "home", "Singh Studio", "Websites, communications, photography, audio and film", "assets/img/home/kris-full.webp", {}),
- "kris": ("kris.html", "kris", "Kris<br>Singh", "Creative and communications, Wellington", "assets/img/home/kris-brick-cutout.webp", {}),
+ "kris": ("kris.html", "photo", "Kris<br>Singh", "Creative and communications, Wellington", "assets/img/kris-headshot.jpg", {"half": 1, "pos": "50% 20%"}),
  "websites": ("websites/index.html", "fan", "Websites", "Designed, written and built in Wellington", None, {"pics": [T % "chapel", "signature/screens/margin-home.webp", T % "pass"]}),
  "guide-website-costs": ("guides/website-costs-nz/index.html", "bars", "What a website costs in New Zealand", "A buyer’s guide", None, {}),
  "ready-made": ("templates.html", "fan", "Website templates", "Ready-made sites, set up with your content", None, {"pics": [T % "commons", T % "lodge", T % "counter"]}),
