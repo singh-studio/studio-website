@@ -16,7 +16,7 @@ Checks:
   6. Tag balance         — HTMLParser stack-based balance check per page.
   7. node --check        — syntax-checks the site's JS files (skipped w/ warning if node absent).
   8. Template demos     — every page under templates/ has its own title and is noindex.
-  9. Shop pages         — bin/build-shop.py, build-templates.py and build-products.py each have
+  9. Shop pages         — bin/build-shop.py, build-templates.py, build-products.py and build-help.py each have
                            nothing left to write (--check). shop/index.html and
                            shop/document-kits/ are held to checks 1, 3, 4 and 6 like
                            templates.html; the plugin and kit pages to 1, 3 and 6 (their
@@ -134,9 +134,10 @@ WEBSITE_TEMPLATE_HTML = sorted(f for f in ALL_FILES if re.fullmatch(r"website-te
 REDIRECT_PAGES = sorted(f for f in ALL_FILES if f in REDIRECT_HTML)
 # The shop front (bin/build-shop.py) and the document kits page (bin/build-products.py).
 SHOP_HTML = [f for f in ALL_FILES if f in ("shop/index.html", "shop/document-kits/index.html")]
-# Plugin and kit pages, also written by bin/build-products.py. Listed in the store sitemaps.
+# Plugin and kit pages (bin/build-products.py) and plugin help pages (bin/build-help.py). Listed in the store sitemaps.
 PRODUCT_HTML = sorted(f for f in ALL_FILES if re.fullmatch(
     r"plugins/(index\.html|(bundle|team-directory|resource-library|events-explorer|sermon-shelf|giving-kit|service-times)/index\.html)"
+    r"|plugins/(changelog|docs|guides|licence|privacy|support)/index\.html|plugins/guides/[a-z-]+/index\.html"
     r"|shop/[a-z-]+-kit/index\.html", f))
 # The website offer (the hub and the two larger packages), the NDCU case study and the privacy page.
 OFFER_HTML = [f for f in ALL_FILES if f in ("websites/index.html", "signature/index.html", "experience/index.html", "ndcu/index.html", "privacy/index.html", "guides/website-costs-nz/index.html")]
@@ -675,7 +676,7 @@ def check_unlisted():
 
 def check_shop_current():
     runs = [subprocess.run([sys.executable, f"bin/{name}.py", "--check"], cwd=ROOT, capture_output=True, text=True)
-            for name in ("build-shop", "build-templates", "build-products")]
+            for name in ("build-shop", "build-templates", "build-products", "build-help")]
     ok = all(p.returncode == 0 for p in runs)
     record("9. Shop pages are current", ok, "\n".join((p.stdout + p.stderr).strip() for p in runs))
 

@@ -1,55 +1,188 @@
-<!doctype html>
-<html lang="en-NZ" class="no-js" data-licence="single">
+<!DOCTYPE html>
+<!-- Written by bin/build-help.py from bin/plugin-help.json. Edit those, then run it. -->
+<html lang="en-NZ" class="in" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>What’s changed · Singh Studio Plugins</title>
-<meta name="description" content="Release notes for every Singh Studio plugin for Squarespace, listing what changed in each version.">
-<link rel="canonical" href="https://www.singhstudio.co.nz/plugins/changelog/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <style>html{background:#ebe8e5}</style>
+  <meta name="theme-color" content="#ebe8e5">
+  <title>What’s changed · Singh Studio Plugins</title>
+  <meta name="description" content="Release notes for every Singh Studio plugin for Squarespace, listing what changed in each version.">
+  <link rel="canonical" href="https://www.singhstudio.co.nz/plugins/changelog/">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "What’s changed · Singh Studio Plugins", "description": "Release notes for every Singh Studio plugin for Squarespace, listing what changed in each version.", "url": "https://www.singhstudio.co.nz/plugins/changelog/", "inLanguage": "en-NZ", "publisher": {"@type": "Organization", "name": "Singh Studio", "url": "https://www.singhstudio.co.nz/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Plugins", "item": "https://www.singhstudio.co.nz/plugins/"}, {"@type": "ListItem", "position": 2, "name": "What’s changed", "item": "https://www.singhstudio.co.nz/plugins/changelog/"}]}</script>
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Singh Studio Shop">
-<meta property="og:title" content="What’s changed · Singh Studio Plugins">
-<meta property="og:description" content="Release notes for every Singh Studio plugin for Squarespace, listing what changed in each version.">
-<meta property="og:url" content="https://www.singhstudio.co.nz/plugins/changelog/">
-<meta property="og:image" content="https://www.singhstudio.co.nz/plugins/assets/img/og-catalog.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0c0b09">
-<script>(function(d){d.classList.remove('no-js');try{if(sessionStorage.getItem('ssp-licence')==='unlimited')d.setAttribute('data-licence','unlimited')}catch(e){}})(document.documentElement)</script>
-<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/switzer-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/store.css">
-
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Singh Studio Shop">
+  <meta property="og:title" content="What’s changed · Singh Studio Plugins">
+  <meta property="og:description" content="Release notes for every Singh Studio plugin for Squarespace, listing what changed in each version.">
+  <meta property="og:url" content="https://www.singhstudio.co.nz/plugins/changelog/">
+  <meta property="og:image" content="https://www.singhstudio.co.nz/plugins/assets/img/og-catalog.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/img/favicon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/fonts/switzer-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css?v=7ab4486073">
+  <link rel="stylesheet" href="../../css/shop.css?v=ffc01a32a7">
+  <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
+  <link rel="stylesheet" href="../../css/inner.css?v=51524b4808">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="mark" href="https://www.singhstudio.co.nz/" aria-label="Singh Studio home">S<span class="d">·</span><span class="s">/</span><span class="d">·</span>S</a>
-    <a class="mark-sub" href="/shop/">Shop</a>
-    <nav aria-label="Plugins"><a href="../"><span class="n">01</span>Plugins</a><a href="../bundle/"><span class="n">02</span>Bundle</a><a href="../guides/"><span class="n">03</span>Guides</a><a href="../docs/"><span class="n">04</span>Docs</a><a href="../support/"><span class="n">05</span>Support</a></nav>
-    <span class="clock" aria-hidden="true"></span>
-    <a class="btn btn--sm" href="../bundle/" data-track="bundle_click" data-track-label="header">Get all 6</a>
-  </div>
-</header>
-<main id="main">
-<section class="block"><div class="wrap prose"><p class="label">Changelog</p><h1>What’s changed</h1><h2>Team Directory</h2><h3 style="margin-top:22px;color:var(--bone)">1.0.0 (October 2026)</h3><p>First release.</p><ul><li>Reads any public Squarespace blog (7.0 and 7.1) with one post per person, through its JSON feed. Shows the first people within about a second, remembers the team between visits and checks for changes with one request.</li><li>Grid, list and Teams layouts, with black and white portraits that turn to colour on hover (or colour all the time) and a monogram for people without a photo.</li><li>Search across names, roles, teams, skills, languages and places, which ignores macrons and apostrophes.</li><li>Team buttons with live counts, location and language filters, and a sentence under the bar that says what&#39;s showing, with each part removable.</li><li>Profiles in a dialog with pronouns, role, teams, location, languages, &quot;Ask me about&quot;, a short bio, email and call buttons, a copy-email button and a link to the full profile.</li><li>Reads roles, emails, phones, pronouns, languages, locations and &quot;Ask me about&quot; from labelled lines in the post, and the role from the first paragraph when there&#39;s no &quot;Role:&quot; line. Editor&#39;s notes in [square brackets] are never shown.</li><li>Shareable links for people and filters (?team=person/…, ?team=t/…), and Back closes a profile.</li><li>Optional A to Z bar, a starting team, alphabetical or surname order, &quot;Show more&quot; for big teams, a contact suggestion when nothing matches, and fields that can be hidden.</li><li>Takes fonts, colours and button shape from the site, and floats its search bar beneath any fixed header.</li><li>Setup check at ?team=check.</li></ul><h2>Resource Library</h2><h3 style="margin-top:22px;color:var(--bone)">1.0.0 (October 2026)</h3><p>First release.</p><ul><li>Reads any public Squarespace blog (7.0 and 7.1) as a library, one post per resource. The first page shows within about a second, the rest loads in parallel, and a returning visitor&#39;s copy is checked for changes with one request.</li><li>Finds each resource&#39;s link in the post: a Squarespace file or any document, audio, video or zip link first, then Google Docs, Sheets, Slides, Drive, Dropbox, OneDrive, SharePoint or Box, then a YouTube or Vimeo video (playlists, live streams and unlisted Vimeo videos included), then the first other website, and otherwise the post itself. Works out the type from that link (PDF, Word, Document, Slides, Spreadsheet, Audio, Video, ZIP, Image, File, Link or Page) unless a Type: tag sets it.</li><li>Topics from categories and plain tags, or from categories and Topic: tags once any post uses one; audiences from Audience: tags; a featured row from a &quot;Featured&quot; category or tag; New badges for recent posts.</li><li>A bar that floats under the site&#39;s header with search, topic chips with live counts, type and audience filters, Newest, A–Z and Best match sorting, and a grid or list view. On narrow screens the filters move into a sheet.</li><li>Cards with a button that says what it does (&quot;Download PDF&quot;, &quot;Open in Google Drive&quot;, &quot;Watch video&quot;), a Details link, and a list of every file when a post holds several.</li><li>Shareable links for every view (?lib=topic/…, ?lib=type/…, ?lib=q/…) with a Back button that behaves.</li><li>Takes fonts, colours and button shape from the site, and draws a placeholder in the site&#39;s accent for resources without a thumbnail.</li><li>Setup check at ?lib=check.</li><li>Works in Safari 15.0 to 15.3, which has no &lt;dialog&gt;: the filters and file lists open as panels over a veil instead.</li></ul><h2>Events Explorer</h2><h3 style="margin-top:22px;color:var(--bone)">1.0.0 (October 2026)</h3><p>First release.</p><ul><li>Reads any public Squarespace events page (7.0 and 7.1), in either the list layout (every event in one request) or the calendar layout (this month and the five after it in parallel, other months on request). Remembers the events between visits and checks for changes with one request.</li><li>A list grouped by month, with a date tile, the time range, the venue with a map link, categories and the thumbnail on every event, plus Today, Tomorrow and Happening now labels.</li><li>A month calendar with titles on wide screens and dots on phones. Choosing a day filters the list below it, and the arrow keys move between days.</li><li>Search, category chips with counts, a When filter (upcoming, this week, this month, the next three months) and a Past events view, newest first.</li><li>Add to calendar on every event: Google Calendar, or an .ics file for Apple Calendar and Outlook, built in the browser.</li><li>Every time shows in the site&#39;s own time zone, with a zone label for visitors elsewhere, and online events also show the visitor&#39;s own time. Recognises all-day and multi-day events, and ignores Squarespace&#39;s starting map pin in New York.</li><li>Shareable links for every view (?events=cat/youth, ?events=month/2026-11, ?events=past), and the Back button works.</li><li>Takes fonts, colours and button shape from the site, and floats its filter bar beneath any fixed header.</li><li>Setup check at ?events=check.</li></ul><h2>Sermon Shelf</h2><h3 style="margin-top:22px;color:var(--bone)">1.0.0 (October 2026)</h3><p>First release.</p><ul><li>Reads any public Squarespace blog (7.0 and 7.1) through its JSON feed, showing the newest page within about a second and loading the rest of the archive in parallel year slices. Remembers the archive between visits and checks for changes with one request.</li><li>Latest sermon feature, series grid with artwork, a Scripture shelf of all 66 books, speakers, and an all-sermons list with year, series, speaker and book filters.</li><li>Search that understands passages, so &quot;Romans 8&quot; finds Romans 8:18–39 but not Romans 12:1–8.</li><li>Bible references read from titles, excerpts, tags, audio block titles and &quot;Scripture:&quot; lines, with the common abbreviations, and guarded against names and dates.</li><li>Floating player with skip, speed, lock-screen controls and resume. List rows show listening progress.</li><li>Shareable links for every view (?shelf=series/…, ?shelf=book/john).</li><li>Takes fonts, colours and button shape from the site, and floats its search bar beneath any fixed header.</li><li>Setup check at ?shelf=check.</li></ul><h2>Giving Kit</h2><h3 style="margin-top:22px;color:var(--bone)">1.0.0 (October 2026)</h3><p>First release.</p><ul><li>Four parts from one paste: a progress bar or thermometer, gift levels with Give buttons, a pledge calculator, and the full appeal with all three together.</li><li>Progress shows the total, the percentage of the goal, donors and days to go, counts up once when it&#39;s first seen, marks milestones as the total passes them, and says &quot;Goal reached&quot; when it&#39;s done. Labels sit under the bar when there&#39;s room and become a list on phones.</li><li>Optional live numbers from a published Google Sheet (CSV), falling back to the numbers on the page if the sheet can&#39;t be read.</li><li>The calculator takes preset or typed amounts, five frequencies and pledges over several years, and shows the total and what it could pay for.</li><li>Tax rules for New Zealand (a third back as a donation tax credit, the same maths as the Peniel Trust Growth Fund calculator), UK Gift Aid and Australia (deductible, with an estimate at the donor&#39;s tax rate), or none.</li><li>Give buttons fill in {amount}, {frequency}, {years}, {total} and {currency} on your giving page&#39;s address. Links like ?give=50-weekly-3y open the calculator already filled in.</li><li>Takes fonts, colours and button shape from the site, with guards for buttons that match their section and headings that don&#39;t read against it.</li><li>Setup check at ?give=check.</li></ul><h2>Service Times</h2><h3 style="margin-top:22px;color:var(--bone)">1.0.0 (October 2026)</h3><p>First release.</p><ul><li>Four styles from one set of settings: a next-service card, a slim bar, a weekly schedule and a &quot;We&#39;re live&quot; banner.</li><li>Weekly services, one-off specials that replace the usual services that day (or only the ones you name), and skipped weeks with a note.</li><li>Worked out in your own time zone (taken from Squarespace&#39;s settings by default), so daylight saving never moves a service. Visitors in other zones see the time where they are.</li><li>A countdown that updates every 30 seconds (&quot;in 2 days&quot;, &quot;in 3 h 20 min&quot;, &quot;starting now&quot;) and changes over on its own when a service ends or goes live.</li><li>Add to calendar for a single service (an .ics file, or Google Calendar) and directions through Google Maps.</li><li>The live window runs from a set number of minutes before a streamed service to a set number after it. ?services=live previews it.</li><li>Settings can live inside each block or once for the whole site. Curly quotes, comments and stray commas are tidied so they don&#39;t break the page.</li><li>Takes fonts, colours and button shape from the site, with guards for buttons that match their section and headings that don&#39;t read against it.</li><li>Setup check at ?services=check, including the next six services.</li></ul></div></section>
-</main>
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <p class="big"><a href="/shop/" style="text-decoration:none">Singh Studio <em>Shop</em></a></p>
-      <nav aria-label="Footer"><a href="../team-directory/">Team Directory</a><a href="../resource-library/">Resource Library</a><a href="../events-explorer/">Events Explorer</a><a href="../sermon-shelf/">Sermon Shelf</a><a href="../giving-kit/">Giving Kit</a><a href="../service-times/">Service Times</a><a href="../bundle/">The whole library</a></nav>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <a class="nav-mark" href="../../index.html" aria-label="Singh Studio — home">
+      <span>S</span><span class="nm-dot">·</span><span class="nm-slash">/</span><span class="nm-dot">·</span><span>S</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../../work.html">Work</a>
+      <a href="../../websites/">Websites</a>
+      <a href="../../services/">Services</a>
+      <a href="../../kris.html">Kris</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-solid btn-book" href="../../index.html#contact" data-cursor="GO" data-track="book_click" data-track-label="nav">Get in touch</a>
+      <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span>
+      </button>
     </div>
-    <div class="foot-bottom">
-      <span>© 2026 Singh Studio, Aotearoa New Zealand</span>
-      <span><a href="../support/#downloads">Downloads</a> · <a href="../guides/">Guides</a> · <a href="../docs/">Docs</a> · <a href="../support/">Support</a> · <a href="../licence/">Licence &amp; terms</a> · <a href="../privacy/">Privacy</a> · <a href="../changelog/">Changelog</a></span>
-      <a href="mailto:kris@singhstudio.co.nz">kris@singhstudio.co.nz</a>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu-links" aria-label="Menu">
+      <a class="m-row" href="../../work.html"><span class="m-word"><span>Work</span></span></a>
+      <a class="m-row" href="../../websites/"><span class="m-word"><span>Websites</span></span></a>
+      <a class="m-row" href="../../services/"><span class="m-word"><span>Services</span></span></a>
+      <a class="m-row" href="../../kris.html"><span class="m-word"><span>Kris</span></span></a>
+      <a href="../../index.html#contact" class="menu-cta">Get in touch</a>
+    </nav>
+    <div class="menu-row">
+      <a href="mailto:kris@singhstudio.co.nz" data-track="email_click">kris@singhstudio.co.nz</a>
     </div>
   </div>
-</footer>
-<script type="application/json" id="store-config">{"checkout":{"team-directory":{"single":"https://singhstudio.lemonsqueezy.com/checkout/custom/cc0fe12e-a1ab-4d7c-9ff9-5c11984bbf15?signature=57b1a8c36b0f289c5b14d3bf94bbd86129803d85c0370bbca8b1e97b375df7db","unlimited":"https://singhstudio.lemonsqueezy.com/checkout/custom/c7347255-39ee-4bc4-9d79-89a4fb098b12?signature=015f9327e96aa4747ada01fc1b480a9e17dd278273a5c34f78531fb8178534a1"},"resource-library":{"single":"https://singhstudio.lemonsqueezy.com/checkout/custom/495e41b1-b830-4fe1-8e65-a74d8ff47f44?signature=128369a5063bf0c774950f01df6fad21ce644fd63ce90934ffb65763ae7ff029","unlimited":"https://singhstudio.lemonsqueezy.com/checkout/custom/a45a5143-c326-4c17-83fa-c0dc86f7f822?signature=3dd6794c981da8ea16de6de6314e3f10f85cf6b9fa6cff265c994a9f0de6a19f"},"events-explorer":{"single":"https://singhstudio.lemonsqueezy.com/checkout/custom/ba53e624-c048-46d7-8d89-760fb7c0100e?signature=903d829e75ee795f42822141acbec2905089f2785c149887e43ae89bf5186eb9","unlimited":"https://singhstudio.lemonsqueezy.com/checkout/custom/e6dbf334-46fd-48f3-a451-c9c7a2d5f66b?signature=71ebd072b754fd58b65ff0c1e53c4fed25e8a230eba8f6229dea6d38610aa11a"},"sermon-shelf":{"single":"https://singhstudio.lemonsqueezy.com/checkout/custom/89d3d621-a1e6-4b17-b032-9623e427187b?signature=0bcc9616bb4abefbd73cc4adc2275033c5a679ed4b95c3e01fd63157147324f6","unlimited":"https://singhstudio.lemonsqueezy.com/checkout/custom/53a3a470-c2c3-4750-8a8e-ca5848a69d0c?signature=4735c4d33375b538088a98a757e8ab934907d188f2a9d71cb38ff8a318bc4434"},"giving-kit":{"single":"https://singhstudio.lemonsqueezy.com/checkout/custom/e2df6615-579a-4688-944b-c3aa1433a53f?signature=1d9293f33f3f67c409cc99353b8d9681a56537dd80577b78d6a2c612f3fc3201","unlimited":"https://singhstudio.lemonsqueezy.com/checkout/custom/dcb825e9-4d78-4b31-862b-f06434a7bbfc?signature=469935e2a74a2a14548d4120388a64fba65d7db94b860b86b32d7e6ea5b45289"},"service-times":{"single":"https://singhstudio.lemonsqueezy.com/checkout/custom/188ab8b0-e976-414b-aecf-8957762a009d?signature=39fbdb3cea7230fe99a94abadb668571db8fb36f7c0c380e83f32b8b989b4df1","unlimited":"https://singhstudio.lemonsqueezy.com/checkout/custom/e2b31af6-9910-4d40-a208-c9a712aa4256?signature=6af07c61e84a51100a1e32ae49272c062296ac2a1bf2def2b06af93389ce77ec"},"bundle":{"single":"https://singhstudio.lemonsqueezy.com/checkout/custom/5da735da-5680-4eaf-96dd-ac245084c6b1?signature=0b00de52ffaff7eb304c50e74c82d871505a9c65fb20785c2e002499150abec0","unlimited":"https://singhstudio.lemonsqueezy.com/checkout/custom/c1431682-7b02-4ea6-a581-e5decc7f648f?signature=7a9410f8fae637864df7f2a5ebeec8d6617f68f2630f579e8fdb8b9419a3a0ba"}},"email":"kris@singhstudio.co.nz","analytics":{"ga4":""}}</script>
-<script src="../assets/store.js" defer></script>
+
+  <main id="main" class="sh">
+    <nav class="sh-bar" aria-label="Shop">
+      <div class="sh-bar-in">
+        <div class="sh-bar-set"><a href="../../templates.html">Templates</a><a href="../../plugins/" aria-current="page">Plugins</a><a href="../../shop/document-kits/">Kits</a></div>
+        <details class="sh-orders"><summary>Orders &amp; help</summary>
+          <div><p>Use the email address you used at checkout to find your files.</p>
+          <a href="https://app.lemonsqueezy.com/my-orders" target="_blank" rel="noopener">Your downloads</a>
+          <a class="sh-support" href="../../index.html?about=shop%20support%20-%20Plugin#contact">Ask about an order</a></div>
+        </details>
+      </div>
+    </nav>
+    <div class="sh-pane sh-doc">
+      <a class="sh-back sh-link" href="../">All plugins</a>
+      <header class="sh-head sh-doc-head">
+        <h1>What’s changed</h1>
+        
+      </header>
+      <section class="sh-sec" id="team-directory" aria-labelledby="team-directoryTitle">
+        <h2 id="team-directoryTitle">Team Directory</h2>
+        <h3>1.0.0 (October 2026)</h3>
+        <p>First release.</p>
+        <ul><li>Reads any public Squarespace blog (7.0 and 7.1) with one post per person, through its JSON feed. Shows the first people within about a second, remembers the team between visits and checks for changes with one request.</li><li>Grid, list and Teams layouts, with black and white portraits that turn to colour on hover (or colour all the time) and a monogram for people without a photo.</li><li>Search across names, roles, teams, skills, languages and places, which ignores macrons and apostrophes.</li><li>Team buttons with live counts, location and language filters, and a sentence under the bar that says what&#39;s showing, with each part removable.</li><li>Profiles in a dialog with pronouns, role, teams, location, languages, &quot;Ask me about&quot;, a short bio, email and call buttons, a copy-email button and a link to the full profile.</li><li>Reads roles, emails, phones, pronouns, languages, locations and &quot;Ask me about&quot; from labelled lines in the post, and the role from the first paragraph when there&#39;s no &quot;Role:&quot; line. Editor&#39;s notes in [square brackets] are never shown.</li><li>Shareable links for people and filters (?team=person/…, ?team=t/…), and Back closes a profile.</li><li>Optional A to Z bar, a starting team, alphabetical or surname order, &quot;Show more&quot; for big teams, a contact suggestion when nothing matches, and fields that can be hidden.</li><li>Takes fonts, colours and button shape from the site, and floats its search bar beneath any fixed header.</li><li>Setup check at ?team=check.</li></ul>
+      </section>
+      <section class="sh-sec" id="resource-library" aria-labelledby="resource-libraryTitle">
+        <h2 id="resource-libraryTitle">Resource Library</h2>
+        <h3>1.0.0 (October 2026)</h3>
+        <p>First release.</p>
+        <ul><li>Reads any public Squarespace blog (7.0 and 7.1) as a library, one post per resource. The first page shows within about a second, the rest loads in parallel, and a returning visitor&#39;s copy is checked for changes with one request.</li><li>Finds each resource&#39;s link in the post: a Squarespace file or any document, audio, video or zip link first, then Google Docs, Sheets, Slides, Drive, Dropbox, OneDrive, SharePoint or Box, then a YouTube or Vimeo video (playlists, live streams and unlisted Vimeo videos included), then the first other website, and otherwise the post itself. Works out the type from that link (PDF, Word, Document, Slides, Spreadsheet, Audio, Video, ZIP, Image, File, Link or Page) unless a Type: tag sets it.</li><li>Topics from categories and plain tags, or from categories and Topic: tags once any post uses one; audiences from Audience: tags; a featured row from a &quot;Featured&quot; category or tag; New badges for recent posts.</li><li>A bar that floats under the site&#39;s header with search, topic chips with live counts, type and audience filters, Newest, A–Z and Best match sorting, and a grid or list view. On narrow screens the filters move into a sheet.</li><li>Cards with a button that says what it does (&quot;Download PDF&quot;, &quot;Open in Google Drive&quot;, &quot;Watch video&quot;), a Details link, and a list of every file when a post holds several.</li><li>Shareable links for every view (?lib=topic/…, ?lib=type/…, ?lib=q/…) with a Back button that behaves.</li><li>Takes fonts, colours and button shape from the site, and draws a placeholder in the site&#39;s accent for resources without a thumbnail.</li><li>Setup check at ?lib=check.</li><li>Works in Safari 15.0 to 15.3, which has no &lt;dialog&gt;: the filters and file lists open as panels over a veil instead.</li></ul>
+      </section>
+      <section class="sh-sec" id="events-explorer" aria-labelledby="events-explorerTitle">
+        <h2 id="events-explorerTitle">Events Explorer</h2>
+        <h3>1.0.0 (October 2026)</h3>
+        <p>First release.</p>
+        <ul><li>Reads any public Squarespace events page (7.0 and 7.1), in either the list layout (every event in one request) or the calendar layout (this month and the five after it in parallel, other months on request). Remembers the events between visits and checks for changes with one request.</li><li>A list grouped by month, with a date tile, the time range, the venue with a map link, categories and the thumbnail on every event, plus Today, Tomorrow and Happening now labels.</li><li>A month calendar with titles on wide screens and dots on phones. Choosing a day filters the list below it, and the arrow keys move between days.</li><li>Search, category chips with counts, a When filter (upcoming, this week, this month, the next three months) and a Past events view, newest first.</li><li>Add to calendar on every event: Google Calendar, or an .ics file for Apple Calendar and Outlook, built in the browser.</li><li>Every time shows in the site&#39;s own time zone, with a zone label for visitors elsewhere, and online events also show the visitor&#39;s own time. Recognises all-day and multi-day events, and ignores Squarespace&#39;s starting map pin in New York.</li><li>Shareable links for every view (?events=cat/youth, ?events=month/2026-11, ?events=past), and the Back button works.</li><li>Takes fonts, colours and button shape from the site, and floats its filter bar beneath any fixed header.</li><li>Setup check at ?events=check.</li></ul>
+      </section>
+      <section class="sh-sec" id="sermon-shelf" aria-labelledby="sermon-shelfTitle">
+        <h2 id="sermon-shelfTitle">Sermon Shelf</h2>
+        <h3>1.0.0 (October 2026)</h3>
+        <p>First release.</p>
+        <ul><li>Reads any public Squarespace blog (7.0 and 7.1) through its JSON feed, showing the newest page within about a second and loading the rest of the archive in parallel year slices. Remembers the archive between visits and checks for changes with one request.</li><li>Latest sermon feature, series grid with artwork, a Scripture shelf of all 66 books, speakers, and an all-sermons list with year, series, speaker and book filters.</li><li>Search that understands passages, so &quot;Romans 8&quot; finds Romans 8:18–39 but not Romans 12:1–8.</li><li>Bible references read from titles, excerpts, tags, audio block titles and &quot;Scripture:&quot; lines, with the common abbreviations, and guarded against names and dates.</li><li>Floating player with skip, speed, lock-screen controls and resume. List rows show listening progress.</li><li>Shareable links for every view (?shelf=series/…, ?shelf=book/john).</li><li>Takes fonts, colours and button shape from the site, and floats its search bar beneath any fixed header.</li><li>Setup check at ?shelf=check.</li></ul>
+      </section>
+      <section class="sh-sec" id="giving-kit" aria-labelledby="giving-kitTitle">
+        <h2 id="giving-kitTitle">Giving Kit</h2>
+        <h3>1.0.0 (October 2026)</h3>
+        <p>First release.</p>
+        <ul><li>Four parts from one paste: a progress bar or thermometer, gift levels with Give buttons, a pledge calculator, and the full appeal with all three together.</li><li>Progress shows the total, the percentage of the goal, donors and days to go, counts up once when it&#39;s first seen, marks milestones as the total passes them, and says &quot;Goal reached&quot; when it&#39;s done. Labels sit under the bar when there&#39;s room and become a list on phones.</li><li>Optional live numbers from a published Google Sheet (CSV), falling back to the numbers on the page if the sheet can&#39;t be read.</li><li>The calculator takes preset or typed amounts, five frequencies and pledges over several years, and shows the total and what it could pay for.</li><li>Tax rules for New Zealand (a third back as a donation tax credit, the same maths as the Peniel Trust Growth Fund calculator), UK Gift Aid and Australia (deductible, with an estimate at the donor&#39;s tax rate), or none.</li><li>Give buttons fill in {amount}, {frequency}, {years}, {total} and {currency} on your giving page&#39;s address. Links like ?give=50-weekly-3y open the calculator already filled in.</li><li>Takes fonts, colours and button shape from the site, with guards for buttons that match their section and headings that don&#39;t read against it.</li><li>Setup check at ?give=check.</li></ul>
+      </section>
+      <section class="sh-sec" id="service-times" aria-labelledby="service-timesTitle">
+        <h2 id="service-timesTitle">Service Times</h2>
+        <h3>1.0.0 (October 2026)</h3>
+        <p>First release.</p>
+        <ul><li>Four styles from one set of settings: a next-service card, a slim bar, a weekly schedule and a &quot;We&#39;re live&quot; banner.</li><li>Weekly services, one-off specials that replace the usual services that day (or only the ones you name), and skipped weeks with a note.</li><li>Worked out in your own time zone (taken from Squarespace&#39;s settings by default), so daylight saving never moves a service. Visitors in other zones see the time where they are.</li><li>A countdown that updates every 30 seconds (&quot;in 2 days&quot;, &quot;in 3 h 20 min&quot;, &quot;starting now&quot;) and changes over on its own when a service ends or goes live.</li><li>Add to calendar for a single service (an .ics file, or Google Calendar) and directions through Google Maps.</li><li>The live window runs from a set number of minutes before a streamed service to a set number after it. ?services=live previews it.</li><li>Settings can live inside each block or once for the whole site. Curly quotes, comments and stray commas are tidied so they don&#39;t break the page.</li><li>Takes fonts, colours and button shape from the site, with guards for buttons that match their section and headings that don&#39;t read against it.</li><li>Setup check at ?services=check, including the next six services.</li></ul>
+      </section>
+      <nav class="sh-links" aria-label="Plugin help"><a href="../docs/">Docs</a><a href="../guides/">Guides</a><a href="../support/">Support</a><a href="../licence/">Licence and terms</a><a href="../privacy/">Privacy</a><a href="../changelog/" aria-current="page">Changelog</a></nav>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="ft-cta">
+      <h2>Have something in mind?</h2>
+      <a class="ft-btn" href="../../index.html#contact">Talk to Kris</a>
+    </div>
+    <div class="ft-grid">
+      <div>
+        <p><a class="footer-mail" href="mailto:kris@singhstudio.co.nz" data-track="email_click">kris@singhstudio.co.nz</a></p>
+        <p class="ft-place">Wellington<span class="ft-wide">, Aotearoa New Zealand</span>. I reply within one business day.</p>
+        <ul class="ft-social" aria-label="Social">
+          <li><a href="https://www.linkedin.com/in/kristopherksingh" rel="me noopener" target="_blank"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg> <span>LinkedIn</span></a></li>
+        </ul>
+      </div>
+      <nav class="ft-short" aria-label="Footer">
+        <a href="../../work.html">Work</a>
+        <a href="../../websites/">Websites</a>
+        <a href="../../services/">Services</a>
+        <a href="../../shop/">Shop</a>
+        <a href="../../kris.html">Kris</a>
+        <a href="../../index.html#contact">Contact</a>
+      </nav>
+      <nav class="footer-links" aria-label="Footer">
+        <div>
+          <p class="ft-col">Websites</p>
+          <ul>
+            <li><a href="../../websites/">Website options</a></li>
+            <li><a href="../../not-for-profit-websites/">Not-for-profits</a></li>
+            <li><a href="../../services/squarespace-websites/">Squarespace</a></li>
+            <li><a href="../../services/website-care/">Website care</a></li>
+            <li><a href="../../services/website-fix-and-refresh/">Fix and refresh</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="ft-col">Services</p>
+          <ul>
+            <li><a href="../../services/communications/">Communications</a></li>
+            <li><a href="../../services/ai-and-apps/">AI and apps</a></li>
+            <li><a href="../../services/film-and-photography/">Film and photography</a></li>
+            <li><a href="../../services/audio-production/">Audio</a></li>
+          </ul>
+        </div>
+        <div class="ft-studio">
+          <p class="ft-col">Studio</p>
+          <ul>
+            <li><a href="../../work.html">Work</a></li>
+            <li><a href="../../kris.html">Kris</a></li>
+            <li><a href="../../shop/">Plugins and kits</a></li>
+            <li><a href="../../index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="ft-word" aria-hidden="true">SINGH<b>/</b>STUDIO</p>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Singh Studio</span>
+      <a class="footer-privacy" href="../../privacy/">Privacy</a>
+      <span class="footer-note">Designed and built by me</span>
+      <a class="ft-top" href="#top"><span class="ft-wide">Back to top</span><span class="ft-narrow">Top</span> <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M6 11V2M2 6l4-4 4 4"/></svg></a>
+    </div>
+  </footer>
+
+  <script src="../../js/accordion.js?v=fbe271bf06" defer></script>
+  <script src="../../js/main.js?v=fe95fb87ed" defer></script>
+  <script src="../../js/shop.js?v=24565a47e6" defer></script>
 </body>
 </html>

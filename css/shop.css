@@ -148,6 +148,30 @@
   .tx-product .tx-body > .sh-lede { max-width: 820px; margin-left: calc(34% + 24px); }
 }
 
+/* ---------- plugin help pages (bin/build-help.py) ---------- */
+.sh-doc-head h1 { max-width: 15em; margin-bottom: 16px; text-wrap: balance; }
+.sh-doc-head p { max-width: 36em; }
+html.in main .sh-doc-head p:not(.sh-doc-lede) { margin-top: 14px; max-width: 44em; font-size: 1rem; line-height: 1.6; color: var(--copy); }
+.sh-doc .sh-doc-cards, .sh-doc .sh-rows { margin-top: 40px; }
+.sh-doc .sh-sec :is(ul, ol) { margin-top: 12px; padding-left: 20px; color: var(--copy); }
+.sh-doc .sh-sec ul { list-style: disc; }
+.sh-doc .sh-sec ol { list-style: decimal; }
+.sh-doc .sh-sec li { margin-top: 8px; padding-left: 4px; }
+.sh-doc .sh-sec li::marker { color: var(--mute); }
+.sh-doc .sh-sec li a:not([class]) { text-decoration: underline; text-underline-offset: 4px; }
+.sh-doc .sh-sec h3 + p { margin-top: 0; }
+.sh-doc .sh-sec code { padding: 2px 6px; background: var(--sh-card); font: 400 .9em/1.4 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+html.in #main.sh .sh-doc .sh-sec .sh-btn { margin-top: 20px; }
+.sh-doc nav.sh-links { margin-top: 72px; }
+.sh-doc nav.sh-links [aria-current] { color: var(--bone); font-weight: 600; text-decoration: none; }
+.sh-rows { border-top: 1px solid var(--hairline); }
+.sh-rows li { border-bottom: 1px solid var(--hairline); }
+html.in #main .sh-rows a { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 32px; padding: 24px 0; text-decoration: none; }
+.sh-rows span:first-child { font-size: clamp(20px, 2vw, 28px); font-weight: 700; line-height: 1.2; letter-spacing: -.015em; }
+.sh-rows span:last-child { flex: none; font-size: 16px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.sh-rows a:hover span:last-child { text-decoration-thickness: 2px; }
+@media (max-width: 700px) { html.in #main .sh-rows a { flex-direction: column; } }
+
 /* what stays below the grid on templates.html and the template pages: no hairlines between items */
 .sh .tx-list-lines, .sh .tx-list-lines li, .sh .tx-steps li, .sh .tx-qs, .sh .tx-q, .sh .tx-options, .sh .tx-row, .sh .tx-size-note { border: 0; }
 .sh .tx-list-lines li { padding: 4px 0; }
