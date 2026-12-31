@@ -41,7 +41,10 @@ function deck() {
   const ph = panels[0].offsetHeight, p = clamp((sy - first) / ph, 0, panels.length - 1);
   panels.forEach((el, i) => {
     const ty = Math.round(clamp(i - p) * ph * 2) / 2;
-    if (el._ty !== ty) { el._ty = ty; el.style.transform = `translate3d(0,${ty}px,0)`; }
+    /* eight full screens held at once made Safari reload the page for using too much memory. It lets go of the ones
+       well off to the side, and they can still be tabbed to and read aloud */
+    const far = Math.abs(i - p) >= 1.5;
+    if (el._ty !== ty || el._far !== far) { el._ty = ty; el._far = far; el.style.transform = `translate3d(${far ? '-300%' : 0},${ty}px,0)`; }
     el.style.pointerEvents = i < Math.floor(p + .001) ? 'none' : '';
     if (i > 2 && !el._here && p > i - .5) { el._here = true; el.classList.add('here'); }
   });
@@ -411,6 +414,11 @@ new IntersectionObserver(([e], o) => { if (e.isIntersecting) { e.target.classLis
   again.addEventListener('click', play);
   const seen = new IntersectionObserver(es => { if (es.some(e => e.intersectionRatio >= .6)) { seen.disconnect(); play(); } }, { threshold: .6 });
   seen.observe(box);
+  /* once it is well out of view the recording is let go, which frees its memory. The still and Play again wait there */
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting || !v.src) return;
+    v.pause(); v.removeAttribute('src'); v.load(); box.classList.remove('on'); again.hidden = false;
+  }, { rootMargin: '300px' }).observe(box);
 })();
 
 /* ---------- sound and film ---------- */

@@ -8,7 +8,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)');
 let W,H,dpr,k,tx,ay,tileW,tileH,tileUnits,tiles=new Map(),cam=null,target=0,p=0,raf=0,last=0,drawn=-1e9;
 function size(){
   const r=canvas.getBoundingClientRect(),narrow=r.width<900;
-  dpr=Math.min(devicePixelRatio||1,narrow?2:1.5);
+  dpr=Math.min(devicePixelRatio||1,narrow?2:1.5,Math.sqrt(7e6/(r.width*r.height))); /* a very wide window would otherwise need more memory than Safari allows */
   const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
   if(w===W&&h===H)return;
   W=canvas.width=w;H=canvas.height=h;
