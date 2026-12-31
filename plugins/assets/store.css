@@ -214,7 +214,7 @@ p { margin: 0; }
 .bone { background: var(--bone); color: var(--ink-3); }
 .bone h2, .bone h3 { color: var(--ink); }
 .bone .label { color: var(--mute-dark); }
-section.block { padding: clamp(80px, 11vw, 150px) 0; }
+section.block, article.block { padding: clamp(80px, 11vw, 150px) 0; }
 section.block--tight { padding: clamp(64px, 8vw, 110px) 0; }
 .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 64px; align-items: end; margin-bottom: clamp(36px, 5vw, 64px); }
 .head p { font-size: 19px; line-height: 1.5; max-width: 32em; }

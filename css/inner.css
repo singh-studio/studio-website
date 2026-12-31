@@ -89,8 +89,8 @@ html.in main .cc-link{border-bottom:0;text-decoration:underline;text-decoration-
 html.in main .cc-link:hover{color:inherit;text-decoration-thickness:2px}
 html.in body main :is(.lp-call,.sv-beyond-line,.sv-beyond-line .cc-link){font-family:var(--font-display);font-size:16px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--bone)}
 html.in body main :is(.lp-call,.sv-beyond-line.lp-fix .cc-link,.sh-link,.cx-back,.sg-back,.sub7){display:inline-flex;align-items:center;min-height:44px;text-underline-offset:6px}
-html.in body main .sv-beyond-line{font-weight:400}
-html.in body main .sv-beyond-line .cc-link{display:inline}
+html.in body main p.sv-beyond-line.sv-beyond-line{font-weight:400}
+html.in body main p.sv-beyond-line.sv-beyond-line .cc-link{display:inline}
 html.in main .cx-back{color:var(--bone);font-weight:600;text-decoration-color:currentColor}
 html.in .red,html.in .sv-h2 .red{color:inherit}
 
@@ -138,7 +138,7 @@ html.in main .sub-hero{padding:calc(var(--hdr0) + clamp(40px,8svh,104px)) var(--
 html.in main .archive-hero{padding:calc(var(--hdr0) + clamp(40px,8svh,104px)) var(--pad) clamp(32px,6svh,64px)}
 html.in main .sub-hero .eyebrow{margin-bottom:12px}
 html.in main .lp-actions{gap:8px 28px;margin-top:clamp(28px,4svh,44px)}
-html.in .cx-wrap{max-width:calc(1600px + var(--pad)*2);margin-inline:0}
+html.in .cx-wrap{max-width:none;margin-inline:0}
 html.in .cx-head{padding-top:calc(var(--hdr0) + clamp(24px,5svh,56px))}
 html.in body main#main.sh{--pad:clamp(20px,3.9vw,72px);padding-top:var(--hdr0)}
 html.in main .sh-pane{padding-top:clamp(40px,7svh,80px)}

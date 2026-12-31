@@ -423,8 +423,7 @@ html{ scroll-padding-top: 5rem; }
 .cx .nd-sw.grey img{width:min(60%,22rem)}
 .cx .nd-spec.haas img{padding:12% 7%}
 @media (min-width:701px){
-.cx .nd-hero-screen{bottom:0}
-.cx .nd-hero-screen img{height:100%;object-fit:cover;object-position:top}
+.cx .nd-hero-screen{top:auto;bottom:0}
 }
 .cx.nd .cx-glance{padding-top:3.5rem}
 @media (min-width:901px){
