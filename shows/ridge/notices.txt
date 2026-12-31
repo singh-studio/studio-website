@@ -1,0 +1,7 @@
+Ridge Observatory is a made-up business: a showcase by Singh Studio.
+
+Three.js: MIT licence, see three-LICENSE.txt
+Astronomy Engine by Don Cross: MIT licence, see astronomy-engine-LICENSE.txt
+Hanken Grotesk: SIL Open Font License 1.1, see hanken-OFL.txt
+Star data from d3-celestial by Olaf Frohn (Hipparcos catalogue): BSD 3-clause, see LICENSE.txt
+Moon map: NASA's Scientific Visualization Studio

@@ -1,0 +1,112 @@
+@font-face { font-family: Hanken; src: url(hanken.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+:root { --ink: #122229; --mist: #e8ecea; --white: #f4f6f4; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { font: 400 1.08rem/1.55 Hanken, system-ui, sans-serif; color: var(--ink); background: var(--mist); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.top { position: absolute; z-index: 5; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: max(.9rem, env(safe-area-inset-top)) clamp(1.1rem, 4vw, 3.5rem) .5rem; font-size: .98rem; }
+.wordmark { font-weight: 600; letter-spacing: -.01em; }
+/* on wide screens the mountain fills the top right corner, so the link stays beside the name */
+@media (min-width: 760px) { .top { justify-content: flex-start; gap: 2.5rem; } }
+.top-link, .alt { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+
+h1, h2, h3 { font-weight: 300; text-wrap: balance; }
+h1 { font-size: clamp(2.7rem, 7vw, 6.6rem); line-height: .99; letter-spacing: -.035em; }
+
+canvas#river, canvas#fade { position: fixed; top: 0; left: 0; width: 100%; height: 100lvh; pointer-events: none; z-index: 0; display: none; }
+#fade { opacity: 0; }
+
+/* without script or WebGL: the words over a dawn sky */
+.scene { padding: 6rem clamp(1.1rem, 6vw, 6rem); }
+.scene .copy { max-width: 44rem; }
+.scene h1 + p { margin-top: 1.4rem; max-width: 30rem; font-size: 1.2rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; margin-top: 1.8rem; align-items: center; }
+.go { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.5rem; background: var(--ink); color: var(--white); text-decoration: none; }
+#scene-a { background: linear-gradient(#a9bccd, #dcd9d0 70%, #efd9b4); min-height: 90svh; padding-top: 8rem; }
+#scene-b, #scene-c { background: #12282f; color: var(--white); }
+#scene-b { background: linear-gradient(#24434c, #14292f); }
+#scene-d { background: linear-gradient(#dfe3e0, #c3d5d7); }
+#scene-b h2, #scene-d h2 { font-size: clamp(1.6rem, 3vw, 2.7rem); line-height: 1.18; letter-spacing: -.022em; }
+#scene-d h2 { font-size: clamp(2.2rem, 4.6vw, 4.4rem); line-height: 1.04; }
+
+#report { font-weight: 300; font-size: clamp(1.35rem, 2.2vw, 2rem); line-height: 1.25; letter-spacing: -.015em; min-height: 3.75em; display: flex; align-items: flex-end; max-width: 38rem; }
+.controls { display: flex; flex-wrap: wrap; gap: 1.2rem 3rem; margin-top: 1.4rem; align-items: flex-end; }
+fieldset { border: 0; display: flex; flex-wrap: wrap; }
+legend, .time-head { font-size: .95rem; margin-bottom: .35rem; }
+fieldset label { position: relative; cursor: pointer; }
+fieldset input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+fieldset span { display: block; min-width: 3.6rem; min-height: 48px; padding: .5rem .6rem; text-align: center; font-size: 1.35rem; font-weight: 300; border-bottom: 1px solid rgb(244 246 244 / .35); font-variant-numeric: tabular-nums; }
+fieldset input:checked + span { border-bottom: 3px solid var(--white); font-weight: 600; }
+fieldset input:focus-visible + span { outline: 2px solid var(--white); outline-offset: 2px; }
+.time { width: min(19rem, 100%); }
+.time-head { display: flex; justify-content: space-between; }
+.time-head output { font-weight: 600; }
+input[type=range] { appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, var(--white) calc(var(--at, 0) * 100%), rgb(244 246 244 / .4) 0); }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -11px; border-radius: 50%; background: var(--white); border: 0; }
+input[type=range]::-moz-range-track { height: 2px; background: rgb(244 246 244 / .4); }
+input[type=range]::-moz-range-progress { height: 2px; background: var(--white); }
+input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--white); border: 0; }
+.ends { display: flex; justify-content: space-between; font-size: .82rem; margin-top: -.3rem; }
+.small { font-size: .85rem; margin-top: 1rem; }
+
+/* with the river running: one sticky stage and the scenes laid over it */
+.live canvas#river, .live canvas#fade { display: block; }
+.live canvas#river { opacity: 0; transition: opacity 1.2s ease; }
+.live canvas#river.ready { opacity: 1; }
+.live #story { height: 890vh; position: relative; }
+.live #stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; z-index: 1; }
+.live #story::before { content: ''; position: fixed; inset: 0; z-index: -1; background: linear-gradient(#a9bccd, #dcd9d0 55%, #efd9b4 70%, #8c938c); }
+.live .scene { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+.live #scene-a, .live #scene-b, .live #scene-c, .live #scene-d { background: none; min-height: 0; padding: 0; }
+#yours { position: absolute; transform: translate(-50%, -100%); margin-top: -2.4rem; padding: .25rem .7rem; background: var(--ink); color: var(--white); font-size: .95rem; white-space: nowrap; }
+#yours::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1px; height: 2.4rem; background: var(--ink); }
+.live .scene .copy { position: absolute; left: clamp(1.1rem, 4vw, 3.5rem); right: clamp(1.1rem, 4vw, 3.5rem); }
+.live .scene.on .copy > * { pointer-events: auto; }
+.live .scene:not(.on) input { pointer-events: none; }
+.live #scene-a .copy { top: clamp(5rem, 14vh, 9rem); max-width: 40rem; }
+.live #scene-b .copy { bottom: clamp(2rem, 10vh, 6rem); max-width: 36rem; }
+.live #scene-c .copy { bottom: max(1.4rem, env(safe-area-inset-bottom)); max-width: 46rem; }
+.live #scene-d .copy { top: clamp(5.5rem, 15vh, 10rem); max-width: 38rem; }
+.live #scene-b, .live #scene-c { color: var(--white); }
+
+#take-part { position: relative; z-index: 2; background: var(--mist); padding: clamp(5rem, 12vh, 9rem) clamp(1.1rem, 6vw, 6rem) 3rem; }
+.inner { max-width: 68rem; margin: 0 auto; }
+#take-part h2 { font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1; letter-spacing: -.035em; }
+.lead { margin: 1.2rem 0 3rem; max-width: 36rem; }
+#take-part ul { list-style: none; border-top: 1px solid rgb(18 34 41 / .25); }
+#take-part li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .8rem 2rem; padding: 1.5rem 0; border-bottom: 1px solid rgb(18 34 41 / .25); }
+#take-part h3 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); letter-spacing: -.02em; }
+#take-part button, dialog button { font: inherit; min-height: 48px; padding: 0 1.4rem; background: transparent; color: var(--ink); border: 1px solid var(--ink); cursor: pointer; }
+#take-part button:hover, dialog button:hover { background: var(--ink); color: var(--white); }
+.give { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.2rem 2rem; margin-top: 3.5rem; }
+.give p { font-weight: 300; font-size: clamp(1.3rem, 2.4vw, 1.8rem); line-height: 1.3; max-width: 34rem; }
+footer { margin-top: 6rem; font-size: .9rem; color: #38494f; }
+dialog { margin: auto; border: 0; padding: 2rem; max-width: min(30rem, calc(100vw - 2rem)); background: var(--mist); color: var(--ink); }
+dialog::backdrop { background: rgb(10 25 30 / .6); }
+dialog h2 { font-size: 1.7rem; line-height: 1.15; }
+dialog p { margin: 1rem 0 1.5rem; }
+
+@media (max-width: 700px) {
+  .live #scene-a .copy { top: 4.6rem; }
+  h1 { font-size: clamp(2.5rem, 12.5vw, 3.6rem); }
+  .live #scene-a .copy p { font-size: 1.05rem; }
+  .live .actions { margin-top: 1.1rem; }
+  #report { font-size: 1.15rem; min-height: 5em; }
+  .controls { gap: .8rem; margin-top: .7rem; }
+  fieldset { width: 100%; } fieldset label { flex: 1; } legend { float: left; width: 100%; }
+  fieldset span { min-width: 0; font-size: 1.15rem; }
+  .time { width: 100%; }
+  .small { margin-top: .4rem; font-size: .78rem; }
+  .wordmark, .top-link { font-size: .92rem; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .live #scene-c .copy { max-width: 34rem; }
+  #report { font-size: 1.05rem; min-height: 2.6em; }
+  .controls { margin-top: .4rem; } .small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .live canvas#river { transition: none; } }

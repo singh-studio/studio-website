@@ -9,11 +9,7 @@
 - **12 indexable pages + 404** (13 root HTML files) + 7 self-contained demo
   sites in `templates/`, one stylesheet, three scripts, three fonts (74KB
   total), zero dependencies, no build step.
-- **Nav is 4 items**: Disciplines · Work · Thoughts · Kris, plus a persistent
-  "Book a call" button. The mobile overlay menu repeats the same four plus
-  Book; the footer repeats the same four plus Contact. All three link sets
-  must stay identical in labels and order — `bin/check-site.py` enforces this
-  on every push.
+- **Nav**: header and overlay menu are Work · Websites · Services · Kris (Shop is in the footer only, which adds Shop and Contact); `bin/check-site.py` holds each set identical across pages.
 - **Brand line**: hero eyebrow reads *"A multidisciplinary creative studio in
   Aotearoa New Zealand."*, serif line *"Telling stories that matter."* This
   is the one story every surface tells — tab title, share card, preloader,
@@ -45,11 +41,10 @@ Website/
 ├── case-*.html         # four case studies (Amplify, More, Band Camp, Firezone)
 ├── together.html       # engagement models: Project / Retainer / Sprint
 ├── templates.html      # template shopfront + finder → templates/ demos
-├── thoughts.html       # writing space + thought-*.html posts
 ├── archive.html        # the photo archive (sticky set-tabs + masonry + lightbox)
 ├── kris.html           # profile / CV page
 ├── 404.html            # custom not-found page
-├── sitemap.xml, feed.xml, robots.txt, CNAME
+├── sitemap.xml, robots.txt, CNAME
 ├── css/style.css       # design system (archive styles at the bottom)
 ├── js/main.js          # shared interactions (CONFIG block at the top)
 ├── js/archive.js       # archive-only: scrollspy tabs + sequential lightbox
@@ -57,7 +52,6 @@ Website/
 ├── templates/          # 7 self-contained demo sites (own fonts/CSS, ../ asset paths)
 ├── bin/
 │   ├── check-site.py   # QA checker — see "QA tooling" below
-│   ├── new-thought.sh  # scaffold a new Thoughts post — see "QA tooling"
 │   └── ingest-images.sh
 ├── .github/workflows/check.yml   # runs check-site.py on every push/PR
 └── assets/
@@ -134,8 +128,8 @@ commit. Formspree is a documented fallback if Web3Forms doesn't suit.
 - **`bin/check-site.py`** — stdlib-only Python 3 checker. Verifies every
   link resolves, no `assets/` file is orphaned, nav/menu/footer labels and
   order match sitewide, every indexable page has sane unique head metadata
-  (title, description, canonical, og:description), `sitemap.xml`/`feed.xml`
-  are well-formed with the sitemap count matching the indexable page count,
+  (title, description, canonical, og:description), `sitemap.xml`
+  is well-formed with the sitemap count matching the indexable page count,
   every HTML file's tags balance, and `node --check` passes on the JS files.
   Run it locally with `python3 bin/check-site.py` — it prints a PASS/FAIL
   table and exits non-zero on any failure, so it's safe to wire into a
@@ -144,14 +138,6 @@ commit. Formspree is a documented fallback if Web3Forms doesn't suit.
   and pull request via GitHub Actions. A red run means something in the
   pushed commit fails one of the checks above; read the Action's log for the
   exact file + line.
-- **`bin/new-thought.sh "slug" "Title"`** — scaffolds a new Thoughts post.
-  Copies the structure of `thought-the-20-minute-brief.html` with the
-  title/canonical/og/JSON-LD/date swapped in and obvious `PLACEHOLDER` text
-  standing in for the prose, then prints (does not auto-edit) the three
-  snippets you paste by hand: the listing row for `thoughts.html`, the
-  `<item>` for `feed.xml`, and the `<url>` for `sitemap.xml`. Refuses to
-  overwrite an existing file. Run `python3 bin/check-site.py` after pasting
-  the sitemap snippet in to confirm the new page is fully wired up.
 
 ## Deploying
 
@@ -164,7 +150,7 @@ to move it — drag-and-drop the `Website` folder, no build step.
 If the domain ever changes from `www.singhstudio.co.nz`:
 
 - Every `og:image`, `rel="canonical"`, and JSON-LD `mainEntityOfPage` across
-  all 13 root pages needs updating, plus `sitemap.xml`, `feed.xml` and
+  all 13 root pages needs updating, plus `sitemap.xml` and
   `robots.txt`'s `Sitemap:` line. `bin/check-site.py`'s head-metadata check
   will catch any canonical that doesn't match its own filename, but it
   doesn't know what the *new* domain should be — that part's manual.
@@ -288,24 +274,6 @@ commented-out `<p class="tg-meta">From NZ$X,XXX</p>` line — fill and
 uncomment. The "written proposal inside two working days" promise is yours
 to keep or soften.
 
-## Thoughts
-
-Two posts ship as drafts written in the studio voice — **edit them until
-they sound like you** before launch, or replace them entirely.
-
-Reading system baked into every post: byline with avatar, drop cap on the
-opening paragraph, counter-numbered section headings (`/01`, `/02` — added
-automatically, don't number them yourself), hover anchors on headings,
-share row (LinkedIn / X / copy-link), next-post navigation, BlogPosting
-schema, and an RSS feed at `feed.xml`.
-
-To add a post: run `bin/new-thought.sh "slug" "Title"` (see "QA tooling"
-above) rather than hand-copying a file — it scaffolds a well-formed page
-with placeholders swapped in and prints the three snippets you paste into
-`thoughts.html`, `feed.xml` and `sitemap.xml`. Then write the actual prose
-in plain `<p>`/`<h2>`/`<ol>` — the typography does the rest — and run
-`python3 bin/check-site.py` once you've pasted the snippets in.
-
 **Marginalia** — the narrow reading measure is deliberate: on wide screens
 the right rail carries punctuation that slides in as you read. Three kinds,
 placed in the markup just *before* the paragraph they annotate:
@@ -342,9 +310,7 @@ moments — hero, capacity, preloader, lightbox — stay dark by design
 ("dark islands" in css/style.css).
 
 Also in this pass: a back-to-top button appears site-wide after a viewport
-of scrolling, and the Thoughts landing is organised into featured-latest,
-topic filter chips, and the index list. Give new posts a `data-topic` on
-their row and a chip if it's a new topic.
+of scrolling.
 
 
 ## Templates shopfront (templates.html + templates/ demos)

@@ -1,0 +1,18 @@
+/* Opt-in motion. One ease, one way. Hidden states only exist under .js and never when .motion-off. */
+:root{--ease:cubic-bezier(.2,.7,.2,1)}
+[data-t="name"],[data-t="short"],[data-t="town"]{overflow-wrap:anywhere;min-width:0}
+@media screen and (prefers-reduced-motion:no-preference){
+  .js:not(.motion-off) [data-rise]:not([data-rise-lines]),
+  .js:not(.motion-off) [data-rise] [data-line]{opacity:0;transform:translateY(.45em);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .js:not(.motion-off) [data-rise] [data-line]{display:block}
+  .js:not(.motion-off) [data-rise]:has([data-line]):not(.is-in){opacity:1;transform:none}
+  .js:not(.motion-off) [data-rise].is-in,
+  .js:not(.motion-off) [data-rise].is-in [data-line]{opacity:1;transform:none}
+  .js:not(.motion-off) [data-rise] [data-line]:nth-of-type(2){transition-delay:.08s}
+  .js:not(.motion-off) [data-rise] [data-line]:nth-of-type(3){transition-delay:.16s}
+  .js:not(.motion-off) [data-rise] [data-line]:nth-of-type(4){transition-delay:.24s}
+  .js:not(.motion-off) [data-reveal]{clip-path:inset(0 0 100% 0);transition:clip-path .9s var(--ease)}
+  .js:not(.motion-off) [data-reveal].is-in{clip-path:inset(0 0 0 0)}
+  .js:not(.motion-off) [data-draw] :is(path,line,polyline,circle,rect,ellipse){stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s var(--ease)}
+  .js:not(.motion-off) [data-draw].is-in :is(path,line,polyline,circle,rect,ellipse){stroke-dashoffset:0}
+}

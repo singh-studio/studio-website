@@ -43,17 +43,16 @@
     total += n;
     const tab = byHash["#" + s.id];
     const sup = tab && tab.querySelector("sup");
-    if (sup) sup.textContent = String(n).padStart(2, "0");
+    if (sup) sup.textContent = String(n);
   });
   const count = document.getElementById("archiveCount");
-  if (count) count.textContent = `${total} frames / ${sets.length} sets`;
+  if (count) count.textContent = `${total} photos in ${sets.length} sets`;
 })();
 
 /* ---------- Sequential lightbox ---------- */
 (() => {
   const dialog = document.getElementById("lightbox");
   const img = document.getElementById("lightboxImg");
-  const cap = document.getElementById("lightboxCap");
   const counter = document.getElementById("lbCounter");
   const prevBtn = document.getElementById("lbPrev");
   const nextBtn = document.getElementById("lbNext");
@@ -62,13 +61,34 @@
 
   let current = 0;
 
-  const show = (i) => {
-    current = (i + frames.length) % frames.length;
-    const source = frames[current].querySelector("img");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let turn = 0, fade = null;
+  const paint = (source) => {
     img.src = source.src;
     img.alt = source.alt;
-    cap.textContent = frames[current].querySelector("figcaption")?.textContent || "";
     counter.textContent = `${String(current + 1).padStart(2, "0")} / ${String(frames.length).padStart(2, "0")}`;
+  };
+  // Stepping through: the old picture dips out, then picture and count change together.
+  const show = async (i) => {
+    current = (i + frames.length) % frames.length;
+    const source = frames[current].querySelector("img");
+    const mine = ++turn;
+    if (!dialog.open || still.matches || !img.animate) {
+      img.removeAttribute("src"); // never the last picture under the new count
+      paint(source);
+    } else {
+      fade?.cancel();
+      fade = img.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 75, fill: "forwards" });
+      const next = new Image();
+      next.src = source.src;
+      await Promise.all([fade.finished, next.decode()]).catch(() => {});
+      if (mine !== turn) return;
+      paint(source);
+      await img.decode().catch(() => {});
+      if (mine !== turn) return;
+      fade.cancel();
+      fade = img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 75 });
+    }
     // nudge the neighbours into cache
     [current + 1, current - 1].forEach((n) => {
       const neighbour = frames[(n + frames.length) % frames.length].querySelector("img");

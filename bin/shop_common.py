@@ -52,7 +52,7 @@ def deeper(fragment, up):
     """Point the site-root links in a fragment copied from templates.html up `up`."""
     if not up:
         return fragment
-    return re.sub(r'\b(href|src)="(?!https?:|mailto:|tel:|data:|#|\.\./|/)([^"]*)"',
+    return re.sub(r'\b(href|src|srcset)="(?!https?:|mailto:|tel:|data:|#|\.\./|/)([^"]*)"',
                   lambda m: f'{m.group(1)}="{up}{m.group(2)}"', fragment)
 
 
@@ -83,10 +83,13 @@ def card(href, art, mount, title, sub, price="", attrs=""):
       </a>'''
 
 
-def screen(template_id, up, eager=False):
+def screen(template_id, up, eager=False, first=False):
     load = "eager" if eager else "lazy"
-    return (f'<img class="sh-screen" src="{up}shop/assets/cards/{template_id}.webp" alt="" width="900" height="1055" '
-            f'loading="{load}" decoding="async">')
+    priority = ' fetchpriority="high"' if first else ""
+    base = f"{up}shop/assets/cards/{template_id}"
+    return (f'<img class="sh-screen" src="{base}.webp" srcset="{base}-560.webp 560w, {base}.webp 900w" '
+            f'sizes="(max-width: 700px) 72vw, (max-width: 1099px) 35vw, (max-width: 1700px) 24vw, 420px" alt="" width="900" height="1055" '
+            f'loading="{load}"{priority} decoding="async">')
 
 
 def cover(kit, up):
@@ -103,35 +106,51 @@ def shell():
     src = read("templates.html")
     return {
         "links": re.findall(r'<link rel="(?:icon|apple-touch-icon|preload|stylesheet)"[^>]*>', src),
-        "theme": one(r"(<script>\(function\(\)\{try.*?</script>)", src, "the theme script"),
         "top": one(r"<body[^>]*>(.*?)<main id=\"main\"[^>]*>", src, "the nav"),
         "end": one(r"</main>(.*?)<script src=", src, "the footer"),
     }
 
 
-def page(up, head, main, extra_css=(), scripts=("js/main.js", "js/shop.js"), after="", note=""):
+def with_cta(end):
+    """The footer's contact band, pointing where the footer's own Contact link does."""
+    href = one(r'<a href="([^"]*)">Contact</a>', end, "the footer's Contact link")
+    return end.replace('<footer class="footer">', f'''<footer class="footer">
+    <div class="ft-cta">
+      <h2>Have something in mind?</h2>
+      <a class="ft-btn" href="{href}">Talk to Kris</a>
+    </div>''', 1)
+
+
+def page(up, head, main, extra_css=(), scripts=("js/accordion.js", "js/main.js", "js/shop.js"), after="", note="", websites=False, cta=False):
     """A whole page. `head` is the list of the page's own title, meta, canonical and JSON-LD tags."""
     s = shell()
-    links = [deeper(x, up) for x in s["links"] if "css/templates.css" not in x and "css/shop.css" not in x]
+    if not websites:  # templates.html marks Websites as current; shop pages mark nothing
+        s["top"] = s["top"].replace(' aria-current="page"', "")
+    links = [deeper(x, up) for x in s["links"] if "css/templates.css" not in x and "css/shop.css" not in x and "css/inner.css" not in x]
     # the stamps are taken fresh, so this matches whether or not bust-cache has run
     links = [re.sub(r'css/style\.css(\?v=[0-9a-f]+)?', lambda m: stamp("css/style.css"), x) for x in links]
     links += [f'<link rel="stylesheet" href="{up}{stamp(c)}">' for c in (*extra_css, "css/shop.css")]
     js = "\n  ".join(f'<script src="{up}{stamp(j)}" defer></script>' for j in scripts)
     head_html = "\n  ".join([*head, *links])
+    end = deeper(s["end"], up).rstrip()
+    if cta:  # for pages that don't already end with a form or a call to action
+        end = with_cta(end)
     return f'''<!DOCTYPE html>
 <!-- {note} -->
-<html lang="en-NZ">
+<html lang="en-NZ" class="in" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0c0b09">
+  <meta name="color-scheme" content="light">
+  <style>html{{background:#ebe8e5}}</style>
+  <meta name="theme-color" content="#ebe8e5">
   {head_html}
-  {s["theme"]}
   <noscript><style>[data-reveal]{{opacity:1;transform:none}}</style></noscript>
+  <link rel="stylesheet" href="{up}{stamp("css/inner.css")}">
 </head>
 <body>{deeper(s["top"], up)}<main id="main" class="sh">
 {main}
-  </main>{deeper(s["end"], up).rstrip()}
+  </main>{end}
 
   {js}{after}
 </body>

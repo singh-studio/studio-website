@@ -1,0 +1,24 @@
+select[data-custom][hidden]{display:none!important}
+.choice7,.list7{box-sizing:border-box;font:450 1rem/1.35 var(--font-display,S),sans-serif;letter-spacing:-.01em;color:var(--bone,var(--ink));background:var(--ink-2,var(--paper));border:1px solid var(--edge,currentColor);border-radius:.78rem;text-transform:none;text-align:left}
+.choice7{min-height:50px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:.5em;padding:.8em 1em;cursor:pointer;margin-top:.5rem}
+.choice7:after{content:'';width:.47em;height:.47em;flex:none;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-.12em) rotate(45deg)}
+.choice7[aria-expanded=true]:after{transform:translateY(.12em) rotate(225deg)}
+.choice7:focus-visible,.choice7[aria-expanded=true]{outline:2px solid var(--red-text,currentColor);outline-offset:3px}
+.choice7[aria-invalid=true]{border-color:var(--red-text)}
+.list7{position:fixed;z-index:2147483600;overflow:auto;overscroll-behavior:contain;padding:.35rem;box-shadow:0 10px 48px #0003;isolation:isolate}
+.list7 [role=option]{padding:.75rem .85rem;min-height:44px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;border-radius:.55rem}
+.list7 [aria-selected=true]:after{content:'';width:.42rem;height:.78rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);flex:none;margin-right:.3rem}
+.list7 .focus7,.list7 [role=option]:hover{background:color-mix(in srgb,currentColor 11%,transparent)}
+#contact .se-selwrap:after{display:none}
+#contact .inline7{color:inherit;display:inline-flex;font:inherit;letter-spacing:inherit;width:auto;max-width:100%;line-height:inherit;border:0;border-radius:0;border-bottom:2px solid var(--mute);min-height:44px;background:none;padding:0 .1em 0 0;margin:0;vertical-align:baseline;gap:.38em;white-space:normal}
+#contact .inline7:after{width:.3em;height:.3em;border-width:0 .07em .07em 0}
+#contact .inline7.empty7{color:var(--mute)}
+#configure .field :is(input,textarea),#editing .sample6 input,#configure label.jr-option{border-radius:.78rem}
+#configure .jr-option{gap:.9rem}
+#configure .jr-option input{accent-color:var(--red-btn)}
+.jr-option input:is([type=radio],[type=checkbox]),.check input[type=checkbox]{appearance:none;-webkit-appearance:none;display:grid;place-items:center;width:1.25rem;height:1.25rem;min-height:0;padding:0;flex:none;border:1px solid currentColor;border-radius:.3rem;background:none;cursor:pointer;color:inherit}
+.jr-option input[type=radio]{border-radius:50%}
+.jr-option input:checked,.check input[type=checkbox]:checked{background:var(--red-btn,#183753);border-color:transparent}
+.jr-option input:checked:after,.check input:checked:after{content:'';width:.38rem;height:.68rem;border:solid white;border-width:0 2px 2px 0;transform:translateY(-.06rem) rotate(45deg)}
+.jr-option input[type=radio]:checked:after{border-radius:50%;background:white;width:.53rem;height:.53rem;border:0;transform:none}
+.jr-option input:focus-visible,.check input:focus-visible{outline:2px solid currentColor;outline-offset:4px}

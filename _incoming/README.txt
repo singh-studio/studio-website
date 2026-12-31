@@ -36,7 +36,7 @@ THE DROP-AND-RUN FLOW
              sips -g pixelWidth -g pixelHeight assets/img/your-file.jpg
        - write a real figcaption / alt text for the new photo.
 
-  See IMAGE-MAP.md (in the Website/ root) for exactly which pages
+  See _planning/IMAGE-MAP.md for exactly which pages
   reference which images, and the two ready-made recipes at the
   bottom of it: "to add a new archive frame" and "to swap the hero".
 
@@ -57,7 +57,7 @@ A NEW HERO SHOT
        bin/ingest-images.sh --hero --slug hero-newshot _incoming/candidate.jpg
 
   --hero sizes to 2000px on the long edge instead of the usual
-  1600px. See IMAGE-MAP.md's "to swap the hero" recipe for the
+  1600px. See _planning/IMAGE-MAP.md's "to swap the hero" recipe for the
   full steps after this (the hero also needs a smaller -900
   companion export, which the script doesn't generate automatically).
 

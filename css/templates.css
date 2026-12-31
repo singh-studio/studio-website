@@ -13,7 +13,7 @@
 .tx-btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 20px;
   font: 600 16px/1.25 var(--font-display); text-align: center; border: 1.5px solid transparent;
-  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+  transition: background-color var(--m-hover) var(--m-ease), color var(--m-hover) var(--m-ease), border-color var(--m-hover) var(--m-ease);
 }
 .tx-btn-solid { background: var(--red-btn); border-color: var(--red-btn); color: #ece7dd; }
 .tx-btn-solid:hover { background: var(--red-btn-hover); border-color: var(--red-btn-hover); }
@@ -24,6 +24,7 @@
 .tx-sec { padding: clamp(2.6rem, 7vw, 6rem) var(--pad) 0; font-size: 17px; line-height: 1.55; }
 .tx-h2 { font: 600 clamp(24px, 2.8vw, 36px)/1.15 var(--font-display); letter-spacing: -0.02em; text-transform: none; margin-bottom: 14px; }
 .tx-sec p { margin-top: 12px; max-width: 44em; }
+.tx-h3 { font-size: 1rem; font-weight: 600; margin-top: 22px; }
 .tx-list-lines { list-style: none; border-top: 1px solid var(--tx-line); }
 .tx-list-lines li { padding: 8px 0; border-bottom: 1px solid var(--tx-line); }
 @media (min-width: 900px) {
@@ -39,8 +40,6 @@
 .tx-q { border-bottom: 1px solid var(--tx-line); }
 .tx-q summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 8px 0; cursor: pointer; list-style: none; font-weight: 600; }
 .tx-q summary::-webkit-details-marker { display: none; }
-.tx-q summary::after { content: "+"; font-size: 24px; font-weight: 400; transition: transform 0.3s var(--ease-out); }
-.tx-q[open] summary::after { transform: rotate(45deg); }
 .tx-q summary:hover { color: var(--tx-red-text); }
 .tx-q p { padding-bottom: 16px; margin-top: 0; }
 .tx-close { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding-bottom: clamp(3rem, 7vw, 6rem); }
@@ -103,3 +102,4 @@ label.tx-row:has(input:not([hidden])) { cursor: pointer; }
   .tx-pages { flex-wrap: wrap; row-gap: 0; padding-top: 8px; }
   .tx-step { order: 1; flex-basis: 100%; }
 }
+#covers .tx-list-lines { margin-top: 16px; }

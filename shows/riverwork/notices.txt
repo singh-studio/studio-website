@@ -1,0 +1,1 @@
+Riverwork uses three.js (MIT, three-LICENSE.txt) and Hanken Grotesk (SIL Open Font Licence, hanken-OFL.txt).

@@ -1,36 +1,45 @@
 # Singh Studio
 
-> Singh Studio is Kris Singh's studio in Wellington, New Zealand. Kris builds websites, communications, film, photography and audio for charities, trusts, churches and organisations doing good work, working mostly on Squarespace. He works with organisations across New Zealand, meets in person around Wellington, and publishes his prices so you know where you stand before you talk.
+> Singh Studio is a multidisciplinary creative studio in Wellington, New Zealand, run by Kris Singh. Its main work is websites, supported by communications, film, photography and audio, for organisations and businesses, including many charities, churches and not-for-profits. Websites are built on Squarespace or as custom sites, depending on what suits the team. He works with organisations across New Zealand, meets in person around Wellington, and publishes his prices so you know where you stand before you talk.
+
+## Websites
+
+- [Website design and prices](https://www.singhstudio.co.nz/websites/): Compare three ways to get a website: a ready-made design from NZ$3,500, an original design from NZ$7,500, or a custom interactive site by quote.
+- [Sites](https://www.singhstudio.co.nz/templates.html): Choose a design and have it set up with your words and photos. From NZ$3,500, 2 to 3 weeks.
+- [Signature](https://www.singhstudio.co.nz/signature/): An original website of up to 12 pages, written and designed with you. From NZ$7,500, 5 to 7 weeks.
+- [Experience](https://www.singhstudio.co.nz/experience/): A site designed and built entirely around your idea. By quote, 8 to 14 weeks.
 
 ## Services
 
-- [Websites for charities, trusts and churches](https://www.singhstudio.co.nz/not-for-profit-websites/): Website design and build for not-for-profits across New Zealand, from NZ$3,500 for a Studio Site and NZ$7,500 for a Signature site.
-- [Squarespace websites](https://www.singhstudio.co.nz/services/squarespace-websites/): Squarespace sites your own team can run, at Studio Sites NZ$3,500, Signature NZ$7,500 or Experiences from NZ$15,000.
+- [Websites for charities, churches and not-for-profits](https://www.singhstudio.co.nz/not-for-profit-websites/): Website design and build for not-for-profits across New Zealand, from NZ$3,500 for a Sites website and from NZ$7,500 for a Signature site.
+- [Squarespace websites](https://www.singhstudio.co.nz/services/squarespace-websites/): Squarespace sites your own team can run, with Sites from NZ$3,500, Signature from NZ$7,500 and Experience by quote.
 - [Website care](https://www.singhstudio.co.nz/services/website-care/): Monthly care once the site is live, from NZ$150 a month.
-- [Website fix and refresh](https://www.singhstudio.co.nz/services/website-fix-and-refresh/): A website fix is NZ$750 and a Refresh of an existing site starts at NZ$2,500.
-- [Communications](https://www.singhstudio.co.nz/services/communications/): Communications work from NZ$950 a day.
-- [Film and photography](https://www.singhstudio.co.nz/services/film-and-photography/): Film and photography from NZ$950 a day.
-- [Podcast production](https://www.singhstudio.co.nz/services/podcast-production/): Podcast and audio production from NZ$950 a day.
-- [All services and prices](https://www.singhstudio.co.nz/services/): Build an enquiry with the price shown as you choose.
+- [Website fix and refresh](https://www.singhstudio.co.nz/services/website-fix-and-refresh/): A website fix starts from NZ$750 and a Refresh of an existing site starts at NZ$2,500.
+- [Communications](https://www.singhstudio.co.nz/services/communications/): Strategy, campaigns, media, annual reports and regular updates for organisations and businesses. Quoted for each job.
+- [AI and apps](https://www.singhstudio.co.nz/services/ai-and-apps/): AI policy and guidelines, automation, assistants and staff training, plus web and phone apps. Quoted on a call.
+- [Film and photography](https://www.singhstudio.co.nz/services/film-and-photography/): Film and photography, quoted for each job.
+- [Audio production](https://www.singhstudio.co.nz/services/audio-production/): Mixing, mastering, sound for video, voice recording, original music and podcasts, quoted for each job.
+- [All services](https://www.singhstudio.co.nz/services/): See what each service includes and how it’s priced.
 
 ## Prices
 
 All prices are in New Zealand dollars.
 
-- Studio Sites: NZ$3,500
-- Signature: NZ$7,500
-- Experiences: from NZ$15,000
+- Sites: from NZ$3,500
+- Signature: from NZ$7,500
+- Experience: by quote
 - Rush build: add 30% of the base price before extras
 - Care: NZ$150 a month
 - Care Plus: NZ$450 a month
-- Partner: NZ$1,500 a month
-- Website fix: NZ$750
+- Partner: quoted to suit the organisation
+- Website fix: from NZ$750
 - Refresh of an existing site: from NZ$2,500
-- Communications, film, photography and audio: from NZ$950 a day
-- The Squarespace plan is paid to Squarespace, about NZ$228 a year for Basic (November 2026)
+- Communications, film, photography and audio: quoted for each job
+- If a site is on Squarespace, the plan is paid to Squarespace, about NZ$228 a year for Basic (November 2026)
 
 ## Work
 
+- [NDCU](https://www.singhstudio.co.nz/ndcu/): A shared identity and website for five churches.
 - [All work](https://www.singhstudio.co.nz/work.html): Every project on one page.
 - [Peniel Trust](https://www.singhstudio.co.nz/case-peniel.html): A public home for a Wellington trust that expands access to affordable Christian education, with donations and automated receipts.
 - [Future Partners](https://www.singhstudio.co.nz/case-futurepartners.html): A 105-page rebuild of a development consultancy's site around an interactive atlas, live in 2026.
@@ -45,22 +54,22 @@ All prices are in New Zealand dollars.
 ## Products
 
 - [Squarespace plugins](https://www.singhstudio.co.nz/plugins/): Six plugins for nonprofits, schools, churches and community groups: a team directory, a resource library, an events explorer, appeal tools, service times and a sermon library.
-- [Website templates](https://www.singhstudio.co.nz/templates.html): Fifteen website layouts with working demos, set up with your brand and content. Standard templates cost NZ$3,500 for up to 6 pages. Another page NZ$220 each. Online bookings set up NZ$475. Donations set up NZ$475. Online shop, up to 20 products NZ$950. Words for six pages, written with you NZ$1,900. A photo day from NZ$950. Rush, about half the time NZ$1,050. I’ll quote from NZ$950 a day and give you a written price before any work starts.
-- [Website template for builders and trades](https://www.singhstudio.co.nz/website-templates/builder-and-trades/): Toolbelt, NZ$3,500.
-- [Website template for cafés and food](https://www.singhstudio.co.nz/website-templates/cafe-and-food/): Counter, NZ$3,500.
-- [Website template for restaurants and takeaways](https://www.singhstudio.co.nz/website-templates/restaurant-and-takeaway/): Pass, NZ$3,500. Live ordering is quoted separately.
-- [Website template for personal trainers and gyms](https://www.singhstudio.co.nz/website-templates/personal-trainer-and-gym/): Fieldhouse, NZ$3,500.
-- [Website template for physios and health clinics](https://www.singhstudio.co.nz/website-templates/health-clinic/): Treatment Room, NZ$3,500.
-- [Website template for salons and barbers](https://www.singhstudio.co.nz/website-templates/salon-and-barber/): Mirror, NZ$3,500.
-- [Website template for community groups and charities](https://www.singhstudio.co.nz/website-templates/community-and-charity/): Commons, NZ$3,500 for 6 pages or NZ$7,500 for up to 12. The full 26-page version in the demo is quoted.
-- [Website template for churches and parishes](https://www.singhstudio.co.nz/website-templates/church-and-parish/): Chapel, NZ$3,500.
-- [Website template for early learning centres](https://www.singhstudio.co.nz/website-templates/early-learning/): Sandpit, NZ$3,500.
+- [Website templates](https://www.singhstudio.co.nz/templates.html): Fifteen website layouts with working demos, set up with your brand and content. Standard templates start from NZ$3,500 for up to 6 pages. Another page from NZ$220 each. Online bookings set up from NZ$475. Donations set up from NZ$475. Online shop, up to 20 products from NZ$950. Words for six pages, written with you from NZ$1,900. A photo day, quoted for each job. Rush, about half the time from NZ$1,050. Tell me what you need and I’ll send a price in writing within two working days.
+- [Website template for builders and trades](https://www.singhstudio.co.nz/website-templates/builder-and-trades/): Toolbelt, from NZ$3,500.
+- [Website template for cafés and food](https://www.singhstudio.co.nz/website-templates/cafe-and-food/): Counter, from NZ$3,500.
+- [Website template for restaurants and takeaways](https://www.singhstudio.co.nz/website-templates/restaurant-and-takeaway/): Pass, from NZ$3,500. Live ordering is quoted separately.
+- [Website template for personal trainers and gyms](https://www.singhstudio.co.nz/website-templates/personal-trainer-and-gym/): Fieldhouse, from NZ$3,500.
+- [Website template for physios and health clinics](https://www.singhstudio.co.nz/website-templates/health-clinic/): Treatment Room, from NZ$3,500.
+- [Website template for salons and barbers](https://www.singhstudio.co.nz/website-templates/salon-and-barber/): Mirror, from NZ$3,500.
+- [Website template for community groups and charities](https://www.singhstudio.co.nz/website-templates/community-and-charity/): Commons, from NZ$3,500 for 6 pages or from NZ$7,500 for up to 12. The full 26-page version in the demo is quoted.
+- [Website template for churches and parishes](https://www.singhstudio.co.nz/website-templates/church-and-parish/): Chapel, from NZ$3,500.
+- [Website template for early learning centres](https://www.singhstudio.co.nz/website-templates/early-learning/): Sandpit, from NZ$3,500.
 - [Website template for news and publishing](https://www.singhstudio.co.nz/website-templates/news-and-publishing/): Edition, from NZ$15,000, built in Astro with Sanity.
-- [Website template for accountants and professional practices](https://www.singhstudio.co.nz/website-templates/accountant-and-professional/): Ledger, NZ$3,500.
-- [Website template for small shops](https://www.singhstudio.co.nz/website-templates/small-shop/): Storefront, NZ$3,500 including the online shop.
-- [Website template for photographers and portfolios](https://www.singhstudio.co.nz/website-templates/photographer-and-portfolio/): Folio, NZ$3,500.
-- [Website template for conferences and events](https://www.singhstudio.co.nz/website-templates/conference-and-events/): Programme, NZ$3,500.
-- [Website template for motels and places to stay](https://www.singhstudio.co.nz/website-templates/accommodation/): Lodge, NZ$3,500.
+- [Website template for accountants and professional practices](https://www.singhstudio.co.nz/website-templates/accountant-and-professional/): Ledger, from NZ$3,500.
+- [Website template for small shops](https://www.singhstudio.co.nz/website-templates/small-shop/): Storefront, from NZ$3,500 including the online shop.
+- [Website template for photographers and portfolios](https://www.singhstudio.co.nz/website-templates/photographer-and-portfolio/): Folio, from NZ$3,500.
+- [Website template for conferences and events](https://www.singhstudio.co.nz/website-templates/conference-and-events/): Programme, from NZ$3,500.
+- [Website template for motels and places to stay](https://www.singhstudio.co.nz/website-templates/accommodation/): Lodge, from NZ$3,500.
 - [Shop](https://www.singhstudio.co.nz/shop/): Website templates, Squarespace plugins and document kits for reporting, website handover and event sponsorship.
 
 ## About
@@ -70,4 +79,4 @@ All prices are in New Zealand dollars.
 ## Contact
 
 - Email: kris@singhstudio.co.nz
-- [Build an enquiry](https://www.singhstudio.co.nz/services/#start): Choose a service on the services page and send an enquiry with your price.
+- [Send an enquiry](https://www.singhstudio.co.nz/#contact): Say what you need and when you’d like to start.

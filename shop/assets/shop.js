@@ -2,14 +2,15 @@
   'use strict';
   const menu = document.querySelector('.mobile-menu');
   if (menu) {
+    const close = () => { if (window.ssDetails) window.ssDetails.close(menu); else menu.open = false; };
     menu.addEventListener('keydown', event => {
       if (event.key === 'Escape' && menu.open) {
-        menu.open = false;
+        close();
         menu.querySelector('summary').focus();
       }
     });
     document.addEventListener('click', event => {
-      if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
+      if (!menu.contains(event.target) || event.target.closest('a')) close();
     });
   }
   const grid = document.getElementById('product-grid');

@@ -13,12 +13,31 @@ import re
 import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ASSETS = [rel for rel in (
-    "css/style.css", "js/main.js",
+
+
+def loaded_js():
+    """Local scripts loaded directly by the Signature and Experience pages."""
+    found = []
+    for page in [*ROOT.glob("signature/**/*.html"), *ROOT.glob("experience/**/*.html")]:
+        tags = re.findall(r"<script[^>]*>", page.read_text(encoding="utf-8"))
+        # data-src is the lazy-loaded half of a loader script.
+        for src in re.findall(r'\s(?:data-)?src="(?!https?:|//)([^"?]+\.js)', " ".join(tags)):
+            target = (page.parent / src).resolve()
+            if target.is_relative_to(ROOT):
+                found.append(target.relative_to(ROOT).as_posix())
+    return sorted(set(found))
+
+
+ASSETS = [rel for rel in dict.fromkeys((
+    "css/style.css", "js/main.js", "js/accordion.js",
     "css/templates.css", "js/templates.js",
     "css/case.css", "js/case.js",
     "css/shop.css", "js/shop.js",
-) if (ROOT / rel).exists()]
+    "css/websites.css", "js/websites.js", "js/estimate.js", "js/showcase.js",
+    "css/signature.css", "css/experience.css",
+    "css/home.css", "js/home.js", "css/inner.css", "css/kris.css",
+    *loaded_js(),
+)) if (ROOT / rel).exists()]
 
 
 def short_hash(rel):
@@ -28,11 +47,14 @@ def short_hash(rel):
 def main():
     stamps = {rel: short_hash(rel) for rel in ASSETS}
     files = subprocess.run(
-        ["git", "ls-files", "*.html"], cwd=ROOT, capture_output=True, text=True, check=True
-    ).stdout.split()
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "*.html"],
+        cwd=ROOT, capture_output=True, text=True, check=True
+    ).stdout.split("\0")
     changed = 0
     for f in files:
         path = ROOT / f
+        if not f or not path.is_file():
+            continue
         text = path.read_text(encoding="utf-8")
         new = text
         for rel, h in stamps.items():

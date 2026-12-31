@@ -8,9 +8,8 @@
   "donations": 475,
   "shop": 950,
   "words": 1900,
-  "photos": 950,
-  "rush": 1050,
-  "day": 950
+  "photos": 0,
+  "rush": 1050
  },
  "groups": [
   {
@@ -47,7 +46,7 @@
    "for": "Builders, sparkies and other trades",
    "h1": "Website template for builders and trades",
    "title": "Website template for builders and trades | Singh Studio",
-   "description": "A Squarespace website template for builders and trades, with recent jobs, reviews and a quote form, set up for you for {standard}.",
+   "description": "A Squarespace website template for builders and trades, with recent jobs, reviews and a quote form, set up for you from {standard}.",
    "demo": "templates/toolbelt/",
    "shots": {
     "desktop": "assets/img/templates/toolbelt-1920",
@@ -254,7 +253,7 @@
    "for": "Cafés, bakeries and places to eat",
    "h1": "Website template for cafés and food",
    "title": "Website template for cafés and food | Singh Studio",
-   "description": "A Squarespace website template for cafés and food businesses, with a menu, opening hours and directions, set up for you for {standard}.",
+   "description": "A Squarespace website template for cafés and food businesses, with a menu, opening hours and directions, set up for you from {standard}.",
    "demo": "templates/counter/",
    "shots": {
     "desktop": "assets/img/templates/counter-1920",
@@ -353,7 +352,7 @@
     },
     {
      "q": "Can it take table bookings or online orders?",
-     "a": "The demo has simple request forms for ordering ahead and for a long table. I can set up online bookings for {bookings} or a shop with up to 20 products for {shop}. If orders need to go straight to your kitchen, I’ll quote for that separately."
+     "a": "The demo has simple request forms for ordering ahead and for a long table. I can set up online bookings from {bookings} or a shop with up to 20 products from {shop}. If orders need to go straight to your kitchen, I’ll quote for that separately."
     },
     {
      "q": "How does the site know if we are open?",
@@ -435,7 +434,7 @@
    "for": "Restaurants and takeaways",
    "h1": "Website template for restaurants and takeaways",
    "title": "Website template for restaurants and takeaways | Singh Studio",
-   "description": "A Squarespace website template for restaurants and takeaways, with a menu, table and crowd enquiries and a demo order panel, set up for {standard}.",
+   "description": "A Squarespace website template for restaurants and takeaways, with a menu, table and crowd enquiries and a demo order panel, set up from {standard}.",
    "demo": "templates/pass/",
    "shots": {
     "desktop": "assets/img/templates/pass-1920",
@@ -497,7 +496,7 @@
    "faqs": [
     {
      "q": "Can people order and pay online?",
-     "a": "Live ordering isn’t part of the {standard}. The order panel in the demo is there to show how it would work, and I’ll quote separately to send orders by text, by email or to the ordering system you already use. To show the order tab on every page, I’ll check that your Squarespace plan allows site-wide code injection."
+     "a": "Live ordering isn’t part of the package price. The order panel in the demo is there to show how it would work, and I’ll quote separately to send orders by text, by email or to the ordering system you already use. To show the order tab on every page, I’ll check that your Squarespace plan allows site-wide code injection."
     },
     {
      "q": "Can I change the menu myself?",
@@ -505,7 +504,7 @@
     },
     {
      "q": "Can people ask for a table?",
-     "a": "Yes. The demo has a simple form for seats and another for feeding a crowd. I can set up online bookings for {bookings}."
+     "a": "Yes. The demo has a simple form for seats and another for feeding a crowd. I can set up online bookings from {bookings}."
     }
    ],
    "keywords": [
@@ -595,7 +594,7 @@
    "for": "Personal trainers and gyms",
    "h1": "Website template for personal trainers and gyms",
    "title": "Website template for personal trainers and gyms | Singh Studio",
-   "description": "A Squarespace website template for personal trainers and gyms, with three ways to train, prices and a plan builder, set up for you for {standard}.",
+   "description": "A Squarespace website template for personal trainers and gyms, with three ways to train, prices and a plan builder, set up for you from {standard}.",
    "demo": "templates/fieldhouse/",
    "shots": {
     "desktop": "assets/img/templates/fieldhouse-1920",
@@ -660,7 +659,7 @@
     },
     {
      "q": "Can clients book online?",
-     "a": "The demo’s form sends a request to your email. I can set up online bookings for {bookings}."
+     "a": "The demo’s form sends a request to your email. I can set up online bookings from {bookings}."
     },
     {
      "q": "Can I add new client results?",
@@ -762,7 +761,7 @@
    "for": "Physios, counsellors and clinics",
    "h1": "Website template for physios and health clinics",
    "title": "Website template for physios and health clinics | Singh Studio",
-   "description": "A Squarespace website template for physios, massage therapists, counsellors and clinics, with fees, your team and booking requests, for {standard}.",
+   "description": "A Squarespace website template for physios, massage therapists, counsellors and clinics, with fees, your team and booking requests, from {standard}.",
    "demo": "templates/treatment-room/",
    "shots": {
     "desktop": "assets/img/templates/treatment-room-1920",
@@ -823,7 +822,7 @@
    "faqs": [
     {
      "q": "Can people book online?",
-     "a": "The demo’s booking page sends a request to your email. I can set up online bookings for {bookings}."
+     "a": "The demo’s booking page sends a request to your email. I can set up online bookings from {bookings}."
     },
     {
      "q": "Who checks the health and ACC wording?",
@@ -933,7 +932,7 @@
    "for": "Salons and barbers",
    "h1": "Website template for salons and barbers",
    "title": "Website template for hair salons and barbers | Singh Studio",
-   "description": "A Squarespace website template for salons and barbers, with a price finder, your team, your work and booking requests, set up for you for {standard}.",
+   "description": "A Squarespace website template for salons and barbers, with a price finder, your team, your work and booking requests, set up for you from {standard}.",
    "demo": "templates/mirror/",
    "shots": {
     "desktop": "assets/img/templates/mirror-1920",
@@ -994,7 +993,7 @@
    "faqs": [
     {
      "q": "Can clients book a time online?",
-     "a": "The demo’s form sends a request to your email and you reply with a time. I can set up online bookings for {bookings}."
+     "a": "The demo’s form sends a request to your email and you reply with a time. I can set up online bookings from {bookings}."
     },
     {
      "q": "What if my prices change?",
@@ -1095,8 +1094,8 @@
    "group": "community",
    "for": "Community groups, churches and charities",
    "h1": "Website template for community groups and charities",
-   "title": "Website template for charities and community groups | Singh Studio",
-   "description": "A Squarespace template for community groups, churches and charities, with events and hall hire. {standard} for 6 pages or {commons12} for up to 12.",
+   "title": "Website template for charity and community groups | Singh Studio",
+   "description": "A Squarespace template for community groups, churches and charities, with events and hall hire. From {standard} for 6 pages or from {commons12} for up to 12.",
    "demo": "templates/commons/",
    "shots": {
     "desktop": "assets/img/templates/commons-1920",
@@ -1186,11 +1185,11 @@
    "faqs": [
     {
      "q": "The demo is a big site. What do I get?",
-     "a": "Choose 6 pages for {standard} or up to 12 for {commons12}. The full 26-page version in the demo is quoted."
+     "a": "Choose 6 pages from {standard} or up to 12 from {commons12}. The full 26-page version in the demo is quoted."
     },
     {
      "q": "Can people give through the site?",
-     "a": "Yes. The Give page explains what each gift pays for. I can set up online donations for {donations}. The demo takes no money."
+     "a": "Yes. The Give page explains what each gift pays for. I can set up online donations from {donations}. The demo takes no money."
     },
     {
      "q": "Can we run a church on it?",
@@ -1265,7 +1264,7 @@
    "for": "Churches and parishes",
    "h1": "Website template for churches and parishes",
    "title": "Website template for churches and parishes | Singh Studio",
-   "description": "A Squarespace website template for churches and parishes, with service times, talks, the week and a way to get in touch, set up for you for {standard}.",
+   "description": "A Squarespace website template for churches and parishes, with service times, talks, the week and a way to get in touch, set up for you from {standard}.",
    "demo": "templates/chapel/",
    "shots": {
     "desktop": "assets/img/templates/chapel-1920",
@@ -1330,7 +1329,7 @@
    "faqs": [
     {
      "q": "Can people give online?",
-     "a": "The demo has a giving page that takes no money. I can set up donations for {donations}."
+     "a": "The demo has a giving page that takes no money. I can set up donations from {donations}."
     },
     {
      "q": "Can we add each Sunday’s talk ourselves?",
@@ -1427,7 +1426,7 @@
    "for": "Early learning and holiday programmes",
    "h1": "Website template for early learning centres",
    "title": "Website template for early learning centres | Singh Studio",
-   "description": "A Squarespace website template for early learning and holiday programmes, with rooms, fees, teachers and visit bookings, set up for you for {standard}.",
+   "description": "A Squarespace website template for early learning and holiday programmes, with rooms, fees, teachers and visit bookings, set up for you from {standard}.",
    "demo": "templates/sandpit/",
    "shots": {
     "desktop": "assets/img/templates/sandpit-1920",
@@ -1488,7 +1487,7 @@
    "faqs": [
     {
      "q": "Can families book a visit online?",
-     "a": "The demo’s form sends the chosen time to your email. I can set up online bookings for {bookings}."
+     "a": "The demo’s form sends the chosen time to your email. I can set up online bookings from {bookings}."
     },
     {
      "q": "What about the 20 Hours ECE wording?",
@@ -1741,7 +1740,7 @@
    "for": "Accountants, lawyers and advisers",
    "h1": "Website template for accountants and professional practices",
    "title": "Website template for accountants and advisers | Singh Studio",
-   "description": "A Squarespace website template for accountants, lawyers and advisers, with services, people and an enquiry form, set up for {standard}.",
+   "description": "A Squarespace website template for accountants, lawyers and advisers, with services, people and an enquiry form, set up from {standard}.",
    "demo": "templates/ledger/",
    "shots": {
     "desktop": "assets/img/templates/ledger-1920",
@@ -1847,7 +1846,7 @@
     },
     {
      "q": "Can clients book a meeting online?",
-     "a": "Yes. I can set up online bookings for {bookings}."
+     "a": "Yes. I can set up online bookings from {bookings}."
     },
     {
      "q": "What about tax dates and other public rules?",
@@ -1927,7 +1926,7 @@
    "for": "Makers and shops with a small range",
    "h1": "Website template for small shops",
    "title": "Website template for small online shops | Singh Studio",
-   "description": "A Squarespace website template for small shops. {standard} includes your online shop, product finder, cart and checkout. You’ll need a plan that includes selling.",
+   "description": "A Squarespace website template for small shops. From {standard}, with your online shop, product finder, cart and checkout. You’ll need a plan that includes selling.",
    "demo": "templates/storefront/",
    "shots": {
     "desktop": "assets/img/templates/storefront-1920",
@@ -2092,7 +2091,7 @@
    "for": "Photographers, painters and makers",
    "h1": "Website template for photographers and portfolios",
    "title": "Website template for photographers and portfolios | Singh Studio",
-   "description": "A Squarespace portfolio website template for photographers, painters and makers, with project pages and galleries, set up for {standard}.",
+   "description": "A Squarespace portfolio website template for photographers, painters and makers, with project pages and galleries, set up from {standard}.",
    "demo": "templates/folio/",
    "shots": {
     "desktop": "assets/img/templates/folio-1920",
@@ -2267,7 +2266,7 @@
    "for": "Conferences, festivals and awards",
    "h1": "Website template for conferences and events",
    "title": "Website template for conferences and events | Singh Studio",
-   "description": "A Squarespace website template for conferences and festivals, with speakers, a timetable and tickets, set up for you for {standard}.",
+   "description": "A Squarespace website template for conferences and festivals, with speakers, a timetable and tickets, set up for you from {standard}.",
    "demo": "templates/programme/",
    "shots": {
     "desktop": "assets/img/templates/programme-1920",
@@ -2377,7 +2376,7 @@
     },
     {
      "q": "Our date is close. How fast can you build it?",
-     "a": "A template build takes about 2 to 3 weeks. Rush takes about half the time and adds {rush}."
+     "a": "A template build takes about 2 to 3 weeks. Rush takes about half the time and starts from {rush} extra."
     }
    ],
    "keywords": [
@@ -2433,7 +2432,7 @@
    "for": "Motels, baches and places to stay",
    "h1": "Website template for motels and places to stay",
    "title": "Website template for motels and accommodation | Singh Studio",
-   "description": "A Squarespace website template for motels, baches and lodges, with rooms, nightly rates, a stay planner and enquiries, set up for you for {standard}.",
+   "description": "A Squarespace website template for motels, baches and lodges, with rooms, nightly rates, a stay planner and enquiries, set up for you from {standard}.",
    "demo": "templates/lodge/",
    "shots": {
     "desktop": "assets/img/templates/lodge-1920",
@@ -2495,7 +2494,7 @@
    "faqs": [
     {
      "q": "Can people book and pay online?",
-     "a": "The demo takes enquiries and no payments. I can set up online bookings for {bookings}. If you already use a booking service, tell me which one and I’ll quote for connecting it."
+     "a": "The demo takes enquiries and no payments. I can set up online bookings from {bookings}. If you already use a booking service, tell me which one and I’ll quote for connecting it."
     },
     {
      "q": "Can I change my rates for the season?",

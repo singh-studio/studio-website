@@ -1,0 +1,14 @@
+#inRoom{padding:6vw 4vw;display:grid;grid-template-columns:1fr 1.6fr;gap:5vw;align-items:center;background:#e8e3d9;color:#211e1b}
+#inRoom h2{font-size:clamp(2.4rem,5vw,6.5rem);letter-spacing:-.05em;line-height:1.03;font-weight:480}
+#inRoom p,#inRoom label{font-size:1rem;line-height:1.5;margin:1.3em 0;max-width:42ch;display:block}
+#inRoom input{display:block;width:100%;padding:.65rem 0;accent-color:#a83d1b;font:inherit}
+#inRoom button,#inRoom input::file-selector-button{background:#211e1b;color:#fff;padding:.9rem 1.3rem;border-radius:3rem;border:none;cursor:pointer}
+#stage5{position:relative;overflow:hidden;isolation:isolate}
+#stage5 img{display:block;width:100%;max-height:75svh;object-fit:contain}
+#stage5 canvas{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:55%;height:auto;touch-action:none;cursor:grab;filter:drop-shadow(0 8px 7px #20150b44)}
+#stage5 canvas:focus-visible{outline:2px solid #ff6c37}
+@media(max-width:760px){#inRoom{grid-template-columns:1fr;padding:3rem 5vw;gap:.5rem}#inRoom p,#inRoom label{margin:.7em 0}}
+#inRoom input[type=file]{height:auto;min-height:70px;line-height:1.4}
+#inRoom input[type=range]{min-height:42px}
+#inRoom .choose5{overflow:visible}
+#inRoom>div{min-width:0}

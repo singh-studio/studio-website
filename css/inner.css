@@ -1,0 +1,605 @@
+/* The inner pages in the homepage's style. Loaded last on every inner page.
+   Everything is scoped to html.in, which only those pages carry.
+   The values are the homepage's own (css/home.css). */
+
+/* ---------- shape: change the buttons and fields here, and only here ---------- */
+html.in{--btn-r:999px;--btn-px:28px;--field-r:12px}
+
+/* ---------- tokens: one pale look at every hour ---------- */
+html.in{background:#ebe8e5;color-scheme:light}
+html.in,html.in body{
+  --ink:#ebe8e5;--ink-2:#e2deda;--ink-3:#d9d4ce;--bone:#141210;--bone-2:#262019;--mute:#57514c;--mute-dark:#57514c;--copy:#45413e;
+  --hairline:rgba(20,18,16,.18);--hairline-dark:rgba(20,18,16,.16);--red-text:#ae2b16;--red-btn:#b92a15;--red-btn-hover:#94200f;
+  --font-mono:"Switzer",Arial,sans-serif;--font-serif:"Switzer",Arial,sans-serif;
+  --ease:cubic-bezier(.19,1,.22,1);--pad:clamp(20px,3.9vw,72px);--hdr0:74px;
+  --t-giant:clamp(38px,6vw,112px);--t-title:clamp(34px,4.2vw,76px);--t-lead:clamp(19px,1.75vw,30px);--t-body:clamp(16px,1.18vw,20px);
+  --t-row:clamp(28px,3.6vw,64px);--t-price:clamp(28px,2.6vw,40px);
+  --ls-huge:-.036em;--ls-big:-.022em;--ls-head:-.018em;
+  --gap:clamp(5rem,12vh,9rem);
+  color-scheme:light;
+}
+@media (max-width:1100px){html.in,html.in body{--hdr0:64px}}
+html.in{scroll-padding-top:var(--hdr0)}
+html.in :focus-visible{outline:2px solid var(--bone);outline-offset:4px}
+html.in em,html.in i{font-style:normal}
+html.in body :is(em,i){font-family:inherit}
+
+/* ---------- header, as on the homepage ---------- */
+html.in .nav{justify-content:flex-start;gap:36px;min-height:var(--hdr0);padding:16px var(--pad);border-bottom:1px solid transparent;background:#ebe8e5;color:var(--bone);backdrop-filter:none;transition:border-color .3s var(--ease)}
+html.in .nav.hidden{transform:none}
+html.in .nav.solid,html.in .nav.menu-open{border-bottom-color:rgba(20,18,16,.14)}
+html.in .nav-mark{margin-right:auto;font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.5}
+html.in .nav-mark .nm-dot{font-weight:800;opacity:1}
+html.in .nav-mark .nm-slash{color:#e23b22}
+html.in .nav-links{gap:30px;font:500 16px/1.5 var(--font-display);text-transform:none;letter-spacing:0}
+html.in .nav-links a{opacity:1;padding:8px 0}
+html.in .nav-links a::after{display:none}
+html.in .nav-links a:is(:hover,.current){text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+html.in .nav-right{gap:18px}
+html.in .nav .btn-book{min-height:42px;padding:0 var(--btn-px);border:1px solid var(--bone);border-radius:var(--btn-r);background:transparent;color:var(--bone)!important;font:600 16px/1 var(--font-display);text-transform:none;letter-spacing:0;align-items:center}
+html.in .nav .btn-book:hover{background:#141210;color:#f2eee8!important}
+html.in .nav .btn-book .roll{color:inherit!important}
+@media (max-width:1100px){html.in .nav{gap:16px;padding-block:10px}}
+html.in .menu{background:#ebe8e5}
+html.in .skip-link{font:600 16px/1.3 var(--font-display);color:#fff!important}
+
+/* ---------- footer, as on the homepage ---------- */
+html.in .footer{background:#ebe8e5}
+html.in .footer .ft-grid{margin-top:0;border-top:0;padding-top:clamp(3rem,6vw,5rem)}
+html.in .footer .cookie-settings{font-size:15px}
+
+/* ---------- headings ---------- */
+html.in main :is(h1,h2,h3){text-transform:none;text-wrap:balance}
+html.in main :is(h2,h3){font-weight:700}
+html.in body main :is(.sub-title,.archive-title,.cx-title),
+html.in body main.r4 .title7 h1,html.in body main.r4>h1,html.in body main.r4>div>h1{font-family:var(--font-display);font-weight:800;font-size:var(--t-giant);line-height:1.02;letter-spacing:var(--ls-huge);margin-left:-.045em;text-transform:none;max-width:none}
+html.in .ht-line{display:inline;overflow:visible;padding:0}
+html.in .ht-line .ht-inner,html.in body.ready .ht-inner{display:inline;transform:none;transition:none}
+html.in main :is(.sv-h2,.set-head h2,.archive-cta h2,.cx h2,.cx-wide-head,.section-head .eyebrow),html.in .cx h2{font-family:var(--font-display);font-weight:700;font-size:var(--t-title);line-height:1.04;letter-spacing:var(--ls-head);text-transform:none;color:var(--bone)}
+html.in .cx :is(.cx-split,.cx-copy) h2:not(.cx-wide-head){font-size:clamp(30px,3.2vw,56px)}
+html.in main.sh .sh-head h1,html.in main.sh>.sh-pane>h1{font-size:var(--t-giant);font-weight:800;letter-spacing:var(--ls-huge);line-height:1.02;margin-left:-.045em}
+html.in main.sh .sh-info h1{font-size:var(--t-title);font-weight:800;letter-spacing:var(--ls-big);line-height:1.04}
+html.in .sh :is(h2,h3),html.in .sh-panel :is(h2,h3),html.in #main .tx-h2{font-weight:700;letter-spacing:var(--ls-head)}
+html.in #main .tx-h2{font-size:clamp(28px,3vw,52px);line-height:1.06}
+
+/* ---------- intros ---------- */
+html.in main :is(.sub-lede,.lede,.set-blurb,.cx-result,.cx .cx-result,.archive-cta p,.sh-head p){font-family:var(--font-display);font-style:normal;font-weight:400;font-size:var(--t-lead);line-height:1.36;letter-spacing:0;color:var(--bone);text-wrap:pretty}
+html.in main .sub-lede{max-width:30em;margin-top:clamp(20px,3svh,36px)}
+html.in main .sub-lede :is(i,em){font:inherit}
+html.in main .set-blurb{color:var(--copy);max-width:26em}
+html.in main :is(.tg-tag){font-family:var(--font-display);font-style:normal;color:var(--copy);font-size:var(--t-body);line-height:1.35}
+html.in main .case-pull{font-family:var(--font-display);font-style:normal;font-weight:600;letter-spacing:var(--ls-head);line-height:1.3}
+
+/* ---------- small labels ---------- */
+html.in body main :is(.eyebrow,.section-note,.count,.wc-tags,.cn-label,.sv-flag,.case-meta dt,.fact dt,.kp-fig figcaption,.sv-quote figcaption,.case-pull-cite,.post-tag,.post-byline,.post-share .ps-label,.top6,.top6 span,.footer-more a,.sv-pay,.step4 span,.tg-num){font-family:var(--font-display);text-transform:none;letter-spacing:0;font-size:max(14px,.875rem);line-height:1.4}
+html.in main .wc-tags span{font:inherit;letter-spacing:0;text-transform:none}
+html.in main :is(.case-meta dt,.fact dt,.sv-flag,.cn-label){color:var(--mute)}
+html.in main .eyebrow .cc-link{font-size:16px;font-weight:600}
+html.in body main .section-head .eyebrow{font-size:var(--t-title);font-weight:700;letter-spacing:var(--ls-head);line-height:1.04}
+html.in main .section-head{align-items:baseline}
+html.in main .section-head .section-note{font-size:var(--t-body);color:var(--copy)}
+html.in main :is(.sample6,.live6) small{font-size:14px}
+html.in .sv-quote figcaption::before,html.in .cx-quote figcaption::before,html.in .cx-facts li::before,html.in .cx-label::before,html.in .cx-bar a::before{content:none}
+html.in .cx-facts li{padding-left:0}
+
+/* ---------- body copy and links ---------- */
+html.in body main :is(.prose p,.case-block p,.sv-lede,.sv-card p.sv-beyond,.svc-text,.tg-faq details p,.fact dd,.sv-list li){font-size:var(--t-body);line-height:1.5;color:var(--copy)}
+html.in body main :is(.wc-desc,.cn-label){color:var(--mute)}
+html.in main .cc-link{border-bottom:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:currentColor}
+html.in main .cc-link:hover{color:inherit;text-decoration-thickness:2px}
+html.in body main :is(.lp-call,.sv-beyond-line,.sv-beyond-line .cc-link){font-family:var(--font-display);font-size:16px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--bone)}
+html.in body main :is(.lp-call,.sv-beyond-line.lp-fix .cc-link,.sh-link,.cx-back,.sg-back,.sub7){display:inline-flex;align-items:center;min-height:44px;text-underline-offset:6px}
+html.in body main .sv-beyond-line{font-weight:400}
+html.in body main .sv-beyond-line .cc-link{display:inline}
+html.in main .cx-back{color:var(--bone);font-weight:600;text-decoration-color:currentColor}
+html.in .red,html.in .sv-h2 .red{color:inherit}
+
+/* ---------- buttons ---------- */
+html.in body main :is(.btn,.cx-btn,.sh-btn,.tx-btn,.action7),html.in body .sh-panel .sh-btn,html.in body main :is(.sg-button,.ex-btn){
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:.55rem var(--btn-px);border-radius:var(--btn-r);
+  font-family:var(--font-display);font-weight:600;font-size:16px;line-height:1.25;letter-spacing:0;text-transform:none;white-space:normal;transform:none;
+  transition:background-color var(--m-hover) var(--m-ease),color var(--m-hover) var(--m-ease)}
+html.in body main :is(.btn,.cx-btn,.tx-btn,.action7){border:1px solid var(--bone)}
+html.in body main :is(.btn-ghost,.cx-btn-quiet,.tx-btn-line,.sh-btn-line,.action7){background:transparent;color:var(--bone);border-color:var(--bone)}
+html.in body main :is(.btn-ghost,.cx-btn-quiet,.tx-btn-line,.sh-btn-line,.action7):hover{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+html.in body main :is(.btn-solid,.cx-btn-solid,.tx-btn-solid),html.in body .sh-btn-red{background:#b92a15;border-color:#b92a15;color:#fff!important}
+html.in body main :is(.btn-solid,.cx-btn-solid,.tx-btn-solid):hover,html.in body .sh-btn-red:hover{background:#94200f;border-color:#94200f}
+html.in body main :is(.btn-solid) .roll{color:#fff!important}
+html.in main .btn .roll{overflow:visible;line-height:inherit}
+html.in main .btn .roll span:first-child{transform:none}
+html.in main .btn .roll span+span{display:none}
+/* one red button to a screen: the price cards are outlined */
+html.in body main .lp-prices .btn-solid{background:transparent;border-color:var(--bone);color:var(--bone)!important}
+html.in body main .lp-prices .btn-solid:hover{background:var(--bone);color:var(--ink)!important}
+html.in body main .lp-prices .btn-solid .roll{color:inherit!important}
+html.in body main .btn-arrow{display:none}
+
+/* one red button to a screen */
+html.in body main section:has(+section .case-next) .btn-solid,html.in body main .bx-play.cx-btn-solid{background:transparent;border-color:var(--bone);color:var(--bone)!important}
+html.in body main section:has(+section .case-next) .btn-solid:hover,html.in body main .bx-play.cx-btn-solid:hover{background:var(--bone);color:var(--ink)!important}
+html.in body main section:has(+section .case-next) .btn-solid .roll{color:inherit!important}
+
+html.in body main section:has(>.case-next)>.btn-solid{background:transparent;border-color:var(--bone);color:var(--bone)!important}
+html.in body main section:has(>.case-next)>.btn-solid:hover{background:var(--bone);color:var(--ink)!important}
+html.in body main section:has(>.case-next)>.btn-solid .roll{color:inherit!important}
+
+/* ---------- reveals: the homepage's small rise, nothing else ---------- */
+html.in [data-reveal]{transition:opacity .9s cubic-bezier(.3,.1,.3,1),transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:0s}
+html.in [data-reveal].mn{transform:translateY(16px)}
+html.in [data-reveal].mn.in{transform:none}
+
+/* ---------- sections ---------- */
+html.in body main .section-light{background:var(--ink);color:var(--bone);--red-text:#ae2b16}
+html.in body main .section-light .btn-ghost{border-color:var(--bone);color:var(--bone)}
+html.in main .cx-inv{--inv-bg:#ebe8e5;--inv-fg:#141210}
+html.in main :is(.sv-sec,.set){padding:var(--gap) var(--pad);border-top:1px solid var(--hairline)}
+html.in main .sub-hero+.sv-sec,html.in main .sub-hero+.svc-list{border-top:0}
+html.in main .sub-hero{padding:calc(var(--hdr0) + clamp(40px,8svh,104px)) var(--pad) clamp(40px,8svh,96px)}
+html.in main .archive-hero{padding:calc(var(--hdr0) + clamp(40px,8svh,104px)) var(--pad) clamp(32px,6svh,64px)}
+html.in main .sub-hero .eyebrow{margin-bottom:12px}
+html.in main .lp-actions{gap:8px 28px;margin-top:clamp(28px,4svh,44px)}
+html.in .cx-wrap{max-width:calc(1600px + var(--pad)*2);margin-inline:0}
+html.in .cx-head{padding-top:calc(var(--hdr0) + clamp(24px,5svh,56px))}
+html.in body main#main.sh{--pad:clamp(20px,3.9vw,72px);padding-top:var(--hdr0)}
+html.in main .sh-pane{padding-top:clamp(40px,7svh,80px)}
+
+/* ---------- the four services that open on their homepage colour ---------- */
+html.in main .sub-hero[class*="open-"]{margin:0;padding-bottom:var(--gap)}
+html.in main .sub-hero[class*="open-"] .sub-title{font-size:clamp(40px,8vw,150px);line-height:1;max-width:none}
+html.in main .sub-hero.open-comms{background:#d5cdc2;color:#141210;--ink:#d5cdc2;--copy:#2b2825;--mute:#3d3935}
+html.in main .sub-hero:is(.open-ai,.open-photo,.open-sound){--bone:#f2eee8;--copy:#f2eee8;--mute:#cfc8c0;--hairline:rgba(242,238,232,.3);color:#f2eee8}
+html.in main .sub-hero.open-ai{background:#141210;--ink:#141210}
+html.in main .sub-hero.open-photo{background:#10120b;--ink:#10120b}
+html.in main .sub-hero.open-sound{background:#171310;--ink:#171310}
+html.in main .sub-hero[class*="open-"]+.sv-sec{border-top:0}
+/* at 360 the longest single word has to fit */
+@media (max-width:420px){html.in main .sub-hero[class*="open-"] .sub-title{font-size:min(11.2vw,44px)}}
+
+/* ---------- skills and steps: ruled rows, as in the homepage's AI list ---------- */
+html.in body main .sv-sec .tg-grid.sv-cards:not(.lp-prices),html.in body main .case-grid:not([class*="cg-"]){display:block;margin-top:clamp(28px,4svh,48px)}
+html.in body main .tg-grid.sv-cards:not(.lp-prices)>.sv-card,html.in body main .case-grid:not([class*="cg-"])>.case-block{
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:4vw;align-content:start;align-items:baseline;
+  border:0;border-top:1px solid var(--hairline);border-radius:0;background:none;padding:clamp(18px,2.6svh,30px) 0;margin:0;gap:6px 4vw}
+html.in body main .tg-grid.sv-cards:not(.lp-prices)>.sv-card:hover{transform:none;border-color:var(--hairline)}
+html.in body main .tg-grid.sv-cards:not(.lp-prices)>.sv-card:last-child,html.in body main .case-grid:not([class*="cg-"])>.case-block:last-child{border-bottom:0}
+html.in body main .tg-grid.sv-cards:not(.lp-prices)>.sv-card>h3,html.in body main .case-grid:not([class*="cg-"])>.case-block>h2{
+  grid-column:1;grid-row:1/span 4;margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(26px,3.2vw,56px);line-height:1.05;letter-spacing:var(--ls-big);text-transform:none;color:var(--bone)}
+html.in body main .tg-grid.sv-cards:not(.lp-prices)>.sv-card>:not(h3),html.in body main .case-grid:not([class*="cg-"])>.case-block>:not(h2){grid-column:2;max-width:34em;margin:0}
+html.in body main .case-block ul{font:400 var(--t-body)/1.6 var(--font-display);letter-spacing:0;text-transform:none;color:var(--copy);margin-top:8px}
+html.in body main .case-block li::before{content:none}
+html.in .case-facts .fact{grid-template-columns:clamp(120px,14vw,240px) minmax(0,1fr)}
+@media (max-width:760px){
+  html.in body main .tg-grid.sv-cards:not(.lp-prices)>.sv-card,html.in body main .case-grid:not([class*="cg-"])>.case-block{display:block;padding:14px 0}
+  html.in body main .tg-grid.sv-cards:not(.lp-prices)>.sv-card>h3,html.in body main .case-grid:not([class*="cg-"])>.case-block>h2{font-size:clamp(24px,7vw,34px);margin-bottom:6px}
+  html.in body main .tg-grid.sv-cards:not(.lp-prices)>.sv-card>p+p{margin-top:8px}
+}
+/* template "how it works" */
+html.in #main .tx-steps{display:block;counter-reset:none}
+html.in #main .tx-steps li{border-top:1px solid var(--hairline);padding:14px 0;font-size:var(--t-body)}
+html.in #main .tx-steps li:last-child{border-bottom:1px solid var(--hairline)}
+html.in #main .tx-steps li::before{content:none}
+
+/* ---------- prices: columns under a rule, on one line ---------- */
+html.in body main .sv-sec .tg-grid.lp-prices{column-gap:clamp(24px,3vw,56px);row-gap:48px;margin-top:clamp(32px,5svh,56px)}
+html.in body main .lp-prices>.lp-price{display:grid;grid-template-columns:minmax(0,1fr);grid-row:span 6;grid-template-rows:subgrid;row-gap:14px;align-content:start;
+  border:0;border-top:1px solid var(--bone);border-radius:0;background:none;padding:20px 0 0;margin:0;transform:none}
+html.in body main .lp-prices>.lp-price>*{grid-column:1;margin:0}
+html.in body main .lp-price>.sv-flag{grid-row:1;min-height:1.4em;display:block}
+html.in body main .lp-price>h3{grid-row:2;font-family:var(--font-display);font-size:clamp(22px,2vw,32px);font-weight:700;line-height:1.15;letter-spacing:var(--ls-head)}
+html.in body main .lp-price>.sv-price{grid-row:3;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .4rem;color:var(--bone)}
+html.in body main .lp-price>.tg-tag{grid-row:4}
+html.in body main .lp-price>.sv-list{grid-row:5}
+html.in body main .lp-price>.btn{grid-row:6;align-self:end;justify-self:start;width:auto}
+html.in body main .sv-price :is(.sv-cur,.sv-amt){font-family:var(--font-display);font-size:var(--t-price);font-weight:700;line-height:1.2;letter-spacing:var(--ls-head);text-transform:none;color:var(--bone)}
+html.in body main .sv-price .sv-cur{margin-right:-.4rem}
+html.in body main .sv-price :is(.sv-from,.sv-per){font-family:var(--font-display);font-size:16px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--bone)}
+/* a price that is only words stands where a number would */
+html.in body main .sv-price>*:only-child{font-size:var(--t-price);font-weight:700;line-height:1.2;letter-spacing:var(--ls-head)}
+html.in body main .sv-list li::before{content:none}
+html.in body main .sv-list li{padding:8px 0 0;border-top:1px solid var(--hairline)}
+html.in body main .sv-list{gap:8px}
+@media (max-width:760px){html.in body main .lp-prices>.lp-price{display:flex;flex-direction:column;align-items:flex-start}
+  html.in body main .lp-price>.sv-flag[aria-hidden]{display:none}
+  html.in body main .lp-price>.sv-list{width:100%}
+  html.in body main .lp-price>.btn{width:100%}}
+
+/* ---------- the services page: name large, words and prices beside it ---------- */
+html.in main .svc-list{padding-bottom:var(--gap)}
+html.in main .svc-row{grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(15rem,3fr);padding-block:clamp(28px,4svh,48px);border-top:1px solid var(--hairline)}
+html.in main .svc-row h2{font-family:var(--font-display);font-size:clamp(28px,3.4vw,60px);font-weight:700;line-height:1.05;letter-spacing:var(--ls-big);text-transform:none}
+html.in main .svc-prices span{color:var(--copy)}
+html.in main .svc-prices :is(span,strong){font-size:var(--t-body)}
+html.in main .svc-prices strong{font-weight:700}
+@media (max-width:860px){html.in main .svc-row{grid-template-columns:minmax(0,1fr);padding-block:24px}
+  html.in main .svc-prices li{justify-content:space-between}}
+
+/* ---------- questions: ruled rows ---------- */
+html.in main :is(.tg-faq summary,.sh-q summary,.tx-q summary){font-family:var(--font-display);font-size:clamp(18px,1.6vw,26px);font-weight:700;letter-spacing:var(--ls-head);line-height:1.25;min-height:48px}
+
+/* ---------- quotes ---------- */
+html.in main .sv-quote{border-left:0;padding-left:0;border-top:1px solid var(--hairline);padding-top:24px}
+html.in main .sv-quote-row .sv-quote{margin:0}
+html.in main .sv-quote blockquote p{font-size:var(--t-lead);font-weight:600;letter-spacing:var(--ls-head);line-height:1.3}
+html.in main .case-pull{border-left:0;padding-left:0;border-top:1px solid var(--hairline);padding-top:24px}
+
+/* ---------- next link ---------- */
+html.in main .case-next .cn-title{font-weight:700;font-size:clamp(24px,2.6vw,44px);letter-spacing:var(--ls-head);text-transform:none;line-height:1.15}
+html.in main .case-next a:hover .cn-title{color:inherit;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+html.in main .cn-label{display:block;margin-bottom:8px}
+html.in .cx-next-arrow{color:var(--bone)}
+
+/* ---------- case studies ---------- */
+html.in .cx-bar{background:#ebe8e5}
+html.in .cx-facts dl dt{font-size:16px}
+html.in main .cx .screen-cap b{font-weight:700}
+
+/* the NDCU band keeps its dark colour, so its words stay pale */
+html.in .cx .nd-idea{--bone:#f2eee8;--cx-text:#f2eee8}
+html.in main .studio-reel{margin-top:var(--gap);margin-bottom:var(--gap)}
+
+/* ---------- work and archive ---------- */
+html.in main .wc-meta :is(h2,h3){font-family:var(--font-display);font-weight:700;font-size:clamp(22px,2.2vw,36px);text-transform:none;letter-spacing:var(--ls-head);line-height:1.15}
+html.in main .work-card:hover :is(h2,h3){text-decoration-color:currentColor;text-decoration-thickness:1px}
+html.in main .set-tabs{top:var(--hdr0);background:#ebe8e5;backdrop-filter:none;gap:28px;padding-block:0}
+html.in main .set-tab{font:500 16px/1.5 var(--font-display);letter-spacing:0;text-transform:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:12px 0;min-height:48px;background:none;color:var(--mute)}
+html.in main .set-tab.active{color:var(--bone);border-bottom-color:var(--bone);background:none}
+html.in main .set-tab i{display:none}
+html.in main .set-tab sup{font-size:14px;color:var(--mute)}
+html.in main .set{scroll-margin-top:calc(var(--hdr0) + 48px)}
+html.in main .prose>p:first-of-type::first-letter{float:none;font:inherit;color:inherit;padding:0}
+html.in main p::first-letter{color:inherit}
+html.in main .archive-cta h2 em{color:inherit;font-style:normal}
+html.in main .kp-fig{border:0}
+/* the captions sit on the photographs' dark shade */
+html.in body main .ph figcaption{color:#fff}
+
+/* ---------- shop, plugins, templates ---------- */
+html.in .sh-bar{background:#ebe8e5;top:var(--hdr0)}
+html.in .sh-bar a{font-size:16px}
+html.in main.sh .sh-card{background:transparent}
+html.in main.sh .sh-card:is(:hover,:focus-visible){background:transparent}
+html.in main.sh .sh-card:hover .sh-title{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+html.in main.sh .sh-card .sh-t{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:16px 0 8px}
+html.in main.sh .sh-title{font-weight:700;letter-spacing:var(--ls-head)}
+html.in main.sh .sh-price{margin-top:auto;padding-top:12px;font-weight:700}
+html.in main.sh .sh-bundle{background:transparent;border-top:1px solid var(--bone);padding:24px 0 0;margin-top:48px}
+html.in main :is(.tx-chip,.tx-swatch){border-radius:var(--btn-r)}
+html.in main .sh :is(select,input,textarea),html.in main.sh :is(select,input[type="text"],textarea){border-radius:var(--field-r)}
+
+/* ---------- websites, estimate ---------- */
+html.in main :is(.jr-tabs button){border-radius:var(--btn-r)}
+html.in main :is(select,textarea,.jr-option,.field input){border-radius:var(--field-r)}
+html.in main .jr-tabs button{font-family:var(--font-display);font-size:16px}
+html.in main .compare6 summary{min-height:48px}
+html.in main.r4 h2{font-weight:700;letter-spacing:var(--ls-head)}
+
+html.in body main#main.r4:not(.store7){margin-inline:0;padding-top:calc(var(--hdr0) + clamp(24px,5svh,56px))}
+html.in body main#main.r4 #flow,html.in body main#main.r4 #flow>.chooser{margin-inline:0}
+/* the call above the footer on shop and website pages */
+html.in .footer .ft-btn{min-height:48px;padding:0 var(--btn-px);border-radius:var(--btn-r);font-weight:600;font-size:16px}
+html.in .footer .ft-cta h2{font-weight:700;letter-spacing:var(--ls-head);font-size:var(--t-title)}
+html.in main.ex{--mist:#ebe8e5}
+html.in main .ex-client{background:#ebe8e5}
+html.in main .ex-pause{border-radius:var(--btn-r)}
+
+/* ---------- signature and experience: furniture only, the scenes are untouched ---------- */
+html.in main .sg{--paper:#ebe8e5}
+html.in main.sg{--paper:#ebe8e5}
+html.in main .sg-paper{background:#ebe8e5}
+html.in main .sg-button{background:#b92a15;color:#fff;border:1px solid #b92a15}
+html.in main .sg-button:hover{background:#94200f}
+html.in main .sg-cover .sg-button:focus-visible{outline-color:#fff}
+html.in body main .ex-btn{border:1px solid transparent}
+html.in main .sg :focus-visible{outline-color:currentColor}
+html.in main.sg :focus-visible,html.in main.ex :focus-visible{outline-color:currentColor}
+
+/* ---------- not found ---------- */
+html.in main.sub-hero{padding-bottom:64px}
+
+/* small type floor */
+html.in body main small{font-size:14px}
+/* phones: a link on its own gets a 44px target */
+@media(max-width:700px){
+html.in body main :is(.svc-row,.tg-crosslink,.sv-beyond-line) a.cc-link,html.in body main .sh-head p>a.tx-a,html.in body main dd>a.cc-link,html.in body main a.sv-crumb,html.in body main p>a[href*="licences"]:only-child,html.in body main .footer-more a{display:inline-flex;align-items:center;min-height:44px}
+html.in body main header>a.cc-link:first-child,html.in body main header p>a.cc-link:only-child{display:inline-flex;align-items:center;min-height:44px}
+html.in body .sh-bar-set a{min-width:44px;justify-content:center}
+}
+
+/* wide screens: the shop starts on the same left line as the header */
+html.in body main.sh .sh-pane{padding-inline:var(--pad) max(var(--pad),calc(100% - 1600px - var(--pad)))}
+
+/* no script: nothing waits to be revealed */
+@media (scripting:none){html.in [data-reveal]{opacity:1!important;transform:none!important}}
+
+/* =================== one set of buttons and controls ===================
+   The homepage is the standard. --dur is its one hover time. */
+html.in{--dur:var(--m-hover);--fred:#b92a15}
+
+/* 1 and 2: main (solid red) and second (ink outline) */
+html.in body :is(main,.footer,.cookie-bar,.lightbox,.sh-panel,.nav) :is(.btn,.cx-btn,.tx-btn,.sh-btn,.action7,.sg-button,.ex-btn,.ft-btn,.cookie-choice,.bx-link,.lb-nav,.lightbox-close,.ex-pause,.tx-chip,.tx-swatch,.sh-gal-prev,.sh-gal-next),
+html.in body .footer .ft-btn,html.in body .cookie-bar .cookie-choice,html.in body .lightbox :is(.lb-nav,.lightbox-close){
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;min-height:48px;height:auto;margin-block:0;padding:5px var(--btn-px);
+  border:1px solid var(--bone);border-radius:var(--btn-r);background:transparent;color:var(--bone);box-shadow:none;filter:none;
+  font-family:var(--font-display);font-weight:600;font-size:16px;line-height:1.25;letter-spacing:0;text-transform:none;text-decoration:none;
+  transition:background-color var(--m-hover) var(--m-ease),color var(--m-hover) var(--m-ease),border-color var(--m-hover) var(--m-ease)}
+html.in body :is(main,.footer,.cookie-bar,.sh-panel) :is(.btn,.cx-btn,.tx-btn,.sh-btn,.action7,.ft-btn,.cookie-choice,.bx-link,.tx-chip,.tx-swatch,.sh-gal-prev,.sh-gal-next):hover{background:var(--bone);border-color:var(--bone);color:var(--ink)!important;text-decoration:none}
+html.in body .bx-link:hover svg{color:inherit;fill:currentColor}
+html.in body :is(main,.footer,.sh-panel) :is(.btn-solid,.cx-btn-solid,.tx-btn-solid,.sh-btn-red,.sg-button,.hp-btn-red,.ex-open .ex-btn),html.in body main .ex-open .ex-btn{background:#b92a15;border-color:#b92a15;color:#fff!important}
+html.in body :is(main,.footer,.sh-panel) :is(.btn-solid,.cx-btn-solid,.tx-btn-solid,.sh-btn-red,.sg-button,.hp-btn-red,.ex-open .ex-btn):hover,html.in body main .ex-open .ex-btn:hover{background:#94200f;border-color:#94200f;color:#fff!important}
+html.in body main :is(.btn,.cx-btn,.sg-button) .roll{color:inherit!important}
+/* one red button to a screen: the rest are second buttons */
+html.in body :is(main,#_) :is(.lp-prices .btn-solid,.bx-play.cx-btn-solid,section:has(+section .case-next) .btn-solid,section:has(>.case-next)>.btn-solid){background:transparent;border-color:var(--bone);color:var(--bone)!important}
+html.in body :is(main,#_) :is(.lp-prices .btn-solid,.bx-play.cx-btn-solid,section:has(+section .case-next) .btn-solid,section:has(>.case-next)>.btn-solid):hover{background:var(--bone);border-color:var(--bone);color:var(--ink)!important}
+/* on dark and photograph grounds the second button is white with ink words */
+html.in body main :is(.open-ai,.open-photo,.open-sound,.sg-cover,.ex-fairlead,.ex-ridge,.ex-forma,.nd-idea) :is(.btn-ghost,.cx-btn-quiet,.ex-btn),
+html.in body .lightbox :is(.lb-nav,.lightbox-close),html.in body main .ex-pause{background:#fff;border-color:#fff;color:#141210!important}
+html.in body main :is(.open-ai,.open-photo,.open-sound,.sg-cover,.ex-fairlead,.ex-ridge,.ex-forma,.nd-idea) :is(.btn-ghost,.cx-btn-quiet,.ex-btn):hover,
+html.in body .lightbox :is(.lb-nav,.lightbox-close):hover,html.in body main .ex-pause:hover{background:#141210;border-color:#fff;color:#fff!important}
+/* the header button is the same thing at 42px */
+html.in .nav .btn-book{min-height:42px;padding:0 var(--btn-px);font-size:16px}
+/* controls that only step or close: square, at least 44px */
+html.in body .lightbox :is(.lb-nav,.lightbox-close),html.in body main :is(.ex-pause,.sh-gal-prev,.sh-gal-next){min-height:44px;min-width:44px;padding-inline:var(--btn-px)}
+html.in body .lightbox :is(.lb-nav,.lightbox-close){font-family:var(--font-display)}
+html.in body main :is(#txMinus,#txPlus){width:44px;height:44px;min-width:44px;border:1px solid var(--bone);border-radius:var(--btn-r);background:transparent;color:var(--bone);font:400 24px/1 var(--font-display);padding:0;transition:background-color var(--m-hover) var(--m-ease), color var(--m-hover) var(--m-ease)}
+html.in body main :is(#txMinus,#txPlus):hover{background:var(--bone);color:var(--ink)}
+/* phones: the main action of a section runs full width */
+@media (max-width:700px){
+  html.in body main :is(.btn-solid,.cx-btn-solid,.tx-btn-solid,.sh-btn-red,.sg-button,.ex-open .ex-btn){width:100%;align-self:stretch}
+  html.in body main :is(.lp-actions,.cx-actions,.hero-actions,.sg-actions) :is(.btn-solid,.cx-btn-solid,.sg-button){flex:1 0 100%}
+}
+
+/* 3: text links, the homepage's underlined link; inside a sentence, normal weight */
+html.in body main :is(p,li,dd,figcaption) a:not([class*="btn"]):not(.sh-card):not(.work-card):not(.cx-next):not(.tx-chip):not(.tx-swatch):not(.bx-link),
+html.in body main a:is(.cc-link,.cx-back,.sg-back,.sg-open,.sh-link,.sh-inline,.tx-a,.ex-link,.studio-text,.case8,.sub7,.editlink6),
+html.in body main button.sh-link,html.in body .sh-panel a:not([class*="btn"]){
+  border-bottom:0;background-image:none;color:inherit;text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:6px;transition:text-decoration-thickness var(--m-hover) var(--m-ease)}
+html.in body main :is(p,li,dd,figcaption) a:not([class*="btn"]):not(.tx-chip):not(.tx-swatch):not(.bx-link):hover,
+html.in body main a:is(.cc-link,.cx-back,.sg-back,.sg-open,.sh-link,.sh-inline,.tx-a,.ex-link,.studio-text,.case8,.sub7,.editlink6):hover{color:inherit;text-decoration-thickness:2px}
+html.in body main :is(p,li,dd,figcaption) a:not([class*="btn"]):not(.tx-chip):not(.tx-swatch):not(.bx-link){font-weight:400}
+html.in body :is(main,#_) :is(a.lp-call,a.cx-back,a.sg-back,a.sg-open,a.sh-link,a.sub7,a.editlink6,a.ex-link),html.in body :is(main,#_) :is(.sv-beyond-line,.svc-row) a.cc-link{font-weight:600}
+
+/* 4: tabs and filters */
+html.in body main :is(.set-tab,.cx-bar a,[role="tab"]),html.in body .sh-bar .sh-bar-set a{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;height:44px;min-width:44px;padding:0;margin-block:0;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;box-shadow:none;
+  font-family:var(--font-display);font-weight:500;font-size:16px;letter-spacing:0;text-transform:none;text-decoration:none;color:var(--mute);transition:color var(--m-hover) var(--m-ease), border-color var(--m-hover) var(--m-ease)}
+html.in body main :is(.set-tab,.cx-bar a,[role="tab"]):hover,html.in body .sh-bar .sh-bar-set a:hover{color:var(--bone);background:none}
+html.in body main :is(.set-tab.active,.cx-bar a[aria-current],.cx-bar a.current,[role="tab"][aria-selected="true"]),html.in body .sh-bar .sh-bar-set a[aria-current]{color:var(--bone);border-bottom-color:var(--bone);background:none;font-weight:500}
+html.in body main :is(.cx-cmp-tabs){gap:24px}
+html.in body .sh-bar summary{font-size:16px;font-weight:500}
+
+/* 5: fields. The homepage's sentence blanks are the one exception. */
+html.in body :is(main,#_) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),select,textarea),html.in body .sh-panel :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea){
+  min-height:48px;border:1px solid var(--bone);border-radius:var(--field-r);background-color:transparent;color:var(--bone);font-family:var(--font-display);font-size:16px;font-weight:400;line-height:1.3;padding-block:0;padding-inline:var(--btn-px);box-shadow:none}
+html.in body :is(main,#_) textarea{padding-block:12px;height:auto}
+html.in body main :is(input[type="checkbox"],input[type="radio"]){width:20px;height:20px;accent-color:#141210}
+html.in body main input[type="range"]{accent-color:#141210;min-height:44px}
+html.in body main :is(label,.field label,legend){font-family:var(--font-display);text-transform:none;letter-spacing:0}
+
+/* 6: open and close rows: the marker is drawn in style.css (MOTION), on the right */
+html.in body main summary{display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;cursor:pointer}
+html.in body summary::-webkit-details-marker{display:none}
+html.in body main summary::before{content:none}
+
+/* 8: tags are plain words */
+html.in body main :is(.wc-tags span,.sv-flag){border:0;background:none;border-radius:0;padding:0;color:var(--mute)}
+
+/* 9: the homepage's focus ring, everywhere */
+html.in body :focus-visible{outline:2px solid currentColor;outline-offset:4px}
+html.in body :is(main,.footer,.sh-panel) :is(.btn-solid,.cx-btn-solid,.tx-btn-solid,.sh-btn-red,.sg-button,.ft-btn):focus-visible{outline-color:var(--bone)}
+html.in body main :is(.open-ai,.open-photo,.open-sound) .btn:focus-visible,html.in body main :is(.sg-cover,.ex-open) :is(.sg-button,.ex-btn):focus-visible,html.in body .lightbox :focus-visible,html.in body main .ex-pause:focus-visible{outline-color:#fff}
+html.in body main .btn-ghost:hover{color:var(--ink)!important}
+
+/* prices: "From NZ$7,500" or "By quote", always one line */
+html.in body main .lp-price>.sv-price{flex-wrap:nowrap;white-space:nowrap;--t-price:clamp(24px,2.4vw,40px)}
+html.in body main :is(.svc-prices strong){white-space:nowrap}
+
+/* the header button keeps its 42px */
+html.in body .nav .btn.btn-book{min-height:42px}
+/* every open-and-close row reads the same */
+html.in body :is(main,#_) summary{min-height:56px;font-family:var(--font-display);font-size:clamp(18px,1.6vw,23px);font-weight:700;letter-spacing:var(--ls-head);line-height:1.25;text-transform:none;color:var(--bone)}
+
+/* main action on a coloured or photograph ground: white fill, ink words */
+html.in body :is(main,#_) :is(.open-ai .btn-solid,.open-photo .btn-solid,.open-sound .btn-solid,.sg-cover .sg-button,.ex-open .ex-btn){background:#fff;border-color:#fff;color:#141210!important}
+html.in body :is(main,#_) :is(.open-ai .btn-solid,.open-photo .btn-solid,.open-sound .btn-solid,.sg-cover .sg-button,.ex-open .ex-btn):hover{background:#e6ded4;border-color:#e6ded4}
+html.in body :is(main,#_) :is(.open-ai,.open-photo,.open-sound) .btn-solid:focus-visible,html.in body :is(main,#_) :is(.sg-cover .sg-button,.ex-open .ex-btn):focus-visible{outline-color:#fff}
+html.in body :is(main,#_) .open-comms .btn-solid:focus-visible{outline-color:#141210}
+
+/* as on the homepage, the header button steps aside where the menu button takes over */
+@media (max-width:1100px){html.in body .nav .btn.btn-book{display:none}}
+/* the shop's own help menu is a small bar item, not a question row */
+html.in body .sh-bar .sh-orders summary{min-height:44px;font-size:16px;font-weight:500;letter-spacing:0}
+html.in body :is(main,#_) .sh-bar .sh-orders summary{min-height:44px;font-size:16px;font-weight:500;letter-spacing:0}
+
+/* the shop's picture pager and the buying panel's close are second buttons too */
+html.in body :is(main,#_) :is(.sh-pager button,button.sh-close){display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 var(--btn-px);border:1px solid var(--bone);border-radius:var(--btn-r);background:transparent;color:var(--bone);font:600 16px/1.25 var(--font-display);text-decoration:none;transition:background-color var(--m-hover) var(--m-ease), color var(--m-hover) var(--m-ease)}
+html.in body :is(main,#_) :is(.sh-pager button,button.sh-close):hover:not(:disabled){background:var(--bone);color:var(--ink)}
+html.in body :is(main,#_) .sh-pager button:disabled{opacity:.4;cursor:default}
+html.in body :is(main,#_) .open-comms .btn-solid{background:#141210;border-color:#141210;color:#f2eee8!important}
+html.in body :is(main,#_) .open-comms .btn-solid:hover{background:#3a332e;border-color:#3a332e}
+/* the header button is the homepage's */
+html.in body .nav .btn-book{padding-inline:22px}
+
+/* final match */
+/* tabs keep their own width and scroll sideways instead of overlapping */
+html.in body main :is(.set-tab,.cx-bar a){flex:none;white-space:nowrap}
+html.in body main .cx-bar-in{gap:28px}
+/* a white pill over the photograph */
+html.in body :is(main,#_) .ex-pause{background:#fff;border-color:#fff;color:#141210!important}
+html.in body :is(main,#_) .ex-pause:hover{background:#141210;border-color:#141210;color:#fff!important}
+/* fields hold text, so they are padded like a box and not like a button */
+html.in body :is(main,#_) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),select,textarea),html.in body .sh-panel :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea){padding-inline:16px}
+/* one page margin and one heading weight on Signature, Experience and the enquiry page */
+html.in .ex,html.in.in .sg{--g:var(--pad)}
+html.in body main :is(.ex h1,#flow h1,#configure h1),html.in body main.ex h1{font-weight:800;letter-spacing:var(--ls-huge);margin-left:-.045em}
+html.in body .sg-cover h1 .ln{font-weight:800}
+@media (max-width:600px){html.in body main .err-actions .btn{width:100%}}
+/* the first projects start close under the heading */
+html.in body main .sub-hero:has(+.work-all){padding-bottom:20px}
+html.in body main .sub-hero+.work-all{padding-top:20px}
+
+/* button spacing: 32px between text and a button on the page, 24px inside a card or price column */
+html.in{--btn-gap:32px;--btn-gap-card:24px}
+html.in body main :is(.lp-actions,.err-actions,.cx-actions){margin-top:var(--btn-gap)!important}
+html.in body :is(main,#_) :is(.sg-price+.sg-button,.sg-close .sg-button,.archive-cta .btn,.cx-copy>.cx-btn,.prose+.btn){margin-top:var(--btn-gap)}
+html.in body main .prose:has(+.btn),html.in body main .prose:has(+.btn) p:last-child{margin-bottom:0;padding-bottom:0}
+html.in body :is(main,#_) .ex-price+.ex-btn{margin-top:calc(var(--btn-gap) - .7rem)}
+html.in body :is(main,#_) .ex-say,html.in body main .ex-close{row-gap:var(--btn-gap)}
+html.in body main .cx-cta{row-gap:var(--btn-gap)}
+html.in body main .lp-price>:nth-last-child(2):not(.btn){margin-bottom:calc(var(--btn-gap-card) - 16px)}
+html.in body main .body8 .action7{margin-top:calc(var(--btn-gap-card) - 17px)}
+html.in body main .svc-row .btn{margin-top:calc(var(--btn-gap-card) - 18px)}
+html.in body main .sh-info>.sh-btn{margin-top:calc(var(--btn-gap-card) - 18px)}
+/* one line under the current tab */
+html.in body main .cx-bar a[aria-current]::after{content:none}
+/* price columns with no list lose the empty row, so the button sits where it should */
+@media (min-width:761px){html.in body main .lp-prices:not(:has(.sv-list))>.lp-price{grid-row:span 5}
+  html.in body main .lp-prices:not(:has(.sv-list))>.lp-price>.btn{grid-row:5}}
+@media (max-width:760px){html.in body main .lp-prices:not(:has(.sv-list))>.lp-price>.sv-list:empty{display:none}}
+html.in body main .tx-close{row-gap:var(--btn-gap)}
+html.in body main .sh-try{margin-top:var(--btn-gap-card)}
+html.in body main .ex-close{row-gap:48px}
+/* and the space under them */
+html.in body main .lp-prices+.sv-lede{margin-top:40px}
+html.in body main p:has(>.studio-text):has(+.cx-end){margin-bottom:var(--btn-gap)}
+html.in body main .sub-hero>.eyebrow:has(>a){margin-bottom:20px}
+html.in body main .section-head:has(+.prose){margin-bottom:var(--btn-gap)}
+html.in body main .section-head+.prose{margin-top:0;padding-top:0}
+/* the closing button on the orange panel is solid, like every other main button */
+html.in body :is(main,#_) .ex-close .ex-btn{background:#140803;border-color:#140803;color:#fff!important}
+html.in body :is(main,#_) .ex-close .ex-btn:hover{background:#fff;border-color:#fff;color:#140803!important}
+
+
+/* =================== pictures on the service pages =================== */
+html.in main :is(.fl-bleed,.fl-row,.fl-pair,.fl-band,.fl-player) figure,html.in main figure.fl-bleed{margin:0}
+html.in main :is(.fl-bleed,.fl-row,.fl-pair,.fl-band,.fl-player,.svc-pic) :is(picture,img){display:block;width:100%;height:auto}
+html.in body main .fl-cap{margin:16px 0 0;font:400 16px/1.5 var(--font-display);letter-spacing:0;text-align:left;text-transform:none;color:#2b2825}
+html.in body main .fl-cap strong{font-weight:600}
+/* edge to edge, between two sections */
+html.in main .fl-bleed img{height:clamp(280px,70svh,640px);object-fit:cover}
+html.in main .fl-church img{object-position:50% 40%}
+html.in main :is(.fl-bleed,.fl-band)+.sv-sec{border-top:0}
+html.in main .sv-sec.fl-band{background:#d5cdc2;border-top:0}
+/* a straight row of different shapes, all one height */
+html.in main .fl-row{display:flex;align-items:flex-start;gap:clamp(16px,2vw,32px)}
+html.in main .fl-row>*{flex:var(--r) 1 0;min-width:0}
+html.in main .fl-photos{margin-top:clamp(28px,4svh,48px)}
+html.in main .fl-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
+@media (max-width:700px){
+  html.in main .fl-row{flex-direction:column;gap:32px}
+  html.in main .fl-row>*{flex:none;width:100%}
+  html.in main .fl-row>figure:nth-child(2){width:70%}
+  html.in main .fl-pair{grid-template-columns:minmax(0,1fr);gap:32px}
+}
+/* the services page: a picture at the left of each row */
+html.in main .svc-pic{grid-area:pic;align-self:start;display:block}
+html.in main .svc-pic img{aspect-ratio:3/2;object-fit:cover}
+@media (min-width:861px){
+  html.in main .svc-row{grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(15rem,3fr);grid-template-areas:"pic name prices" "pic text prices" "pic link prices";grid-template-rows:auto auto 1fr}
+}
+@media (max-width:860px){
+  html.in main .svc-row{grid-template-areas:"pic" "name" "text" "prices" "link"}
+}
+/* the trailer */
+html.in main .fl-player{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,3vw,56px);align-items:end;margin-top:clamp(28px,4svh,48px)}
+html.in main .fl-controls{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+html.in main .fl-line{width:100%;height:2px;background:var(--hairline)}
+html.in main .fl-line span{display:block;height:100%;background:var(--bone);transform:scaleX(0);transform-origin:0 50%}
+html.in body main .fl-time{margin:0;font:400 16px/1.5 var(--font-display);font-variant-numeric:tabular-nums;color:var(--copy)}
+@media (max-width:900px){html.in main .fl-player{grid-template-columns:minmax(0,1fr)}}
+/* the three steps: ink lines, plain solid shapes, one red dot */
+html.in main .fl-flow svg{display:block;width:100%;height:auto;overflow:visible}
+html.in main .fl-flow .fl-tall{display:none;max-width:420px}
+html.in main .fl-flow .fl-draw{stroke:#fff;stroke-width:2;fill:none}
+html.in main .fl-flow .fl-ink{fill:#fff}
+html.in main .fl-flow .fl-dot{fill:#d5cdc2}
+html.in main .fl-flow text{fill:#fff;font:700 40px/1.15 var(--font-display);letter-spacing:var(--ls-big)}
+html.in main .fl-flow .fl-tall text{font-size:26px}
+html.in main .fl-flow.fl-wait .fl-draw{stroke-dasharray:1;stroke-dashoffset:1}
+html.in main .fl-flow.fl-wait .fl-dot{opacity:0;transform:var(--from)}
+html.in main .fl-flow.fl-go .fl-draw{stroke-dashoffset:0;transition:stroke-dashoffset 1.2s ease-in-out}
+html.in main .fl-flow.fl-go .fl-dot{opacity:1;transform:none;transition:transform 1.5s ease-in-out .9s,opacity .2s linear .9s}
+@media (max-width:900px){html.in main .fl-flow .fl-wide{display:none}html.in main .fl-flow .fl-tall{display:block}}
+/* on narrow screens the edge-to-edge picture keeps a photograph's shape */
+@media (max-width:900px){html.in main .fl-bleed img{height:auto;aspect-ratio:4/3}}
+/* =================== solid bands: client quotes, the diagram, how it works =================== */
+html.in main .sv-sec.fl-blue{background:#1a3f6b}
+html.in main .sv-sec.fl-night{--bone:#f2eee8;--copy:#f2eee8;--mute:#cfc8c0;--hairline:rgba(242,238,232,.3);--ink:#141210;background:#141210;color:#f2eee8;border-top:0}
+html.in main .fl-night+.sv-sec{border-top:0}
+html.in main .fl-voice{display:flex;align-items:center;min-height:min(80svh,900px);padding:var(--gap) var(--pad);background:var(--v);color:#fff}
+html.in main .fl-voice+.sv-sec{border-top:0}
+html.in body main .fl-voice figure{width:100%;margin:0}
+html.in body main .fl-voice blockquote{margin:0;padding:0;border:0}
+html.in body main .fl-voice blockquote p{margin:0 0 0 -.44em;padding-left:.44em;text-indent:-.44em;max-width:none;font-family:var(--font-display);font-style:normal;font-weight:700;font-size:clamp(34px,min(6.4vw,11.2svh),104px);line-height:1.04;letter-spacing:-.034em;text-wrap:balance;color:#fff}
+html.in body main .fl-voice figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:clamp(32px,5svh,56px);padding-top:28px;border-top:1px solid rgba(255,255,255,.45);font-family:var(--font-display);font-weight:600;font-size:var(--t-lead);line-height:1.35;letter-spacing:0;text-transform:none;color:#fff}
+html.in body main .fl-voice img{display:block;height:auto}
+html.in main .fl-voice .lg-fp{width:clamp(210px,20vw,330px)}
+html.in main .fl-voice .lg-pt{width:clamp(180px,16vw,270px)}
+html.in main .fl-voice .lg-tsa{width:clamp(72px,6.4vw,104px)}
+html.in main .fl-voice.fl-long{min-height:0}
+html.in body main .fl-voice.fl-long blockquote p{max-width:30em;font-size:clamp(24px,2.6vw,44px);line-height:1.22;letter-spacing:var(--ls-head);text-wrap:pretty}
+@media (max-width:760px){html.in body main .fl-voice blockquote p{margin-left:0;padding-left:0;text-indent:0;font-size:clamp(32px,9vw,56px);text-wrap:wrap}
+  html.in body main .fl-voice.fl-long blockquote p{font-size:22px;line-height:1.35}}
+/* =================== work shown: picture one side, words the other =================== */
+html.in main .fl-auto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,4vw,72px);align-items:center;margin-top:clamp(32px,6svh,64px)}
+html.in main .fl-band>.fl-auto{margin-top:0}
+html.in main .fl-auto figure{margin:0}
+html.in main .fl-auto :is(picture,img){display:block;width:100%;height:auto}
+html.in body main .fl-say h3{margin:0 0 16px;font-family:var(--font-display);font-size:clamp(26px,2.8vw,48px);font-weight:700;line-height:1.08;letter-spacing:var(--ls-big);text-transform:none;color:var(--bone)}
+html.in main .fl-say h2{margin:0 0 20px}
+html.in body main .fl-say p{max-width:32em;margin:0 0 12px;font-family:var(--font-display);font-size:var(--t-body);line-height:1.5;color:var(--copy)}
+html.in main .fl-band .fl-say p{color:#2b2825}
+html.in body main .fl-say .cc-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+html.in body main .fl-panel{list-style:none;margin:0;padding:clamp(20px,3vw,48px);aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:center;background:#1a3f6b;color:#fff}
+html.in body main .fl-panel li{margin:0;padding:clamp(14px,2.4vw,32px) 0;border-top:2px solid rgba(255,255,255,.45);font-family:var(--font-display);font-size:clamp(26px,3.4vw,56px);font-weight:700;line-height:1.1;letter-spacing:var(--ls-big);color:#fff}
+html.in body main .fl-panel li:first-child{border-top:0}
+html.in main .fl-band figure.fl-campaign{margin:clamp(28px,4svh,48px) 0 var(--gap)}
+@media (max-width:760px){
+  html.in main .fl-auto{grid-template-columns:minmax(0,1fr)}
+  html.in body main .fl-panel{aspect-ratio:auto}
+}
+@media (max-width:700px){html.in main .fl-campaign .fl-row>*{width:100%}}
+/* =================== how-to videos: the clip and a title card =================== */
+html.in main #how-to-videos{scroll-margin-top:110px}
+html.in main .sv-sec.fl-howto{--bone:#f2eee8;--copy:#f2eee8;background:#1a3f6b;color:#f2eee8;border-top:0}
+html.in body main .fl-howto :is(.sv-h2,.sv-lede){color:#f2eee8}
+html.in body main .fl-howto .fl-tours{display:flex;gap:24px clamp(16px,2vw,32px);align-items:flex-start;margin-top:clamp(32px,6svh,56px)}
+html.in body main .fl-howto .fl-tours>figure{flex:var(--r) 1 0;min-width:0;margin:0}
+html.in body main .fl-howto .fl-cap{color:#f2eee8}
+html.in body main .fl-howto .case-screen{position:relative;border:0;background:none}
+html.in main .fl-howto .screen-stage{aspect-ratio:16/9}
+html.in main .fl-howto .screen-toggle{position:absolute;right:10px;bottom:10px;min-height:44px;background:#141210;border-color:#f2eee8;color:#f2eee8}
+html.in main .fl-howto .screen-toggle[hidden]{display:none}
+html.in main .fl-howto .screen-toggle:focus-visible{outline:3px solid #fff;outline-offset:2px}
+html.in main .fl-howto+.sv-sec{border-top:0}
+@media (max-width:760px){html.in body main .fl-howto .fl-tours{flex-direction:column}
+  html.in body main .fl-howto .fl-tours>figure{flex:none;width:100%}}
+
+html.in main .prose h2::before{content:none}
+.footer-privacy{color:inherit}
+
+/* privacy: the text starts close under its opening line */
+html.in body main .sub-hero:has(+.pv-text){padding-bottom:8px}
+html.in body main .sub-hero+.pv-text{padding-top:0}
+html.in body main .pv-text .prose h2:first-child{margin-top:0;border-top:0;padding-top:clamp(24px,4svh,40px)}
+html.in body main .sh-media+.sh-try,html.in body main button.sh-try{margin-top:20px}
+
+/* the panel at the foot of the page: on phones the button drops below the heading with the same gap as everywhere else */
+@media (max-width:700px){html.in body .footer .ft-cta .ft-btn{margin-top:var(--btn-gap-card);width:100%}}
+/* the closing row on the templates page, and the buttons on the Kris page */
+html.in body main .tx-close{row-gap:var(--btn-gap)!important}
+html.in body main .tx-close .tx-h2{margin-bottom:0}
+/* two buttons side by side or stacked sit 12px apart on every page */
+html.in body :is(main,#_) :is(.err-actions,.kp-btns){gap:12px}
+html.in body :is(main,#_) .sh-stagecol .sh-try{margin-top:14px}
+html.in body main .kp-open .kp-btns{margin-top:18px}
+html.in body main .kp-close .kp-btns{margin-top:8px}
+@media (max-width:760px){html.in body main .lp-price>:is(.sv-price,.tg-tag){flex:none}}
+
+/* sections on the same background share one gap, with no line across the page between them */
+html.in main .sv-sec{border-top:0}
+html.in main .sv-sec:not(.fl-band,.fl-night,.fl-howto)+.sv-sec:not(.fl-band,.fl-night,.fl-howto){padding-top:0}
+
+/* the three record covers on the audio page */
+html.in main .fl-covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,24px);margin-top:clamp(28px,4svh,48px)}
+html.in main .fl-covers :is(picture,img){display:block;width:100%;height:auto}
+html.in main .fl-covers+.sv-cards+.fl-player{margin-top:clamp(48px,8svh,88px)}

@@ -74,7 +74,7 @@
 #   - width/height in your HTML <img> tags won't update themselves —
 #     after ingesting, open the file with `sips -g pixelWidth -g
 #     pixelHeight` and update the width/height attributes by hand.
-#     See IMAGE-MAP.md for where each image is referenced.
+#     See _planning/IMAGE-MAP.md for where each image is referenced.
 #
 # ============================================================
 
@@ -294,4 +294,4 @@ echo ""
 echo "Done. $PROCESSED file(s) processed, $SKIPPED skipped (already existed — use --force to redo)."
 echo "Remember: width/height attributes in the HTML don't update themselves —"
 echo "check the new files with \`sips -g pixelWidth -g pixelHeight <file>\` and"
-echo "update the matching <img width height> in the page. See IMAGE-MAP.md."
+echo "update the matching <img width height> in the page. See _planning/IMAGE-MAP.md."

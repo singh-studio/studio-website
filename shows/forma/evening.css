@@ -1,0 +1,42 @@
+#evening{height:278svh;position:relative;background:#170e0a;color:#fff4e1}
+.salon{height:100svh;min-height:560px;position:sticky;top:0;overflow:clip;isolation:isolate;--day:1;--beam:.65;--floor:50%}
+.salon .haze,.salon .window,.salon canvas,.salon .floorLight,.salon .footShadow{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.salon .haze{background:radial-gradient(ellipse at 20% 46%,#eda66e,transparent 72%),linear-gradient(137deg,#633322,#ac603e 65%,#582c1f);opacity:var(--day)}
+.salon .window{inset:-30%;width:170%;height:170%;opacity:var(--day);background:linear-gradient(123deg,#1b0b0980 18%,transparent 23% 36%,#51240b45 37% 39%,transparent 40% 59%,#240a0575 60% 72%,transparent 79%);filter:blur(17px)}
+.salon:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 64% 56%,#713313,#21110b 53%,#0e0a08)}
+.salon:after{position:absolute;inset:0;pointer-events:none;content:'';background:url(grain.svg);mix-blend-mode:soft-light;opacity:.21}
+.salon h1{position:absolute;top:31%;left:49%;translate:-50% -50%;font:580 min(40vw,54svh)/1 Manrope,sans-serif;letter-spacing:-.106em;margin:0;padding-right:.015em}
+.salon .floorLight{background:radial-gradient(ellipse 39% 12% at var(--floor) 82%,#ffe6ac 0,#ffbe5ea6 28%,#fb753c33 61%,transparent 100%);opacity:var(--beam);mix-blend-mode:screen}
+.salon .footShadow{background:radial-gradient(ellipse 13% 2.7% at var(--floor) 82%,#200901e6 18%,transparent 100%)}
+.salon canvas{z-index:1}
+.folio,.study{position:absolute;z-index:2}
+.folio{inset:auto var(--g) 5%;display:flex;justify-content:space-between;align-items:end}
+.salon small{font-size:13px;letter-spacing:.015em;font-weight:550}
+.salon h2{font-size:clamp(50px,6.8vw,140px);letter-spacing:-.078em;line-height:.98;font-weight:510;margin:10px 0 0}
+.folio .drop{position:absolute;left:50%;translate:-50%;display:flex;align-items:center;gap:16px;font-size:14px}
+.drop span{border:1px solid #fff8;border-radius:50%;width:39px;height:39px;display:grid;place-items:center;font-size:22px}
+.folio .under{border-bottom:1px solid;padding-bottom:4px}
+.study{left:9%;width:min(36%,560px);top:50%;translate:0 -50%;opacity:0}
+.study p{font-size:clamp(16px,1.25vw,24px);max-width:31ch;margin:22px 0 0}
+.study .samples,.study .brightnessTrack,.study .keep{display:flex;align-items:center;gap:15px}
+.samples{margin:35px 0 14px}
+.samples button{border-radius:100%;min-height:0;width:30px;height:30px;background:#c64417;border:1px solid #fff5}
+.samples button:nth-child(2){background:#e8dbc6}.samples button:nth-child(3){background:#596350}.samples button:nth-child(4){background:#252932}
+.samples button[aria-pressed=true]{outline:1px solid white;outline-offset:4px}
+.brightnessTrack,.samples{font-size:15px}.study .brightnessTrack{padding:10px 0}.brightnessTrack input{flex:1;min-width:0;accent-color:#ffcd93}.brightnessTrack output{min-width:42px;text-align:right}
+.study .keep{justify-content:space-between;border-top:1px solid #fff7;padding:17px 0;margin-top:18px;font-size:18px}
+#afterdark{position:absolute;top:56%;left:0}
+.salon.still{background:url(room.webp) center/cover}.still .haze,.still .window,.still .floorLight,.still .footShadow{display:none}
+@media(max-width:800px),(max-aspect-ratio:1/1){
+ .salon h1{top:26%;font-size:39vw}.folio .under{display:none}.folio .drop{position:static;translate:none;gap:10px;max-width:135px;font-size:13px}.drop span{flex:none}.study{inset:auto 6% 3%;width:auto;translate:none}.study h2{font-size:min(11.8vw,6svh)}.study h2 br{display:none}.study p{display:none}.samples{margin:19px 0 6px}.study .keep{margin-top:6px;font-size:16px}.study small{font-size:12px}.salon .footShadow,.salon .floorLight{transform:translateY(var(--lift,0%)) scaleX(1.65)}
+}
+@media(max-height:640px){.study small,.study p{display:none}.samples{margin-top:14px}.study .keep{padding:10px 0}.study h2{font-size:7svh}}
+@media(prefers-reduced-motion:reduce){#evening{height:214svh}#afterdark{top:51%}}
+.screen .seraTitle{position:absolute;inset:11% 0 auto;font-size:min(18vw,24svh);letter-spacing:-.085em;line-height:1;font-weight:540;text-align:center}.screen .seraTitle span{display:inline-block}
+.salon{overflow:clip}
+.salon .brightnessTrack{width:100%}
+.salon .study h2{letter-spacing:-.064em}
+.salon .study .samples button{width:34px;height:34px}
+@media(max-width:800px),(max-aspect-ratio:1/1){.salon .study h2{font-size:min(10.5vw,5.6svh)}}
+.salon.still:before{background:linear-gradient(#170b0670,#160f0b88)}
+.salon.still:after{opacity:0}

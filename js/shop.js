@@ -27,9 +27,10 @@
     var support = $('.sh-support', orders);
     var product = $('[data-product]');
     if (product && product.dataset.name) support.href = '/index.html?about=' + encodeURIComponent('shop support - ' + product.dataset.name) + '#contact';
-    d.addEventListener('click', function (e) { if (!orders.contains(e.target)) orders.open = false; });
+    var closeOrders = function () { if (window.ssDetails) window.ssDetails.close(orders); else orders.open = false; };
+    d.addEventListener('click', function (e) { if (!orders.contains(e.target)) closeOrders(); });
     orders.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { orders.open = false; $('summary', orders).focus(); }
+      if (e.key === 'Escape') { closeOrders(); $('summary', orders).focus(); }
     });
   }
   /* analytics, as the plugin store sent them */
@@ -149,7 +150,8 @@
     if (!dlg) return;
     dlg.addEventListener('close', function () {
       root.classList.remove('sh-locked');
-      if (dlg === demoBox) { var f = $('iframe', dlg); if (f) f.remove(); }
+      /* the demo goes once the dialog has finished fading out */
+      if (dlg === demoBox) setTimeout(function () { var f = $('iframe', dlg); if (f && !dlg.open) f.remove(); }, 220);
       if (opener) opener.focus({ preventScroll: true });
     });
     var downOutside = false;
@@ -159,6 +161,8 @@
     });
   });
   if (tryBtn && demoBox) tryBtn.addEventListener('click', function () {
+    var old = $('iframe', demoBox);
+    if (old) old.remove();
     var f = d.createElement('iframe');
     f.title = tryBtn.dataset.title + ' demo';
     f.src = tryBtn.dataset.demo;

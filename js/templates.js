@@ -59,13 +59,13 @@ function templateTotal(prices, { size, page, checked = [], other = false } = {})
   const items = [];
   if (pages) items.push({ key: "page", cost: pages * prices.page });
   for (const key of checked) {
-    if (!prices[key] || (large && key === "rush")) continue;
+    if (!(key in prices) || (large && key === "rush")) continue; // a price of 0 is quoted for each job
     items.push({ key, cost: prices[key] });
   }
   const base = large ? prices.commons12 : prices.edition || prices.standard;
   const amount = items.reduce((sum, item) => sum + item.cost, base);
-  const from = prices.edition || items.some(item => item.key === "photos") ? "from " : "";
-  const total = from + "NZ$" + amount.toLocaleString("en-NZ") + (other ? " plus something to quote" : "");
+  const quoted = other || items.some(item => item.key === "photos");
+  const total = "from NZ$" + amount.toLocaleString("en-NZ") + (quoted ? " plus something to quote" : "");
   return { total, items, pages, large };
 }
 
@@ -98,14 +98,16 @@ function initTemplateExtras() {
       if (pace) pace.textContent = rush.checked ? "rush, about half the usual time." : pace.dataset.usual;
     }
     totals.forEach(el => {
-      if (el.textContent !== result.total) el.textContent = result.total;
+      // on its own line the price starts a sentence; after "Total" it does not
+      const text = el.id === "txTotal" ? result.total : result.total.replace("from", "From");
+      if (el.textContent !== text) el.textContent = text;
     });
     const choices = [];
     if (size) choices.push(result.large ? "Up to 12 pages" : "6 pages");
     for (const { key, cost } of result.items) {
       const label = key === "page" ? result.pages + (result.pages === 1 ? " extra page" : " extra pages")
         : section.querySelector('[data-extra="' + key + '"] span').textContent.split(",")[0];
-      choices.push(label + (key === "photos" ? " from " : " ") + "NZ$" + cost.toLocaleString("en-NZ"));
+      choices.push(label + (key === "photos" ? " to quote" : " from NZ$" + cost.toLocaleString("en-NZ")));
     }
     if (choices.length || other.value.trim()) {
       choices.push("Total " + result.total);

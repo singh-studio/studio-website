@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 504">
+<defs>
+<linearGradient id="metal" x2="1" y2=".35"><stop stop-color="#aaa"/><stop offset=".25" stop-color="#fafafa"/><stop offset=".7" stop-color="#b0b0b0"/><stop offset="1" stop-color="#eee"/></linearGradient>
+<g id="wheel"><circle r="88" fill="#231e1b"/><circle r="50" fill="#eee"/><circle r="34" fill="#181818"/><circle r="30" fill="none" stroke="#fff" stroke-width="14" stroke-dasharray="11 20.4"/><circle r="12" fill="url(#metal)"/></g>
+</defs>
+<rect x="121" y="6" width="395" height="64" rx="9" fill="#333"/><rect x="285" width="70" height="55" rx="9" fill="#ff4d14"/>
+<rect x="5" y="27" width="590" height="470" rx="25" fill="url(#metal)" stroke="#666"/>
+<rect x="25" y="46" width="550" height="348" rx="18" fill="#252422" stroke="white" stroke-width="3"/>
+<rect x="70" y="84" width="460" height="250" rx="12" fill="#ede3cb"/><path d="M70 145h460v137H70z" fill="#fa4918"/>
+<rect x="103" y="144" width="394" height="143" rx="72" fill="#171614"/>
+<use href="#wheel" x="192" y="216"/><use href="#wheel" x="408" y="216"/>
+<g font-family="Arial,sans-serif" font-weight="900" fill="#171614"><text x="45" y="468" font-size="61">Side A®</text><text x="414" y="463" font-size="36">R–01</text><text x="89" y="119" font-size="24">A / TRAILER</text><text x="512" y="121" font-size="34" text-anchor="end">RHYTHMS</text></g></svg>

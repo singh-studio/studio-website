@@ -12,7 +12,7 @@ Checks:
   3. Nav consistency    — nav/menu/footer label sets + order identical across the nav'd pages.
   4. Head metadata      — unique <title>, meta description sane, canonical matches filename,
                            og:description === meta description, on every indexable page.
-  5. Feeds              — sitemap.xml / feed.xml well-formed; sitemap count == indexable page count.
+  5. Sitemap            — sitemap.xml well-formed; sitemap count == indexable page count.
   6. Tag balance         — HTMLParser stack-based balance check per page.
   7. node --check        — syntax-checks the site's JS files (skipped w/ warning if node absent).
   8. Template demos     — every page under templates/ has its own title and is noindex.
@@ -37,11 +37,13 @@ from urllib.parse import urlsplit
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Pages exempt from nav/indexability checks.
-NON_NAV_PAGES = {"404.html", "together.html"}  # together.html is now a redirect to services/
+# home.html is the old Squarespace homepage address and redirects to the homepage; together.html redirects to services/; the three retired writing pages redirect to services/communications/
+NON_NAV_PAGES = {"404.html", "home.html", "together.html", "thoughts.html", "thought-start-with-the-message.html",
+                 "thought-the-20-minute-brief.html"}
 # Redirect stubs in subfolders (charity-websites/ and web-design-wellington/ now point at
 # not-for-profit-websites/). Like together.html they are scanned for links and tag balance but
 # are not nav pages and not indexable.
-REDIRECT_HTML = ("charity-websites/index.html", "web-design-wellington/index.html")
+REDIRECT_HTML = ("charity-websites/index.html", "web-design-wellington/index.html", "services/podcast-production/index.html")
 
 # The plugin store's own sitemap, merged into sitemap.xml (see check 5).
 STORE_SITEMAP = "plugins/sitemap-plugins.xml"
@@ -135,8 +137,13 @@ SHOP_HTML = [f for f in ALL_FILES if f in ("shop/index.html", "shop/document-kit
 PRODUCT_HTML = sorted(f for f in ALL_FILES if re.fullmatch(
     r"plugins/(index\.html|(bundle|team-directory|resource-library|events-explorer|sermon-shelf|giving-kit|service-times)/index\.html)"
     r"|shop/[a-z-]+-kit/index\.html", f))
-ALL_HTML = ROOT_HTML + TEMPLATE_HTML + SERVICES_HTML + WEBSITE_TEMPLATE_HTML + SHOP_HTML + PRODUCT_HTML + REDIRECT_PAGES
-INDEXABLE_PAGES = sorted([f for f in ROOT_HTML if f not in NON_NAV_PAGES] + SERVICES_HTML + WEBSITE_TEMPLATE_HTML + SHOP_HTML)
+# The website offer (the hub and the two larger packages), the NDCU case study and the privacy page.
+OFFER_HTML = [f for f in ALL_FILES if f in ("websites/index.html", "signature/index.html", "experience/index.html", "ndcu/index.html", "privacy/index.html")]
+# The estimate, the demos and the concept shows stay out of search: links, tag balance and noindex.
+UNLISTED_HTML = sorted(f for f in ALL_FILES if f.endswith(".html") and f.startswith(("estimate/", "demo/", "shows/")))
+ALL_HTML = (ROOT_HTML + TEMPLATE_HTML + SERVICES_HTML + WEBSITE_TEMPLATE_HTML + SHOP_HTML + PRODUCT_HTML + REDIRECT_PAGES
+            + OFFER_HTML + UNLISTED_HTML)
+INDEXABLE_PAGES = sorted([f for f in ROOT_HTML if f not in NON_NAV_PAGES] + SERVICES_HTML + WEBSITE_TEMPLATE_HTML + SHOP_HTML + OFFER_HTML)
 NAV_PAGES = INDEXABLE_PAGES + PRODUCT_HTML
 
 results = []  # list of (check_name, ok: bool, detail: str)
@@ -347,9 +354,11 @@ def extract_labels(block_html):
     return labels
 
 
-EXPECTED_NAV = ["Work", "Services", "Kris", "Shop"]
-EXPECTED_MENU = EXPECTED_NAV + ["Get in touch"]
-EXPECTED_FOOTER = ["Work", "Services", "Shop", "Kris", "Contact"]
+EXPECTED_NAV = ["Work", "Websites", "Services", "Kris"]  # Shop lives in the footer only
+EXPECTED_MENU = ["Work", "Websites", "Services", "Kris", "Get in touch"]
+EXPECTED_FOOTER = ["Website options", "Not-for-profits", "Squarespace", "Website care", "Fix and refresh",
+                   "Communications", "AI and apps", "Film and photography", "Audio",
+                   "Work", "Kris", "Plugins and kits", "Contact"]
 
 
 def check_nav_consistency():
@@ -460,7 +469,7 @@ def check_head_metadata():
 
 
 # ========================================================================================
-# Check 5 — feeds (sitemap.xml / feed.xml)
+# Check 5 — sitemap.xml
 # ========================================================================================
 #
 # NB: deliberately hand-rolled instead of xml.etree.ElementTree. ElementTree's C accelerator
@@ -511,11 +520,10 @@ def count_sitemap_urls(text):
     return len(re.findall(r"<(?:\w+:)?url\b[^>]*>", cleaned))
 
 
-def check_feeds():
+def check_sitemap():
     problems = []
 
     sitemap_path = "sitemap.xml"
-    feed_path = "feed.xml"
 
     if sitemap_path not in ALL_FILES_SET:
         problems.append("sitemap.xml missing")
@@ -540,16 +548,9 @@ def check_feeds():
                     f"(indexable page count plus {store} plugin store pages)"
                 )
 
-    if feed_path not in ALL_FILES_SET:
-        problems.append("feed.xml missing")
-    else:
-        ok, err = xml_well_formed(read(feed_path))
-        if not ok:
-            problems.append(f"feed.xml does not parse: {err}")
-
     ok = not problems
-    detail = "sitemap.xml + feed.xml well-formed and sitemap count matches" if ok else "\n    ".join(problems)
-    record("5. Feeds (sitemap/feed)", ok, detail)
+    detail = "sitemap.xml well-formed and sitemap count matches" if ok else "\n    ".join(problems)
+    record("5. Sitemap", ok, detail)
 
 
 # ========================================================================================
@@ -653,6 +654,12 @@ def check_demos():
     record("8. Template demos (title, noindex)", ok, detail)
 
 
+def check_unlisted():
+    bad = [p for p in UNLISTED_HTML if not _NOINDEX_RE.search(strip_comments(read(p)))]
+    record("8b. Estimate, demos and shows (noindex)", not bad,
+           f"{len(UNLISTED_HTML)} pages checked" if not bad else "\n    ".join(f"{p}: not marked noindex" for p in bad))
+
+
 # ========================================================================================
 # Check 9 — the shop page is current
 # ========================================================================================
@@ -699,10 +706,11 @@ def main():
     check_orphans()
     check_nav_consistency()
     check_head_metadata()
-    check_feeds()
+    check_sitemap()
     check_tag_balance()
     check_js_syntax()
     check_demos()
+    check_unlisted()
     check_shop_current()
     # Catch both authored glyphs and escaped variants in generated pages.
     diagonal = re.compile(r"\u2197|\\(?:u|0{0,2})2197|&#(?:x2197|8599);|&nearr;", re.I)

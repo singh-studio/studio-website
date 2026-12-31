@@ -42,13 +42,13 @@
    "mount": "#bfd6d3",
    "drawing": "<svg class=\"draw\" viewBox=\"0 0 200 180\" aria-hidden=\"true\"><rect x=\"20\" y=\"22\" width=\"160\" height=\"152\" fill=\"#f5f1e8\"/><rect x=\"20\" y=\"22\" width=\"160\" height=\"40\" fill=\"#1f5560\"/><rect x=\"55\" y=\"8\" width=\"10\" height=\"30\" fill=\"#e3b866\"/><rect x=\"135\" y=\"8\" width=\"10\" height=\"30\" fill=\"#e3b866\"/><text x=\"100\" y=\"146\" text-anchor=\"middle\" font-family=\"Switzer, sans-serif\" font-size=\"82\" font-weight=\"600\" letter-spacing=\"-3\" fill=\"#1f5560\">21</text></svg>",
    "head": [
-    "<title>Events Explorer: Your Squarespace events with filters, a month calendar, maps and add to calendar · Singh Studio Plugins</title>",
-    "<meta name=\"description\" content=\"Turns the events page you already have into a list grouped by month and a month calendar, with category filters, search and maps. Every event gets an Add to calendar button, and every time stays in your own time zone.\">",
+    "<title>Events Explorer: Squarespace events calendar · Singh Studio</title>",
+    "<meta name=\"description\" content=\"Turns your Squarespace events page into a monthly list and calendar with filters, search, maps and Add to calendar buttons, in your own time zone.\">",
     "<link rel=\"canonical\" href=\"https://www.singhstudio.co.nz/plugins/events-explorer/\">",
     "<meta property=\"og:type\" content=\"product\">",
     "<meta property=\"og:site_name\" content=\"Singh Studio Shop\">",
-    "<meta property=\"og:title\" content=\"Events Explorer: Your Squarespace events with filters, a month calendar, maps and add to calendar · Singh Studio Plugins\">",
-    "<meta property=\"og:description\" content=\"Turns the events page you already have into a list grouped by month and a month calendar, with category filters, search and maps. Every event gets an Add to calendar button, and every time stays in your own time zone.\">",
+    "<meta property=\"og:title\" content=\"Events Explorer: Squarespace events calendar · Singh Studio\">",
+    "<meta property=\"og:description\" content=\"Turns your Squarespace events page into a monthly list and calendar with filters, search, maps and Add to calendar buttons, in your own time zone.\">",
     "<meta property=\"og:url\" content=\"https://www.singhstudio.co.nz/plugins/events-explorer/\">",
     "<meta property=\"og:image\" content=\"https://www.singhstudio.co.nz/plugins/assets/img/og-events-explorer.png\">",
     "<meta name=\"twitter:card\" content=\"summary_large_image\">",
@@ -65,7 +65,7 @@
    "fits": "On your site it picks up your own fonts, colours and button shape.",
    "features": [
     {
-     "title": "A list people can scan",
+     "title": "A list by month",
      "text": "Events sit under month headings with a date tile, the time (9:30 – 11am), the venue and a map link. Today, Tomorrow and Happening now labels show what’s close."
     },
     {
@@ -73,7 +73,7 @@
      "text": "Switch to a calendar with event titles on wide screens and dots on phones. Tap a day and the list below shows just that day. The arrow keys work too."
     },
     {
-     "title": "Filters that count",
+     "title": "Filters and search",
      "text": "Category chips show how many events each one holds. Add search, a When filter (this week, this month, the next three months) and a Past events view, newest first."
     },
     {
@@ -81,11 +81,11 @@
      "text": "Every event has Google Calendar and an .ics file for Apple Calendar and Outlook, made in the visitor’s browser with the right time, place and link."
     },
     {
-     "title": "Times that don’t move",
-     "text": "Every time shows in your site’s time zone, with a label such as NZDT for visitors elsewhere. All-day and multi-day events, camps included, read the way you’d say them."
+     "title": "Time zones",
+     "text": "Every time shows in your site’s time zone, with a label such as NZDT for visitors elsewhere. All-day and multi-day events, camps included, show as one event with their dates."
     },
     {
-     "title": "Fits your site",
+     "title": "Matches your site",
      "text": "It takes your fonts, colours and button shape, keeps its filter bar under your header as people scroll, and has a setup check at ?events=check that tells you what to fix."
     }
    ],
@@ -120,7 +120,7 @@
      ]
     }
    ],
-   "install": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so it looks full on day one.",
+   "install": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so there’s something in it when it goes live.",
    "installMail": "mailto:kris@singhstudio.co.nz?subject=Install%20Events%20Explorer%20for%20me&amp;body=Hi%20Kris%2C%0A%0ACould%20you%20install%20Events%20Explorer%20on%20my%20site%3F%0A%0AMy%20website%3A%20%0AThe%20page%20I%E2%80%99d%20like%20it%20on%3A%20%0A%0AThanks!",
    "faqs": [
     {
@@ -163,13 +163,13 @@
    "mount": "#e3d6c3",
    "drawing": "<svg class=\"draw\" viewBox=\"0 0 200 180\" aria-hidden=\"true\"><clipPath id=\"face0\"><circle cx=\"55\" cy=\"45\" r=\"40\"/></clipPath><g clip-path=\"url(#face0)\"><rect x=\"15\" y=\"5\" width=\"80\" height=\"80\" fill=\"#1f5560\"/><circle cx=\"55\" cy=\"37\" r=\"13\" fill=\"#f5f1e8\"/><ellipse cx=\"55\" cy=\"81\" rx=\"26\" ry=\"24\" fill=\"#f5f1e8\"/></g><clipPath id=\"face1\"><circle cx=\"145\" cy=\"45\" r=\"40\"/></clipPath><g clip-path=\"url(#face1)\"><rect x=\"105\" y=\"5\" width=\"80\" height=\"80\" fill=\"#f5f1e8\"/><circle cx=\"145\" cy=\"37\" r=\"13\" fill=\"#1f5560\"/><ellipse cx=\"145\" cy=\"81\" rx=\"26\" ry=\"24\" fill=\"#1f5560\"/></g><clipPath id=\"face2\"><circle cx=\"55\" cy=\"135\" r=\"40\"/></clipPath><g clip-path=\"url(#face2)\"><rect x=\"15\" y=\"95\" width=\"80\" height=\"80\" fill=\"#e3b866\"/><circle cx=\"55\" cy=\"127\" r=\"13\" fill=\"#1f5560\"/><ellipse cx=\"55\" cy=\"171\" rx=\"26\" ry=\"24\" fill=\"#1f5560\"/></g><clipPath id=\"face3\"><circle cx=\"145\" cy=\"135\" r=\"40\"/></clipPath><g clip-path=\"url(#face3)\"><rect x=\"105\" y=\"95\" width=\"80\" height=\"80\" fill=\"#1f5560\"/><circle cx=\"145\" cy=\"127\" r=\"13\" fill=\"#e3b866\"/><ellipse cx=\"145\" cy=\"171\" rx=\"26\" ry=\"24\" fill=\"#e3b866\"/></g></svg>",
    "head": [
-    "<title>Team Directory: A searchable staff and volunteer directory you edit like a blog post · Singh Studio Plugins</title>",
-    "<meta name=\"description\" content=\"Turns a hidden Squarespace blog with one post per person into a directory people can search and filter by team, place and language. Your staff keep it up to date in the normal editor, and nobody has to touch code after the first paste.\">",
+    "<title>Team Directory: Squarespace staff directory · Singh Studio</title>",
+    "<meta name=\"description\" content=\"Turns a hidden Squarespace blog, one post per person, into a directory people can search and filter by team, place and language. Staff update it themselves.\">",
     "<link rel=\"canonical\" href=\"https://www.singhstudio.co.nz/plugins/team-directory/\">",
     "<meta property=\"og:type\" content=\"product\">",
     "<meta property=\"og:site_name\" content=\"Singh Studio Shop\">",
-    "<meta property=\"og:title\" content=\"Team Directory: A searchable staff and volunteer directory you edit like a blog post · Singh Studio Plugins\">",
-    "<meta property=\"og:description\" content=\"Turns a hidden Squarespace blog with one post per person into a directory people can search and filter by team, place and language. Your staff keep it up to date in the normal editor, and nobody has to touch code after the first paste.\">",
+    "<meta property=\"og:title\" content=\"Team Directory: Squarespace staff directory · Singh Studio\">",
+    "<meta property=\"og:description\" content=\"Turns a hidden Squarespace blog, one post per person, into a directory people can search and filter by team, place and language. Staff update it themselves.\">",
     "<meta property=\"og:url\" content=\"https://www.singhstudio.co.nz/plugins/team-directory/\">",
     "<meta property=\"og:image\" content=\"https://www.singhstudio.co.nz/plugins/assets/img/og-team-directory.png\">",
     "<meta name=\"twitter:card\" content=\"summary_large_image\">",
@@ -186,19 +186,19 @@
    "fits": "On your site it picks up your own fonts, colours and button shape.",
    "features": [
     {
-     "title": "Edited like any blog post",
+     "title": "One post per person",
      "text": "Each person is one post. The title is their name, the thumbnail is their photo, categories are their teams and a few labelled lines hold their role, email and phone, so whoever already updates your website can keep it current."
     },
     {
-     "title": "Find someone in a few keystrokes",
+     "title": "Search",
      "text": "Search covers names, roles, teams, skills, languages and places, and it doesn’t mind macrons, so “maori” finds te reo Māori speakers. The team buttons show how many people are in each."
     },
     {
-     "title": "Filters that read like a sentence",
+     "title": "Filters for team, place and language",
      "text": "Pick a team, a location or a language and the line under the search says what’s showing, like “3 people in Youth &amp; Families based in Porirua”. Each part comes off with one click."
     },
     {
-     "title": "Profiles people can act on",
+     "title": "Profiles with contact buttons",
      "text": "Opening someone shows their role, pronouns, teams, the languages they speak, what to ask them about and a short bio, with buttons to email or call them and one that copies their address."
     },
     {
@@ -206,7 +206,7 @@
      "text": "A grid of portraits that turn from black and white to colour, a compact list with email and phone buttons, or everyone under their team’s heading. Big teams can add an A to Z bar."
     },
     {
-     "title": "It tells you what’s missing",
+     "title": "A setup check",
      "text": "Add ?team=check to the page address and a panel counts who has a photo, a role and contact details, then names who needs what in plain English. Notes in [square brackets] stay hidden from visitors."
     }
    ],
@@ -241,7 +241,7 @@
      ]
     }
    ],
-   "install": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so it looks full on day one.",
+   "install": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so there’s something in it when it goes live.",
    "installMail": "mailto:kris@singhstudio.co.nz?subject=Install%20Team%20Directory%20for%20me&amp;body=Hi%20Kris%2C%0A%0ACould%20you%20install%20Team%20Directory%20on%20my%20site%3F%0A%0AMy%20website%3A%20%0AThe%20page%20I%E2%80%99d%20like%20it%20on%3A%20%0A%0AThanks!",
    "faqs": [
     {
@@ -284,13 +284,13 @@
    "mount": "#cdd6bd",
    "drawing": "<svg class=\"draw\" viewBox=\"0 0 200 180\" aria-hidden=\"true\"><g transform=\"rotate(-10 100 100)\"><rect x=\"42\" y=\"18\" width=\"100\" height=\"140\" fill=\"#e3b866\"/></g><g transform=\"rotate(5 100 100)\"><rect x=\"56\" y=\"20\" width=\"100\" height=\"140\" fill=\"#1f5560\"/></g><rect x=\"46\" y=\"26\" width=\"104\" height=\"144\" fill=\"#f5f1e8\"/><rect x=\"60\" y=\"44\" width=\"60\" height=\"10\" fill=\"#1f5560\"/><rect x=\"60\" y=\"62\" width=\"40\" height=\"10\" fill=\"#e3b866\"/></svg>",
    "head": [
-    "<title>Resource Library: A searchable library of downloads, guides and videos, from one blog · Singh Studio Plugins</title>",
-    "<meta name=\"description\" content=\"Turns a Squarespace blog into a resource library with topic chips, type and audience filters, search and a download button on every card. Write one post per resource and paste one block.\">",
+    "<title>Resource Library: Squarespace downloads library · Singh Studio</title>",
+    "<meta name=\"description\" content=\"Turns a Squarespace blog into a resource library with topic chips, filters, search and download buttons. Write one post per resource and paste one block.\">",
     "<link rel=\"canonical\" href=\"https://www.singhstudio.co.nz/plugins/resource-library/\">",
     "<meta property=\"og:type\" content=\"product\">",
     "<meta property=\"og:site_name\" content=\"Singh Studio Shop\">",
-    "<meta property=\"og:title\" content=\"Resource Library: A searchable library of downloads, guides and videos, from one blog · Singh Studio Plugins\">",
-    "<meta property=\"og:description\" content=\"Turns a Squarespace blog into a resource library with topic chips, type and audience filters, search and a download button on every card. Write one post per resource and paste one block.\">",
+    "<meta property=\"og:title\" content=\"Resource Library: Squarespace downloads library · Singh Studio\">",
+    "<meta property=\"og:description\" content=\"Turns a Squarespace blog into a resource library with topic chips, filters, search and download buttons. Write one post per resource and paste one block.\">",
     "<meta property=\"og:url\" content=\"https://www.singhstudio.co.nz/plugins/resource-library/\">",
     "<meta property=\"og:image\" content=\"https://www.singhstudio.co.nz/plugins/assets/img/og-resource-library.png\">",
     "<meta name=\"twitter:card\" content=\"summary_large_image\">",
@@ -311,11 +311,11 @@
      "text": "Each blog post becomes a card. Categories and tags become topics, and tags like “Audience: Youth leaders” or “Type: Policy” add an audience filter and your own types."
     },
     {
-     "title": "The right button on every card",
+     "title": "Download buttons",
      "text": "The library finds the file or link in each post (a Squarespace upload, Google Drive, Dropbox, OneDrive, YouTube and more) and labels the button to match: Download PDF, Open spreadsheet, Watch video."
     },
     {
-     "title": "Filters that keep up",
+     "title": "Filters and search",
      "text": "Search, topic chips with live counts, type and audience filters, three sorts and a grid or list view, all in a bar that floats under your header as people scroll."
     },
     {
@@ -323,11 +323,11 @@
      "text": "Every view has its own address, so a button in your newsletter can open the library on safeguarding forms or the youth leaders’ resources, and Back still works."
     },
     {
-     "title": "Looks like your site",
+     "title": "Matches your site",
      "text": "It takes your fonts, colours and button shape, works in light and dark sections, and draws a tidy placeholder in your accent colour for anything without a picture."
     },
     {
-     "title": "A setup check that tells you what to fix",
+     "title": "A setup check",
      "text": "Add ?lib=check to the page address and you get the counts and a short list of plain-English tips, such as which resources have no file or link yet."
     }
    ],
@@ -362,7 +362,7 @@
      ]
     }
    ],
-   "install": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so it looks full on day one.",
+   "install": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so there’s something in it when it goes live.",
    "installMail": "mailto:kris@singhstudio.co.nz?subject=Install%20Resource%20Library%20for%20me&amp;body=Hi%20Kris%2C%0A%0ACould%20you%20install%20Resource%20Library%20on%20my%20site%3F%0A%0AMy%20website%3A%20%0AThe%20page%20I%E2%80%99d%20like%20it%20on%3A%20%0A%0AThanks!",
    "faqs": [
     {
@@ -405,13 +405,13 @@
    "mount": "#d9c3b3",
    "drawing": "<svg class=\"draw\" viewBox=\"0 0 200 180\" aria-hidden=\"true\"><rect x=\"18\" y=\"40\" width=\"24\" height=\"130\" fill=\"#1f5560\"/><rect x=\"18\" y=\"56\" width=\"24\" height=\"6\" fill=\"#e3b866\"/><rect x=\"44\" y=\"16\" width=\"30\" height=\"154\" fill=\"#f5f1e8\"/><rect x=\"44\" y=\"32\" width=\"30\" height=\"6\" fill=\"#1f5560\"/><rect x=\"76\" y=\"54\" width=\"20\" height=\"116\" fill=\"#e3b866\"/><rect x=\"76\" y=\"70\" width=\"20\" height=\"6\" fill=\"#1f5560\"/><rect x=\"98\" y=\"28\" width=\"28\" height=\"142\" fill=\"#1f5560\"/><rect x=\"98\" y=\"44\" width=\"28\" height=\"6\" fill=\"#e3b866\"/><rect x=\"128\" y=\"10\" width=\"22\" height=\"160\" fill=\"#f5f1e8\"/><rect x=\"128\" y=\"26\" width=\"22\" height=\"6\" fill=\"#1f5560\"/><rect x=\"152\" y=\"44\" width=\"30\" height=\"126\" fill=\"#e3b866\"/><rect x=\"152\" y=\"60\" width=\"30\" height=\"6\" fill=\"#1f5560\"/><rect x=\"10\" y=\"170\" width=\"180\" height=\"6\" fill=\"#1f5560\"/></svg>",
    "head": [
-    "<title>Sermon Shelf: Your sermons blog, browsable by series, by book of the Bible and by speaker · Singh Studio Plugins</title>",
-    "<meta name=\"description\" content=\"Turns the sermons blog you already keep into a library with a series grid, a shelf of all 66 books, speakers and passage-aware search. The player remembers where each listener stopped.\">",
+    "<title>Sermon Shelf: Squarespace sermon library · Singh Studio</title>",
+    "<meta name=\"description\" content=\"Turns your sermons blog into a library to browse by series, by all 66 books of the Bible and by speaker, with passage-aware search and a player.\">",
     "<link rel=\"canonical\" href=\"https://www.singhstudio.co.nz/plugins/sermon-shelf/\">",
     "<meta property=\"og:type\" content=\"product\">",
     "<meta property=\"og:site_name\" content=\"Singh Studio Shop\">",
-    "<meta property=\"og:title\" content=\"Sermon Shelf: Your sermons blog, browsable by series, by book of the Bible and by speaker · Singh Studio Plugins\">",
-    "<meta property=\"og:description\" content=\"Turns the sermons blog you already keep into a library with a series grid, a shelf of all 66 books, speakers and passage-aware search. The player remembers where each listener stopped.\">",
+    "<meta property=\"og:title\" content=\"Sermon Shelf: Squarespace sermon library · Singh Studio\">",
+    "<meta property=\"og:description\" content=\"Turns your sermons blog into a library to browse by series, by all 66 books of the Bible and by speaker, with passage-aware search and a player.\">",
     "<meta property=\"og:url\" content=\"https://www.singhstudio.co.nz/plugins/sermon-shelf/\">",
     "<meta property=\"og:image\" content=\"https://www.singhstudio.co.nz/plugins/assets/img/og-sermon-shelf.png\">",
     "<meta name=\"twitter:card\" content=\"summary_large_image\">",
@@ -428,27 +428,27 @@
    "fits": "On your site it picks up your own fonts, colours and button shape.",
    "features": [
     {
-     "title": "All 66 books, lit where you’ve preached",
+     "title": "Browse by book of the Bible",
      "text": "Each spine is sized by the book’s real length, so Psalms is thick and Obadiah is thin. Open a book and its sermons sit in chapter order, with a strip showing which chapters you’ve covered."
     },
     {
-     "title": "Your series artwork, in a proper grid",
+     "title": "Series artwork",
      "text": "Covers come from the thumbnails you already upload. A series opens from its first sermon, with a button to listen from the start."
     },
     {
-     "title": "Search that knows the Bible",
+     "title": "Search by passage",
      "text": "“Romans 8” finds Romans 8:18–39 and leaves out Romans 12:1–8. Abbreviations work too, like Ps 23, 1 Cor 13 and Jn 3:16."
     },
     {
-     "title": "A player that remembers",
+     "title": "An audio player",
      "text": "Skip back 15 seconds or forward 30, change the speed, use the lock screen. Leave halfway and it picks up where you stopped, with a progress line on the sermon."
     },
     {
-     "title": "Quick, even with a big archive",
+     "title": "Large archives",
      "text": "The newest sermons show in about a second and the rest of the archive loads in the background, years at a time. I tested it on a real archive of more than 700 sermons."
     },
     {
-     "title": "It tells you what to tag",
+     "title": "A setup check",
      "text": "Add ?shelf=check to the page address and you’ll see what it found and what to fill in. Tabs with nothing to show hide themselves until you do."
     }
    ],
@@ -483,7 +483,7 @@
      ]
     }
    ],
-   "install": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so it looks full on day one.",
+   "install": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so there’s something in it when it goes live.",
    "installMail": "mailto:kris@singhstudio.co.nz?subject=Install%20Sermon%20Shelf%20for%20me&amp;body=Hi%20Kris%2C%0A%0ACould%20you%20install%20Sermon%20Shelf%20on%20my%20site%3F%0A%0AMy%20website%3A%20%0AThe%20page%20I%E2%80%99d%20like%20it%20on%3A%20%0A%0AThanks!",
    "faqs": [
     {
@@ -526,17 +526,17 @@
    "mount": "#c6cdd6",
    "drawing": "<svg class=\"draw\" viewBox=\"0 0 200 180\" aria-hidden=\"true\"><text x=\"10\" y=\"80\" font-family=\"Switzer, sans-serif\" font-size=\"56\" font-weight=\"600\" letter-spacing=\"-2\" fill=\"#1f5560\">62%</text><rect x=\"10\" y=\"100\" width=\"180\" height=\"36\" fill=\"#f5f1e8\"/><rect x=\"10\" y=\"100\" width=\"120\" height=\"36\" fill=\"#1f5560\"/></svg>",
    "head": [
-    "<title>Giving Kit: Appeal progress, gift levels and a pledge calculator for Squarespace · Singh Studio Plugins</title>",
-    "<meta name=\"description\" content=\"Show what you’ve raised as a bar or a thermometer, offer gift levels, and let people work out a pledge and what it really costs after tax. It’s one paste into a Code block, set up with a few numbers.\">",
+    "<title>Giving Kit: appeal progress for Squarespace · Singh Studio</title>",
+    "<meta name=\"description\" content=\"Show what you’ve raised, offer gift levels and let people work out a pledge and its cost after tax. One paste into a Code block, set up with a few numbers.\">",
     "<link rel=\"canonical\" href=\"https://www.singhstudio.co.nz/plugins/giving-kit/\">",
     "<meta property=\"og:type\" content=\"product\">",
     "<meta property=\"og:site_name\" content=\"Singh Studio Shop\">",
-    "<meta property=\"og:title\" content=\"Giving Kit: Appeal progress, gift levels and a pledge calculator for Squarespace · Singh Studio Plugins\">",
-    "<meta property=\"og:description\" content=\"Show what you’ve raised as a bar or a thermometer, offer gift levels, and let people work out a pledge and what it really costs after tax. It’s one paste into a Code block, set up with a few numbers.\">",
+    "<meta property=\"og:title\" content=\"Giving Kit: appeal progress for Squarespace · Singh Studio\">",
+    "<meta property=\"og:description\" content=\"Show what you’ve raised, offer gift levels and let people work out a pledge and its cost after tax. One paste into a Code block, set up with a few numbers.\">",
     "<meta property=\"og:url\" content=\"https://www.singhstudio.co.nz/plugins/giving-kit/\">",
     "<meta property=\"og:image\" content=\"https://www.singhstudio.co.nz/plugins/assets/img/og-giving-kit.png\">",
     "<meta name=\"twitter:card\" content=\"summary_large_image\">",
-    "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Giving Kit\",\"description\":\"Show what you’ve raised as a bar or a thermometer, offer gift levels, and let people work out a pledge and what it really costs after tax. It’s one paste into a Code block, set up with a few numbers.\",\"brand\":{\"@type\":\"Brand\",\"name\":\"Singh Studio\"},\"image\":\"https://www.singhstudio.co.nz/plugins/assets/img/og-giving-kit.png\",\"url\":\"https://www.singhstudio.co.nz/plugins/giving-kit/\",\"category\":\"Squarespace plugin\",\"offers\":[{\"@type\":\"Offer\",\"name\":\"Single site\",\"price\":\"29.00\",\"priceCurrency\":\"USD\",\"availability\":\"https://schema.org/InStock\",\"url\":\"https://www.singhstudio.co.nz/plugins/giving-kit/#pricing\"},{\"@type\":\"Offer\",\"name\":\"Unlimited sites\",\"price\":\"79.00\",\"priceCurrency\":\"USD\",\"availability\":\"https://schema.org/InStock\",\"url\":\"https://www.singhstudio.co.nz/plugins/giving-kit/#pricing\"}]}</script>",
+    "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Giving Kit\",\"description\":\"Show what you’ve raised as a bar or a thermometer, offer gift levels, and let people work out a pledge and what it costs after tax. It’s one paste into a Code block, set up with a few numbers.\",\"brand\":{\"@type\":\"Brand\",\"name\":\"Singh Studio\"},\"image\":\"https://www.singhstudio.co.nz/plugins/assets/img/og-giving-kit.png\",\"url\":\"https://www.singhstudio.co.nz/plugins/giving-kit/\",\"category\":\"Squarespace plugin\",\"offers\":[{\"@type\":\"Offer\",\"name\":\"Single site\",\"price\":\"29.00\",\"priceCurrency\":\"USD\",\"availability\":\"https://schema.org/InStock\",\"url\":\"https://www.singhstudio.co.nz/plugins/giving-kit/#pricing\"},{\"@type\":\"Offer\",\"name\":\"Unlimited sites\",\"price\":\"79.00\",\"priceCurrency\":\"USD\",\"availability\":\"https://schema.org/InStock\",\"url\":\"https://www.singhstudio.co.nz/plugins/giving-kit/#pricing\"}]}</script>",
     "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Plugins\",\"item\":\"https://www.singhstudio.co.nz/plugins/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Giving Kit\",\"item\":\"https://www.singhstudio.co.nz/plugins/giving-kit/\"}]}</script>"
    ],
    "checkout": {
@@ -545,20 +545,20 @@
    },
    "audience": "Charities, schools and anyone running an appeal",
    "lede": "Appeal progress, gift levels and a pledge calculator for Squarespace.",
-   "summary": "Show what you’ve raised as a bar or a thermometer, offer gift levels, and let people work out a pledge and what it really costs after tax. It’s one paste into a Code block, set up with a few numbers.",
+   "summary": "Show what you’ve raised as a bar or a thermometer, offer gift levels, and let people work out a pledge and what it costs after tax. It’s one paste into a Code block, set up with a few numbers.",
    "fits": "On your site it picks up your own fonts, colours and button shape.",
    "features": [
     {
-     "title": "Progress that counts up",
+     "title": "Appeal progress",
      "text": "The total, the percentage of your goal, donors and days to go, as a bar or a thermometer. It counts up once when someone first scrolls to it, fills in each milestone as the total passes it, and says Goal reached when you get there."
     },
     {
-     "title": "What a gift really costs",
+     "title": "The cost after tax",
      "text": "Turn on New Zealand’s donation tax credit and the calculator shows the third people get back and their real cost, using the same maths I built for the Peniel Trust Growth Fund. UK Gift Aid and Australian deductions are there too."
     },
     {
      "title": "Pledges over time",
-     "text": "One-off, weekly, fortnightly, monthly or yearly gifts over as many years as you allow, added up, with lines like “54 square metres of new roof” so people can picture what their gift does."
+     "text": "One-off, weekly, fortnightly, monthly or yearly gifts over as many years as you allow, added up, with lines like “54 square metres of new roof” so people can see what their gift would pay for."
     },
     {
      "title": "Gift levels with Give buttons",
@@ -566,10 +566,10 @@
     },
     {
      "title": "Live numbers from a sheet",
-     "text": "Point it at a published Google Sheet and the total updates without anyone touching the website. If the sheet can’t be read, it quietly shows the numbers on the page instead."
+     "text": "Point it at a published Google Sheet and the total updates without anyone touching the website. If the sheet can’t be read, it shows the numbers on the page."
     },
     {
-     "title": "Looks like your site",
+     "title": "Matches your site",
      "text": "It takes your fonts, colours and button shape from the section it sits in, so it fits light, dark and coloured sections. A setup check at ?give=check explains anything that needs fixing in plain English."
     }
    ],
@@ -604,12 +604,12 @@
      ]
     }
    ],
-   "install": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so it looks full on day one.",
+   "install": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so there’s something in it when it goes live.",
    "installMail": "mailto:kris@singhstudio.co.nz?subject=Install%20Giving%20Kit%20for%20me&amp;body=Hi%20Kris%2C%0A%0ACould%20you%20install%20Giving%20Kit%20on%20my%20site%3F%0A%0AMy%20website%3A%20%0AThe%20page%20I%E2%80%99d%20like%20it%20on%3A%20%0A%0AThanks!",
    "faqs": [
     {
      "q": "Does Giving Kit take the money?",
-     "a": "No. It sends people to the giving page you already use, such as a Squarespace donation page, Givealittle, PayPal or Stripe, with the amount and frequency in the link when that page can read them. The money side stays exactly where it is now."
+     "a": "No. It sends people to the giving page you already use, such as a Squarespace donation page, Givealittle, PayPal or Stripe, with the amount and frequency in the link when that page can read them. Payments still go through your giving page."
     },
     {
      "q": "Which tax rules does it know?",
@@ -647,13 +647,13 @@
    "mount": "#ece3cc",
    "drawing": "<svg class=\"draw\" viewBox=\"0 0 200 180\" aria-hidden=\"true\"><circle cx=\"100\" cy=\"90\" r=\"82\" fill=\"#f5f1e8\"/><rect x=\"98.5\" y=\"20\" width=\"3\" height=\"10\" fill=\"#1f5560\" transform=\"rotate(0 100 90)\"/><rect x=\"98.5\" y=\"20\" width=\"3\" height=\"10\" fill=\"#1f5560\" transform=\"rotate(30 100 90)\"/><rect x=\"98.5\" y=\"20\" width=\"3\" height=\"10\" fill=\"#1f5560\" transform=\"rotate(60 100 90)\"/><rect x=\"98.5\" y=\"20\" width=\"3\" height=\"10\" fill=\"#1f5560\" transform=\"rotate(90 100 90)\"/><rect x=\"98.5\" y=\"20\" width=\"3\" height=\"10\" fill=\"#1f5560\" transform=\"rotate(120 100 90)\"/><rect x=\"98.5\" y=\"20\" width=\"3\" height=\"10\" fill=\"#1f5560\" transform=\"rotate(150 100 90)\"/><rect x=\"98.5\" y=\"20\" width=\"3\" height=\"10\" fill=\"#1f5560\" transform=\"rotate(180 100 90)\"/><rect x=\"98.5\" y=\"20\" width=\"3\" height=\"10\" fill=\"#1f5560\" transform=\"rotate(210 100 90)\"/><rect x=\"98.5\" y=\"20\" width=\"3\" height=\"10\" fill=\"#1f5560\" transform=\"rotate(240 100 90)\"/><rect x=\"98.5\" y=\"20\" width=\"3\" height=\"10\" fill=\"#1f5560\" transform=\"rotate(270 100 90)\"/><rect x=\"98.5\" y=\"20\" width=\"3\" height=\"10\" fill=\"#1f5560\" transform=\"rotate(300 100 90)\"/><rect x=\"98.5\" y=\"20\" width=\"3\" height=\"10\" fill=\"#1f5560\" transform=\"rotate(330 100 90)\"/><line x1=\"100\" y1=\"90\" x2=\"100\" y2=\"34\" stroke=\"#1f5560\" stroke-width=\"7\"/><line x1=\"100\" y1=\"90\" x2=\"64.5\" y2=\"69.5\" stroke=\"#1f5560\" stroke-width=\"10\"/><circle cx=\"100\" cy=\"90\" r=\"8\" fill=\"#e3b866\"/></svg>",
    "head": [
-    "<title>Service Times: Your next service, your weekly times and a “We’re live” banner for Squarespace · Singh Studio Plugins</title>",
-    "<meta name=\"description\" content=\"Show your next service with a countdown, your weekly times with the specials coming up, and a “We’re live” banner that only appears while you stream. You type your services once and it works out every week after that, daylight saving included.\">",
+    "<title>Service Times: Squarespace service countdown · Singh Studio</title>",
+    "<meta name=\"description\" content=\"Shows your next service with a countdown, your weekly times and specials, and a live banner while you stream. Type services once, daylight saving included.\">",
     "<link rel=\"canonical\" href=\"https://www.singhstudio.co.nz/plugins/service-times/\">",
     "<meta property=\"og:type\" content=\"product\">",
     "<meta property=\"og:site_name\" content=\"Singh Studio Shop\">",
-    "<meta property=\"og:title\" content=\"Service Times: Your next service, your weekly times and a “We’re live” banner for Squarespace · Singh Studio Plugins\">",
-    "<meta property=\"og:description\" content=\"Show your next service with a countdown, your weekly times with the specials coming up, and a “We’re live” banner that only appears while you stream. You type your services once and it works out every week after that, daylight saving included.\">",
+    "<meta property=\"og:title\" content=\"Service Times: Squarespace service countdown · Singh Studio\">",
+    "<meta property=\"og:description\" content=\"Shows your next service with a countdown, your weekly times and specials, and a live banner while you stream. Type services once, daylight saving included.\">",
     "<meta property=\"og:url\" content=\"https://www.singhstudio.co.nz/plugins/service-times/\">",
     "<meta property=\"og:image\" content=\"https://www.singhstudio.co.nz/plugins/assets/img/og-service-times.png\">",
     "<meta name=\"twitter:card\" content=\"summary_large_image\">",
@@ -670,7 +670,7 @@
    "fits": "On your site it picks up your own fonts, colours and button shape.",
    "features": [
     {
-     "title": "The next service, counting down",
+     "title": "Next service countdown",
      "text": "A card with whatever’s on next and a countdown that updates every half minute, from “in 2 days” to “starting now”. Visitors can add that one service to their calendar or get directions to the door."
     },
     {
@@ -682,7 +682,7 @@
      "text": "Specials replace the usual services on their day, or only the ones you name. A skipped evening service over summer comes off the schedule, and both show in a Coming up list."
     },
     {
-     "title": "Right when the clocks change",
+     "title": "Daylight saving",
      "text": "Times are worked out in your own time zone, which it takes from Squarespace, so nothing moves in April or September. Someone looking from overseas sees “That’s 1:30 pm your time.”"
     },
     {
@@ -690,7 +690,7 @@
      "text": "A next-service card, a slim bar, the weekly schedule and the live banner. One set of settings can feed them all, on one page or right across your site."
     },
     {
-     "title": "Looks like your site",
+     "title": "Matches your site",
      "text": "It takes your fonts, colours and button shape from the section it sits in. A setup check at ?services=check lists your next six services and explains anything that needs fixing."
     }
    ],
@@ -725,7 +725,7 @@
      ]
     }
    ],
-   "install": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so it looks full on day one.",
+   "install": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so there’s something in it when it goes live.",
    "installMail": "mailto:kris@singhstudio.co.nz?subject=Install%20Service%20Times%20for%20me&amp;body=Hi%20Kris%2C%0A%0ACould%20you%20install%20Service%20Times%20on%20my%20site%3F%0A%0AMy%20website%3A%20%0AThe%20page%20I%E2%80%99d%20like%20it%20on%3A%20%0A%0AThanks!",
    "faqs": [
     {
@@ -767,12 +767,12 @@
   "many": 299,
   "line": "US$85 less than buying them one at a time.",
   "head": [
-   "<title>The whole library: all 6 Squarespace plugins for nonprofits, schools and churches · Singh Studio</title>",
+   "<title>All 6 Squarespace plugins: the whole library · Singh Studio</title>",
    "<meta name=\"description\" content=\"Every plugin in the library for US$129 (one site) or US$299 (unlimited sites). One payment, every 1.x update included.\">",
    "<link rel=\"canonical\" href=\"https://www.singhstudio.co.nz/plugins/bundle/\">",
    "<meta property=\"og:type\" content=\"website\">",
    "<meta property=\"og:site_name\" content=\"Singh Studio Shop\">",
-   "<meta property=\"og:title\" content=\"The whole library: all 6 Squarespace plugins for nonprofits, schools and churches · Singh Studio\">",
+   "<meta property=\"og:title\" content=\"All 6 Squarespace plugins: the whole library · Singh Studio\">",
    "<meta property=\"og:description\" content=\"Every plugin in the library for US$129 (one site) or US$299 (unlimited sites). One payment, every 1.x update included.\">",
    "<meta property=\"og:url\" content=\"https://www.singhstudio.co.nz/plugins/bundle/\">",
    "<meta property=\"og:image\" content=\"https://www.singhstudio.co.nz/plugins/assets/img/og-catalog.png\">",
@@ -794,7 +794,7 @@
    "US$554 bought separately"
   ],
   "included": "Bought one at a time, these would come to <span class=\"t-single\">US$214 for one site</span><span class=\"t-unl\">US$554 for unlimited sites</span>.",
-  "install": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so it looks full on day one.",
+  "install": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so there’s something in it when it goes live.",
   "installMail": "mailto:kris@singhstudio.co.nz?subject=Install%20a%20plugin%20from%20the%20library%20for%20me&amp;body=Hi%20Kris%2C%0A%0ACould%20you%20install%20a%20plugin%20from%20the%20library%20on%20my%20site%3F%0A%0AMy%20website%3A%20%0AThe%20page%20I%E2%80%99d%20like%20it%20on%3A%20%0A%0AThanks!",
   "faqs": [
    {
@@ -811,7 +811,7 @@
    },
    {
     "q": "Can you install it for me?",
-    "a": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so it looks full on day one."
+    "a": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so there’s something in it when it goes live."
    },
    {
     "q": "What if it doesn’t work on our site?",
@@ -829,13 +829,13 @@
  },
  "pluginsIndex": {
   "head": [
-   "<title>Squarespace plugins for nonprofits, schools and churches · Singh Studio</title>",
-   "<meta name=\"description\" content=\"6 Squarespace plugins for nonprofits, schools, churches and community groups: a team directory, a resource library, an events explorer, appeal tools, service times and a sermon library. One paste, one payment.\">",
+   "<title>Squarespace plugins for nonprofits and churches · Singh Studio</title>",
+   "<meta name=\"description\" content=\"6 Squarespace plugins for nonprofits, schools and churches: team directory, resource library, events, appeals, service times and sermons. One payment each.\">",
    "<link rel=\"canonical\" href=\"https://www.singhstudio.co.nz/plugins/\">",
    "<meta property=\"og:type\" content=\"website\">",
    "<meta property=\"og:site_name\" content=\"Singh Studio Shop\">",
-   "<meta property=\"og:title\" content=\"Squarespace plugins for nonprofits, schools and churches · Singh Studio\">",
-   "<meta property=\"og:description\" content=\"6 Squarespace plugins for nonprofits, schools, churches and community groups: a team directory, a resource library, an events explorer, appeal tools, service times and a sermon library. One paste, one payment.\">",
+   "<meta property=\"og:title\" content=\"Squarespace plugins for nonprofits and churches · Singh Studio\">",
+   "<meta property=\"og:description\" content=\"6 Squarespace plugins for nonprofits, schools and churches: team directory, resource library, events, appeals, service times and sermons. One payment each.\">",
    "<meta property=\"og:url\" content=\"https://www.singhstudio.co.nz/plugins/\">",
    "<meta property=\"og:image\" content=\"https://www.singhstudio.co.nz/plugins/assets/img/og-catalog.png\">",
    "<meta name=\"twitter:card\" content=\"summary_large_image\">",
@@ -861,7 +861,7 @@
    },
    {
     "q": "Can you install it for me?",
-    "a": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so it looks full on day one."
+    "a": "Prefer it done for you? I’ll install and set up any plugin on your site for US$79, including tagging a first batch of content so there’s something in it when it goes live."
    },
    {
     "q": "What if it doesn’t work on our site?",
@@ -1118,7 +1118,7 @@
    "<meta property=\"og:type\" content=\"website\">",
    "<meta property=\"og:site_name\" content=\"Singh Studio\">",
    "<meta property=\"og:locale\" content=\"en_NZ\">",
-   "<meta property=\"og:image\" content=\"https://www.singhstudio.co.nz/assets/img/hero-dancer-red.jpg\">",
+   "<meta property=\"og:image\" content=\"https://www.singhstudio.co.nz/assets/img/share-ready-made.jpg\">",
    "<link rel=\"canonical\" href=\"https://www.singhstudio.co.nz/shop/\">",
    "<meta name=\"twitter:card\" content=\"summary_large_image\">"
   ]

@@ -1,17 +1,19 @@
 <!DOCTYPE html>
-<html lang="en-NZ">
+<html lang="en-NZ" class="in" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Photography archive | Singh Studio</title>
-  <meta name="description" content="The Singh Studio photography archive — movement studies, documentary frames, portraits and landscapes from Aotearoa New Zealand and beyond.">
-  <meta property="og:title" content="Photography archive | Singh Studio">
-  <meta property="og:description" content="The Singh Studio photography archive — movement studies, documentary frames, portraits and landscapes from Aotearoa New Zealand and beyond.">
+  <meta name="color-scheme" content="light">
+  <style>html{background:#ebe8e5}</style>
+  <title>Photography by Kris Singh, Wellington | Singh Studio</title>
+  <meta name="description" content="A selection of my own photographs, from festivals and conferences to weddings, buildings and landscapes.">
+  <meta property="og:title" content="Photography gallery | Singh Studio">
+  <meta property="og:description" content="A selection of my own photographs, from festivals and conferences to weddings, buildings and landscapes.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Singh Studio">
   <meta property="og:locale" content="en_NZ">
   <meta property="og:image" content="https://www.singhstudio.co.nz/assets/img/hero-dancer-red.jpg">
-  <meta name="theme-color" content="#0c0b09">
+  <meta name="theme-color" content="#ebe8e5">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -19,39 +21,49 @@
   <link rel="prefetch" href="index.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/switzer-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/plex-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <script>(function(){try{var s=localStorage.getItem("ss-theme");var h=+new Intl.DateTimeFormat("en-NZ",{hour:"numeric",hour12:false,timeZone:"Pacific/Auckland"}).format(new Date());document.documentElement.dataset.theme=s||(h>=7&&h<19?"light":"dark")}catch(e){document.documentElement.dataset.theme="dark"}})()</script>
-  <link rel="stylesheet" href="css/style.css?v=2579ad038a">
+  <link rel="stylesheet" href="css/style.css?v=4364595ee4">
+  <style>
+    /* Justified rows: each photo whole, widths in proportion to its shape, so row ends stay level */
+    .gal, .gal-row { display: flex; flex-direction: column; gap: 1.1rem; }
+    .gal-row { flex-direction: row; align-items: flex-start; }
+    .gal-pair { display: contents; }
+    .gal .ph { flex: var(--ar) 1 0; min-width: 0; margin: 0; }
+    .gal .ph picture { display: block; }
+    .gal .ph img, .gal .ph:hover img { width: 100%; height: auto; transform: none; }
+    @media (max-width: 860px) {
+      .gal, .gal-row { gap: 0.7rem; }
+      .gal-row { flex-direction: column; align-items: stretch; }
+      .gal .ph { flex: none; }
+      .gal-pair { display: flex; align-items: flex-start; gap: 0.7rem; }
+      .gal-pair .ph { flex: var(--ar) 1 0; }
+    }
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ImageGallery",
-    "name": "Singh Studio — The Archive",
+    "name": "Singh Studio photography gallery",
     "author": { "@type": "Person", "name": "Kris Singh" },
-    "about": "Movement, documentary, people and landscape photography from Aotearoa New Zealand."
+    "about": "Stage and events, people, buildings and streets, land, wildlife and dance photography."
   }
   </script>
+  <link rel="stylesheet" href="css/inner.css?v=9d3b7967e5">
 </head>
 <body>
 
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-slash">/</span><span class="cursor-label" id="cursorLabel"></span></div>
 
-  <header class="nav scrolled" id="nav">
+  <header class="nav" id="nav">
     <a class="nav-mark" href="index.html" aria-label="Singh Studio — home">
       <span>S</span><span class="nm-dot">·</span><span class="nm-slash">/</span><span class="nm-dot">·</span><span>S</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="work.html">Work</a>
+      <a href="websites/">Websites</a>
       <a href="services/">Services</a>
-      <a href="index.html#studio">Kris</a>
-      <a href="shop/">Shop</a>
+      <a href="kris.html">Kris</a>
     </nav>
     <div class="nav-right">
-      <span class="nav-clock" id="navClock" aria-hidden="true">NZ&nbsp;—&nbsp;00:00:00</span>
       <a class="btn btn-solid btn-book" href="index.html#contact" data-cursor="GO" data-track="book_click" data-track-label="nav">Get in touch</a>
       <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
         <span></span><span></span>
@@ -62,152 +74,220 @@
   <!-- Mobile overlay menu -->
   <div class="menu" id="menu" aria-hidden="true">
     <nav class="menu-links" aria-label="Menu">
-      <a href="work.html">Work</a>
-      <a href="services/">Services</a>
-      <a href="index.html#studio">Kris</a>
-      <a href="shop/">Shop</a>
+      <a class="m-row" href="work.html"><span class="m-word"><span>Work</span></span></a>
+      <a class="m-row" href="websites/"><span class="m-word"><span>Websites</span></span></a>
+      <a class="m-row" href="services/"><span class="m-word"><span>Services</span></span></a>
+      <a class="m-row" href="kris.html"><span class="m-word"><span>Kris</span></span></a>
       <a href="index.html#contact" class="menu-cta">Get in touch</a>
     </nav>
-    <p class="menu-foot">Singh Studio, Aotearoa New Zealand<br>kris@singhstudio.co.nz</p>
+    <div class="menu-row">
+      <a href="mailto:kris@singhstudio.co.nz" data-track="email_click">kris@singhstudio.co.nz</a>
+    </div>
   </div>
 
   <main id="main">
 
     <header class="archive-hero">
-      <p class="eyebrow"><span class="red">08 /</span> The archive</p>
-      <h1 class="archive-title"><span class="ht-line"><span class="ht-inner" data-letters>The<em class="ht-slash" aria-hidden="true">/</em>Archive</span></span></h1>
+      <p class="eyebrow"><a class="cc-link" href="work.html">← All work</a></p>
+      <h1 class="archive-title"><span class="ht-line"><span class="ht-inner" data-letters>Photography</span></span></h1>
       <div class="archive-sub">
-        <p class="lede">Selected frames from my own camera: movement, documentary, people and land.</p>
-        <p class="count" id="archiveCount">40 frames / 4 sets</p>
+        <p class="lede">A selection of my own photographs, from festivals and conferences to weddings, buildings and landscapes.</p>
+        <p class="count" id="archiveCount">45 photos in 5 sets</p>
       </div>
     </header>
 
     <nav class="set-tabs" id="setTabs" aria-label="Archive sets">
-      <a class="set-tab active" href="#movement"><i>/</i>Movement<sup>09</sup></a>
-      <a class="set-tab" href="#documentary"><i>/</i>Documentary<sup>12</sup></a>
-      <a class="set-tab" href="#people"><i>/</i>People<sup>11</sup></a>
-      <a class="set-tab" href="#land"><i>/</i>Land &amp; Wild<sup>08</sup></a>
+      <a class="set-tab active" href="#stage">Stage and events<sup>14</sup></a>
+      <a class="set-tab" href="#people">People<sup>10</sup></a>
+      <a class="set-tab" href="#buildings">Buildings and streets<sup>7</sup></a>
+      <a class="set-tab" href="#land">Land and wildlife<sup>11</sup></a>
+      <a class="set-tab" href="#dance">Dance<sup>3</sup></a>
     </nav>
 
-    <!-- ///////////////////////////// MOVEMENT -->
-    <section class="set" id="movement" data-set="Movement">
+    <section class="set" id="stage" data-set="Stage and events">
       <div class="set-head">
-        <span class="set-num">/01</span>
-        <h2>Movement</h2>
-        <p class="set-blurb">A studio dance production: pigment, shadow and a white cyclorama.</p>
+        <h2>Stage and events</h2>
+        <p class="set-blurb">Concerts, festivals and parades.</p>
       </div>
-      <div class="masonry">
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/hero-dancer-red.webp"><img src="assets/img/hero-dancer-red.jpg" alt="Dancer mid-turn in a burst of red pigment" width="1500" height="2000" loading="lazy" decoding="async"></picture></button><figcaption>Movement study / pigment I</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/archive/ar-dancers-leap.webp"><img src="assets/img/archive/ar-dancers-leap.jpg" alt="Dance company mid-leap on a dark stage" width="1400" height="1050" loading="lazy" decoding="async"></picture></button><figcaption>Company / flight</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/gal-dancer-floor.webp"><img src="assets/img/gal-dancer-floor.jpg" alt="Dancer seated on a white floor cut by diagonal shadows" width="1600" height="1200" loading="lazy" decoding="async"></picture></button><figcaption>Movement study / shadow</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/archive/ar-dancer-dark.webp"><img src="assets/img/archive/ar-dancer-dark.jpg" alt="Dancer in white against a black backdrop" width="1050" height="1400" loading="lazy" decoding="async"></picture></button><figcaption>Solo / dark stage</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/archive/ar-cyc-wide.webp"><img src="assets/img/archive/ar-cyc-wide.jpg" alt="Small dancer on a vast white cyclorama" width="1400" height="1050" loading="lazy" decoding="async"></picture></button><figcaption>The cyc / scale</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/archive/ar-bts-camera.webp"><img src="assets/img/archive/ar-bts-camera.jpg" alt="Camera operator filming a dancer, seen from behind" width="1050" height="1400" loading="lazy" decoding="async"></picture></button><figcaption>On set / the frame inside the frame</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/gal-pigment-feet.webp"><img src="assets/img/gal-pigment-feet.jpg" alt="Bare feet on a floor covered in coloured pigment" width="1600" height="1200" loading="lazy" decoding="async"></picture></button><figcaption>Pigment floor / aftermath</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/archive/ar-dancer-white.webp"><img src="assets/img/archive/ar-dancer-white.jpg" alt="Dancer in white mid-phrase" width="1400" height="1050" loading="lazy" decoding="async"></picture></button><figcaption>Solo / white</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/gal-onset-bts.webp"><img src="assets/img/gal-onset-bts.jpg" alt="Overhead view of a director and dancer on set" width="1200" height="1600" loading="lazy" decoding="async"></picture></button><figcaption>On set / direction</figcaption></figure>
+      <div class="gal">
+        <div class="gal-row">
+          <figure class="ph" data-cursor="VIEW" style="--ar:2.0284"><button type="button" class="ph-open" aria-label="Open photo: Band playing in front of a large screen showing colourful fireworks"><picture><source type="image/webp" srcset="assets/img/archive/ph-fireworks-1000.webp 1000w, assets/img/archive/ph-fireworks-2000.webp 2000w" sizes="(max-width: 860px) 92vw, 92vw"><img src="assets/img/archive/ph-fireworks-2000.jpg" alt="Band playing in front of a large screen showing colourful fireworks" width="2000" height="986" fetchpriority="high" decoding="async"></picture></button></figure>
+        </div>
+        <div class="gal-row">
+          <figure class="ph" data-cursor="VIEW" style="--ar:0.8110"><button type="button" class="ph-open" aria-label="Open photo: Singer in a long white dress with her arms out, a drummer and bass player behind her against a pale screen"><picture><source type="image/webp" srcset="assets/img/archive/ph-whitestage-811.webp 811w, assets/img/archive/ph-whitestage-1622.webp 1622w" sizes="(max-width: 860px) 92vw, 24vw"><img src="assets/img/archive/ph-whitestage-1622.jpg" alt="Singer in a long white dress with her arms out, a drummer and bass player behind her against a pale screen" width="1622" height="2000" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:2.3337"><button type="button" class="ph-open" aria-label="Open photo: Large seated crowd at dusk facing a lit outdoor stage"><picture><source type="image/webp" srcset="assets/img/archive/ph-twilight-1000.webp 1000w, assets/img/archive/ph-twilight-2000.webp 2000w" sizes="(max-width: 860px) 92vw, 68vw"><img src="assets/img/archive/ph-twilight-2000.jpg" alt="Large seated crowd at dusk facing a lit outdoor stage" width="2000" height="857" loading="lazy" decoding="async"></picture></button></figure>
+        </div>
+        <div class="gal-row">
+          <figure class="ph" data-cursor="VIEW" style="--ar:0.6740"><button type="button" class="ph-open" aria-label="Open photo: Singer holding a microphone, a guitarist behind her in orange haze"><picture><source type="image/webp" srcset="assets/img/archive/ph-singers-674.webp 674w, assets/img/archive/ph-singers-1348.webp 1348w" sizes="(max-width: 860px) 92vw, 16vw"><img src="assets/img/archive/ph-singers-1348.jpg" alt="Singer holding a microphone, a guitarist behind her in orange haze" width="1348" height="2000" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:1.5004"><button type="button" class="ph-open" aria-label="Open photo: Two young musicians playing guitar and bass in stage haze"><picture><source type="image/webp" srcset="assets/img/archive/ph-band-1000.webp 1000w, assets/img/archive/ph-band-2000.webp 2000w" sizes="(max-width: 860px) 92vw, 36vw"><img src="assets/img/archive/ph-band-2000.jpg" alt="Two young musicians playing guitar and bass in stage haze" width="2000" height="1333" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:1.6300"><button type="button" class="ph-open" aria-label="Open photo: Dancers in grass skirts, one holding a fan out at arm’s length, with others in blue shirts"><picture><source type="image/webp" srcset="assets/img/archive/ph-dancer-1000.webp 1000w, assets/img/archive/ph-dancer-2000.webp 2000w" sizes="(max-width: 860px) 92vw, 39vw"><img src="assets/img/archive/ph-dancer-2000.jpg" alt="Dancers in grass skirts, one holding a fan out at arm’s length, with others in blue shirts" width="2000" height="1227" loading="lazy" decoding="async"></picture></button></figure>
+        </div>
+        <div class="gal-row">
+          <figure class="ph" data-cursor="VIEW" style="--ar:0.6530"><button type="button" class="ph-open" aria-label="Open photo: Speaker in a blue shirt on a dark stage under a beam of light"><picture><source type="image/webp" srcset="assets/img/archive/ph-beam-653.webp 653w, assets/img/archive/ph-beam-1306.webp 1306w" sizes="(max-width: 860px) 92vw, 16vw"><img src="assets/img/archive/ph-beam-1306.jpg" alt="Speaker in a blue shirt on a dark stage under a beam of light" width="1306" height="2000" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:1.4347"><button type="button" class="ph-open" aria-label="Open photo: Woman singing and man playing acoustic guitar in warm light"><picture><source type="image/webp" srcset="assets/img/archive/ph-duet-1000.webp 1000w, assets/img/archive/ph-duet-2000.webp 2000w" sizes="(max-width: 860px) 92vw, 36vw"><img src="assets/img/archive/ph-duet-2000.jpg" alt="Woman singing and man playing acoustic guitar in warm light" width="2000" height="1394" loading="lazy" decoding="async"></picture></button></figure>
+          <div class="gal-pair">
+          <figure class="ph" data-cursor="VIEW" style="--ar:0.9044"><button type="button" class="ph-open" aria-label="Open photo: Brass band musician playing in the rain during a parade"><picture><source type="image/webp" srcset="assets/img/gal-brass-rain.webp"><img src="assets/img/gal-brass-rain.jpg" alt="Brass band musician playing in the rain during a parade" width="1447" height="1600" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:0.7015"><button type="button" class="ph-open" aria-label="Open photo: Woman in a blue floral top laughing"><picture><source type="image/webp" srcset="assets/img/archive/ph-laugh-702.webp 702w, assets/img/archive/ph-laugh-1403.webp 1403w" sizes="(max-width: 860px) 46vw, 17vw"><img src="assets/img/archive/ph-laugh-1403.jpg" alt="Woman in a blue floral top laughing" width="1403" height="2000" loading="lazy" decoding="async"></picture></button></figure>
+          </div>
+        </div>
+        <div class="gal-row">
+          <figure class="ph" data-cursor="VIEW" style="--ar:1.1111"><button type="button" class="ph-open" aria-label="Open photo: Outdoor stage at night with blue light beams above the band"><picture><source type="image/webp" srcset="assets/img/archive/ph-beams-1000.webp 1000w, assets/img/archive/ph-beams-2000.webp 2000w" sizes="(max-width: 860px) 92vw, 26vw"><img src="assets/img/archive/ph-beams-2000.jpg" alt="Outdoor stage at night with blue light beams above the band" width="2000" height="1800" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:1.4829"><button type="button" class="ph-open" aria-label="Open photo: Pasifika dancers in red mid-performance"><picture><source type="image/webp" srcset="assets/img/gal-pasifika.webp"><img src="assets/img/gal-pasifika.jpg" alt="Pasifika dancers in red mid-performance" width="1600" height="1079" loading="lazy" decoding="async"></picture></button></figure>
+          <div class="gal-pair">
+          <figure class="ph" data-cursor="VIEW" style="--ar:0.6545"><button type="button" class="ph-open" aria-label="Open photo: Dancer in a grass skirt swinging a fan with both hands"><picture><source type="image/webp" srcset="assets/img/archive/ph-fan-654.webp 654w, assets/img/archive/ph-fan-1309.webp 1309w" sizes="(max-width: 860px) 46vw, 15vw"><img src="assets/img/archive/ph-fan-1309.jpg" alt="Dancer in a grass skirt swinging a fan with both hands" width="1309" height="2000" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:0.7500"><button type="button" class="ph-open" aria-label="Open photo: Performer draped in orange cloth reaching upward, a boy beside him"><picture><source type="image/webp" srcset="assets/img/archive/ar-orange-cloth.webp"><img src="assets/img/archive/ar-orange-cloth.jpg" alt="Performer draped in orange cloth reaching upward, a boy beside him" width="1050" height="1400" loading="lazy" decoding="async"></picture></button></figure>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ///////////////////////////// DOCUMENTARY -->
-    <section class="set" id="documentary" data-set="Documentary">
-      <div class="set-head">
-        <span class="set-num">/02</span>
-        <h2>Documentary</h2>
-        <p class="set-blurb">Streets, parades, kitchens and weather: life as it happens.</p>
-      </div>
-      <div class="masonry">
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/gal-brass-rain.webp"><img src="assets/img/gal-brass-rain.jpg" alt="Brass band musician playing in the rain during a parade" width="1447" height="1600" loading="lazy" decoding="async"></picture></button><figcaption>Brass in the rain</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/archive/ar-orange-cloth.webp"><img src="assets/img/archive/ar-orange-cloth.jpg" alt="Performer draped in orange cloth reaching upward, a boy beside him" width="1050" height="1400" loading="lazy" decoding="async"></picture></button><figcaption>Festival / orange</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/gal-pasifika.webp"><img src="assets/img/gal-pasifika.jpg" alt="Pasifika dancers in red mid-performance" width="1600" height="1079" loading="lazy" decoding="async"></picture></button><figcaption>Festival floor</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/archive/ar-officer.webp"><img src="assets/img/archive/ar-officer.jpg" alt="Salvation Army officer smiling mid-gesture" width="1139" height="1400" loading="lazy" decoding="async"></picture></button><figcaption>The bandmaster</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/archive/ar-flagbearer.webp"><img src="assets/img/archive/ar-flagbearer.jpg" alt="Flag bearer at a street parade" width="1400" height="1050" loading="lazy" decoding="async"></picture></button><figcaption>Colours / parade</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/gal-cafe-doc.webp"><img src="assets/img/gal-cafe-doc.jpg" alt="Girl laughing across a café table" width="1571" height="1600" loading="lazy" decoding="async"></picture></button><figcaption>Café / warm</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/archive/ar-kitchen.webp"><img src="assets/img/archive/ar-kitchen.jpg" alt="Two people baking together in a home kitchen" width="1400" height="933" loading="lazy" decoding="async"></picture></button><figcaption>Kitchen shift</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/archive/ar-alley-bw.webp"><img src="assets/img/archive/ar-alley-bw.jpg" alt="Figure walking through an alley, black and white" width="1102" height="1400" loading="lazy" decoding="async"></picture></button><figcaption>Alley / monochrome</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/gal-stone-bridge.webp"><img src="assets/img/gal-stone-bridge.jpg" alt="Pedestrian passing a long red brick wall" width="1600" height="965" loading="lazy" decoding="async"></picture></button><figcaption>Red wall / street</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/archive/ar-interior.webp"><img src="assets/img/archive/ar-interior.jpg" alt="Low-lit interior corridor" width="1400" height="1202" loading="lazy" decoding="async"></picture></button><figcaption>After hours</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/gal-raptor-bw.webp"><img src="assets/img/gal-raptor-bw.jpg" alt="Mud-covered ute with two figures, black and white" width="1600" height="841" loading="lazy" decoding="async"></picture></button><figcaption>The raptor / monochrome</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/archive/ar-cyclone.webp"><img src="assets/img/archive/ar-cyclone.jpg" alt="Storm-damaged shed among flattened trees" width="1400" height="789" loading="lazy" decoding="async"></picture></button><figcaption>After the cyclone</figcaption></figure>
-      </div>
-    </section>
-
-    <!-- ///////////////////////////// PEOPLE -->
     <section class="set" id="people" data-set="People">
       <div class="set-head">
-        <span class="set-num">/03</span>
         <h2>People</h2>
-        <p class="set-blurb">Weddings, portraits and the companions in between.</p>
+        <p class="set-blurb">Weddings, portraits and everyday moments.</p>
       </div>
-      <div class="masonry">
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/gal-kakahu.webp"><img src="assets/img/gal-kakahu.jpg" alt="Bride in a feathered cloak looking back through native bush" width="1600" height="901" loading="lazy" decoding="async"></picture></button><figcaption>The cloak / ceremony</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/archive/ar-window-light.webp"><img src="assets/img/archive/ar-window-light.jpg" alt="Woman in a pale jacket leaning on a wall at night, looking up" width="1064" height="1400" loading="lazy" decoding="async"></picture></button><figcaption>Window light</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/archive/ar-gazebo.webp"><img src="assets/img/archive/ar-gazebo.jpg" alt="Couple seated beneath a garden gazebo" width="1400" height="789" loading="lazy" decoding="async"></picture></button><figcaption>The gazebo</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/archive/ar-bride-bouquet.webp"><img src="assets/img/archive/ar-bride-bouquet.jpg" alt="Bride holding a bouquet in golden light" width="1400" height="1063" loading="lazy" decoding="async"></picture></button><figcaption>Bouquet / gold</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/archive/ar-groom.webp"><img src="assets/img/archive/ar-groom.jpg" alt="Groom in a pale green suit standing among ferns" width="866" height="1400" loading="lazy" decoding="async"></picture></button><figcaption>The groom / detail</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/gal-joy-florals.webp"><img src="assets/img/gal-joy-florals.jpg" alt="Florist holding a bouquet in golden backlight" width="1600" height="982" loading="lazy" decoding="async"></picture></button><figcaption>Joy Florals / commercial</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/archive/ar-golden-child.webp"><img src="assets/img/archive/ar-golden-child.jpg" alt="Woman crouching beside her dog on the grass at golden hour" width="1400" height="1246" loading="lazy" decoding="async"></picture></button><figcaption>Golden hour</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/archive/ar-snow-smile.webp"><img src="assets/img/archive/ar-snow-smile.jpg" alt="Portrait smiling in falling snow" width="1400" height="933" loading="lazy" decoding="async"></picture></button><figcaption>First snow</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/archive/ar-couch-dog.webp"><img src="assets/img/archive/ar-couch-dog.jpg" alt="Woman with her dog on a couch, low light" width="1400" height="925" loading="lazy" decoding="async"></picture></button><figcaption>At home / low light</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/archive/ar-dog-golden.webp"><img src="assets/img/archive/ar-dog-golden.jpg" alt="Dog at the water's edge in golden light" width="1244" height="1400" loading="lazy" decoding="async"></picture></button><figcaption>Companion / golden</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><img src="assets/img/kris-portrait.jpg" alt="Kris Singh smiling in close-up, wearing glasses and a grey shirt, in front of an orange and cream patterned wall hanging." width="1200" height="1200" loading="lazy" decoding="async"></button><figcaption>The photographer / occasionally in frame</figcaption></figure>
+      <div class="gal">
+        <div class="gal-row">
+          <figure class="ph" data-cursor="VIEW" style="--ar:1.7758"><button type="button" class="ph-open" aria-label="Open photo: Bride in a feathered cloak looking back through native bush"><picture><source type="image/webp" srcset="assets/img/gal-kakahu.webp"><img src="assets/img/gal-kakahu.jpg" alt="Bride in a feathered cloak looking back through native bush" width="1600" height="901" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:0.8136"><button type="button" class="ph-open" aria-label="Open photo: Salvation Army officer smiling mid-gesture"><picture><source type="image/webp" srcset="assets/img/archive/ar-officer.webp"><img src="assets/img/archive/ar-officer.jpg" alt="Salvation Army officer smiling mid-gesture" width="1139" height="1400" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:0.9819"><button type="button" class="ph-open" aria-label="Open photo: Girl laughing across a café table"><picture><source type="image/webp" srcset="assets/img/gal-cafe-doc.webp"><img src="assets/img/gal-cafe-doc.jpg" alt="Girl laughing across a café table" width="1571" height="1600" loading="lazy" decoding="async"></picture></button></figure>
+        </div>
+        <div class="gal-row">
+          <figure class="ph" data-cursor="VIEW" style="--ar:1.3170"><button type="button" class="ph-open" aria-label="Open photo: Bride holding a bouquet in golden light"><picture><source type="image/webp" srcset="assets/img/archive/ar-bride-bouquet.webp"><img src="assets/img/archive/ar-bride-bouquet.jpg" alt="Bride holding a bouquet in golden light" width="1400" height="1063" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:0.6186"><button type="button" class="ph-open" aria-label="Open photo: Groom in a pale green suit standing among ferns"><picture><source type="image/webp" srcset="assets/img/archive/ar-groom.webp"><img src="assets/img/archive/ar-groom.jpg" alt="Groom in a pale green suit standing among ferns" width="866" height="1400" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:1.6293"><button type="button" class="ph-open" aria-label="Open photo: Florist holding a bouquet in golden backlight"><picture><source type="image/webp" srcset="assets/img/gal-joy-florals.webp"><img src="assets/img/gal-joy-florals.jpg" alt="Florist holding a bouquet in golden backlight" width="1600" height="982" loading="lazy" decoding="async"></picture></button></figure>
+        </div>
+        <div class="gal-row">
+          <figure class="ph" data-cursor="VIEW" style="--ar:1.1236"><button type="button" class="ph-open" aria-label="Open photo: Woman crouching beside her dog on the grass at golden hour"><picture><source type="image/webp" srcset="assets/img/archive/ar-golden-child.webp"><img src="assets/img/archive/ar-golden-child.jpg" alt="Woman crouching beside her dog on the grass at golden hour" width="1400" height="1246" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:1.5005"><button type="button" class="ph-open" aria-label="Open photo: Portrait smiling in falling snow"><picture><source type="image/webp" srcset="assets/img/archive/ar-snow-smile.webp"><img src="assets/img/archive/ar-snow-smile.jpg" alt="Portrait smiling in falling snow" width="1400" height="933" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:1.5005"><button type="button" class="ph-open" aria-label="Open photo: Two people baking together in a home kitchen"><picture><source type="image/webp" srcset="assets/img/archive/ar-kitchen.webp"><img src="assets/img/archive/ar-kitchen.jpg" alt="Two people baking together in a home kitchen" width="1400" height="933" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:1.0000"><button type="button" class="ph-open" aria-label="Open photo: Kris Singh smiling in close-up, wearing glasses and a grey shirt, in front of an orange and cream patterned wall hanging"><img src="assets/img/kris-portrait.jpg" alt="Kris Singh smiling in close-up, wearing glasses and a grey shirt, in front of an orange and cream patterned wall hanging" width="1200" height="1200" loading="lazy" decoding="async"></button></figure>
+        </div>
       </div>
     </section>
 
-    <!-- ///////////////////////////// LAND & WILD -->
-    <section class="set" id="land" data-set="Land & Wild">
+    <section class="set" id="buildings" data-set="Buildings and streets">
       <div class="set-head">
-        <span class="set-num">/04</span>
-        <h2>Land &amp; Wild</h2>
-        <p class="set-blurb">Aotearoa’s ranges and harbours, with detours across the Tasman.</p>
+        <h2>Buildings and streets</h2>
+        <p class="set-blurb">Galleries, libraries, churches and alleys.</p>
       </div>
-      <div class="masonry">
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/gal-braided-river.webp"><img src="assets/img/gal-braided-river.jpg" alt="Braided river running between dark mountain ranges" width="1600" height="1066" loading="lazy" decoding="async"></picture></button><figcaption>Braided river</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/archive/ar-snow-range.webp"><img src="assets/img/archive/ar-snow-range.jpg" alt="Snow-covered mountain range" width="1400" height="978" loading="lazy" decoding="async"></picture></button><figcaption>The range / winter</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/gal-ferry-teal.webp"><img src="assets/img/gal-ferry-teal.jpg" alt="Ferry crossing a dark blue harbour at dusk" width="1600" height="946" loading="lazy" decoding="async"></picture></button><figcaption>Harbour crossing</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/archive/ar-snow-sheep.webp"><img src="assets/img/archive/ar-snow-sheep.jpg" alt="Sheep in a snow-covered paddock" width="1400" height="573" loading="lazy" decoding="async"></picture></button><figcaption>High country / flock</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/gal-brick-walker.webp"><img src="assets/img/gal-brick-walker.jpg" alt="Figure crossing an old stone bridge in dark bush" width="1600" height="1319" loading="lazy" decoding="async"></picture></button><figcaption>Stone bridge</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/archive/ar-sunset-lake.webp"><img src="assets/img/archive/ar-sunset-lake.jpg" alt="Sun setting over a lake and hills" width="1400" height="933" loading="lazy" decoding="async"></picture></button><figcaption>Last light</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/archive/ar-kangaroo.webp"><img src="assets/img/archive/ar-kangaroo.jpg" alt="Kangaroo and joey in bushland" width="933" height="1400" loading="lazy" decoding="async"></picture></button><figcaption>Across the Tasman / roo</figcaption></figure>
-        <figure class="ph" data-cursor="VIEW"><button type="button" class="ph-open"><picture><source type="image/webp" srcset="assets/img/archive/ar-elephant.webp"><img src="assets/img/archive/ar-elephant.jpg" alt="Elephant in a green enclosure" width="1400" height="933" loading="lazy" decoding="async"></picture></button><figcaption>Across the Tasman / giant</figcaption></figure>
+      <div class="gal">
+        <div class="gal-row">
+          <figure class="ph" data-cursor="VIEW" style="--ar:1.5302"><button type="button" class="ph-open" aria-label="Open photo: Person standing before paintings on a yellow gallery wall"><picture><source type="image/webp" srcset="assets/img/archive/ph-gallery-1000.webp 1000w, assets/img/archive/ph-gallery-2000.webp 2000w" sizes="(max-width: 860px) 92vw, 50vw"><img src="assets/img/archive/ph-gallery-2000.jpg" alt="Person standing before paintings on a yellow gallery wall" width="2000" height="1307" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:0.6955"><button type="button" class="ph-open" aria-label="Open photo: Person walking down an alley, seen through an archway"><picture><source type="image/webp" srcset="assets/img/archive/ph-arch-696.webp 696w, assets/img/archive/ph-arch-1391.webp 1391w" sizes="(max-width: 860px) 92vw, 23vw"><img src="assets/img/archive/ph-arch-1391.jpg" alt="Person walking down an alley, seen through an archway" width="1391" height="2000" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:0.5915"><button type="button" class="ph-open" aria-label="Open photo: Library reading room with long desks, seen from above behind a glowing lamp"><picture><source type="image/webp" srcset="assets/img/archive/ph-library-591.webp 591w, assets/img/archive/ph-library-1183.webp 1183w" sizes="(max-width: 860px) 92vw, 19vw"><img src="assets/img/archive/ph-library-1183.jpg" alt="Library reading room with long desks, seen from above behind a glowing lamp" width="1183" height="2000" loading="lazy" decoding="async"></picture></button></figure>
+        </div>
+        <div class="gal-row">
+          <div class="gal-pair">
+          <figure class="ph" data-cursor="VIEW" style="--ar:0.6770"><button type="button" class="ph-open" aria-label="Open photo: White domed ceiling with skylights above tiers of bookshelves"><picture><source type="image/webp" srcset="assets/img/archive/ph-dome-677.webp 677w, assets/img/archive/ph-dome-1354.webp 1354w" sizes="(max-width: 860px) 46vw, 14vw"><img src="assets/img/archive/ph-dome-1354.jpg" alt="White domed ceiling with skylights above tiers of bookshelves" width="1354" height="2000" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:0.6665"><button type="button" class="ph-open" aria-label="Open photo: Gable end of a green corrugated iron building with a cross in a narrow window"><picture><source type="image/webp" srcset="assets/img/archive/ph-gable-667.webp 667w, assets/img/archive/ph-gable-1333.webp 1333w" sizes="(max-width: 860px) 46vw, 14vw"><img src="assets/img/archive/ph-gable-1333.jpg" alt="Gable end of a green corrugated iron building with a cross in a narrow window" width="1333" height="2000" loading="lazy" decoding="async"></picture></button></figure>
+          </div>
+          <figure class="ph" data-cursor="VIEW" style="--ar:1.6580"><button type="button" class="ph-open" aria-label="Open photo: Pedestrian passing a long red brick wall"><picture><source type="image/webp" srcset="assets/img/gal-stone-bridge.webp"><img src="assets/img/gal-stone-bridge.jpg" alt="Pedestrian passing a long red brick wall" width="1600" height="965" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:1.5004"><button type="button" class="ph-open" aria-label="Open photo: Small white wooden church with a red-trimmed roof among tall trees"><picture><source type="image/webp" srcset="assets/img/archive/ph-church-1000.webp 1000w, assets/img/archive/ph-church-2000.webp 2000w" sizes="(max-width: 860px) 92vw, 31vw"><img src="assets/img/archive/ph-church-2000.jpg" alt="Small white wooden church with a red-trimmed roof among tall trees" width="2000" height="1333" loading="lazy" decoding="async"></picture></button></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="set" id="land" data-set="Land and wildlife">
+      <div class="set-head">
+        <h2>Land and wildlife</h2>
+        <p class="set-blurb">Mountains, coast, water and animals.</p>
+      </div>
+      <div class="gal">
+        <div class="gal-row">
+          <figure class="ph" data-cursor="VIEW" style="--ar:1.5163"><button type="button" class="ph-open" aria-label="Open photo: Person walking over a small stone arch bridge among trees"><picture><source type="image/webp" srcset="assets/img/archive/ph-bridge-1000.webp 1000w, assets/img/archive/ph-bridge-2000.webp 2000w" sizes="(max-width: 860px) 92vw, 45vw"><img src="assets/img/archive/ph-bridge-2000.jpg" alt="Person walking over a small stone arch bridge among trees" width="2000" height="1319" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:1.5962"><button type="button" class="ph-open" aria-label="Open photo: Jagged snow-covered mountain range above low cloud under a blue sky"><picture><source type="image/webp" srcset="assets/img/archive/ph-mountains-1000.webp 1000w, assets/img/archive/ph-mountains-2000.webp 2000w" sizes="(max-width: 860px) 92vw, 47vw"><img src="assets/img/archive/ph-mountains-2000.jpg" alt="Jagged snow-covered mountain range above low cloud under a blue sky" width="2000" height="1253" loading="lazy" decoding="async"></picture></button></figure>
+        </div>
+        <div class="gal-row">
+          <figure class="ph" data-cursor="VIEW" style="--ar:1.5152"><button type="button" class="ph-open" aria-label="Open photo: Beach below tall cliffs with two rock stacks offshore"><picture><source type="image/webp" srcset="assets/img/archive/ph-headland-1000.webp 1000w, assets/img/archive/ph-headland-2000.webp 2000w" sizes="(max-width: 860px) 92vw, 31vw"><img src="assets/img/archive/ph-headland-2000.jpg" alt="Beach below tall cliffs with two rock stacks offshore" width="2000" height="1320" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:1.5009"><button type="button" class="ph-open" aria-label="Open photo: Braided river running between dark mountain ranges"><picture><source type="image/webp" srcset="assets/img/gal-braided-river.webp"><img src="assets/img/gal-braided-river.jpg" alt="Braided river running between dark mountain ranges" width="1600" height="1066" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:1.5004"><button type="button" class="ph-open" aria-label="Open photo: Close view of fast water folding into dark hollows"><picture><source type="image/webp" srcset="assets/img/archive/ph-water-1000.webp 1000w, assets/img/archive/ph-water-2000.webp 2000w" sizes="(max-width: 860px) 92vw, 31vw"><img src="assets/img/archive/ph-water-2000.jpg" alt="Close view of fast water folding into dark hollows" width="2000" height="1333" loading="lazy" decoding="async"></picture></button></figure>
+        </div>
+        <div class="gal-row">
+          <figure class="ph" data-cursor="VIEW" style="--ar:1.5004"><button type="button" class="ph-open" aria-label="Open photo: Close portrait of a white gull with a red beak and eye ring"><picture><source type="image/webp" srcset="assets/img/archive/ph-gull-1000.webp 1000w, assets/img/archive/ph-gull-2000.webp 2000w" sizes="(max-width: 860px) 92vw, 29vw"><img src="assets/img/archive/ph-gull-2000.jpg" alt="Close portrait of a white gull with a red beak and eye ring" width="2000" height="1333" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:1.6913"><button type="button" class="ph-open" aria-label="Open photo: Ferry crossing a dark blue harbour at dusk"><picture><source type="image/webp" srcset="assets/img/gal-ferry-teal.webp"><img src="assets/img/gal-ferry-teal.jpg" alt="Ferry crossing a dark blue harbour at dusk" width="1600" height="946" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:1.5004"><button type="button" class="ph-open" aria-label="Open photo: Young fern frond uncurling"><picture><source type="image/webp" srcset="assets/img/archive/ph-fern-1000.webp 1000w, assets/img/archive/ph-fern-2000.webp 2000w" sizes="(max-width: 860px) 92vw, 29vw"><img src="assets/img/archive/ph-fern-2000.jpg" alt="Young fern frond uncurling" width="2000" height="1333" loading="lazy" decoding="async"></picture></button></figure>
+        </div>
+        <div class="gal-row">
+          <figure class="ph" data-cursor="VIEW" style="--ar:2.4433"><button type="button" class="ph-open" aria-label="Open photo: Sheep in a snow-covered paddock"><picture><source type="image/webp" srcset="assets/img/archive/ar-snow-sheep.webp"><img src="assets/img/archive/ar-snow-sheep.jpg" alt="Sheep in a snow-covered paddock" width="1400" height="573" loading="lazy" decoding="async"></picture></button></figure>
+          <div class="gal-pair">
+          <figure class="ph" data-cursor="VIEW" style="--ar:0.7245"><button type="button" class="ph-open" aria-label="Open photo: Dark snow-capped peak under broken cloud, with a boat’s wake on the lake below"><picture><source type="image/webp" srcset="assets/img/archive/ph-peak-725.webp 725w, assets/img/archive/ph-peak-1449.webp 1449w" sizes="(max-width: 860px) 46vw, 17vw"><img src="assets/img/archive/ph-peak-1449.jpg" alt="Dark snow-capped peak under broken cloud, with a boat’s wake on the lake below" width="1449" height="2000" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:0.7245"><button type="button" class="ph-open" aria-label="Open photo: Small group of people standing by a wooden cross on a grassy hilltop"><picture><source type="image/webp" srcset="assets/img/archive/ph-hilltop-725.webp 725w, assets/img/archive/ph-hilltop-1449.webp 1449w" sizes="(max-width: 860px) 46vw, 17vw"><img src="assets/img/archive/ph-hilltop-1449.jpg" alt="Small group of people standing by a wooden cross on a grassy hilltop" width="1449" height="2000" loading="lazy" decoding="async"></picture></button></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="set" id="dance" data-set="Dance">
+      <div class="set-head">
+        <h2>Dance</h2>
+        <p class="set-blurb">From a studio dance production.</p>
+      </div>
+      <div class="gal">
+        <div class="gal-row">
+          <figure class="ph" data-cursor="VIEW" style="--ar:0.7500"><button type="button" class="ph-open" aria-label="Open photo: Dancer mid-turn in a burst of red pigment"><picture><source type="image/webp" srcset="assets/img/hero-dancer-red.webp"><img src="assets/img/hero-dancer-red.jpg" alt="Dancer mid-turn in a burst of red pigment" width="1500" height="2000" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:1.3333"><button type="button" class="ph-open" aria-label="Open photo: Dance company mid-leap on a dark stage"><picture><source type="image/webp" srcset="assets/img/archive/ar-dancers-leap.webp"><img src="assets/img/archive/ar-dancers-leap.jpg" alt="Dance company mid-leap on a dark stage" width="1400" height="1050" loading="lazy" decoding="async"></picture></button></figure>
+          <figure class="ph" data-cursor="VIEW" style="--ar:1.3333"><button type="button" class="ph-open" aria-label="Open photo: Bare feet on a floor covered in coloured pigment"><picture><source type="image/webp" srcset="assets/img/gal-pigment-feet.webp"><img src="assets/img/gal-pigment-feet.jpg" alt="Bare feet on a floor covered in coloured pigment" width="1600" height="1200" loading="lazy" decoding="async"></picture></button></figure>
+        </div>
       </div>
     </section>
 
     <!-- ///////////////////////////// CTA -->
     <section class="archive-cta">
-      <h2>Need frames like these? <em>Let’s talk.</em></h2>
-      <p>Brand libraries, events, documentary projects: the camera bag is packed.</p>
-      <a class="btn btn-solid btn-big" href="index.html#contact" data-magnetic data-cursor="GO">Get in touch <span class="btn-arrow">→</span></a>
+      <h2>Need photos of your own?</h2>
+      <p>Tell me what you’d like photographed, and when.</p>
+      <a class="btn btn-solid btn-big" href="index.html#contact" data-magnetic data-cursor="GO">Get in touch</a>
     </section>
 
   </main>
 
   <!-- ///////////////////////////// FOOTER -->
   <footer class="footer">
-    <div class="footer-top">
-      <span class="footer-mark" aria-hidden="true">S·/·S</span>
+    <div class="ft-grid">
+      <div>
+        <p><a class="footer-mail" href="mailto:kris@singhstudio.co.nz" data-track="email_click">kris@singhstudio.co.nz</a></p>
+        <p class="ft-place">Wellington, Aotearoa New Zealand. I reply within one business day.</p>
+        <ul class="ft-social" aria-label="Social">
+          <li><a href="https://www.linkedin.com/in/kristopherksingh" rel="me noopener" target="_blank"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg> LinkedIn</a></li>
+        </ul>
+      </div>
       <nav class="footer-links" aria-label="Footer">
-        <a href="work.html">Work</a>
-        <a href="services/">Services</a>
-        <a href="shop/">Shop</a>
-        <a href="index.html#studio">Kris</a>
-        <a href="index.html#contact">Contact</a>
+        <div>
+          <p class="ft-col">Websites</p>
+          <ul>
+            <li><a href="websites/">Website options</a></li>
+            <li><a href="not-for-profit-websites/">Not-for-profits</a></li>
+            <li><a href="services/squarespace-websites/">Squarespace</a></li>
+            <li><a href="services/website-care/">Website care</a></li>
+            <li><a href="services/website-fix-and-refresh/">Fix and refresh</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="ft-col">Services</p>
+          <ul>
+            <li><a href="services/communications/">Communications</a></li>
+            <li><a href="services/ai-and-apps/">AI and apps</a></li>
+            <li><a href="services/film-and-photography/">Film and photography</a></li>
+            <li><a href="services/audio-production/">Audio</a></li>
+          </ul>
+        </div>
+        <div class="ft-studio">
+          <p class="ft-col">Studio</p>
+          <ul>
+            <li><a href="work.html">Work</a></li>
+            <li><a href="kris.html">Kris</a></li>
+            <li><a href="shop/">Plugins and kits</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+        </div>
       </nav>
     </div>
-    <nav class="footer-more" aria-label="More pages">
-      <a href="not-for-profit-websites/">Not-for-profit websites</a>
-      <a href="services/squarespace-websites/">Squarespace websites</a>
-      <a href="services/website-care/">Website care</a>
-      <a href="services/website-fix-and-refresh/">Fix and refresh</a>
-      <a href="services/communications/">Communications</a>
-      <a href="services/film-and-photography/">Film and photography</a>
-      <a href="services/podcast-production/">Podcasts</a>
-    </nav>
+    <p class="ft-word" aria-hidden="true">SINGH<b>/</b>STUDIO</p>
     <div class="footer-bottom">
-      <span>© <span id="year">2026</span> Singh Studio, Aotearoa New Zealand</span>
-      <a class="footer-mail" href="mailto:kris@singhstudio.co.nz" data-track="email_click">kris@singhstudio.co.nz</a>
-      <span class="footer-hint">Press <kbd>/</kbd> anywhere to start a conversation.</span>
+      <span>© <span id="year">2026</span> Singh Studio</span>
+      <a class="footer-privacy" href="privacy/">Privacy</a>
       <span class="footer-note">Every frame above is mine.</span>
+      <a class="ft-top" href="#top">Back to top <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M6 11V2M2 6l4-4 4 4"/></svg></a>
     </div>
   </footer>
 
@@ -218,12 +298,11 @@
     <button class="lb-nav lb-next" id="lbNext" aria-label="Next photo">Next&nbsp;→</button>
     <figure>
       <img id="lightboxImg" src="" alt="">
-      <figcaption id="lightboxCap"></figcaption>
     </figure>
     <span class="lb-counter" id="lbCounter"></span>
   </dialog>
 
-  <script src="js/main.js?v=10e158065e" defer></script>
+  <script src="js/main.js?v=92cce7b581" defer></script>
   <script src="js/archive.js" defer></script>
 </body>
 </html>

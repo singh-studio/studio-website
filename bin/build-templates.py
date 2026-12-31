@@ -2,7 +2,7 @@
 """Write templates.html and website-templates/<slug>/index.html from bin/templates-data.json.
 
 Stdlib only. Run after editing the data file, templates.html's nav or footer,
-the Template tier on services/, bin/shop-data.json, or css/shop.css, js/shop.js:
+the Sites package below, bin/shop-data.json, or css/shop.css, js/shop.js:
 
     python3 bin/build-templates.py           # write the pages
     python3 bin/build-templates.py --check   # exit 1 if any is out of date
@@ -21,7 +21,7 @@ import sys
 from urllib.parse import quote
 
 import shop_common
-from shop_common import bar, card as shop_card, finish, screen, shop, stamp
+from shop_common import card as shop_card, finish, screen, shop, stamp
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://www.singhstudio.co.nz/"
@@ -40,8 +40,8 @@ EXTRAS = {
     "photos": "A photo day",
     "rush": "Rush, about half the time",
 }
-COMMONS_SIZES = f"{PRICE_TEXT} for 6 pages or {money['commons12']} for up to 12"
-QUOTE = f"I’ll quote from {money['day']} a day and give you a written price before any work starts."
+COMMONS_SIZES = f"from {PRICE_TEXT} for 6 pages or from {money['commons12']} for up to 12"
+QUOTE = "Tell me what you need and I’ll send a price in writing within two working days."
 live = [t for t in data["templates"] if t["status"] == "live"]
 for t in live:
     t["description"] = t["description"].format_map(money)
@@ -85,10 +85,10 @@ def picture(t, up, alt):
             f'<img src="{base}.jpg" width="1440" height="960" alt="{esc(alt)}" loading="lazy" decoding="async"></picture>')
 
 
-def card(t, href, up, eager=False):
+def card(t, href, up, eager=False, first=False):
     """A treatment C card: who it is for, then the template name."""
     price = f"From {money['edition']}" if t["id"] == "edition" else ""
-    return shop_card(f"{up}{href}", screen(t["id"], up, eager), shop["templateMounts"][t["id"]],
+    return shop_card(f"{up}{href}", screen(t["id"], up, eager, first), shop["templateMounts"][t["id"]],
                      esc(t["for"]), esc(t["name"]), price,
                      f' data-id="{t["id"]}" data-group="{t["group"]}" data-track="template_view" data-track-label="{t["id"]}"')
 
@@ -110,13 +110,18 @@ def faq_html(pairs):
         for f in pairs)
 
 
-# ---------- What the site already says ----------
-services = read("services/index.html")
-tier = one(r'id="om-template">(.*?)</div>', services, "the Template tier on services/")
-covers = re.findall(r"<li>(.*?)</li>", tier, re.S)
-weeks = one(r'<p class="tg-meta">(.*?)</p>', tier, "the Template tier's timing")
-if one(r'for="site-template">.*?<span class="sv-amt">(.*?)</span>', services, "the Template price") != PRICE_TEXT:
-    raise SystemExit("build-templates: the Template price on services/ no longer matches PRICE")
+# ---------- The Sites package ----------
+# templates.html is the Sites page, so what the package holds is kept here.
+covers = [
+    "A Squarespace template set up with your colours, type and logo",
+    "Up to 6 pages",
+    "Two rounds of design changes",
+    "You send your text and photos, and I add them",
+    "Contact and enquiry forms",
+    "An hour of training",
+    "Three months of Care",
+]
+weeks = "About 2 to 3 weeks"
 
 plugins = {p["slug"]: (p["name"], p["one"]) for p in shop["plugins"]}
 
@@ -129,8 +134,8 @@ count_word = WORDS[count] if count < len(WORDS) else str(count)
 def index_page():
     src = read("templates.html")
     title = "Website templates for charities and small business | Singh Studio"
-    desc = (f"Try {count_word} website templates. Standard builds cost {PRICE_TEXT} with extras at set prices. "
-            f"Commons starts at {PRICE_TEXT} and Edition at {money['edition']}.")
+    desc = (f"Try {count_word} website templates. Standard builds start from {PRICE_TEXT}, Commons from {PRICE_TEXT} "
+            f"and Edition from {money['edition']}.")
     item_list = {"@context": "https://schema.org", "@type": "ItemList", "name": "Singh Studio website templates",
                  "itemListElement": [{"@type": "ListItem", "position": i, "name": t["name"], "url": SITE + page_path(t)}
                                      for i, t in enumerate(live, 1)]}
@@ -146,7 +151,7 @@ def index_page():
     groups = "\n".join(
         f'        <button type="button" data-group="{g["id"]}" aria-pressed="false">{esc(g["name"])}</button>'
         for g in data["groups"])
-    cards = "\n      ".join(card(t, page_path(t), "", eager=i < 3) for i, t in enumerate(live))
+    cards = "\n      ".join(card(t, page_path(t), "", eager=i < 3, first=i == 0) for i, t in enumerate(live))
 
     finder = {}
     types = {}
@@ -170,20 +175,20 @@ def index_page():
         {"q": "Can I change it myself later?",
          "a": "Yes. It’s built in Squarespace, which your own team can run, and the build includes an hour of training."},
         {"q": "What if I need more than six pages?",
-         "a": f"A standard template covers up to 6 pages. Add up to 6 more for {money['page']} each. Commons comes in two sizes, {COMMONS_SIZES}. The full 26-page version in the demo is quoted."},
+         "a": f"A standard template covers up to 6 pages. Add up to 6 more from {money['page']} each. Commons comes in two sizes, {COMMONS_SIZES}. The full 26-page version in the demo is quoted."},
         {"q": "Can it take bookings, orders or donations?",
-         "a": f"I can set up online bookings for {money['bookings']} or donations for {money['donations']}. An online shop with up to 20 products costs {money['shop']} extra. Storefront already includes a shop. I quote separately for sending orders to a kitchen."},
+         "a": f"I can set up online bookings from {money['bookings']} or donations from {money['donations']}. An online shop with up to 20 products starts from {money['shop']} extra. Storefront already includes a shop. I quote separately for sending orders to a kitchen."},
         {"q": "Do I have to use Squarespace?",
-         "a": "The templates are built for Squarespace, which suits most small organisations. If you’d rather use another platform I’m happy to work on it, and that is priced on a call. The Edition template is the exception, built in Astro with Sanity."},
+         "a": "The templates are set up in Squarespace so your team can edit them. If you’d rather use another platform, I’m happy to work on it and I’ll price it with you on a call. The Edition template is the exception, built in Astro with Sanity."},
         {"q": "What if none of these fit?",
          "a": "Tell me what you need and I’ll say which one comes closest. I can also design a site for you from a blank page."},
     ]
     main = f'''<!-- build:main -->
-    {bar("templates", "")}
     <div class="sh-pane">
       <header class="sh-head">
         <h1>Website templates</h1>
-        <p>{PRICE_TEXT} each, built for you in about 2 to 3 weeks.</p>
+        <p>From {PRICE_TEXT} each, built for you in about 2 to 3 weeks.</p>
+        <p><a class="tx-a" href="websites/">All websites</a></p>
       </header>
       <div class="sh-filters" id="txGroups" role="group" aria-label="Filter templates" hidden>
         <button type="button" data-group="all" aria-pressed="true">All</button>
@@ -195,15 +200,27 @@ def index_page():
     </div>
 
     <section class="tx-sec tx-split" id="covers" aria-labelledby="txCoversTitle">
-      <h2 class="tx-h2" id="txCoversTitle">What {PRICE_TEXT} covers</h2>
+      <h2 class="tx-h2" id="txCoversTitle">What the Sites package covers</h2>
       <div>
+        <p>It starts from {PRICE_TEXT} and takes 2 to 3 weeks.</p>
         <ul class="tx-list-lines">
 {chr(10).join(f"          <li>{c}</li>" for c in covers)}
           <li>The special feature in your template, set up for you</li>
         </ul>
+        <h3 class="tx-h3">What costs extra?</h3>
+        <p>You supply the text and photos. Extra pages, photography, writing and connections to booking or payment services are optional. Choose a design to see its prices before you enquire. Hosting, your domain and software subscriptions are separate. <a class="tx-a" href="websites/#editing">See editing and support prices</a></p>
         <p>You pay Squarespace separately for your plan.</p>
         <p>The businesses, people, reviews and prices in the demos are made up.</p>
-        <p>For something bigger, see <a class="tx-a" href="services/">services and prices</a>.</p>
+        <p>For something bigger, see <a class="tx-a" href="websites/">website prices</a>.</p>
+      </div>
+    </section>
+
+    <section class="tx-sec tx-split" aria-labelledby="txSignatureTitle">
+      <h2 class="tx-h2" id="txSignatureTitle">When to choose Signature</h2>
+      <div>
+        <p>A lodge with a few rooms to show can start with <a class="tx-a" href="templates/lodge/">Lodge</a>. If it also runs retreats and hosts weddings, each kind of guest needs different photos, prices and questions answered.</p>
+        <p>Signature gives you up to twice as many pages and a layout designed from scratch. A couple can compare ceremony spaces while a retreat organiser checks room sizes and catering.</p>
+        <p><a class="tx-a" href="signature/"><strong>Signature · from {money["commons12"]}</strong> Explore Signature</a></p>
       </div>
     </section>
 
@@ -265,9 +282,10 @@ def neighbours(t):
 
 
 def extra_price(key):
-    prefix = "from " if key == "photos" else ""
+    if key == "photos":
+        return "Quoted for each job"
     suffix = " each" if key == "page" else ""
-    return prefix + money[key] + suffix
+    return "From " + money[key] + suffix
 
 
 def extras_section(t, price):
@@ -276,7 +294,7 @@ def extras_section(t, price):
     rows = []
     if t["id"] == "commons":
         keys.append("commons12")
-        for size, label, cost in [(6, "6 pages", PRICE_TEXT), (12, "Up to 12 pages", money["commons12"])]:
+        for size, label, cost in [(6, "6 pages", "From " + PRICE_TEXT), (12, "Up to 12 pages", "From " + money["commons12"])]:
             checked = " checked" if size == 6 else ""
             rows.append(f'''          <label class="tx-row">
             <input hidden data-control type="radio" name="size" id="txSize{size}" value="{size}"{checked}>
@@ -313,14 +331,18 @@ def extras_section(t, price):
       </section>'''
 
 
+def from_price(key):
+    return {"@type": "PriceSpecification", "minPrice": prices[key], "priceCurrency": "NZD"}
+
+
 def offers(t, url):
     offer = {"@type": "Offer", "priceCurrency": "NZD", "url": url}
     if t["id"] == "edition":
-        return dict(offer, priceSpecification={"@type": "PriceSpecification", "minPrice": prices["edition"], "priceCurrency": "NZD"})
+        return dict(offer, priceSpecification=from_price("edition"))
     if t["id"] == "commons":
-        return [dict(offer, name="6 pages", price=prices["standard"]),
-                dict(offer, name="Up to 12 pages", price=prices["commons12"])]
-    return dict(offer, price=prices["standard"])
+        return [dict(offer, name="6 pages", priceSpecification=from_price("standard")),
+                dict(offer, name="Up to 12 pages", priceSpecification=from_price("commons12"))]
+    return dict(offer, priceSpecification=from_price("standard"))
 
 
 def template_page(t):
@@ -341,10 +363,10 @@ def template_page(t):
                          "offers": offers(t, url)}))
 
     if custom:
-        price, time = "from " + money["edition"], custom
+        price, time = "From " + money["edition"], custom
         included = t["summary"]
     else:
-        price, time = PRICE_TEXT, weeks
+        price, time = "From " + PRICE_TEXT, weeks
         included = covers + [esc(t["feature"]) + ", set up for you"]
         if t["id"] == "commons":
             included[1] = "6 pages or up to 12"
@@ -430,22 +452,21 @@ def template_page(t):
 
     near = "\n        ".join(card(n, page_path(n), up) for n in neighbours(t))
     if custom:
-        cost = f'<strong data-total>from {money["edition"]}</strong>'
+        cost = f'<strong data-total>From {money["edition"]}</strong>'
         when = esc(note)
         pace = ""
     elif t["id"] == "commons":
-        cost = f'<strong data-total>{PRICE_TEXT}</strong>'
-        when = esc(f"{COMMONS_SIZES}. {time}")
+        cost = f'<strong data-total>From {PRICE_TEXT}</strong>'
+        when = esc(f"{COMMONS_SIZES[0].upper() + COMMONS_SIZES[1:]}. {time}")
         pace = ""
     else:
-        cost = f'<strong data-total>{PRICE_TEXT}</strong>,'
+        cost = f'<strong data-total>From {PRICE_TEXT}</strong>,'
         when = ""
         pace = f' <span id="txPace" data-usual="built for you in {weeks[0].lower() + weeks[1:]}.">built for you in {weeks[0].lower() + weeks[1:]}.</span>'
     when = f'\n          <p class="sh-muted">{when}</p>' if when else ""
 
-    main = f'''    {bar("templates", up)}
-    <div class="sh-pane sh-one tx-product">
-      <a class="sh-back sh-link" href="{up}templates.html">All templates</a>
+    main = f'''    <div class="sh-pane sh-one tx-product">
+      <div class="sh-back sh-links"><a href="{up}websites/">All websites</a><a href="{up}templates.html">All templates</a></div>
       <div class="sh-split">
         <div class="sh-mount" style="--mount:{shop["templateMounts"][t["id"]]}"><div class="sh-window" data-preview data-src="{up}templates/{t["id"]}/?embed=1" data-title="{esc(t["name"])} template with your {identity}"><img src="{up}shop/assets/stills/{t["id"]}.webp" alt="{esc(t["name"])} template home page: {esc(t["alt"])}" width="1920" height="2250"></div></div>
         <div class="sh-info">
@@ -482,7 +503,7 @@ def template_page(t):
             '<meta name="twitter:card" content="summary_large_image">',
             *[x.strip() for x in schema]]
     return shop_common.page(up, head, main, extra_css=("css/templates.css",),
-                            scripts=("js/main.js", "js/templates.js", "js/shop.js"),
+                            scripts=("js/accordion.js", "js/main.js", "js/templates.js", "js/shop.js"), websites=True, cta=True,
                             note="Written by bin/build-templates.py. Edit that, then run it.")
 
 
@@ -490,10 +511,10 @@ def template_page(t):
 def llms():
     src = read("llms.txt")
     lines = [f"- [Website templates]({SITE}templates.html): {count_word.capitalize()} website layouts with working demos, "
-             f"set up with your brand and content. Standard templates cost {PRICE_TEXT} for up to 6 pages. "
-             + ". ".join(f"{label} {extra_price(k)}" for k, label in EXTRAS.items()) + ". " + QUOTE]
+             f"set up with your brand and content. Standard templates start from {PRICE_TEXT} for up to 6 pages. "
+             + ". ".join(f"{label}, {extra_price(k).lower()}" if k == "photos" else f"{label} {extra_price(k).lower().replace('nz$', 'NZ$')}" for k, label in EXTRAS.items()) + ". " + QUOTE]
     for t in live:
-        cost = PRICE_TEXT
+        cost = "from " + PRICE_TEXT
         if t["id"] == "edition":
             cost = f"from {money['edition']}, built in Astro with Sanity"
         elif t["id"] == "commons":

@@ -172,8 +172,11 @@ h1, h2, h3 { color: var(--bone); text-wrap: balance; }
   .mobile-menu { display: block; margin-left: auto; }
   .mobile-menu summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; min-width: 92px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--bone); font-size: 14px; list-style: none; }
   .mobile-menu summary::-webkit-details-marker { display: none; }
-  .mobile-menu summary span { font-size: 22px; line-height: 1; }
-  .mobile-menu[open] summary span { transform: rotate(45deg); }
+  .mobile-menu summary span { display: none; }
+  .mobile-menu summary::after { content: ""; flex: none; width: 24px; height: 24px; background: linear-gradient(currentColor, currentColor) center / 14px 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 14px no-repeat; }
+  .mobile-menu[open]:not(.is-closing) summary::after { background-size: 14px 1.5px, 1.5px 0; }
+  @media (prefers-reduced-motion: no-preference) { .mobile-menu summary::after { transition: background-size .4s cubic-bezier(.2,0,0,1); } }
+  @media (forced-colors: active) { .mobile-menu summary::after { forced-color-adjust: none; color: CanvasText; } }
   .mobile-menu nav { position: absolute; top: 100%; inset-inline: 0; display: grid; padding: 16px var(--pad) 28px; border-bottom: 1px solid var(--line); background: var(--surface); max-height: calc(100dvh - 72px); overflow-y: auto; box-shadow: 0 20px 40px #0006; }
   .mobile-menu nav a { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 17px; text-decoration: none; }
   .catalogue-tools { align-items: stretch; }

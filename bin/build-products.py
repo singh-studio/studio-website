@@ -21,8 +21,8 @@ bundle = shop["bundle"]
 kits = shop["kits"]
 
 
-def make(up, head, main):
-    return page(up, head, main, note=NOTE)
+def make(up, head, main, cta=False):
+    return page(up, head, main, note=NOTE, cta=cta)
 
 
 def faqs(items):
@@ -75,7 +75,7 @@ def plugins_index():
       <p class="sh-small">{info["pricesNote"]}</p>
       <p class="sh-links"><a href="docs/">Docs</a><a href="guides/">Guides</a><a href="support/">Support</a><a href="licence/">Licence and terms</a><a href="privacy/">Privacy</a><a href="changelog/">Changelog</a></p>
     </div>{panel(["bundle"], up)}'''
-    return make(up, info["head"], main)
+    return make(up, info["head"], main, cta=True)
 
 
 # ---------- plugins/<slug>/ ----------
@@ -167,7 +167,7 @@ def bundle_page():
 {section("pricing", "Licences and price", body)}
 {section("faq", "Questions", faqs(b["faqs"]))}
     </div>{panel(["bundle"], up)}'''
-    return make(up, b["head"], main)
+    return make(up, b["head"], main, cta=True)
 
 
 # ---------- shop/document-kits/ ----------
@@ -200,7 +200,7 @@ def kits_index():
       {cards}
       </div>
     </div>'''
-    return make(up, head, main)
+    return make(up, head, main, cta=True)
 
 
 # ---------- shop/<kit>/ ----------
@@ -235,7 +235,7 @@ def kit_page(k):
       </div>
 {details}
     </div>{panel([k["slug"]], up)}'''
-    return make(up, k["head"], main)
+    return make(up, k["head"], main, cta=True)
 
 
 pages = {"plugins/index.html": plugins_index(), "plugins/bundle/index.html": bundle_page(),

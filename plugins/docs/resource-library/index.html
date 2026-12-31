@@ -6,6 +6,11 @@
 <title>Resource Library install guide for Squarespace | Singh Studio</title>
 <meta name="description" content="How to install Resource Library on Squarespace: turn a blog into a searchable library of downloads, guides and videos with topic and type filters.">
 <link rel="canonical" href="https://www.singhstudio.co.nz/plugins/docs/resource-library/">
+  <meta property="og:title" content="Resource Library install guide for Squarespace">
+  <meta property="og:description" content="How to install Resource Library on Squarespace: turn a blog into a searchable library of downloads, guides and videos with topic and type filters.">
+  <meta property="og:image" content="https://www.singhstudio.co.nz/plugins/assets/img/og-resource-library.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Resource Library install guide for Squarespace", "description": "How to install Resource Library on Squarespace: turn a blog into a searchable library of downloads, guides and videos with topic and type filters.", "url": "https://www.singhstudio.co.nz/plugins/docs/resource-library/", "inLanguage": "en-NZ", "image": "https://www.singhstudio.co.nz/plugins/assets/img/og-resource-library.png", "publisher": {"@type": "Organization", "name": "Singh Studio", "url": "https://www.singhstudio.co.nz/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Plugins", "item": "https://www.singhstudio.co.nz/plugins/"}, {"@type": "ListItem", "position": 2, "name": "Install guides", "item": "https://www.singhstudio.co.nz/plugins/docs/"}, {"@type": "ListItem", "position": 3, "name": "Resource Library", "item": "https://www.singhstudio.co.nz/plugins/docs/resource-library/"}]}</script>
 <style>
   :root { --ink: #16140f; --soft: #5f594f; --line: #e2dcd0; --wash: #f6f3ec; --accent: #1f5560; }
   * { box-sizing: border-box; }
@@ -26,6 +31,11 @@
   .note { background: var(--wash); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin: 20px 0; }
   .note strong:first-child { display: block; margin-bottom: 4px; }
   details { margin: 12px 0; } summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+  details { display: flow-root; } summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; list-style: none; } summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; flex: none; width: 24px; height: 24px; background: linear-gradient(currentColor, currentColor) center / 14px 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 14px no-repeat; }
+  details[open]:not(.is-closing) > summary::after { background-size: 14px 1.5px, 1.5px 0; }
+  @media (prefers-reduced-motion: no-preference) { summary::after { transition: background-size .4s cubic-bezier(.2,0,0,1); } }
+  @media (forced-colors: active) { summary::after { forced-color-adjust: none; color: CanvasText; } }
   table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 12px 0; }
   th, td { text-align: left; vertical-align: top; padding: 10px 10px 10px 0; border-bottom: 1px solid var(--line); }
   th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--soft); }
@@ -39,7 +49,7 @@
 <body>
 <main>
   <p class="kicker">Resource Library 1.0 · Install guide</p>
-  <h1>Your downloads, guides and videos, in one place people can search.</h1>
+  <h1>How to install Resource Library</h1>
   <p class="lede">Resource Library turns a Squarespace blog into a library of policies, forms, study guides, recorded training and links, with topic chips, a type and an audience filter, search, and a download button on every card. You write one blog post per resource and the library does the rest. Setting it up takes about ten minutes plus however long it takes to tidy your posts, and there’s nothing to install beyond one paste.</p>
 
   <h2>Before you start</h2>
@@ -260,5 +270,6 @@ window.ResourceLibraryStrings = {
 
   <footer>Resource Library is made by Singh Studio in Aotearoa New Zealand. The licence is in LICENSE.txt: one website per single-site licence, or any number of websites with the unlimited licence.</footer>
 </main>
+<script src="../../../js/accordion.js?v=fbe271bf06" defer></script>
 </body>
 </html>

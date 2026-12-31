@@ -6,6 +6,11 @@
 <title>Giving Kit install guide for Squarespace | Singh Studio</title>
 <meta name="description" content="How to install Giving Kit on Squarespace: show what you have raised as a bar or thermometer, with gift levels, Give buttons and a tax calculator.">
 <link rel="canonical" href="https://www.singhstudio.co.nz/plugins/docs/giving-kit/">
+  <meta property="og:title" content="Giving Kit install guide for Squarespace">
+  <meta property="og:description" content="How to install Giving Kit on Squarespace: show what you have raised as a bar or thermometer, with gift levels, Give buttons and a tax calculator.">
+  <meta property="og:image" content="https://www.singhstudio.co.nz/plugins/assets/img/og-giving-kit.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Giving Kit install guide for Squarespace", "description": "How to install Giving Kit on Squarespace: show what you have raised as a bar or thermometer, with gift levels, Give buttons and a tax calculator.", "url": "https://www.singhstudio.co.nz/plugins/docs/giving-kit/", "inLanguage": "en-NZ", "image": "https://www.singhstudio.co.nz/plugins/assets/img/og-giving-kit.png", "publisher": {"@type": "Organization", "name": "Singh Studio", "url": "https://www.singhstudio.co.nz/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Plugins", "item": "https://www.singhstudio.co.nz/plugins/"}, {"@type": "ListItem", "position": 2, "name": "Install guides", "item": "https://www.singhstudio.co.nz/plugins/docs/"}, {"@type": "ListItem", "position": 3, "name": "Giving Kit", "item": "https://www.singhstudio.co.nz/plugins/docs/giving-kit/"}]}</script>
 <style>
   :root { --ink: #16140f; --soft: #5f594f; --line: #e2dcd0; --wash: #f6f3ec; --accent: #1f5560; }
   * { box-sizing: border-box; }
@@ -37,13 +42,13 @@
 <body>
 <main>
   <p class="kicker">Giving Kit 1.0 · Install guide</p>
-  <h1>Show people how close you are.</h1>
+  <h1>How to install Giving Kit</h1>
   <p class="lede">Giving Kit puts an appeal on any Squarespace page. It shows what you’ve raised as a bar or a thermometer, offers gift levels with their own Give buttons, and has a calculator that works out what a regular gift adds up to and what it really costs after tax. You paste it in once and change a few numbers, which takes about ten minutes.</p>
 
   <h2>What you need</h2>
   <ul>
     <li>A Squarespace plan that runs JavaScript, which means Core, Plus or Advanced on the current plans, or Business, Commerce Basic or Commerce Advanced on older ones. The Basic and Personal plans don’t run custom scripts, so Giving Kit can’t work there.</li>
-    <li>Somewhere people can actually give, such as a Squarespace donation page, Givealittle, PayPal, Stripe, Pushpay or your bank details on a page of your own. Giving Kit doesn’t take money itself. Its Give buttons send people to your giving page, with the amount they chose in the link if your page can use it.</li>
+    <li>Somewhere people can give, such as a Squarespace donation page, Givealittle, PayPal, Stripe, Pushpay or your bank details on a page of your own. Giving Kit doesn’t take money itself. Its Give buttons send people to your giving page, with the amount they chose in the link if your page can use it.</li>
     <li>Squarespace 7.0 or 7.1. Both work.</li>
   </ul>
 
@@ -95,7 +100,7 @@
 goal,180000
 donors,214</pre>
   <p>Only those three names are read (it also understands “total raised”, “target” and “number of donors”), and a header row such as “Field, Value” is ignored. Dollar signs and commas in the numbers are fine. You can also put the three names across one row with the numbers in the row underneath. Then, in Google Sheets, choose File, Share, Publish to web, pick that tab, choose “Comma-separated values (.csv)” and copy the link it gives you. Add it to the <code>&lt;div&gt;</code> as <code>data-sheet="…"</code>.</p>
-  <p>I’ll be honest about how far I’ve tested this. I built the reader against sample files in exactly that shape, and the demo reads one, but I couldn’t publish a real Google Sheet while making Giving Kit. So please open the setup check (below) after you add the link. It says whether the sheet was read and which numbers came from it. If the sheet can’t be reached, Giving Kit quietly uses the numbers on the <code>&lt;div&gt;</code> instead, so keep those roughly up to date as a fallback. Google can take about five minutes to update a published sheet, so a change won’t show instantly.</p>
+  <p>I built the reader against sample files in exactly that shape, and the demo reads one, but I haven’t tested it with a real Google Sheet. So please open the setup check (below) after you add the link. It says whether the sheet was read and which numbers came from it. If the sheet can’t be reached, Giving Kit uses the numbers on the <code>&lt;div&gt;</code> instead, so keep those roughly up to date as a fallback. Google can take about five minutes to update a published sheet, so a change won’t show instantly.</p>
 
   <h3>The Give buttons</h3>
   <p><code>data-give-url</code> is where every Give button goes. If your giving page can take the amount in its address, use these placeholders and Giving Kit fills them in:</p>

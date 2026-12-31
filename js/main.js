@@ -1,3 +1,5 @@
+// a page transition that can't run (the window changed size, or the other page opts out) rejects; that is expected, so nothing is logged
+for (const type of ['pageswap', 'pagereveal']) addEventListener(type, e => { const v = e.viewTransition; if (v) for (const p of [v.ready, v.finished, v.updateCallbackDone]) if (p) p.catch(() => {}); });
 /* ============================================================
    SINGH STUDIO — interactions
    Vanilla JS, no dependencies.
@@ -176,49 +178,8 @@ document.addEventListener("click", (e) => {
   } catch { /* storage or URL unavailable: no attribution */ }
 })();
 
-/* ============================================================
-   PRELOADER
-   ============================================================ */
-(() => {
-  const loader = document.getElementById("loader");
-  const count = document.getElementById("loaderCount");
-  if (!loader) { document.body.classList.add("ready"); return; }
-  const finish = () => {
-    loader.classList.add("done");
-    document.body.removeAttribute("data-loading");
-    document.body.classList.add("ready");
-    setTimeout(() => loader.remove(), 1200);
-  };
-  const markSeen = () => {
-    try { sessionStorage.setItem("ss-seen", "1"); } catch { /* private mode */ }
-  };
-
-  let seen = false;
-  try { seen = sessionStorage.getItem("ss-seen") !== null; } catch { /* private mode */ }
-  if (seen) { finish(); return; }
-
-  // Arriving from another site: skip the animation, so a search result lands on the page at once
-  let fromElsewhere = false;
-  try {
-    const host = (h) => h.replace(/^www\./, "");
-    fromElsewhere = !!document.referrer && host(new URL(document.referrer).hostname) !== host(location.hostname);
-  } catch { /* no URL API: treat as a direct visit */ }
-  if (fromElsewhere) { finish(); markSeen(); return; }
-
-  if (prefersReduced) { finish(); markSeen(); return; }
-
-  const start = performance.now();
-  const DURATION = 1250;
-  const tick = (now) => {
-    const p = clamp((now - start) / DURATION, 0, 1);
-    const eased = 1 - Math.pow(1 - p, 3);
-    count.textContent = String(Math.round(eased * 100)).padStart(3, "0");
-    if (p < 1) requestAnimationFrame(tick);
-    else setTimeout(finish, 180);
-  };
-  requestAnimationFrame(tick);
-  markSeen();
-})();
+/* The headline entrance on other pages waits for this */
+document.body.classList.add("ready");
 
 /* ============================================================
    CUSTOM CURSOR + MAGNETIC BUTTONS
@@ -227,6 +188,7 @@ document.addEventListener("click", (e) => {
   if (isCoarse || prefersReduced) return;
   const cursor = document.getElementById("cursor");
   const label = document.getElementById("cursorLabel");
+  if (!cursor) return;
   let cx = -100, cy = -100, tx = -100, ty = -100, shown = false;
 
   window.addEventListener("mousemove", (e) => {
@@ -286,13 +248,18 @@ document.addEventListener("click", (e) => {
   window.addEventListener("scroll", () => {
     const y = window.scrollY;
     nav.classList.toggle("scrolled", y > 60);
+    nav.classList.toggle("solid", y > 30);
     if (Math.abs(y - lastY) > 6) {
-      nav.classList.toggle("hidden", y > lastY && y > 320 && !menu.classList.contains("open"));
+      nav.classList.toggle("hidden", !document.documentElement.classList.contains("in") && y > lastY && y > 320 && !menu.classList.contains("open"));
       lastY = y;
     }
   }, { passive: true });
 
-  const setMenu = (open) => {
+  menu.tabIndex = -1;
+  const setMenu = (open, byPointer) => {
+    // hold the scrollbar's width while the page is locked, so nothing behind moves
+    const bar = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.paddingRight = open && bar > 0 ? bar + "px" : "";
     menu.classList.toggle("open", open);
     nav.classList.toggle("menu-open", open);
     burger.setAttribute("aria-expanded", String(open));
@@ -300,14 +267,17 @@ document.addEventListener("click", (e) => {
     menu.setAttribute("aria-hidden", String(!open));
     document.body.style.overflow = open ? "hidden" : "";
     if (open) {
-      const first = menu.querySelector("a, button");
-      if (first) first.focus();
+      // after a tap or click the menu itself takes focus, so no link shows a focus box
+      const first = byPointer ? menu : menu.querySelector("a, button");
+      if (first) first.focus({ preventScroll: true });
     } else {
       burger.focus();
     }
   };
-  burger.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+  burger.addEventListener("click", (e) => setMenu(!menu.classList.contains("open"), e.detail > 0));
   menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  // Escape also works while the focus is still on the button that opened the menu
+  burger.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("open")) setMenu(false); });
 
   // Focus trap + Escape while the menu is open
   menu.addEventListener("keydown", (e) => {
@@ -320,11 +290,11 @@ document.addEventListener("click", (e) => {
     }
 
     if (e.key !== "Tab") return;
-    const focusable = [...menu.querySelectorAll("a, button")].filter((el) => !el.disabled);
+    const focusable = [...menu.querySelectorAll("a, button")].filter((el) => !el.disabled && el.getClientRects().length);
     if (!focusable.length) return;
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === menu)) {
       e.preventDefault();
       last.focus();
     } else if (!e.shiftKey && document.activeElement === last) {
@@ -335,25 +305,11 @@ document.addEventListener("click", (e) => {
 })();
 
 /* ============================================================
-   CLOCK — live NZ time in the nav
-   ============================================================ */
-(() => {
-  const el = document.getElementById("navClock");
-  if (!el) return;
-  const fmt = new Intl.DateTimeFormat("en-NZ", {
-    hour: "2-digit", minute: "2-digit", second: "2-digit",
-    hour12: false, timeZone: "Pacific/Auckland",
-  });
-  const tick = () => { el.textContent = `NZ — ${fmt.format(new Date())}`; };
-  tick();
-  setInterval(tick, 1000);
-})();
-
-/* ============================================================
    SCROLL PROGRESS HAIRLINE
    ============================================================ */
 (() => {
   const bar = document.getElementById("progressBar");
+  if (!bar) return;
   const update = () => {
     const max = document.documentElement.scrollHeight - innerHeight;
     bar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
@@ -370,7 +326,7 @@ document.addEventListener("click", (e) => {
     entries.forEach((en) => {
       if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
     });
-  }, { threshold: 0.18, rootMargin: "0px 0px -6% 0px" });
+  }, { threshold: 0, rootMargin: "0px 0px -9% 0px" });
   document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
 
   // Contact headline lines
@@ -382,29 +338,6 @@ document.addEventListener("click", (e) => {
     });
   }, { threshold: 0.3 });
   cio.observe(contact);
-})();
-
-/* ============================================================
-   POSITION STATEMENT — words light up as you read/scroll
-   ============================================================ */
-(() => {
-  const el = document.querySelector("[data-words]");
-  if (!el) return;
-  el.innerHTML = el.textContent.trim().split(/\s+/)
-    .map((w) => `<span class="pw">${w}</span>`).join(" ");
-  const words = [...el.querySelectorAll(".pw")];
-
-  if (prefersReduced) { words.forEach((w) => w.classList.add("lit")); return; }
-
-  const update = () => {
-    const r = el.getBoundingClientRect();
-    // progress: statement enters at 85% viewport, fully lit by 35%
-    const p = clamp((innerHeight * 0.85 - r.top) / (innerHeight * 0.5 + r.height * 0.6), 0, 1);
-    const lit = Math.round(p * words.length);
-    words.forEach((w, i) => w.classList.toggle("lit", i < lit));
-  };
-  window.addEventListener("scroll", update, { passive: true });
-  update();
 })();
 
 /* ============================================================
@@ -511,7 +444,6 @@ document.addEventListener("click", (e) => {
   const dialog = document.getElementById("lightbox");
   if (!dialog) return; // only index/archive carry the lightbox — must bail everywhere else or every module below dies
   const img = document.getElementById("lightboxImg");
-  const cap = document.getElementById("lightboxCap");
   let opener = null;
   document.querySelectorAll(".lt-item:not(.lt-end):not(.lt-film)").forEach((item) => {
     item.addEventListener("click", (e) => {
@@ -520,7 +452,6 @@ document.addEventListener("click", (e) => {
       const src = item.querySelector("img");
       img.src = src.src;
       img.alt = src.alt;
-      cap.textContent = item.querySelector("figcaption")?.textContent || "";
       dialog.showModal();
     });
   });
@@ -603,6 +534,7 @@ document.addEventListener("click", (e) => {
 
 /* Per-letter headline choreography */
 (() => {
+  if (document.documentElement.classList.contains("in")) return;
   if (prefersReduced) return;
   const heads = new Map(); // heading -> line index
   document.querySelectorAll("[data-hero-line], [data-contact-line], [data-letters]").forEach((inner) => {
@@ -637,6 +569,7 @@ document.addEventListener("click", (e) => {
 
 /* Clip-mask reveals for imagery */
 (() => {
+  if (document.documentElement.classList.contains("in")) return;
   // .case-shot is listed here rather than hardcoding data-mask in its markup:
   // the attribute (and the opacity:0 it brings) must only ever come from the
   // same module that reveals it, so a script failure leaves content visible.
@@ -657,29 +590,6 @@ document.addEventListener("click", (e) => {
     });
   }, { threshold: 0.1, rootMargin: "0px 0px -4% 0px" });
   els.forEach((el) => io.observe(el));
-})();
-
-/* Scroll parallax — measured from untransformed parents */
-(() => {
-  if (prefersReduced) return;
-  const els = [...document.querySelectorAll("[data-plx]")].map((el) => ({
-    el, s: parseFloat(el.dataset.plx) || 0.08,
-  }));
-  if (!els.length) return;
-  const mq = window.matchMedia("(max-width: 900px)");
-  const loop = () => {
-    if (!mq.matches) {
-      const mid = innerHeight / 2;
-      els.forEach(({ el, s }) => {
-        const r = el.parentElement.getBoundingClientRect();
-        if (r.bottom < -120 || r.top > innerHeight + 120) return;
-        const y = (r.top + r.height / 2 - mid) * -s;
-        el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
-      });
-    }
-    requestAnimationFrame(loop);
-  };
-  requestAnimationFrame(loop);
 })();
 
 /* Rolling button labels */
@@ -767,24 +677,6 @@ document.addEventListener("click", (e) => {
       v.controls = false;
     });
     v.addEventListener("pause", () => { if (v.ended) return; });
-  });
-})();
-
-/* Archive film — inline play inside the light-table strip */
-(() => {
-  const fig = document.querySelector(".lt-film");
-  if (!fig) return;
-  const v = fig.querySelector("video");
-  const overlay = fig.querySelector(".voice-play");
-  if (!v || !overlay) return;
-  overlay.addEventListener("click", () => {
-    overlay.classList.add("hidden");
-    v.controls = true;
-    v.play();
-  });
-  v.addEventListener("ended", () => {
-    overlay.classList.remove("hidden");
-    v.controls = false;
   });
 })();
 
@@ -878,91 +770,84 @@ document.addEventListener("click", (e) => {
   });
 })();
 
-/* Theme — time-aware boot happens inline in <head>; this is the manual dial */
-(() => {
-  const html = document.documentElement;
-  if (!html.dataset.theme) html.dataset.theme = "dark";
-  const right = document.querySelector(".nav-right");
-  if (!right) return;
-  const btn = document.createElement("button");
-  btn.className = "theme-toggle";
-  btn.type = "button";
-  btn.innerHTML = '<span class="tt-dot" aria-hidden="true"></span>';
-  const meta = document.querySelector('meta[name="theme-color"]');
-  const label = () => {
-    const next = html.dataset.theme === "dark" ? "light" : "dark";
-    btn.setAttribute("aria-label", `Switch to ${next} mode`);
-    btn.title = `Switch to ${next} mode`;
-    if (meta) meta.content = html.dataset.theme === "dark" ? "#0c0b09" : "#efeae1";
-  };
-  label();
-  btn.addEventListener("click", () => {
-    html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
-    try { localStorage.setItem("ss-theme", html.dataset.theme); } catch { /* private mode */ }
-    label();
-  });
-  right.insertBefore(btn, right.firstElementChild);
-})();
-
-/* Back to top — earns its place after a viewport of travel */
+/* Back to top: for long pages, once well down them */
 (() => {
   const btn = document.createElement("button");
   btn.className = "to-top-btn";
   btn.type = "button";
   btn.setAttribute("aria-label", "Back to top");
-  btn.textContent = "↑";
+  btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M9 16V3M3.5 8.5 9 3l5.5 5.5"/></svg>';
   document.body.appendChild(btn);
+  const root = document.documentElement;
   // On touch screens it sits over the text, so it only shows when someone scrolls back up
   const touch = matchMedia("(hover: none) and (pointer: coarse)").matches;
+  const footer = document.querySelector("footer.footer");
   let last = scrollY, up = false;
   const onScroll = () => {
     if (Math.abs(scrollY - last) > 6) { up = scrollY < last; last = scrollY; }
-    btn.classList.toggle("on", scrollY > innerHeight * 1.2 && (!touch || up));
+    // it steps aside for the footer and the cookie bar, so it never covers either
+    const clear = !footer || footer.getBoundingClientRect().top > innerHeight;
+    const cookie = document.querySelector(".cookie-bar:not([hidden])")?.getBoundingClientRect();
+    const covered = cookie && cookie.bottom > innerHeight - 96 && cookie.top < innerHeight;
+    const long = root.scrollHeight >= innerHeight * 3;
+    btn.classList.toggle("on", clear && !covered && long && scrollY > innerHeight * 1.5 && (!touch || up));
   };
   addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
   onScroll();
-  btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" }));
-})();
-
-/* Thoughts landing — topic filter */
-(() => {
-  const chips = [...document.querySelectorAll(".topic-chip")];
-  if (!chips.length) return;
-  const rows = [...document.querySelectorAll(".post-list [data-topic]")];
-  chips.forEach((chip) => chip.addEventListener("click", (e) => {
+  const toTop = () => {
+    // the homepage snaps on touch screens: let go first, and go straight there
+    const home = root.classList.contains("hp");
+    if (home) root.classList.add("free");
+    window.scrollTo({ top: 0, behavior: prefersReduced || home ? "instant" : "smooth" });
+  };
+  btn.addEventListener("click", toTop);
+  document.querySelectorAll(".ft-top").forEach((a) => a.addEventListener("click", (e) => {
     e.preventDefault();
-    chips.forEach((c) => {
-      c.classList.toggle("active", c === chip);
-      if (c === chip) c.setAttribute("aria-current", "true");
-      else c.removeAttribute("aria-current");
-    });
-    const t = chip.dataset.topic;
-    rows.forEach((r) => { r.style.display = t === "all" || r.dataset.topic === t ? "" : "none"; });
+    e.stopPropagation();
+    toTop();
   }));
 })();
+
+/* iPhone only shows the pressed state once a touch listener exists */
+document.addEventListener("touchstart", () => {}, { passive: true });
 
 /* Nav — mark the current page */
 (() => {
   const here = location.pathname.split("/").pop() || "index.html";
-  const onServices = /\/services(\/|$)/.test(location.pathname);
-  document.querySelectorAll(".nav-links a").forEach((a) => {
-    if (onServices) {
-      if (/\/services\/?$/.test(a.pathname)) { a.classList.add("current"); a.setAttribute("aria-current", "page"); }
-      return;
-    }
+  const sections = [
+    [/\/services(\/|$)/, "Services"],
+    [/\/(websites|signature|experience|estimate|website-templates)(\/|$)|\/templates\.html$/, "Websites"],
+    [/\/ndcu(\/|$)/, "Work"],
+    [/\/kris\.html$/, "Kris"],
+    [/\/not-for-profit-websites(\/|$)/, "Websites"],
+    [/\/(shop|plugins)(\/|$)/, "Shop"]
+  ];
+  const section = sections.find(([pattern]) => pattern.test(location.pathname));
+  document.querySelectorAll(".nav-links a, .menu-links a.m-row").forEach((a) => {
     const target = a.getAttribute("href").split("#")[0];
-    const isThoughts = target === "thoughts.html" && here.startsWith("thought");
     const isCase = target === "work.html" && here.startsWith("case-");
-    if ((target && target === here) || isThoughts || isCase) {
+    const on = section ? (a.querySelector(".m-word") || a).textContent.trim() === section[1] : (target && target === here) || isCase;
+    if (on) {
       a.classList.add("current");
       a.setAttribute("aria-current", "page");
+      const word = a.querySelector(".m-word");
+      if (word) {
+        // the phone menu marks its current word with the logo's red slash
+        const slash = document.createElement("i");
+        slash.className = "m-slash";
+        slash.setAttribute("aria-hidden", "true");
+        slash.textContent = "/";
+        a.closest(".menu").dataset.current = word.textContent.trim();
+        word.append(slash);
+      }
     }
   });
 })();
 
 /* ============================================================
    ENQUIRY SENDER — the one send path for every enquiry form (the home
-   sentence and the Services configurator). Web3Forms email plus the Studio
+   sentence). Web3Forms email plus the Studio
    Hub post with Turnstile; the first one to succeed wins.
    ============================================================ */
 const makeEnquirySender = (form) => {
@@ -1043,9 +928,12 @@ const makeEnquirySender = (form) => {
     btn.innerHTML = "Sending…";
     const restore = () => { btn.removeAttribute("aria-disabled"); btn.innerHTML = prev; };
     const payload = { ...fields, submissionId, botcheck: false };
-    const viaEmail = fetch("https://api.web3forms.com/submit", { method: "POST", body: formData() })
+    // give up after 25 seconds, so the button never sits on "Sending…"
+    const wait = new AbortController(), giveUp = setTimeout(() => wait.abort(), 25000);
+    const viaEmail = fetch("https://api.web3forms.com/submit", { method: "POST", body: formData(), signal: wait.signal })
       .then((res) => { if (!res.ok) throw new Error(String(res.status)); return res.json(); })
-      .then((data) => { if (!data || data.success === false) throw new Error("rejected"); return true; });
+      .then((data) => { if (!data || data.success === false) throw new Error("rejected"); return true; })
+      .finally(() => clearTimeout(giveUp));
     const viaHub = hubOn ? sendToHub(payload) : Promise.reject(new Error("hub off"));
     try {
       await firstSuccess([viaEmail, viaHub]);
@@ -1141,7 +1029,9 @@ const makeEnquirySender = (form) => {
   const ctxText = document.getElementById("gcCtxText");
   // A route supplies a useful starting point, never a locked choice.
   const prompts = [
+    [/^AI and automation$/i, "AI and automation"],
     [/^website care/i, "website care", "Which site do you look after? Share the address, platform and first job on your list."],
+    [/^website fix/i, "website care", "Which site needs work? Share the address and what isn’t working."],
     [/plan check|shop support/i, "shop support", "Which product do you need help with? Leave out passwords and payment details."],
     [/film|photography/i, "photos or film", "Where will people see it, and when do you need it?"],
     [/podcast|audio/i, "audio or music", "Who are you recording, and what help do you need?"],
@@ -1259,7 +1149,15 @@ const makeEnquirySender = (form) => {
   }
   addNote.addEventListener("click", () => {
     showNote();
-    more.querySelector("textarea").focus();
+    if (!prefersReduced && more.animate) {
+      const height = more.offsetHeight;
+      const marginTop = getComputedStyle(more).marginTop;
+      more.style.overflow = "clip";
+      more.animate([{ height: "0px", marginTop: "0px", opacity: 0 }, { height: height + "px", marginTop, opacity: 1 }],
+        { duration: Math.min(480, 280 + 0.35 * height), easing: "cubic-bezier(.2,0,0,1)" })
+        .onfinish = () => more.removeAttribute("style");
+    }
+    more.querySelector("textarea").focus({ preventScroll: true });
   });
 
   const clearInvalid = (el) => {
@@ -1330,1050 +1228,6 @@ const makeEnquirySender = (form) => {
       onFailed: () => updateCount(),
     });
   });
-})();
-
-/* ============================================================
-   SERVICES CONFIGURATOR — /services/. The visitor builds an enquiry from
-   choices; the summary is a sentence plus a price breakdown, and it sends
-   through the same sender as the home sentence. Runs only on that page.
-   ============================================================ */
-(function () {
-  "use strict";
-  var root = document.getElementById("svConfig");
-  var form = document.getElementById("enquiryForm");
-  if (!root || !form) return;
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var reduce = prefersReduced;
-
-  var sent = $("#enquirySent"), sentHead = $("#enquirySentHead"), sumBody = $("#sumBody");
-  var btn = $("#seSend"), err = $("#enquiryStatus"), summaryEl = $("#summary");
-  var keyField = form.querySelector('input[name="access_key"]');
-  if (CONFIG.web3formsKey && keyField) keyField.value = CONFIG.web3formsKey;
-  var sender = makeEnquirySender(form);
-  var f = { name: $("#seName"), email: $("#seEmail") };
-  var talk = $("#talkRush");
-  var steps = { 1: $("#step1"), 2: $("#step2"), 3: $("#step3"), 4: $("#step4"), 5: $("#step5"), 6: $("#step6"), 7: $("#step7") };
-  var done = false;
-
-  var TIERS = {
-    template: { name: "Studio Sites", price: 3500, std: "About 2 to 3 weeks", rush: "About 1 to 2 weeks" },
-    designed: { name: "Signature", price: 7500, std: "About 5 to 7 weeks", rush: "About 3 to 4 weeks" },
-    bespoke: { name: "Experiences", price: 15000, from: true, std: "About 8 to 14 weeks" }
-  };
-  var CARES = {
-    care: { name: "Care", month: 150 },
-    plus: { name: "Care Plus", month: 450 },
-    partner: { name: "Partner", month: 1500 },
-    none: { name: "No care" }
-  };
-  var SITE_WORDS = {
-    template: "a Studio Site", designed: "a Signature site", bespoke: "an Experiences site",
-    refresh: "a refresh of our current site",
-    fix: "a website fix", words: "help with words, film or audio", unsure: "help working out what I need"
-  };
-  var EXTRAS = {
-    words: { name: "Words and strategy", short: "words", phrase: "words and strategy", code: "w" },
-    film: { name: "Film and photography", short: "film", phrase: "film and photography", code: "f" },
-    audio: { name: "Audio", short: "audio", phrase: "audio", code: "a" }
-  };
-  var EXTRA_KEYS = ["words", "film", "audio"];
-  var FIX_TEXT = "A website fix is NZ$750. I spend a week on the site you already have and sort out what’s hurting it most: speed, search, broken pieces and your home page text. If you go on to a new site within three months, the NZ$750 comes off its price.";
-  var EXTRA_PRICE = "From NZ$950 a day";
-  /* items like "film and photography" already hold an "and", so the last join gets a comma to keep the list readable */
-  var natList = function (a) { if (a.length < 2) return a.join(""); var sep = a.some(function (x) { return / and /.test(x); }) ? ", and " : " and "; return a.slice(0, -1).join(", ") + sep + a[a.length - 1]; };
-  var PLATFORM_WORDS = { squarespace: "on Squarespace", current: "on the platform we already use", choose: "on whichever platform suits" };
-  /* short labels for the enquiry's "need" line */
-  var SITE_SHORT = {
-    template: "Studio Site", designed: "Signature site", bespoke: "Experiences site", refresh: "Refresh",
-    fix: "Website fix", words: "Words, film or audio", unsure: "Not sure yet"
-  };
-  var PLATFORM_SHORT = { squarespace: "Squarespace", current: "Current platform", choose: "Platform to choose" };
-  var SQ_LINE = "Plus your Squarespace plan, paid to them, about NZ$228 a year.";
-  var money = function (n) { return "NZ$" + n.toLocaleString("en-NZ"); };
-  var emailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
-  var val = function (n) { var c = form.querySelector('input[name="' + n + '"]:checked'); return c ? c.value : ""; };
-  var setText = function (el, t) { if (el.textContent !== t) el.textContent = t; };
-
-  function state() {
-    var site = val("site"), tier = TIERS[site] || null;
-    var hasPlat = site === "designed" || site === "bespoke";
-    var careOn0 = !!tier || site === "refresh";
-    var picked = EXTRA_KEYS.filter(function (k) { var c = form.querySelector('input[name="extra"][value="' + k + '"]'); return c && c.checked; });
-    return {
-      extras: careOn0 ? picked : [],
-      site: site, tier: tier,
-      rushable: site === "template" || site === "designed",
-      hasPlat: hasPlat,
-      careOn: !!tier || site === "refresh",
-      platform: hasPlat ? val("platform") : "",
-      pace: val("pace"), care: val("care"), timing: val("timing"),
-      name: f.name.value.trim(), email: f.email.value.trim(), talk: talk.checked
-    };
-  }
-  /* Template is always Squarespace; Signature and Experiences only when chosen */
-  function sqPath(s) { return s.site === "template" || (s.hasPlat && s.platform === "squarespace"); }
-
-  /* blanks size to their content (mirror span), as on the home page */
-  var mirror = document.createElement("span");
-  mirror.className = "se-mirror"; mirror.setAttribute("aria-hidden", "true");
-  document.body.appendChild(mirror);
-  var blanks = $$(".se-blank", form);
-  function fit(el) {
-    var cs = getComputedStyle(el);
-    if (el.offsetParent === null) return;
-    mirror.style.font = cs.font; mirror.style.letterSpacing = cs.letterSpacing;
-    mirror.textContent = el.value || el.placeholder;
-    var w = mirror.getBoundingClientRect().width;
-    if (el.value && document.activeElement === el) {
-      mirror.textContent = el.placeholder;
-      w = Math.max(w, mirror.getBoundingClientRect().width);
-    }
-    var pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
-    el.style.width = Math.ceil(w + pad + 1) + "px";
-  }
-  var pressing = false, pendingFit = [];
-  /* while a pointer is down, hold any re-fit until just after the click lands */
-  function fitSoon(el) { if (pressing) { if (pendingFit.indexOf(el) < 0) pendingFit.push(el); } else fit(el); }
-  function fitAll() { blanks.forEach(fitSoon); }
-  document.addEventListener("pointerdown", function () { pressing = true; }, true);
-  function release() {
-    pressing = false;
-    if (!pendingFit.length) return;
-    setTimeout(function () { pendingFit.forEach(fit); pendingFit = []; }, 0);
-  }
-  document.addEventListener("pointerup", release, true);
-  document.addEventListener("pointercancel", release, true);
-  blanks.forEach(function (el) {
-    el.addEventListener("input", function () { fitSoon(el); });
-    el.addEventListener("change", function () { fitSoon(el); });
-    el.addEventListener("blur", function () { fitSoon(el); });
-  });
-  window.addEventListener("resize", fitAll);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
-
-  /* blinking cursor invites the first word, until anything is filled */
-  var cursor = $("#seCursor"), cursorGone = false;
-  function dropCursor() { cursorGone = true; if (cursor) { cursor.classList.remove("on"); cursor.remove(); cursor = null; } }
-  if (cursor && "IntersectionObserver" in window) {
-    var cio = new IntersectionObserver(function (es) {
-      if (!es.some(function (x) { return x.isIntersecting; })) return;
-      if (!cursorGone && cursor && !document.activeElement.closest(".se-form")) cursor.classList.add("on");
-      cio.disconnect();
-    }, { threshold: 0.5 });
-    cio.observe(summaryEl);
-  }
-  form.addEventListener("focusin", dropCursor);
-
-  /* keyboard or pointer: focus only follows a keyboard user */
-  var lastKb = false;
-  document.addEventListener("keydown", function (e) { if (!e.metaKey && !e.ctrlKey) lastKb = true; }, true);
-  document.addEventListener("pointerdown", function () { lastKb = false; }, true);
-
-  /* which gaps are left */
-  function gaps(s) {
-    var g = [];
-    if (!s.name) g.push("name");
-    if (!s.site) g.push("site");
-    if (s.hasPlat && !s.platform) g.push("platform");
-    if (s.rushable && !s.pace) g.push("pace");
-    if (s.careOn && !s.care) g.push("care");
-    if (s.site !== "unsure" && !s.timing) g.push("timing");
-    if (!emailOk(s.email)) g.push("email");
-    return g;
-  }
-  /* send button counts the gaps left; write the label only when its text changes (Safari) */
-  function updateCount(s) {
-    var left = gaps(s).length;
-    var label = $("#seSendLabel");
-    var text = "Send enquiry";
-    setText($("#formProgress"), left ? left + (left === 1 ? " detail left" : " details left") : "Ready to send");
-    if (label.textContent !== text) label.textContent = text;
-    var arrow = btn.querySelector(".btn-arrow");
-    if (left === 0 && !arrow) {
-      var a = document.createElement("span");
-      a.className = "btn-arrow"; a.textContent = "→";
-      btn.appendChild(a);
-    } else if (left > 0 && arrow) arrow.remove();
-  }
-
-  /* the sentence: each phrase fills in, or shows as a gap you can click */
-  var slots = { site: $("#slSite"), plat: $("#slPlat"), pace: $("#slPace"), care: $("#slCare"), extra: $("#slExtra"), time: $("#slTime") };
-  function setSlot(el, spec) {
-    var sig = spec ? [spec.prefix, spec.text, spec.filled ? 1 : 0, spec.step, spec.suffix || ""].join("|") : "";
-    if (el._sig === sig) return;
-    el._sig = sig;
-    el.textContent = "";
-    if (!spec) return;
-    if (spec.prefix) el.appendChild(document.createTextNode(spec.prefix));
-    var node;
-    if (spec.filled) {
-      node = document.createElement("span");
-      node.className = "fill pop"; node.textContent = spec.text;
-    } else {
-      node = document.createElement("button");
-      node.type = "button"; node.className = "gap"; node.setAttribute("data-step", spec.step);
-      node.textContent = "[" + spec.text + "]";
-      node.setAttribute("aria-label", "Go to step " + spec.step + ": " + spec.text);
-    }
-    /* a gap button is an inline-block, so the browser may wrap before a comma that follows it; keep those two together.
-       A filled phrase is plain text, so its comma already stays on the last word and the phrase can still wrap */
-    if (spec.suffix && !spec.filled) {
-      var keep = document.createElement("span");
-      keep.className = "sl-keep";
-      keep.appendChild(node); keep.appendChild(document.createTextNode(spec.suffix));
-      el.appendChild(keep);
-    } else {
-      el.appendChild(node);
-      if (spec.suffix) el.appendChild(document.createTextNode(spec.suffix));
-    }
-  }
-  function slotSpecs(s) {
-    var sp = {};
-    sp.site = s.site
-      ? { prefix: "", text: SITE_WORDS[s.site], filled: true, step: 1 }
-      : { prefix: "", text: "a site", filled: false, step: 1 };
-    sp.plat = null;
-    if (s.hasPlat) {
-      sp.plat = s.platform
-        ? { prefix: ", ", text: PLATFORM_WORDS[s.platform], filled: true, step: 2 }
-        : { prefix: ", ", text: "platform", filled: false, step: 2 };
-    }
-    sp.pace = null;
-    if (s.rushable) {
-      sp.pace = s.pace
-        ? { prefix: ", ", text: s.pace === "rush" ? "as a rush build" : "at a standard pace", filled: true, step: 3 }
-        : { prefix: ", ", text: "pace", filled: false, step: 3 };
-    } else if (s.site === "bespoke" && s.talk) {
-      sp.pace = { prefix: ", ", text: "possibly as a rush build", filled: true, step: 3 };
-    }
-    sp.care = null;
-    if (s.careOn) {
-      var none = s.site === "refresh" ? "with no Care after launch" : "with no care after the first three months";
-      sp.care = s.care
-        ? { prefix: ", ", text: s.care === "none" ? none : s.care === "partner" ? "with a Partner arrangement after launch" : "with " + CARES[s.care].name + " after launch", filled: true, step: 4 }
-        : { prefix: ", ", text: "care after launch", filled: false, step: 4 };
-    }
-    sp.extra = null;
-    if (s.extras.length) sp.extra = { prefix: ", ", text: "plus " + natList(s.extras.map(function (k) { return EXTRAS[k].phrase; })) + " for launch", filled: true, step: 5 };
-    sp.time = null;
-    if (s.site) {
-      if (s.timing) sp.time = { prefix: ", and I’d like to start ", text: s.timing, filled: true, step: 6 };
-      else if (s.site !== "unsure") sp.time = { prefix: ", and I’d like to start ", text: "when", filled: false, step: 6 };
-    }
-    return sp;
-  }
-  function paintSentence(s) {
-    var sp = slotSpecs(s);
-    /* move each leading comma onto the end of the phrase before it, so a wrapped line never starts with ", " */
-    var order = ["site", "plat", "pace", "care", "extra", "time"], prev = null;
-    order.forEach(function (k) {
-      var x = sp[k];
-      if (!x) return;
-      x = sp[k] = Object.assign({}, x, { suffix: "" });
-      if (prev && /^,/.test(x.prefix)) { prev.suffix = ","; x.prefix = x.prefix.slice(1); }
-      prev = x;
-    });
-    setSlot(slots.site, sp.site);
-    setSlot(slots.plat, sp.plat);
-    setSlot(slots.pace, sp.pace);
-    setSlot(slots.care, sp.care);
-    setSlot(slots.extra, sp.extra);
-    setSlot(slots.time, sp.time);
-  }
-
-  /* price breakdown */
-  function quote(s) {
-    var rows = [];
-    if (!s.site) return { rows: rows, total: { text: "Choose a site to see what it costs." } };
-    if (s.site === "fix") return { rows: rows, total: { text: "NZ$750, taken off a new site within three months" } };
-    if (s.site === "words") return { rows: rows, total: { text: "From NZ$950 a day, quoted per project" } };
-    if (s.site === "unsure") return { rows: rows, total: { text: "We’ll work it out together on a call" } };
-    var careRow = (s.care && CARES[s.care].month)
-      ? [CARES[s.care].name + (s.site === "refresh" ? ", monthly" : ", from month four"), money(CARES[s.care].month) + " a month"] : null;
-    var extraRows = s.extras.map(function (k) { return [EXTRAS[k].name, EXTRA_PRICE]; });
-    if (s.site === "refresh") {
-      if (careRow) rows.push(careRow);
-      extraRows.forEach(function (r) { rows.push(r); });
-      return { rows: rows, total: { text: "Refresh, from NZ$2,500, on the platform you already use" } };
-    }
-    var t = s.tier, rushOn = s.rushable && s.pace === "rush";
-    var otherPlat = s.hasPlat && s.platform && s.platform !== "squarespace";
-    if (s.site === "bespoke") {
-      rows.push(["Experiences site", "From " + money(t.price)]);
-      if (otherPlat) rows.push(["Platform", "Price to confirm"]);
-      if (s.talk) rows.push(["Rush", "Quoted on request"]);
-      if (careRow) rows.push(careRow);
-      extraRows.forEach(function (r) { rows.push(r); });
-      return { rows: rows, total: { text: "From NZ$15,000, most land between NZ$15,000 and NZ$30,000" } };
-    }
-    rows.push([(s.site === "template" ? "Studio Site" : t.name + " site"), money(t.price)]);
-    if (otherPlat) rows.push(["Platform", "Price to confirm"]);
-    var add = Math.round(t.price * 0.3);
-    if (rushOn) rows.push(["Rush", "+" + money(add)]);
-    if (careRow) rows.push(careRow);
-    extraRows.forEach(function (r) { rows.push(r); });
-    return { rows: rows, total: { label: "Build estimate", amount: money(t.price + (rushOn ? add : 0)) } };
-  }
-  var pbList = $("#pbList"), pbTotal = $("#pbTotal");
-  function paintQuote(s) {
-    var q = quote(s);
-    var rsig = q.rows.map(function (r) { return r.join("|"); }).join("~");
-    if (pbList._sig !== rsig) {
-      pbList._sig = rsig; pbList.textContent = "";
-      q.rows.forEach(function (r) {
-        var li = document.createElement("li");
-        var a = document.createElement("span"), b = document.createElement("span");
-        a.textContent = r[0]; b.textContent = r[1];
-        li.appendChild(a); li.appendChild(b); pbList.appendChild(li);
-      });
-    }
-    var tsig = q.total.text || (q.total.label + "|" + q.total.amount);
-    if (pbTotal._sig !== tsig) {
-      pbTotal._sig = tsig; pbTotal.textContent = "";
-      if (q.total.text) {
-        var p = document.createElement("span"); p.className = "pb-text"; p.textContent = q.total.text; pbTotal.appendChild(p);
-      } else {
-        var l = document.createElement("span"); l.className = "pb-tl"; l.textContent = q.total.label;
-        var a2 = document.createElement("span"); a2.className = "pb-ta"; a2.textContent = q.total.amount;
-        pbTotal.appendChild(l); pbTotal.appendChild(a2);
-      }
-    }
-    return q;
-  }
-
-  /* restorable choices: a short ?q= code, choices only, never a name, email or note */
-  var Q_SITES = ["template", "designed", "bespoke", "refresh", "fix", "words", "unsure"];
-  var Q_PLAT = { squarespace: "sq", current: "cur", choose: "any" };
-  var Q_PACE = { standard: "std", rush: "rush" };
-  var Q_CARE = { care: "care", plus: "careplus", partner: "partner", none: "nocare" };
-  var Q_TIME = ["asap", "soon", "later"];
-  var inv = function (o) { var r = {}; Object.keys(o).forEach(function (k) { r[o[k]] = k; }); return r; };
-  function qCode(s) {
-    if (!s.site) return "";
-    var t = [s.site];
-    if (s.hasPlat && s.platform) t.push(Q_PLAT[s.platform]);
-    if (s.rushable && s.pace) t.push(Q_PACE[s.pace]);
-    else if (s.site === "bespoke" && s.talk) t.push("talk");
-    if (s.careOn && s.care) t.push(Q_CARE[s.care]);
-    if (s.extras.length) t.push("x-" + s.extras.map(function (k) { return EXTRAS[k].code; }).join(""));
-    if (s.timing) {
-      var ti = $$('input[name="timing"]', form).map(function (i) { return i.value; }).indexOf(s.timing);
-      if (ti >= 0) t.push(Q_TIME[ti]);
-    }
-    return t.join(".");
-  }
-  function applyQ() {
-    var raw = "";
-    try { raw = new URLSearchParams(location.search).get("q") || ""; } catch (e) { return; }
-    if (!raw || raw.length > 60 || !/^[a-z]+(\.[a-z]+(-[a-z]+)?)*$/.test(raw)) return;
-    var t = raw.split("."), site = t.shift();
-    if (Q_SITES.indexOf(site) < 0) return;
-    var hasPlat = site === "designed" || site === "bespoke";
-    var rushable = site === "template" || site === "designed";
-    var careOn = rushable || site === "bespoke" || site === "refresh";
-    var P = inv(Q_PLAT), A = inv(Q_PACE), C = inv(Q_CARE);
-    var got = {};
-    for (var n = 0; n < t.length; n++) {
-      var k = t[n], cat = null, v = null;
-      if (P[k]) { cat = "platform"; v = P[k]; }
-      else if (A[k]) { cat = "pace"; v = A[k]; }
-      else if (C[k]) { cat = "care"; v = C[k]; }
-      else if (Q_TIME.indexOf(k) >= 0) { cat = "timing"; v = k; }
-      else if (k === "talk") { cat = "talk"; v = true; }
-      else if (/^x-[wfa]+$/.test(k)) {
-        var xl = k.slice(2).split("");
-        if (xl.some(function (c, i) { return xl.indexOf(c) !== i; })) return;
-        cat = "extras"; v = EXTRA_KEYS.filter(function (e) { return xl.indexOf(EXTRAS[e].code) >= 0; });
-      }
-      if (!cat || got[cat] !== undefined) return;
-      if ((cat === "platform" && !hasPlat) || (cat === "pace" && !rushable) || (cat === "care" && !careOn) || (cat === "talk" && site !== "bespoke") || (cat === "extras" && !careOn)) return;
-      got[cat] = v;
-    }
-    var radio = function (name, value) {
-      var r = $$('input[name="' + name + '"]', form).filter(function (i) { return i.value === value; })[0];
-      if (r) r.checked = true;
-    };
-    radio("site", site);
-    if (got.platform) radio("platform", got.platform);
-    if (got.pace) radio("pace", got.pace);
-    if (got.care) radio("care", got.care);
-    if (got.timing) {
-      var tv = $$('input[name="timing"]', form)[Q_TIME.indexOf(got.timing)];
-      if (tv) tv.checked = true;
-    }
-    if (got.talk) talk.checked = true;
-    if (got.extras) got.extras.forEach(function (e) { var c = form.querySelector('input[name="extra"][value="' + e + '"]'); if (c) c.checked = true; });
-    return true;
-  }
-
-  /* the printable quote: one A4 page filled from the same choices, shown only when printing */
-  var docEl = $("#svDoc"), docRef = "";
-  var DOC_TITLES = {
-    designed: ["Signature", "Website"], template: ["Studio", "Sites"], bespoke: ["Experiences", "Website"],
-    refresh: ["Website", "Refresh"], fix: ["Website", "Fix"], words: ["Words, film", "and audio"], unsure: ["Let’s work", "it out"]
-  };
-  var DOC_STEPS = ["Meet", "Scope", "Build", "Care"];
-  function nzDate(opts) {
-    try { return new Intl.DateTimeFormat("en-NZ", Object.assign({ timeZone: "Pacific/Auckland" }, opts)); } catch (e) { return null; }
-  }
-  function mk(tag, cls, text, parent) {
-    var el = document.createElement(tag);
-    if (cls) el.className = cls;
-    if (text != null) el.textContent = text;
-    if (parent) parent.appendChild(el);
-    return el;
-  }
-  function liTexts(sel) { return $$(sel + " li").map(function (li) { return li.textContent.trim(); }); }
-  function docList(parent, items, cls) {
-    var ul = mk("ul", cls || "sd-list", null, parent);
-    items.forEach(function (t) { mk("li", "", t, ul); });
-  }
-  function docRows(parent, rows) {
-    rows.forEach(function (r) {
-      var d = mk("div", "sd-row", null, parent);
-      mk("span", "", r[0], d); mk("span", "", r[1], d);
-    });
-  }
-  /* what the numbers column shows, from the same choices as the on-page breakdown */
-  function docNumbers(s, q) {
-    var n = { rows: [], monthly: [], monthHead: "Monthly, from month four", total: null, note: "", timing: "" };
-    if (s.careOn && s.care && CARES[s.care].month) n.monthly.push([CARES[s.care].name, money(CARES[s.care].month) + " a month"]);
-    if (s.site === "refresh") n.monthHead = "Monthly";
-    if (!s.site) return n;
-    if (s.site === "fix") {
-      n.rows.push(["Website fix", "NZ$750"]);
-      n.total = ["Fixed price", "NZ$750"]; n.note = "Taken off a new site within three months."; n.timing = "About a week";
-    } else if (s.site === "words") {
-      n.rows.push(["Words, film or audio", "From NZ$950 a day"]);
-      n.total = ["Day rate", "From NZ$950"]; n.note = "Quoted per project.";
-    } else if (s.site === "unsure") {
-      n.total = ["Price", "On a call"]; n.note = "We’ll work it out together.";
-    } else if (s.site === "refresh") {
-      n.rows.push(["Refresh", "From NZ$2,500"]);
-      n.total = ["Build estimate", "From NZ$2,500"]; n.note = "On the platform you already use.";
-    } else {
-      n.rows = q.rows.filter(function (r) { return !/ a month$/.test(r[1]) && r[1] !== EXTRA_PRICE; });
-      if (s.site === "bespoke") {
-        n.total = ["Build estimate", "From NZ$15,000"]; n.note = "Most land between NZ$15,000 and NZ$30,000.";
-        n.timing = TIERS.bespoke.std;
-      } else {
-        n.total = [q.total.label, q.total.amount];
-        n.timing = s.pace === "rush" ? s.tier.rush + " (rush)" : s.tier.std + (s.pace ? " (standard)" : "");
-      }
-    }
-    if (s.site === "designed" && s.platform !== "squarespace") n.note = "Based on Squarespace. Platform and price to confirm.";
-    if (s.extras.length) n.note += " Extras are priced separately.";
-    return n;
-  }
-  function paintDoc() {
-    var s = state(), q = quote(s), sp = slotSpecs(s);
-    if (!docRef) {
-      var ymd = nzDate({ year: "2-digit", month: "2-digit", day: "2-digit" }), code = "";
-      if (ymd) ymd.formatToParts(new Date()).forEach(function (p) { if (p.type === "year" || p.type === "month" || p.type === "day") code += p.value; });
-      var hex = Math.floor(Math.random() * 65536).toString(16).toUpperCase();
-      docRef = "SS-" + (code || "000000") + "-" + ("0000" + hex).slice(-4);
-    }
-    var dfmt = nzDate({ day: "numeric", month: "long", year: "numeric" });
-    setText($("#sdRef"), "Ref " + docRef);
-    setText($("#sdDate"), "Prepared " + (dfmt ? dfmt.format(new Date()) : new Date().toDateString()));
-
-    var T = DOC_TITLES[s.site] || ["Quote", "Summary"];
-    setText($("#sdT1"), T[0]);
-    var t2 = $("#sdT2"); t2.textContent = "";
-    mk("span", "sd-sl", "/", t2); t2.appendChild(document.createTextNode(T[1]));
-
-    var who = $("#sdFor"); who.textContent = "";
-    if (s.name) mk("p", "sd-name", s.name, who); else mk("p", "sd-blank", "Your name", who);
-    if (s.email) mk("p", "sd-sub", s.email, who); else mk("p", "sd-blank", "Your email", who);
-
-    var parts = [sp.site, sp.plat, sp.pace, sp.care, sp.extra, sp.time].filter(function (x) { return x && x.filled; });
-    $("#sdWords").hidden = !parts.length;
-    setText($("#sdSentence"), parts.length ? "I’d like " + parts.map(function (x, i) { return (i ? x.prefix : "") + x.text; }).join("") + "." : "");
-
-    var inc = $("#sdInc"); inc.textContent = "";
-    if (s.tier) {
-      var incItems = liTexts("#sd-" + s.site + " .sv-list");
-      if (s.site === "bespoke") incItems = liTexts("#sd-designed .sv-list").concat(incItems.filter(function (t) { return !/^Everything in Signature/i.test(t); }));
-      docList(inc, incItems);
-    }
-    else if (s.site === "fix") mk("p", "sd-para", FIX_TEXT, inc);
-    else if (s.site === "refresh") mk("p", "sd-para", "Improve the site you have, on the platform you already use.", inc);
-    else if (s.site === "words") {
-      $$(".sv-beyond").forEach(function (p) {
-        var d = mk("div", "sd-item", null, inc);
-        mk("h3", "", p.parentNode.querySelector("h3").textContent.trim(), d);
-        mk("p", "", p.textContent.trim(), d);
-      });
-    } else if (s.site === "unsure") mk("p", "sd-para", "We’ll work out on a call which of these fits: a website, words, film or audio.", inc);
-    if (s.careOn && s.care && s.care !== "none") {
-      mk("p", "sd-mono sd-lab sd-sublab", null, inc).appendChild(document.createTextNode(""));
-      var lab = inc.lastChild;
-      mk("span", "sd-r", "/", lab);
-      lab.appendChild(document.createTextNode(CARES[s.care].name + (s.site === "refresh" ? ", monthly" : ", from month four")));
-      docList(inc, liTexts("#cd-" + s.care + " .sv-list"));
-    }
-    if (s.extras.length) {
-      mk("p", "sd-mono sd-lab sd-sublab", null, inc).appendChild(document.createTextNode(""));
-      var xlab = inc.lastChild;
-      mk("span", "sd-r", "/", xlab);
-      xlab.appendChild(document.createTextNode("Extras to go live with the site"));
-      docList(inc, s.extras.map(function (k) { return EXTRAS[k].name + ", from NZ$950 a day, quoted on the call"; }));
-    }
-
-    var N = docNumbers(s, q);
-    var rows = $("#sdRows"); rows.textContent = ""; docRows(rows, N.rows);
-    var tot = $("#sdTotal"); tot.textContent = "";
-    if (N.total) {
-      mk("p", "sd-mono", N.total[0], tot); mk("p", "sd-amt", N.total[1], tot);
-      if (N.note) mk("p", "sd-tnote", N.note, tot);
-    }
-    var mo = $("#sdMonth"); mo.textContent = "";
-    if (N.monthly.length) { mk("p", "sd-mono sd-lab", N.monthHead, mo); docRows(mo, N.monthly); }
-    var tm = $("#sdTime"); tm.textContent = "";
-    if (N.timing) { mk("p", "sd-mono sd-lab", "Timing", tm); mk("p", "sd-tv", N.timing, tm); }
-
-    var know = $("#sdKnow"); know.textContent = "";
-    (s.tier ? ["Half when we start, half at launch.", "The site and domain are in your name, and you own everything written for it."] : [])
-      .concat(sqPath(s) ? [SQ_LINE] : [])
-      .concat(["Prices in NZ dollars. Singh Studio is not GST-registered."])
-      .forEach(function (t) { mk("li", "", t, know); });
-
-    var again = $("#sdAgain"), qc = qCode(s);
-    again.textContent = "";
-    if (qc) {
-      again.appendChild(document.createTextNode("See this again: "));
-      var a = mk("a", "", "singhstudio.co.nz/services/?q=" + qc, again);
-      a.href = "https://www.singhstudio.co.nz/services/?q=" + qc;
-    }
-  }
-  window.addEventListener("beforeprint", paintDoc);
-  /* the sent screen: their sentence as a note, the reply date, and the next steps */
-  var NEXT_DAY = { Monday: 1, Tuesday: 1, Wednesday: 1, Thursday: 1, Friday: 3, Saturday: 2, Sunday: 1 };
-  function nzParts(fmt, d) {
-    var o = {};
-    fmt.formatToParts(d).forEach(function (p) { o[p.type] = p.value; });
-    return o;
-  }
-  function paintSent(s) {
-    paintDoc();
-    var sp = slotSpecs(s), now = new Date();
-    var parts = [sp.site, sp.plat, sp.pace, sp.care, sp.extra, sp.time].filter(function (x) { return x && x.filled; });
-    setText($("#snSentence"), "Hi Kris, I’m " + s.name + ". I’d like " + parts.map(function (x, i) { return (i ? x.prefix : "") + x.text; }).join("") + ". You can reach me at " + s.email + ".");
-    var when = "", reply = "";
-    var fDay = nzDate({ weekday: "long", day: "numeric", month: "long", year: "numeric" });
-    var fTime = nzDate({ hour: "numeric", minute: "2-digit", hour12: true });
-    var fYmd = nzDate({ year: "numeric", month: "numeric", day: "numeric" });
-    if (fDay && fTime && fYmd) {
-      var dp = nzParts(fDay, now), ymd = nzParts(fYmd, now);
-      when = "Sent " + fTime.format(now).replace(/[\u202f\u00a0]/g, " ").toLowerCase() + ", " + dp.weekday + " " + dp.day + " " + dp.month;
-      var nx = new Date(Date.UTC(+ymd.year, +ymd.month - 1, +ymd.day + (NEXT_DAY[dp.weekday] || 1), 12));
-      var np = nzParts(new Intl.DateTimeFormat("en-NZ", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" }), nx);
-      reply = np.weekday + " " + np.day + " " + np.month;
-    }
-    setText($("#snMeta"), (when ? when + " · " : "") + "Ref " + docRef);
-    var rp = $("#snReply");
-    if (reply) setText($("#snDate"), reply);
-    else rp.textContent = "I’ll reply within one business day, New Zealand time.";
-    $("#snCaseNg").hidden = s.site !== "bespoke";
-    $("#snCaseFp").hidden = s.site === "bespoke";
-  }
-  function showSent() {
-    sent.classList.remove("sn-play");
-    void sent.offsetWidth;
-    sent.classList.add("sn-play");
-    summaryEl.scrollTop = 0;
-    sentHead.focus({ preventScroll: true });
-    if (flow) sentHead.scrollIntoView({ block: "start", behavior: motionOK() ? "smooth" : "auto" });
-  }
-
-  var saveQuote = async function () {
-    paintDoc();
-    try {
-      if (document.fonts && document.fonts.ready) await document.fonts.ready;
-      var logo = $("#sdLogo");
-      if (logo && logo.decode) await logo.decode();
-    } catch (e) { /* print anyway */ }
-    track("estimate_print_open", { service: state().site });
-    window.print();
-  };
-  $("#svSave").addEventListener("click", saveQuote);
-  $("#snSave").addEventListener("click", saveQuote);
-
-  /* phone and tablet bar: the choice and total on the left, Next on the right, on steps 1 to 5 */
-  var bar = $("#svBar"), goBtn = $("#svBarGo");
-  /* two lines: the choice, then its price */
-  function barLabel(s) {
-    if (!s.site) return null;
-    if (s.site === "fix") return ["Website fix", "NZ$750"];
-    if (s.site === "refresh") return ["Refresh" + (s.extras.length ? " + " + s.extras.map(function (k) { return EXTRAS[k].short; }).join(", ") : ""), "From NZ$2,500"];
-    if (s.site === "words") return ["Words, film or audio", "From NZ$950 a day"];
-    if (s.site === "unsure") return ["Help working it out", ""];
-    var t = s.tier;
-    var xs = s.extras.length ? " · extras separate" : "";
-    if (s.site === "bespoke") return ["Experiences" + xs, "From " + money(t.price)];
-    var rushOn = s.pace === "rush";
-    return [t.name + (rushOn ? ", rush" : "") + xs, "Est. " + money(t.price + (rushOn ? Math.round(t.price * 0.3) : 0))];
-  }
-  var barName = $("#svBarName"), barPrice = $("#svBarPrice");
-  function paintBar(s) {
-    var t = barLabel(s);
-    setText(barName, t ? t[0] : "Choose a website"); setText(barPrice, t ? t[1] : "");
-    $("#svBarText").classList.toggle("is-empty", !t);
-    bar.classList.toggle("on", flow && cur < 7 && !done);
-  }
-  /* the back-to-top button would sit on the sticky panel, so it steps aside while the configurator is in view */
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { document.body.classList.toggle("sv-cfg-view", es[0].isIntersecting); }, { threshold: 0 }).observe(root);
-  }
-
-  /* ---- phone and tablet: one step at a time ---- */
-  var flowMQ = window.matchMedia("(max-width: 1023.98px)");
-  var flow = flowMQ.matches, cur = 1;
-  var prog = { n: $("#cfgProgN"), fill: $("#cfgProgFill"), back: $("#cfgBack") };
-  var revHead = $("#revHead"), actionsEl = $(".se-actions", summaryEl);
-  var motionOK = function () { return !window.matchMedia("(prefers-reduced-motion: reduce)").matches; };
-  function visSteps(s) {
-    return s.site ? [1, s.hasPlat ? 2 : 0, s.tier ? 3 : 0, s.careOn ? 4 : 0, s.careOn ? 5 : 0, 6, 7].filter(Boolean) : [1, 2, 3, 4, 5, 6, 7];
-  }
-  function stepDone(n, s) {
-    if (n === 1) return !!s.site;
-    if (n === 2) return !!s.platform;
-    if (n === 3) return s.rushable ? !!s.pace : true;
-    if (n === 4) return !!s.care;
-    if (n === 6) return !!s.timing || s.site === "unsure";
-    return true;
-  }
-  function stepAfter(s, from, dir) {
-    var v = visSteps(s), i = v.indexOf(from);
-    if (i < 0) return dir > 0 ? 7 : 1;
-    return v[Math.min(v.length - 1, Math.max(0, i + dir))];
-  }
-  /* where to open: the first of steps 1 to 4 still to answer, or the review */
-  function entryStep(s) {
-    if (!s.site) return 1;
-    var v = visSteps(s);
-    for (var i = 0; i < v.length; i++) if (v[i] <= 6 && !stepDone(v[i], s)) return v[i];
-    return 7;
-  }
-  function paintFlow(s) {
-    if (!flow) return;
-    var v = visSteps(s), idx = Math.max(0, v.indexOf(cur));
-    setText(prog.n, "Step " + (idx + 1) + " of " + v.length);
-    prog.fill.style.width = ((idx + 1) / v.length * 100) + "%";
-    prog.back.hidden = cur === 1 || done;
-    prog.n.hidden = done;
-    goBtn.disabled = !(cur < 7 && stepDone(cur, s));
-    paintBar(s);
-  }
-
-  /* the reveal animates three phrase groups; they exist only below 1024px so the desktop text runs are untouched */
-  function wrapSentence(on) {
-    var p = $("#sentence"), has = !!p.querySelector(".rv-0");
-    if (!on) {
-      if (!has) return;
-      ["rv-0", "rv-1", "rv-e"].forEach(function (c) {
-        var w = p.querySelector("." + c);
-        while (w.firstChild) p.insertBefore(w.firstChild, w);
-        w.remove();
-      });
-      return;
-    }
-    if (has) return;
-    var kids = Array.prototype.slice.call(p.childNodes);
-    var iName = kids.indexOf(p.querySelector(".se-nw")), iSite = kids.indexOf($("#slSite")), iTime = kids.indexOf($("#slTime"));
-    var group = function (cls, from, to) {
-      var w = document.createElement("span"); w.className = "rv " + cls;
-      p.insertBefore(w, kids[from]);
-      for (var i = from; i <= to; i++) w.appendChild(kids[i]);
-    };
-    group("rv-0", 0, iName);
-    group("rv-1", iName + 1, iSite);
-    group("rv-e", iTime + 1, kids.length - 1);
-  }
-
-  /* the reveal: the sentence writes itself, then the numbers, then the buttons */
-  var revOn = false, revT = 0, revIO = null;
-  function endReveal() {
-    clearTimeout(revT);
-    if (revIO) { revIO.disconnect(); revIO = null; }
-    document.removeEventListener("keydown", skipReveal, true);
-    summaryEl.removeEventListener("pointerdown", skipReveal, true);
-    var was = revOn;
-    revOn = false;
-    summaryEl.classList.remove("rev-play", "rev-hold");
-    actionsEl.removeAttribute("inert");
-    return was;
-  }
-  function focusRevHead() {
-    var a = document.activeElement;
-    if (flow && cur === 7 && (!a || a === document.body || a === goBtn || a === prog.back)) revHead.focus({ preventScroll: true });
-  }
-  function skipReveal() { if (endReveal()) focusRevHead(); }
-  function startReveal(initial) {
-    endReveal();
-    if (!flow) return;
-    if (!motionOK()) { if (!initial) focusRevHead(); return; }
-    revOn = true;
-    summaryEl.classList.add("rev-play");
-    actionsEl.setAttribute("inert", "");
-    document.addEventListener("keydown", skipReveal, true);
-    summaryEl.addEventListener("pointerdown", skipReveal, true);
-    var arm = function () {
-      summaryEl.classList.remove("rev-hold");
-      revT = setTimeout(function () { if (endReveal() && !initial) focusRevHead(); }, 1500);
-    };
-    if (initial && "IntersectionObserver" in window) {
-      summaryEl.classList.add("rev-hold");
-      revIO = new IntersectionObserver(function (es) {
-        if (!es.some(function (x) { return x.isIntersecting; })) return;
-        revIO.disconnect(); revIO = null; arm();
-      }, { threshold: 0.2 });
-      revIO.observe(summaryEl);
-    } else arm();
-  }
-
-  /* the address carries the current choices as ?q=, so a reload restores them; the phone back gesture steps through the questions */
-  function urlNow() {
-    var code = "";
-    try { code = qCode(state()); } catch (e) { code = ""; }
-    return location.pathname + (code ? "?q=" + code : "") + location.hash;
-  }
-  function syncUrl() {
-    try { history.replaceState(history.state, "", urlNow()); } catch (e) { /* some browsers cap how often this may run */ }
-  }
-  function pushStep(n) {
-    if (!flow) return;
-    var st = history.state;
-    if (st && st.svStep === n) return;
-    try { history.pushState({ svStep: n, svDepth: ((st && st.svDepth) || 0) + 1 }, "", urlNow()); } catch (e) { /* ignore */ }
-  }
-  function stepTo(n) {
-    track("estimate_step", { step_number: n, service: state().site || "undecided" });
-    showStep(n, { scroll: true, focus: true });
-    pushStep(n);
-  }
-  window.addEventListener("popstate", function (e) {
-    if (!flow || !e.state || !e.state.svStep) return;
-    var s = state(), n = e.state.svStep;
-    if (visSteps(s).indexOf(n) < 0) n = entryStep(s);
-    showStep(n, { scroll: true, focus: true });
-    syncUrl();
-  });
-
-  function showStep(n, o) {
-    o = o || {};
-    cur = n;
-    root.setAttribute("data-cur", String(n));
-    paintFlow(state());
-    fitAll();
-    if (n === 7) startReveal(!!o.initial); else endReveal();
-    if (o.scroll) root.scrollIntoView({ block: "start", behavior: motionOK() ? "smooth" : "instant" });
-    if (o.focus && n !== 7) { var lg = $("#fs" + n + " legend"); if (lg) lg.focus({ preventScroll: true }); }
-  }
-  goBtn.addEventListener("click", function () {
-    var s = state();
-    if (cur < 7 && stepDone(cur, s)) stepTo(stepAfter(s, cur, 1));
-  });
-  prog.back.addEventListener("click", function () {
-    if (history.state && history.state.svDepth > 0) { history.back(); return; }
-    showStep(stepAfter(state(), cur, -1), { scroll: true, focus: true });
-  });
-  flowMQ.addEventListener("change", function (e) {
-    flow = e.matches;
-    wrapSentence(flow);
-    if (flow) { var s = state(); showStep(s.site ? entryStep(s) : 1, {}); }
-    else { endReveal(); paintBar(state()); }
-  });
-
-  /* disclosures: What's included on an option */
-  form.addEventListener("click", function (e) {
-    var b = e.target.closest(".opt-more-btn");
-    if (!b) return;
-    var box = b.parentNode, open = !box.classList.contains("is-open");
-    box.classList.toggle("is-open", open);
-    b.setAttribute("aria-expanded", open ? "true" : "false");
-  });
-  /* sheets: compare, other ways to start and the questions open in a native dialog, never inline */
-  var sheetFocus = null, sheetOpener = null;
-  function openSheet(id, opener) {
-    var d = $("#" + id);
-    if (!d || d.open) return;
-    sheetOpener = opener || null; sheetFocus = null;
-    d.showModal();
-    document.body.classList.add("sheet-open");
-  }
-  function closeSheet(d, focusEl) {
-    if (!d || !d.open) return;
-    if (focusEl) sheetFocus = focusEl;
-    d.close();
-  }
-  $$("dialog.sheet", document).forEach(function (d) {
-    d.addEventListener("close", function () {
-      if (!document.querySelector("dialog.sheet[open]")) document.body.classList.toggle("sheet-open", false);
-      var t = sheetFocus || sheetOpener; sheetFocus = null;
-      if (t) t.focus({ preventScroll: true });
-    });
-    d.addEventListener("click", function (e) { if (e.target === d) closeSheet(d); });
-  });
-  form.addEventListener("click", function (e) {
-    var o = e.target.closest("[data-sheet]");
-    if (o) {
-      if (o.dataset.sheet === "sh-compare") track("tier_compare");
-      openSheet(o.dataset.sheet, o);
-      return;
-    }
-    var x = e.target.closest("[data-sheet-close]");
-    if (x) closeSheet(x.closest("dialog"));
-  });
-  /* the Choose row in the compare sheet picks a site as tapping its option does, then closes the sheet */
-  $$("[data-cmp-pick]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var r = $("#site-" + b.getAttribute("data-cmp-pick"));
-      if (!r) return;
-      r.checked = true;
-      track("service_choice", { service: r.value });
-      dropCursor(); clearInvalid(r); render(); syncUrl();
-      closeSheet($("#sh-compare"), r);
-      var card = r.closest(".opt");
-      if (card) card.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
-    });
-  });
-  /* a route chosen from the other-ways sheet closes it and shows as the chosen route beside the links */
-  var secState = $("#secState");
-  function paintSecState(s) {
-    var q = ["refresh", "fix", "words", "unsure"].indexOf(s.site) >= 0;
-    secState.hidden = !q;
-    if (q) setText(secState, "Selected: " + SITE_SHORT[s.site]);
-  }
-
-  /* render everything from the choices; returns the steps that just opened */
-  var catalog = { amt: $("#paceStdAmt"), stdTime: $("#paceStdTime"), rushAmt: $("#paceRushAmt"), rushTime: $("#paceRushTime") };
-  function render() {
-    var s = state();
-    var vis = { 2: s.hasPlat, 3: !!s.tier, 4: s.careOn, 5: s.careOn, 6: !!s.site };
-    var opened = [];
-    [2, 3, 4, 5, 6].forEach(function (n) {
-      var el = steps[n], was = !el.classList.contains("is-off");
-      el.classList.toggle("is-off", !vis[n]);
-      if (vis[n]) el.removeAttribute("inert"); else el.setAttribute("inert", "");
-      if (vis[n] && !was) opened.push(n);
-    });
-    if (s.tier) {
-      $("#paceCards").hidden = !s.rushable;
-      $("#paceBespoke").hidden = s.rushable;
-      if (s.rushable) {
-        setText(catalog.amt, money(s.tier.price));
-        setText(catalog.stdTime, s.tier.std);
-        setText(catalog.rushAmt, money(Math.round(s.tier.price * 1.3)));
-        setText(catalog.rushTime, s.tier.rush);
-      }
-    }
-    if (s.careOn) {
-      var refresh = s.site === "refresh";
-      setText($("#careIntro"), refresh ? "Care starts once the refresh is done. Pick one, or none:"
-        : s.site === "bespoke" ? "Three months of Care Plus are included. After that:" : "Three months of Care are included. After that:");
-      setText($("#careNoneName"), refresh ? "No Care" : "No care after three months");
-      setText($("#careNoneLine"), refresh ? "No monthly charge." : "No monthly charge after the first three months.");
-    }
-    $("#timingOpt").hidden = s.site !== "unsure";
-    paintSentence(s);
-    var q = paintQuote(s);
-    $("#sqLine").hidden = !sqPath(s);
-    $("#exLine").hidden = !s.extras.length;
-    $("#platformNote").hidden = !s.hasPlat || s.platform === "squarespace";
-    setText($("#platformNote"), (s.site === "designed" ? "This estimate assumes Squarespace. " : "") + "I’ll check your platform before I confirm the price.");
-    $("#careBilling").hidden = !s.care || s.care === "none";
-    paintSecState(s);
-    $("#svSave").hidden = !s.site;
-    updateCount(s);
-    paintFlow(s);
-    paintBar(s);
-    fitAll();
-    return opened;
-  }
-
-  function focusIn(step) {
-    var el = steps[step];
-    var target = el.querySelector("input:checked") || $$("input", el).filter(function (i) { return i.offsetParent !== null; })[0];
-    if (target) target.focus({ preventScroll: true });
-    return target;
-  }
-  /* a keyboard user's focus stays in view once the step has finished opening */
-  function keepInView(target) {
-    if (!target) return;
-    setTimeout(function () {
-      var r = target.closest(".opt, .sv-chip, .opt-q") ? target.closest(".opt, .sv-chip, .opt-q").getBoundingClientRect() : target.getBoundingClientRect();
-      if (r.top < 90 || r.bottom > window.innerHeight) target.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
-    }, reduce ? 0 : 340);
-  }
-
-  function clearInvalid(el) {
-    if (el) el.removeAttribute("aria-invalid");
-    if (el && el.name) { var fs = el.closest("fieldset"); if (fs) fs.removeAttribute("data-invalid"); }
-    if (!form.querySelector('[aria-invalid="true"], fieldset[data-invalid="true"]')) err.hidden = true;
-  }
-  var sheetArrow = false;
-  var otherSheet = $("#sh-other");
-  if (otherSheet) otherSheet.addEventListener("keydown", function (e) {
-    var t = e.target;
-    if (/^Arrow/.test(e.key)) {
-      sheetArrow = true;
-      setTimeout(function () { sheetArrow = false; }, 0);
-    } else if (e.key === "Enter" && t && t.type === "radio" && t.name === "site") {
-      e.preventDefault();
-      if (!t.checked) { t.checked = true; t.dispatchEvent(new Event("change", { bubbles: true })); }
-      closeSheet(otherSheet, $("#lkOther"));
-    }
-  });
-  function onChange(e, quiet) {
-    var t = e.target;
-    if (!t || !t.name) return;
-    dropCursor();
-    clearInvalid(t);
-    if (t.name === "site" && e.type === "change") track("service_choice", { service: t.value });
-    var opened = render();
-    if (t.type !== "text" && t.type !== "email" && t.type !== "textarea") syncUrl();
-    /* a pick in the other-ways sheet closes it after a tap, click, Space or Enter, but not while arrowing through the options */
-    if (t.name === "site" && t.closest("dialog") && !sheetArrow) closeSheet(t.closest("dialog"), $("#lkOther"));
-    if (!flow && !quiet && lastKb && opened.length && e.type === "change") {
-      keepInView(focusIn(opened[0]));
-    }
-  }
-  form.addEventListener("change", function (e) { onChange(e, false); });
-  form.addEventListener("input", function (e) { if (e.target.type === "text" || e.target.type === "email") onChange(e, true); });
-
-  /* gaps in the sentence take you to the step */
-  function goStep(n) {
-    if (flow) { stepTo(n); return; }
-    var fs = $("#fs" + n);
-    fs.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-    focusIn(n);
-  }
-  $("#sentence").addEventListener("click", function (e) {
-    var g = e.target.closest(".gap");
-    if (g) goStep(+g.getAttribute("data-step"));
-  });
-
-  /* the two buttons that pick a path from elsewhere on the page */
-  function goForm() {
-    if (flow) { stepTo(entryStep(state())); return; }
-    var h = $("#h-cfg");
-    h.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-    setTimeout(function () { h.focus({ preventScroll: true }); }, reduce ? 0 : 700);
-  }
-  $$("[data-pick-site]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var r = $("#site-" + b.getAttribute("data-pick-site"));
-      r.checked = true;
-      track("service_choice", { service: r.value });
-      dropCursor(); clearInvalid(r); render(); syncUrl(); goForm();
-    });
-  });
-  function goSummary() {
-    summaryEl.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-    f.name.focus({ preventScroll: true });
-  }
-  $("#goSummary").addEventListener("click", goSummary);
-
-  /* optional note */
-  var more = $("#seMore"), addNote = $("#seAddNote");
-  addNote.addEventListener("click", function () {
-    more.hidden = false; addNote.setAttribute("aria-expanded", "true"); addNote.hidden = true;
-    $("textarea", more).focus();
-  });
-
-  /* the enquiry as the hub and the email carry it */
-  function needLine(s) {
-    var parts = [SITE_SHORT[s.site]];
-    if (s.rushable && s.pace) parts.push(s.pace === "rush" ? "rush" : "standard");
-    else if (s.site === "bespoke" && s.talk) parts.push("rush talk");
-    if (s.careOn && s.care) parts.push(s.care === "none" ? "no care" : CARES[s.care].name);
-    if (s.hasPlat && s.platform) parts.push(PLATFORM_SHORT[s.platform]);
-    else if (s.site === "template") parts.push("Squarespace");
-    var base = parts.join(", ");
-    if (s.extras.length) {
-      var ext = " + " + s.extras.map(function (k) { return EXTRAS[k].short; }).join(", ");
-      if ((base + ext).length > 80) ext = " + extras";
-      base += ext;
-    }
-    return base.slice(0, 80);
-  }
-  function messageText(q, note) {
-    var lines = ["Configured on the Services page:"];
-    q.rows.forEach(function (r) { lines.push(r[0] + ": " + r[1]); });
-    lines.push(q.total.text ? q.total.text : q.total.label + ": " + q.total.amount);
-    var m = lines.join("\n");
-    return note ? m + "\n\n" + note : m;
-  }
-
-  var labels = { name: "your name", site: "the site you would like", platform: "which platform", pace: "how soon", care: "care after launch", timing: "when you’d like to start", email: "your email" };
-  var stepOf = { site: 1, platform: 2, pace: 3, care: 4, timing: 6 };
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (sender.blocked(btn)) return; // already sending, or the honeypot is ticked
-    var s = state(), bad = gaps(s);
-    $$("[aria-invalid]", form).forEach(function (el) { el.removeAttribute("aria-invalid"); });
-    $$("fieldset[data-invalid]", form).forEach(function (el) { el.removeAttribute("data-invalid"); });
-    if (bad.length) {
-      var order = ["name", "site", "platform", "pace", "care", "timing", "email"];
-      bad.sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); });
-      bad.forEach(function (k) {
-        if (k === "name" || k === "email") f[k].setAttribute("aria-invalid", "true");
-        else $("#fs" + stepOf[k]).setAttribute("data-invalid", "true");
-      });
-      var badMail = !!s.email && !emailOk(s.email);
-      var names = bad.filter(function (k) { return !(k === "email" && badMail); }).map(function (k) { return labels[k]; });
-      var list = names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names.slice(-1) : names[0];
-      err.textContent = !names.length ? "Check your email address so I can reply."
-        : badMail ? "Add " + list + ", and check your email address, so I can reply."
-        : "Add " + list + " so I can reply.";
-      err.hidden = false;
-      var first = bad[0];
-      if (first === "name" || first === "email") f[first].focus();
-      else goStep(stepOf[first]);
-      return;
-    }
-    err.hidden = true;
-
-    var need = needLine(s);
-    var timing = s.timing || "(not given)";
-    var about = "services page";
-    var note = ((form.elements.message && form.elements.message.value) || "").trim();
-    var message = messageText(quote(s), note);
-    var subject = "Enquiry from " + s.name + ": " + need + " (" + about + ")";
-    form.elements.subject.value = subject;
-    var mailBody = message + "\n\nTiming: " + timing + "\n\n— " + s.name + "\n" + s.email;
-    sender.send({
-      btn: btn, err: err, subject: subject, mailBody: mailBody,
-      fields: { name: s.name, email: s.email, need: need, timing: timing, message: message, about: about },
-      formData: function () {
-        var fd = new FormData();
-        fd.append("access_key", keyField ? keyField.value : "");
-        fd.append("subject", subject);
-        fd.append("name", s.name); fd.append("need", need); fd.append("timing", timing);
-        fd.append("email", s.email); fd.append("message", message); fd.append("context", about);
-        return fd;
-      },
-      onSent: function (restore) {
-        restore();
-        done = true; paintFlow(s);
-        paintSent(s);
-        sumBody.hidden = true; sent.hidden = false;
-        showSent();
-      }
-    });
-  });
-
-  var fromCode = applyQ() === true;
-  render();
-  wrapSentence(flow);
-  /* a saved code opens where its answers run out; a fresh visit always opens on step 1 */
-  if (flow) {
-    var s0 = state(), step0 = s0.site && fromCode ? entryStep(s0) : 1;
-    showStep(step0, { initial: true });
-    try { history.replaceState({ svStep: step0, svDepth: (history.state && history.state.svDepth) || 0 }, "", location.pathname + location.search + location.hash); } catch (e) { /* ignore */ }
-  }
 })();
 
 /* Services and landing pages on a phone: the swipe rows of quotes take a keyboard stop each */
