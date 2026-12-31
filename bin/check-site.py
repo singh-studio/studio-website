@@ -26,6 +26,7 @@ Scope: only tracked/site files (root *.html, templates/*.html, website-templates
 when available, else a filesystem walk that still excludes .claude/, _incoming/, and dotfiles/dirs.
 """
 
+import importlib.util
 import os
 import re
 import shutil
@@ -314,10 +315,15 @@ def check_orphans():
     haystack_files = [f for f in ALL_FILES if f.endswith((".html", ".css", ".js"))]
     haystack = "\n".join(read(f) for f in haystack_files)
 
+    spec = importlib.util.spec_from_file_location("build_share", os.path.join(ROOT, "bin/build-share.py"))
+    share = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(share)
+    share_sources = {p for c in share.C.values() for p in (c[4], *c[5].get("pics", ()))}
+
     orphans = []
     for asset in sorted(asset_files):
         basename = os.path.basename(asset)
-        if basename in haystack:
+        if basename in haystack or asset in share_sources:
             continue
         orphans.append(asset)
 
@@ -716,6 +722,12 @@ def main():
     diagonal = re.compile(r"\u2197|\\(?:u|0{0,2})2197|&#(?:x2197|8599);|&nearr;", re.I)
     bad_arrows = [f for f in sorted(ALL_FILES)
                   if f.endswith((".html", ".css", ".js")) and diagonal.search(read(f))]
+    spec = importlib.util.spec_from_file_location("build_share", os.path.join(ROOT, "bin/build-share.py"))
+    share = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(share)
+    wrong = [p for p in [*(c[0] for c in share.C.values()), *share.SAME] if share.with_share(p, read(p)) != read(p)]
+    wrong += [f"assets/img/share/{n}.jpg is missing" for n in share.C if not os.path.exists(os.path.join(ROOT, f"assets/img/share/{n}.jpg"))]
+    record("11. Share pictures", not wrong, ", ".join(wrong) or f"{len(share.C)} pictures")
     record("10. Cross-device link cues", not bad_arrows, ", ".join(bad_arrows))
 
     name_w = max(len(name) for name, _, _ in results) + 2

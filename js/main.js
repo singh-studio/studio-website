@@ -111,7 +111,9 @@ document.addEventListener("click", (e) => {
   panel.setAttribute("aria-label", "Analytics cookies");
   panel.className = "cookie-bar";
   panel.id = "studio-cookie-options";
-  panel.textContent = "Can I use Google Analytics cookies to see which pages you visit?";
+  const ask = document.createElement("p");
+  ask.textContent = "Can I use Google Analytics cookies to see which pages you visit?";
+  panel.appendChild(ask);
   const settings = document.createElement("button");
   settings.type = "button";
   settings.className = "cookie-settings";
@@ -142,13 +144,27 @@ document.addEventListener("click", (e) => {
     actions.appendChild(button);
   }
   panel.appendChild(actions);
-  // Keep consent in the document. Never cover a quote, form or shopping action.
-  const anchor = document.querySelector(".hero, main > header, main > section, .sh-head");
-  if (anchor) anchor.after(panel);
-  else if (footer) footer.before(panel);
+  // A small card that floats at the foot of the screen. It comes early in the page for keyboards.
+  const main = document.querySelector("main");
+  if (main) main.before(panel);
   else document.body.appendChild(panel);
   const saved = choice();
-  panel.hidden = !!saved || !!navigator.globalPrivacyControl;
+  panel.hidden = true;
+  if (!saved && !navigator.globalPrivacyControl) {
+    // Leave the opening alone: slide up once someone starts down the page
+    const show = () => {
+      if (choice()) return stop();
+      const short = document.documentElement.scrollHeight < innerHeight * 1.4;
+      if (!short && scrollY < innerHeight * 0.4) return;
+      // wait while someone is typing, so it never lands on a form they're filling in
+      if (document.activeElement?.matches("input, textarea, select")) return;
+      panel.hidden = false;
+      stop();
+    };
+    const stop = () => removeEventListener("scroll", show);
+    addEventListener("scroll", show, { passive: true });
+    setTimeout(show, 1500);
+  }
   if (saved === "yes") enable();
   window.addEventListener("storage", e => { if (e.key === key && e.newValue !== "yes") disable(); });
 })();
@@ -788,7 +804,7 @@ document.body.classList.add("ready");
     // it steps aside for the footer and the cookie bar, so it never covers either
     const clear = !footer || footer.getBoundingClientRect().top > innerHeight;
     const cookie = document.querySelector(".cookie-bar:not([hidden])")?.getBoundingClientRect();
-    const covered = cookie && cookie.bottom > innerHeight - 96 && cookie.top < innerHeight;
+    const covered = cookie && cookie.right > innerWidth - 96 && cookie.top < innerHeight;
     const long = root.scrollHeight >= innerHeight * 3;
     btn.classList.toggle("on", clear && !covered && long && scrollY > innerHeight * 1.5 && (!touch || up));
   };

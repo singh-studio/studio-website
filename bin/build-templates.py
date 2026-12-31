@@ -522,7 +522,6 @@ def template_page(t):
             '<meta property="og:site_name" content="Singh Studio">',
             '<meta property="og:locale" content="en_NZ">',
             f'<meta property="og:url" content="{url}">',
-            f'<meta property="og:image" content="{SITE}{t["shots"]["desktop"]}.jpg">',
             f'<link rel="canonical" href="{url}">',
             '<meta name="twitter:card" content="summary_large_image">',
             *[x.strip() for x in schema]]

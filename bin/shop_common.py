@@ -6,6 +6,7 @@ prices and checkout links live in bin/shop-data.json.
 """
 import hashlib
 import html
+import importlib.util
 import json
 import pathlib
 import re
@@ -204,7 +205,11 @@ def finish(pages):
     """Write {path: text}, or with --check report what is out of date."""
     check = "--check" in sys.argv[1:]
     stale = []
+    spec = importlib.util.spec_from_file_location("build_share", ROOT / "bin/build-share.py")
+    share = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(share)
     for rel, text in pages.items():
+        text = share.with_share(rel, text)
         path = ROOT / rel
         if path.exists() and path.read_text(encoding="utf-8") == text:
             continue

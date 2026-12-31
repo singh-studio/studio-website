@@ -552,7 +552,6 @@ html.hp:not(.snapping) #work{scroll-margin-top:var(--hdr)}
 
 /* ---------- the new quiet rows ---------- */
 .hp .hero,.hp .work,.hp .what{background:var(--fw)}
-.hp .cookie-bar{margin-block:0}
 
 /* ---------- the real enquiry, on red ---------- */
 .hp .contact{background:var(--fred);color:#fff;padding:12svh var(--pad) 11svh;--bone:#fff;--mute:#ffe3de;--copy:#fff;--red:#fff;--red-text:#fff;--hairline:rgba(255,255,255,.55);--ink:#b92a15;--ink-2:#fff}

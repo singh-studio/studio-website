@@ -185,7 +185,8 @@ def kits_index():
             f'<link rel="canonical" href="{url}">', '<meta property="og:type" content="website">',
             '<meta property="og:site_name" content="Singh Studio">', f'<meta property="og:title" content="{title}">',
             f'<meta property="og:description" content="{desc}">', f'<meta property="og:url" content="{url}">',
-            f'<meta property="og:image" content="{image}">', '<meta name="twitter:card" content="summary_large_image">',
+            f'<meta property="og:image" content="{image}">',
+            '<meta name="twitter:card" content="summary_large_image">',
             ld(crumbs)]
     cards = "\n      ".join(
         card(f"../{k['slug']}/", cover(k, up), k["mount"], k["name"], k["short"], usd(k["price"]),

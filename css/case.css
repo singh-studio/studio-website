@@ -315,7 +315,7 @@
   --bone: var(--inv-fg); --ink: var(--inv-bg);
   --cx-text: color-mix(in srgb, var(--inv-fg) 90%, var(--inv-bg));
   --hairline: color-mix(in srgb, var(--inv-fg) 20%, transparent);
-  border-top: 0 !important;
+  border-top: 1px solid rgba(20, 18, 16, .18);
 }
 .cx-cmp-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-bottom: clamp(1.25rem, 2.5vw, 2rem); }
 .cx-cmp-head .cx-cmp-tabs { margin-bottom: 0; }
@@ -624,3 +624,19 @@ html.in body main.cx .nd-hero-screen { box-shadow: none; border: 1px solid rgba(
 }
 .cx .cx-about + .cx-sec { border-top: 0; }
 .cx .cx-about .cx-fig { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+
+/* ---------- One set of gaps on phones ----------
+   Every bordered box has 24px inside; blocks sit 40px apart. */
+@media (max-width: 760px) {
+  html.in main.cx { --cx-in: 24px; --cx-gap: 40px; }
+  html.in main.cx :is(.cx-facts, .cx-callout, .cx-cta, .cx-glance-grid > div) { padding: var(--cx-in); }
+  html.in main.cx .cx-next-text { padding: 20px var(--cx-in); }
+  html.in main.cx .cx-quote { padding: 0; }
+  html.in main.cx .cx-quote-band { padding-block: 56px; }
+  html.in main.cx .cx-facts { margin-top: calc(var(--cx-overlap) + var(--cx-gap)); }
+  html.in main.cx .cx-hero:has(figcaption) ~ .cx-facts { margin-top: var(--cx-gap); }
+  html.in main.cx .cx-hero ~ .cx-glance { padding-top: var(--cx-gap); }
+  html.in main.cx .cx-sec { padding-block: var(--cx-gap); }
+  html.in main.cx .cx-end-sec { padding-top: var(--cx-gap); }
+  html.in main.cx .cx-end { gap: var(--cx-gap); }
+}

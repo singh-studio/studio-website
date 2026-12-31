@@ -509,9 +509,6 @@ addEventListener('touchstart', arm, { passive: true });
 addEventListener('keydown', e => { if ([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp'].includes(e.key) && !e.target.closest('input,select,textarea,button,a,[role=button],video')) arm(); });
 addEventListener('click', () => { armed = false; }, true);
 addEventListener('scroll', wait, { passive: true });
-/* the analytics note from main.js sits after the statement, clear of the opening move */
-const consent = document.getElementById('studio-cookie-options');
-if (consent) $('.say').after(consent);
 /* a change of height alone, as when a phone's address bar comes and goes, is left to svh */
 let rw = innerWidth, rh = innerHeight, rt;
 addEventListener('resize', () => {
