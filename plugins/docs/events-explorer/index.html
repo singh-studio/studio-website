@@ -1,150 +1,18 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en-NZ">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Events Explorer install guide for Squarespace | Singh Studio</title>
-<meta name="description" content="How to install Events Explorer on Squarespace: it turns your existing events page into a monthly list, calendar, filters, search and maps.">
-<link rel="canonical" href="https://www.singhstudio.co.nz/plugins/docs/events-explorer/">
-  <meta property="og:title" content="Events Explorer install guide for Squarespace">
-  <meta property="og:description" content="How to install Events Explorer on Squarespace: it turns your existing events page into a monthly list, calendar, filters, search and maps.">
-  <meta property="og:image" content="https://www.singhstudio.co.nz/plugins/assets/img/og-events-explorer.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Events Explorer install guide for Squarespace", "description": "How to install Events Explorer on Squarespace: it turns your existing events page into a monthly list, calendar, filters, search and maps.", "url": "https://www.singhstudio.co.nz/plugins/docs/events-explorer/", "inLanguage": "en-NZ", "image": "https://www.singhstudio.co.nz/plugins/assets/img/og-events-explorer.png", "publisher": {"@type": "Organization", "name": "Singh Studio", "url": "https://www.singhstudio.co.nz/"}}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Plugins", "item": "https://www.singhstudio.co.nz/plugins/"}, {"@type": "ListItem", "position": 2, "name": "Install guides", "item": "https://www.singhstudio.co.nz/plugins/docs/"}, {"@type": "ListItem", "position": 3, "name": "Events Explorer", "item": "https://www.singhstudio.co.nz/plugins/docs/events-explorer/"}]}</script>
-<style>
-  :root { --ink: #16140f; --soft: #5f594f; --line: #e2dcd0; --wash: #f6f3ec; --accent: #1f5560; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #fff; color: var(--ink); font: 16.5px/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  main { max-width: 760px; margin: 0 auto; padding: 56px 24px 96px; }
-  .kicker { font: 600 12px/1.2 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
-  h1 { font-size: clamp(34px, 6vw, 48px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 18px; }
-  h2 { font-size: 24px; letter-spacing: -0.01em; margin: 56px 0 14px; padding-top: 24px; border-top: 1px solid var(--line); }
-  h3 { font-size: 17px; margin: 28px 0 8px; }
-  p, li { color: #2b2721; }
-  .lede { font-size: 19px; color: var(--soft); }
-  a { color: var(--accent); }
-  code, kbd { font: 14px/1.4 ui-monospace, "SF Mono", Menlo, monospace; background: var(--wash); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
-  pre { font: 13.5px/1.55 ui-monospace, "SF Mono", Menlo, monospace; background: #16140f; color: #f1ece2; border-radius: 12px; padding: 18px 20px; overflow-x: auto; }
-  ol.steps { counter-reset: s; list-style: none; padding: 0; }
-  ol.steps > li { counter-increment: s; position: relative; padding: 0 0 18px 52px; }
-  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 15px; }
-  .note { background: var(--wash); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin: 20px 0; }
-  .note strong:first-child { display: block; margin-bottom: 4px; }
-  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 12px 0; }
-  th, td { text-align: left; vertical-align: top; padding: 10px 10px 10px 0; border-bottom: 1px solid var(--line); }
-  th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--soft); }
-  td:first-child { white-space: nowrap; }
-  footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; }
-  @media print { pre { white-space: pre-wrap; } h2 { break-before: auto; } a { color: inherit; } }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Squarespace websites | Singh Studio</title>
+  <meta http-equiv="refresh" content="0; url=../../../services/squarespace-websites/">
+  <link rel="canonical" href="https://www.singhstudio.co.nz/services/squarespace-websites/">
+  <meta name="theme-color" content="#0c0b09">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png">
+  <script>(function(){try{var s=localStorage.getItem("ss-theme");var h=+new Intl.DateTimeFormat("en-NZ",{hour:"numeric",hour12:false,timeZone:"Pacific/Auckland"}).format(new Date());document.documentElement.dataset.theme=s||(h>=7&&h<19?"light":"dark")}catch(e){document.documentElement.dataset.theme="dark"}})()</script>
 </head>
 <body>
-<main>
-  <p class="kicker">Events Explorer 1.0 · Install guide</p>
-  <h1>How to install Events Explorer</h1>
-  <p class="lede">Events Explorer reads the Squarespace events page you already keep and turns it into something people can search: a list grouped by month, a month calendar, filters for each kind of event, a search box, maps, and an Add to calendar button on every event. It takes about ten minutes to set up, and the only code you touch is one paste.</p>
-
-  <h2>Before you start</h2>
-  <ul>
-    <li>A Squarespace plan that runs JavaScript. On the current plans that means Core, Plus or Advanced, and on older ones Business, Commerce Basic or Commerce Advanced. The Basic and Personal plans don’t run custom scripts, so Events Explorer can’t work there.</li>
-    <li>An events page made with Squarespace’s own Events page type. It can use the list layout or the calendar layout, and it has to be public, though it doesn’t need to be in your navigation.</li>
-    <li>Squarespace 7.0 or 7.1. Both work.</li>
-  </ul>
-
-  <h2>Install</h2>
-  <ol class="steps">
-    <li>Find your events page’s address. Open the events page on your live site and look at the address bar. If it reads <code>yoursite.org/events</code>, the part you need is <code>/events</code>.</li>
-    <li>Make a page for the explorer. I’d suggest a new page called “What’s on” with your navigation pointing at it. Your events page stays where it is, because it still holds each event’s own page, which the Details buttons link to. Squarespace doesn’t let you add blocks inside an events page itself, so the explorer needs its own page anyway.</li>
-    <li>Add a Code block. Edit the new page, add a block and choose <em>Code</em>. Leave the mode on HTML and switch “Display source” off.</li>
-    <li>Paste. Open <code>paste-into-code-block.html</code> from this download in any text editor (TextEdit or Notepad are fine), copy everything and paste it into the Code block.</li>
-    <li>Point it at your events. Near the top of what you pasted you’ll see <code>data-source="/events"</code>. Change <code>/events</code> to your events page’s address from step 1.</li>
-    <li>Give it room. On Squarespace 7.1, drag the Code block’s handles so it spans the full width of the section. On 7.0 it fills the column it sits in.</li>
-    <li>Save and look at the live page. Squarespace doesn’t run scripts inside the editor, so you’ll see an empty block while editing. Open the page in a private window, or log out, to see your events.</li>
-  </ol>
-  <div class="note"><strong>If the Code block won’t save</strong>The paste is about 120 KB, which Squarespace normally takes without complaint. If yours refuses it, use the second file instead: paste <code>paste-into-code-injection.html</code> into the page’s own settings (Page settings → Advanced → Page Header Code Injection), and put only this line in the Code block: <code>&lt;div data-events-explorer data-source="/events"&gt;&lt;/div&gt;</code></div>
-  <div class="note"><strong>Please don’t paste it into Design → Custom CSS</strong>That panel runs an old style compiler that can’t read modern CSS, and it would break. The Code block (or Code Injection) is the right place.</div>
-
-  <h2>Setting up your events</h2>
-  <p>Events Explorer uses what you already enter for each event. Nothing has to change for it to work, but a few details make every part of it richer.</p>
-  <h3>Categories become the filter chips</h3>
-  <p>Give each event a category in its settings, such as Youth, Community, Prayer or Services. A row of chips appears above the list as soon as your events use two or more categories, and each chip shows how many events it holds. Visitors can share a filtered view too, because the address changes to something like <code>?events=cat/youth</code>.</p>
-  <h3>Locations and maps</h3>
-  <p>Fill in the Location section of each event: the venue name, the street address and the town. Events Explorer shows the venue and town on each event with a Map link, which opens Google Maps (or Apple Maps, if you choose that below) at the street address. With no street address it uses the pin on the event’s map instead.</p>
-  <p>A new Squarespace event starts with its map pin in New York. If you never set a location, Events Explorer recognises that pin and leaves the location off, so nobody gets sent to Manhattan for your Tuesday prayer meeting. The setup check tells you how many events are like this.</p>
-  <p>For an online event, put “Online” or “Zoom” in the venue name and leave the street address empty. It shows without a map link, and visitors in other time zones also see the time where they are.</p>
-  <h3>Times and dates</h3>
-  <p>Every time shows in your site’s own time zone, which you set under Settings → Language &amp; Region. An evening service in Auckland always reads 7pm, wherever the person reading it lives. When a visitor’s computer is in a different zone, the time gets a short label such as NZDT so there’s no confusion.</p>
-  <p>Squarespace has no “all day” switch, so the usual way to mark one is to start the event at 12:00am and end it at 11:59pm. Events Explorer reads that as all day. An event that ends on a later date shows as a range, like 13–15 November, or Fri 5pm – Sun 2pm for a camp.</p>
-  <h3>Images</h3>
-  <p>The thumbnail image you add in each event’s settings shows beside the event in the list. Events without one show without a picture.</p>
-  <h3>List or calendar layout</h3>
-  <p>Squarespace’s events page has a list layout and a calendar layout. With the list layout, every event arrives in a single request, so the explorer is ready almost at once. The calendar layout only shares one month at a time, so Events Explorer loads this month and the five after it, then fetches other months as visitors move through the calendar or open past events. Both work, but if you’re choosing, the list layout is quicker.</p>
-
-  <h2>Run the setup check</h2>
-  <p>Add <code>?events=check</code> to the end of your explorer page’s address, for example <code>yoursite.org/whats-on?events=check</code>. A panel appears above the events showing how many upcoming and past events it found, how many have a location, a map link and an image, which categories you use, which time zone it’s using, and how long it took to load. Underneath is a short list of anything worth fixing. Visitors never see this panel unless they type that address themselves.</p>
-
-  <h2>Options</h2>
-  <p>Everything is set with attributes on the <code>&lt;div&gt;</code> line. You only need the ones you want to change.</p>
-  <table>
-    <tr><th>Attribute</th><th>What it does</th></tr>
-    <tr><td><code>data-source</code></td><td>Your events page’s address. Required. <code>/events</code></td></tr>
-    <tr><td><code>data-start</code></td><td>The view that opens first: <code>list</code> (default) or <code>month</code>.</td></tr>
-    <tr><td><code>data-when</code></td><td>The time range the list opens on: <code>upcoming</code> (default, everything still to come), <code>week</code>, <code>month</code> or <code>3months</code>.</td></tr>
-    <tr><td><code>data-per-page</code></td><td>How many events show before a “Show more” button. Default <code>12</code>, anything from 4 to 100.</td></tr>
-    <tr><td><code>data-accent</code></td><td>A colour for buttons, chips and today’s date, if you’d rather not use your site’s button colour, e.g. <code>#1f5560</code>.</td></tr>
-    <tr><td><code>data-past</code></td><td><code>off</code> hides past events everywhere: no Past events button, and the month calendar starts at this month.</td></tr>
-    <tr><td><code>data-map</code></td><td><code>google</code> (default), <code>apple</code> or <code>off</code> for no map links.</td></tr>
-    <tr><td><code>data-cache</code></td><td><code>off</code> stops the explorer remembering your events between visits. Leave it on unless I’ve asked you to change it.</td></tr>
-  </table>
-  <p>An explorer that opens on the month calendar, hides past events and uses Apple Maps looks like this:</p>
-  <pre tabindex="0">&lt;div data-events-explorer data-source="/events" data-start="month" data-past="off" data-map="apple"&gt;&lt;/div&gt;</pre>
-  <h3>Links you can share</h3>
-  <p>The address changes as people use the explorer, so any view can be bookmarked or shared: <code>?events=cat/youth</code> for one category, <code>?events=month/2026-11</code> for a month, <code>?events=past</code> for past events, and <code>?events=when/week</code> for this week. The browser’s Back button steps back through them.</p>
-
-  <h3>Changing the wording</h3>
-  <p>Every label can be changed, which is handy for other languages or your own way of saying things. Put this in the Code block <em>above</em> the rest of the paste and change only the lines you want:</p>
-  <pre tabindex="0">&lt;script&gt;
-window.EventsExplorerStrings = {
-  search: 'Search our events',
-  upcoming: 'Coming up',
-  past: 'Past events',
-  calendar: 'Calendar',
-  add: 'Add to my calendar',
-  details: 'More info',
-  today: 'Today',
-  now: 'On now',
-  noneUpcoming: 'Nothing is booked in just yet. Check back soon!'
-};
-&lt;/script&gt;</pre>
-  <p>Dates and month names follow your site’s language setting automatically.</p>
-
-  <h2>Troubleshooting</h2>
-  <h3>The block is empty while I’m editing</h3>
-  <p>That’s normal. Squarespace doesn’t run scripts in the editor. Check the live page in a private window.</p>
-  <h3>“The events couldn’t be loaded”</h3>
-  <p>Open the page with <code>?events=check</code> on the end and the panel will tell you why. It’s nearly always one of three things: <code>data-source</code> doesn’t match the events page’s address exactly, the events page is password protected or members-only, or the address points at a blog or an ordinary page instead of an events page.</p>
-  <h3>The times are an hour or a day out</h3>
-  <p>Check your site’s time zone under Settings → Language &amp; Region. Events Explorer shows every time in that zone. If it was set wrongly when the events were entered, the times inside Squarespace are wrong too, so fix the zone first and then check one event in the editor.</p>
-  <h3>An event has no map link, or the map goes to the wrong place</h3>
-  <p>The map link uses the street address in the event’s Location settings, and the pin when there’s no street address. Add the street and town, and drag the pin onto the venue if it has drifted. An event whose pin is still in New York shows without a location until you set one.</p>
-  <h3>The category chips are missing</h3>
-  <p>They appear once your events use two or more categories. The setup check lists the categories it found.</p>
-  <h3>Add to calendar downloads a file</h3>
-  <p>That’s the .ics option, which is how Apple Calendar and Outlook add events. On an iPhone, tap the file and choose Add to Calendar. On a computer, open the downloaded file and your calendar app takes it from there. The Google Calendar option opens Google Calendar in a new tab instead.</p>
-  <h3>The setup check doesn’t appear on my events page</h3>
-  <p>On the calendar layout, Squarespace sends visitors from your events page to its own calendar address and drops anything else from the address, including <code>?events=check</code>. Put the explorer on its own page, as in the install steps, and the check works there.</p>
-  <h3>The filter bar hides under my header when I scroll</h3>
-  <p>The explorer looks for anything pinned to the top of the window and sits underneath it, which works on every template I’ve tested. If yours is different, email me the page address and I’ll take a look.</p>
-  <h3>New events don’t appear straight away</h3>
-  <p>The explorer checks for changes on every visit with one quick request, and refreshes its copy when your events page changes. If a visitor’s browser blocks storage, it loads your events fresh each time.</p>
-  <h3>Squarespace 7.0 with Ajax loading</h3>
-  <p>Some 7.0 templates load pages without a full refresh. The explorer listens for that, but if it only appears after a reload, turn off Ajax loading under Design → Site Styles.</p>
-
-  <h2>Updates and help</h2>
-  <p>Updates for the 1.x versions are free. When one comes out you’ll get an email with the new files, and you replace the old paste with the new one. Your settings live on the <code>&lt;div&gt;</code> line, so keep that line.</p>
-  <p>If you get stuck, email <a href="mailto:kris@singhstudio.co.nz">kris@singhstudio.co.nz</a> with your page address and what you’re seeing. It helps to include a screenshot of the <code>?events=check</code> panel.</p>
-
-  <footer>Events Explorer is made by Singh Studio in Aotearoa New Zealand. The licence is in LICENSE.txt: one website per single-site licence, or any number of websites with the unlimited licence.</footer>
-</main>
+  <main style="font-family: system-ui, sans-serif; padding: 4rem 1.5rem;">
+    <p><a href="../../../services/squarespace-websites/">The Squarespace plugins aren’t on sale at the moment. Go to Squarespace websites.</a></p>
+  </main>
 </body>
 </html>

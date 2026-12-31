@@ -1,8 +1,8 @@
 """The parts every shop page shares: the site frame copied from templates.html,
-the slim shop bar, the cards and the buying panel.
+and the cards.
 
-Used by build-shop.py, build-templates.py and build-products.py. Product facts,
-prices and checkout links live in bin/shop-data.json.
+Used by build-templates.py. The mount colours live in bin/shop-data.json. The plugin
+shop and its builders are in git at the tag plugin-shop-parked.
 """
 import hashlib
 import html
@@ -14,8 +14,6 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://www.singhstudio.co.nz/"
-DOWNLOADS = "https://app.lemonsqueezy.com/my-orders"
-FINE = "Paid once, in US dollars. Tax is added at checkout if it applies. Digital purchases aren’t refundable."
 
 shop = json.loads((ROOT / "bin/shop-data.json").read_text(encoding="utf-8"))
 
@@ -33,10 +31,6 @@ def one(pattern, text, what):
     if not m:
         raise SystemExit(f"shop build: could not find {what}")
     return m.group(1)
-
-
-def usd(n):
-    return f"US${n:,}"
 
 
 def ld(obj):
@@ -57,24 +51,6 @@ def deeper(fragment, up):
                   lambda m: f'{m.group(1)}="{up}{m.group(2)}"', fragment)
 
 
-def bar(current, up):
-    """current is templates or plugins; "" for the shop front."""
-    links = [("templates", "Templates", "templates.html"), ("plugins", "Plugins", "plugins/")]
-    here = "".join(f'<a href="{up}{href}"' + (' aria-current="page"' if k == current else "") + f">{name}</a>"
-                   for k, name, href in links)
-    help_name = {"plugins": "Plugin", "templates": "Template"}.get(current, "Order")
-    return f'''<nav class="sh-bar" aria-label="Shop">
-      <div class="sh-bar-in">
-        <div class="sh-bar-set">{here}</div>
-        <details class="sh-orders"><summary>Orders &amp; help</summary>
-          <div><p>Use the email address you used at checkout to find your files.</p>
-          <a href="{DOWNLOADS}" target="_blank" rel="noopener">Your downloads</a>
-          <a class="sh-support" href="{up}index.html?about=shop%20support%20-%20{help_name.replace(' ', '%20')}#contact">Ask about an order</a></div>
-        </details>
-      </div>
-    </nav>'''
-
-
 def card(href, art, mount, title, sub, price="", attrs=""):
     price = f'<span class="sh-price">{price}</span>' if price else ""
     return f'''<a class="sh-card" href="{href}"{attrs}>
@@ -90,10 +66,6 @@ def screen(template_id, up, eager=False, first=False):
     return (f'<img class="sh-screen" src="{base}.webp" srcset="{base}-560.webp 560w, {base}.webp 900w" '
             f'sizes="(max-width: 700px) 72vw, (max-width: 1099px) 35vw, (max-width: 1700px) 24vw, 420px" alt="" width="900" height="1055" '
             f'loading="{load}"{priority} decoding="async">')
-
-
-def drawing(plugin):
-    return plugin["drawing"].replace('class="draw"', 'class="sh-draw"', 1)
 
 
 # ---------- The frame ----------
@@ -153,43 +125,6 @@ def page(up, head, main, extra_css=(), scripts=("js/accordion.js", "js/main.js",
 '''
 
 
-# ---------- The buying panel ----------
-def buy_data(slugs, up):
-    """What js/shop.js needs for the products that can be bought on a page."""
-    out = {}
-    for p in shop["plugins"]:
-        if p["slug"] in slugs:
-            out[p["slug"]] = {"name": p["name"], "kind": "plugin", "one": p["one"], "many": p["many"],
-                              "checkout": p["checkout"], "pics": [f"{up}shop/assets/stills/plugin-{p['slug']}.webp"],
-                              "steps": p["steps"], "docs": f"{up}plugins/docs/{p['slug']}/"}
-    b = shop["bundle"]
-    if "bundle" in slugs:
-        out["bundle"] = {"name": b["name"], "kind": "bundle", "one": b["one"], "many": b["many"],
-                         "checkout": b["checkout"],
-                         "pics": [f"{up}shop/assets/stills/plugin-{p['slug']}.webp" for p in shop["plugins"]],
-                         "docs": f"{up}plugins/docs/"}
-    return out
-
-
-def panel(slugs, up):
-    data = {"items": buy_data(slugs, up), "plans": shop["plans"], "fine": FINE}
-    blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    return f'''
-    <dialog class="sh-panel" id="shPanel" aria-labelledby="shPanelTitle">
-      <div class="sh-panel-in">
-        <div class="sh-panel-top"><h2 id="shPanelTitle" tabindex="-1">Buy</h2><button type="button" class="sh-close" data-close>Close</button></div>
-        <div class="sh-panel-body" id="shPanelBody"></div>
-      </div>
-    </dialog>
-    <script type="application/json" id="shData">{blob}</script>'''
-
-
-def buy_link(slug, checkout, label, price, cls="sh-btn sh-btn-red"):
-    """A real link to the single-licence checkout, so buying works without JavaScript."""
-    return f'<a class="{cls}" href="{checkout["single"]}" data-buy="{slug}" data-price="{price}">{label}</a>'
-
-
-# ---------- Writing ----------
 def finish(pages):
     """Write {path: text}, or with --check report what is out of date."""
     check = "--check" in sys.argv[1:]

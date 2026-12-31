@@ -837,8 +837,7 @@ document.addEventListener("touchstart", () => {}, { passive: true });
     [/\/(websites|signature|experience|estimate|website-templates)(\/|$)|\/templates\.html$/, "Websites"],
     [/\/ndcu(\/|$)/, "Work"],
     [/\/kris\.html$/, "Kris"],
-    [/\/not-for-profit-websites(\/|$)/, "Websites"],
-    [/\/(shop|plugins)(\/|$)/, "Shop"]
+    [/\/not-for-profit-websites(\/|$)/, "Websites"]
   ];
   const section = sections.find(([pattern]) => pattern.test(location.pathname));
   document.querySelectorAll(".nav-links a, .menu-links a.m-row").forEach((a) => {

@@ -16,7 +16,6 @@ C = {
  "websites": ("websites/index.html", "fan", "Websites", "Designed, written and built in Wellington", None, {"pics": [T % "chapel", "signature/screens/margin-home.webp", T % "pass"]}),
  "guide-website-costs": ("guides/website-costs-nz/index.html", "bars", "What a website costs in New Zealand", "A buyer’s guide", None, {}),
  "ready-made": ("templates.html", "fan", "Website templates", "Ready-made sites, set up with your content", None, {"pics": [T % "commons", T % "lodge", T % "counter"]}),
- "shop": ("shop/index.html", "fan", "Shop", "Website templates and plugins", None, {"pics": [T % "folio", T % "storefront", T % "edition"]}),
  "signature": ("signature/index.html", "shot", "Signature", "An original website, designed around you", "signature/screens/margin-home.webp", {"dark": 1}),
  "experience": ("experience/index.html", "photo", "Experience", "Custom interactive websites", "assets/img/home/lamp-wide-on.webp", {"pos": "70% 60%", "noscrim": 1}),
  "work": ("work.html", "photo", "The work", "Websites, apps, audio and photography", "assets/img/home/bridge-2560.webp", {"pos": "50% 62%"}),

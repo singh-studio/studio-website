@@ -9,7 +9,7 @@ the Sites package below, bin/shop-data.json, or css/shop.css, js/shop.js:
 
 templates.html keeps its own head, nav and footer; only the parts between the
 build markers are written. The template pages copy that head, nav and footer.
-The shop bar, cards and mount colours come from bin/shop_common.py and
+The cards and mount colours come from bin/shop_common.py and
 bin/shop-data.json. Entries with status "soon" build no page and are counted
 nowhere (their keywords still narrow the grid for old ?for= links).
 """
@@ -129,8 +129,6 @@ def package(pages, feature):
 
 
 weeks = "About 2 to 3 weeks"
-
-plugins = {p["slug"]: (p["name"], p["one"]) for p in shop["plugins"]}
 
 WORDS = "no one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen".split()
 count = len(live)
@@ -452,15 +450,6 @@ def template_page(t):
         sections.append(f'''      <section aria-labelledby="txColours"><h2 class="tx-h2" id="txColours">Colourways</h2>
         <ul class="tx-swatches">
 {chr(10).join(sw)}
-        </ul>
-      </section>''')
-    if t["pairs"]:
-        rows = "\n".join(
-            f'          <li><a class="tx-a" href="{up}plugins/{s}/">{esc(plugins[s][0])}</a> <span>US${plugins[s][1]} for one site</span></li>'
-            for s in t["pairs"])
-        sections.append(f'''      <section aria-labelledby="txPlugins"><h2 class="tx-h2" id="txPlugins">Plugins that suit it</h2>
-        <ul class="tx-list-lines">
-{rows}
         </ul>
       </section>''')
     sections.append(f'''      <section aria-labelledby="txNot"><h2 class="tx-h2" id="txNot">Not included</h2>

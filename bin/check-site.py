@@ -16,11 +16,8 @@ Checks:
   6. Tag balance         — HTMLParser stack-based balance check per page.
   7. node --check        — syntax-checks the site's JS files (skipped w/ warning if node absent).
   8. Template demos     — every page under templates/ has its own title and is noindex.
-  9. Shop pages         — bin/build-shop.py, build-templates.py, build-products.py and build-help.py each have
-                           nothing left to write (--check). shop/index.html is
-                           held to checks 1, 3, 4 and 6 like templates.html;
-                           the plugin pages to 1, 3 and 6 (their
-                           head tags are the ones they have always had).
+  9. Template pages      — bin/build-templates.py has nothing left to write (--check). The shop and plugin
+                           addresses are redirects while nothing is on sale.
 
 Scope: only tracked/site files (root *.html, templates/*.html, website-templates/, css/, js/, assets/), via `git ls-files`
 when available, else a filesystem walk that still excludes .claude/, _incoming/, and dotfiles/dirs.
@@ -28,6 +25,7 @@ when available, else a filesystem walk that still excludes .claude/, _incoming/,
 
 import importlib.util
 import os
+import pathlib
 import re
 import shutil
 import subprocess
@@ -45,12 +43,8 @@ NON_NAV_PAGES = {"404.html", "home.html", "together.html", "thoughts.html", "tho
 # not-for-profit-websites/). Like together.html they are scanned for links and tag balance but
 # are not nav pages and not indexable.
 REDIRECT_HTML = ("charity-websites/index.html", "web-design-wellington/index.html", "services/podcast-production/index.html",
-                 "shop/document-kits/index.html", "shop/small-charity-impact-kit/index.html",
-                 "shop/website-handover-kit/index.html", "shop/community-event-sponsorship-kit/index.html", "shop/licences/index.html")
-
-# The plugin store's own sitemap, merged into sitemap.xml (see check 5).
-STORE_SITEMAP = "plugins/sitemap-plugins.xml"
-SHOP_SITEMAP = "shop/sitemap-shop.xml"
+                 # the shop and the plugin pages, off sale since 1 January 2027 (git tag plugin-shop-parked)
+                 *(p.relative_to(pathlib.Path(ROOT)).as_posix() for d in ("shop", "plugins") for p in pathlib.Path(ROOT, d).rglob("*.html")))
 
 # Directories never scanned for "site" content (tooling, drafts, VCS internals).
 EXCLUDE_DIRS = {".git", ".claude", "_incoming", "node_modules"}
@@ -134,20 +128,14 @@ SERVICES_HTML = sorted(
 # One page per website template, written by bin/build-templates.py.
 WEBSITE_TEMPLATE_HTML = sorted(f for f in ALL_FILES if re.fullmatch(r"website-templates/[^/]+/index\.html", f))
 REDIRECT_PAGES = sorted(f for f in ALL_FILES if f in REDIRECT_HTML)
-# The shop front (bin/build-shop.py).
-SHOP_HTML = [f for f in ALL_FILES if f in ("shop/index.html",)]
-# Plugin pages (bin/build-products.py) and plugin help pages (bin/build-help.py). Listed in the store sitemaps.
-PRODUCT_HTML = sorted(f for f in ALL_FILES if re.fullmatch(
-    r"plugins/(index\.html|(bundle|team-directory|resource-library|events-explorer|sermon-shelf|giving-kit|service-times)/index\.html)"
-    r"|plugins/(changelog|docs|guides|licence|privacy|support)/index\.html|plugins/guides/[a-z-]+/index\.html", f))
 # The website offer (the hub and the two larger packages), the NDCU case study and the privacy page.
 OFFER_HTML = [f for f in ALL_FILES if f in ("websites/index.html", "signature/index.html", "experience/index.html", "ndcu/index.html", "privacy/index.html", "guides/website-costs-nz/index.html")]
 # The estimate, the demos and the concept shows stay out of search: links, tag balance and noindex.
 UNLISTED_HTML = sorted(f for f in ALL_FILES if f.endswith(".html") and f.startswith(("estimate/", "demo/", "shows/")))
-ALL_HTML = (ROOT_HTML + TEMPLATE_HTML + SERVICES_HTML + WEBSITE_TEMPLATE_HTML + SHOP_HTML + PRODUCT_HTML + REDIRECT_PAGES
+ALL_HTML = (ROOT_HTML + TEMPLATE_HTML + SERVICES_HTML + WEBSITE_TEMPLATE_HTML + REDIRECT_PAGES
             + OFFER_HTML + UNLISTED_HTML)
-INDEXABLE_PAGES = sorted([f for f in ROOT_HTML if f not in NON_NAV_PAGES] + SERVICES_HTML + WEBSITE_TEMPLATE_HTML + SHOP_HTML + OFFER_HTML)
-NAV_PAGES = INDEXABLE_PAGES + PRODUCT_HTML
+INDEXABLE_PAGES = sorted([f for f in ROOT_HTML if f not in NON_NAV_PAGES] + SERVICES_HTML + WEBSITE_TEMPLATE_HTML + OFFER_HTML)
+NAV_PAGES = INDEXABLE_PAGES
 
 results = []  # list of (check_name, ok: bool, detail: str)
 
@@ -363,12 +351,12 @@ def extract_labels(block_html):
     return labels
 
 
-EXPECTED_NAV = ["Work", "Websites", "Services", "Kris"]  # Shop lives in the footer only
+EXPECTED_NAV = ["Work", "Websites", "Services", "Kris"]
 EXPECTED_MENU = ["Work", "Websites", "Services", "Kris", "Get in touch"]
-EXPECTED_FOOTER = ["Website options", "Not-for-profits", "Squarespace", "Website care", "Fix and refresh",
+EXPECTED_FOOTER = ["Website options", "Website templates", "Not-for-profits", "Squarespace", "Website care", "Fix and refresh",
                    "Communications", "AI and apps", "Film and photography", "Audio",
-                   "Work", "Kris", "Shop", "Contact"]
-EXPECTED_PHONE_FOOTER = ["Work", "Websites", "Services", "Shop", "Kris", "Contact"]
+                   "Work", "Kris", "Contact"]
+EXPECTED_PHONE_FOOTER = ["Work", "Websites", "Services", "Templates", "Kris", "Contact"]
 
 
 def check_nav_consistency():
@@ -545,18 +533,10 @@ def check_sitemap():
             problems.append(f"sitemap.xml does not parse: {err}")
         else:
             count = count_sitemap_urls(text)
-            # The plugin store (plugins/) is generated by Plugins/store/build-store.mjs, which
-            # lists its own indexable pages in plugins/sitemap-plugins.xml; those are merged in.
-            store = count_sitemap_urls(read(STORE_SITEMAP)) if STORE_SITEMAP in ALL_FILES_SET else 0
-            store += count_sitemap_urls(read(SHOP_SITEMAP)) if SHOP_SITEMAP in ALL_FILES_SET else 0
-            # the shop front is already an indexable page, so don't count them twice.
-            if SHOP_HTML and SHOP_SITEMAP in ALL_FILES_SET:
-                store -= sum(read(SHOP_SITEMAP).count(f"<loc>{CANONICAL_HOST}{p[:-len('index.html')]}</loc>") for p in SHOP_HTML)
-            expected = len(INDEXABLE_PAGES) + store
+            expected = len(INDEXABLE_PAGES)
             if count != expected:
                 problems.append(
-                    f"sitemap.xml has {count} <url> entries, expected {expected} "
-                    f"(indexable page count plus {store} plugin store pages)"
+                    f"sitemap.xml has {count} <url> entries, expected {expected}"
                 )
 
     ok = not problems
@@ -672,14 +652,14 @@ def check_unlisted():
 
 
 # ========================================================================================
-# Check 9 — the shop page is current
+# Check 9 — the template pages are current
 # ========================================================================================
 
 def check_shop_current():
     runs = [subprocess.run([sys.executable, f"bin/{name}.py", "--check"], cwd=ROOT, capture_output=True, text=True)
-            for name in ("build-shop", "build-templates", "build-products", "build-help")]
+            for name in ("build-templates",)]
     ok = all(p.returncode == 0 for p in runs)
-    record("9. Shop pages are current", ok, "\n".join((p.stdout + p.stderr).strip() for p in runs))
+    record("9. Template pages are current", ok, "\n".join((p.stdout + p.stderr).strip() for p in runs))
 
 
 # ========================================================================================
