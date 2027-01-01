@@ -31,7 +31,7 @@ C = {
  "not-for-profit": ("not-for-profit-websites/index.html", "shot", "Not-for-profit websites", "", T % "commons", {}),
  "case-amplify": ("case-amplify.html", "shot", "Amplify", "Conference website", W % "amplify", {}),
  "case-bearers": ("case-bearers.html", "photo", "Bearers", "Worship albums", W % "bearers", {"pos": "50% 50%", "right": 1, "contain": 1}),
- "case-butterfly": ("case-butterfly.html", "photo", "Butterfly Builds", "Website and words", W % "butterfly", {"pos": "100% 40%"}),
+ "case-butterfly": ("case-butterfly.html", "photo", "Butterfly Builds", "Website and project gallery", W % "butterfly", {"pos": "100% 40%"}),
  "case-futurepartners": ("case-futurepartners.html", "shot", "Future Partners", "Website", W % "futurepartners", {}),
  "case-noted-known": ("case-littlethings.html", "app", "Noted &amp; Known", "An iPhone app", W % "littlethings", {}),
  "case-tino-taonga": ("case-nextgen.html", "shot", "Tino Taonga", "Website for Salvation Army Next Gen", W % "nextgen", {}),

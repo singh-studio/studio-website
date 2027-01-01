@@ -1053,7 +1053,7 @@ const makeEnquirySender = (form) => {
     [/podcast|audio/i, "audio or music", "Who are you recording, and what help do you need?"],
     [/communications/i, "help with strategy and comms", "Who do you need to reach, and what do you want them to do?"],
     [/template/i, "a template build"],
-    [/website|case$/i, "a new website"]
+    [/website|case( study)?$/i, "a new website"]
   ];
   const prompt = prompts.find(([pattern]) => pattern.test(about));
   const applyAbout = () => { if (prompt) f.need.value = prompt[1]; };
