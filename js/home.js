@@ -404,11 +404,11 @@ if (motion && 'IntersectionObserver' in window) {
 }
 /* the app's own lettering is fetched only as its screen comes near */
 new IntersectionObserver(([e], o) => { if (e.isIntersecting) { e.target.classList.add('near'); o.disconnect(); } }, { rootMargin: '600px' }).observe($('.nk-art'));
-/* ---------- the Tino Taonga recording: plays once when it is mostly in view ---------- */
+/* ---------- the Tino Taonga animation: under five seconds, plays once when it is mostly in view ---------- */
 (() => {
   const box = $('.wk-tt .wk-media'), v = box && $('video', box), again = box && $('.wk-again', box);
   if (!v || !motion || navigator.connection?.saveData || !('IntersectionObserver' in window)) return;
-  const play = () => { if (!v.src) v.src = v.dataset.src; again.hidden = true; v.currentTime = 0; v.play().catch(() => { again.hidden = false; }); };
+  const play = () => { if (!v.src) v.src = matchMedia('(max-width: 800px)').matches ? v.dataset.srcSm : v.dataset.src; again.hidden = true; v.currentTime = 0; v.play().catch(() => { again.hidden = false; }); };
   v.addEventListener('playing', () => box.classList.add('on'));
   v.addEventListener('ended', () => { again.hidden = false; });
   again.addEventListener('click', play);

@@ -65,6 +65,7 @@
   let turn = 0, fade = null;
   const paint = (source) => {
     img.src = source.src;
+    img.width = source.getAttribute("width"); img.height = source.getAttribute("height");
     img.alt = source.alt;
     counter.textContent = `${String(current + 1).padStart(2, "0")} / ${String(frames.length).padStart(2, "0")}`;
   };
