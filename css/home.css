@@ -91,15 +91,18 @@ html.hp{background:#ebe8e5;color-scheme:light}
 }
 /* ---------- the full screens: thirteen of them, one stack ---------- */
 .hp .skills{position:relative}
-.hp main :is(.skill,.wk){--room:max(24px,var(--pad));--foot:24px;--under:var(--foot);position:relative;display:flex;flex-direction:column;min-height:calc(100svh - var(--hdr));padding:1svh var(--room) var(--under)}
+.hp main :is(.skill,.wk){--room:max(24px,var(--pad));--foot:24px;--under:var(--foot);--lead:clamp(24px,5.3svh,40px);position:relative;display:flex;flex-direction:column;min-height:calc(100svh - var(--hdr));padding:var(--lead) var(--room) var(--under)}
 .hp.snap main .skill{--under:calc(var(--foot) + var(--lvh,100lvh) - var(--svh,100svh))}
-@media (min-width:761px) and (min-height:521px){.hp main :is(.skill,.wk){--room:max(48px,var(--pad));--foot:max(48px,6svh)}}
+@media (min-width:761px) and (min-height:521px){.hp main :is(.skill,.wk){--room:max(48px,var(--pad));--foot:max(48px,6svh);--lead:var(--foot)}}
+@media (min-width:761px) and (min-height:521px) and (max-height:720px){.hp main :is(.skill,.wk){--lead:clamp(18px,calc(26svh - 138px),48px);--huge:min(16.8vw,26svh)}}
 .hp .w-sites,.hp .sk-comms{background:var(--fwm);color:var(--fi)}
 .hp .w-sig{background:#1a1613;color:#fff}
 .hp .w-exp{background:#100c0a;color:#fff}
 .hp .sk-ai{background:var(--fi);color:var(--fc)}
 .hp main .skill.pic{background:#171310;color:#fff;isolation:isolate}
-.hp .wordbox{flex:none;position:relative;z-index:2;height:calc(var(--huge)*1.14);margin-left:calc(var(--huge)*-.045)}
+.hp .wordbox{flex:none;position:relative;z-index:2;height:calc(var(--huge)*1.01);margin-left:calc(var(--huge)*-.045)}
+/* one starting line: --lead is the space from the top of a panel to the top of the letters, whatever their size */
+.hp .wordbox h2:not(.kicker){margin-top:calc(7px - .183em)}
 .hp .wordbox h2,.hp .word{font-size:var(--huge);font-weight:800;letter-spacing:var(--ls-huge);line-height:1;white-space:nowrap;width:max-content}
 .hp .sk-pic{position:relative;overflow:hidden;min-height:0}
 .hp .sk-copy{position:relative;z-index:2;flex:none;margin-top:auto}
@@ -202,16 +205,16 @@ html.hp{background:#ebe8e5;color-scheme:light}
 /* photography, sound and film: the picture behind, darkened only where the words are */
 .hp main .pic .sk-pic{position:absolute;inset:0;z-index:-1;margin:0}
 .hp .pic .sk-pic>img,.hp .pic .sk-pic picture>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
-.hp .pic .sk-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,8,6,.6),rgba(10,8,6,.45) calc(var(--huge)*1.1),rgba(10,8,6,0) calc(var(--huge)*1.9)),linear-gradient(to top,rgba(10,8,6,.92),rgba(10,8,6,.76) calc(var(--under) + 120px),rgba(10,8,6,0) calc(var(--under) + 250px))}
+.hp .pic .sk-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,8,6,.6),rgba(10,8,6,.45) calc(var(--huge)*1.1 + var(--lead)),rgba(10,8,6,0) calc(var(--huge)*1.9 + var(--lead))),linear-gradient(to top,rgba(10,8,6,.92),rgba(10,8,6,.76) calc(var(--under) + 120px),rgba(10,8,6,0) calc(var(--under) + 250px))}
 .hp main .skill.sk-photo{background:#10120b}
 /* the photograph fills the screen, held to the top so the walker's head stays below the type and only the water is lost */
 .hp main .sk-photo .sk-pic{container-type:size}
 .hp .sk-photo .sk-pic picture>img{object-position:50% 35%}
-.hp .pic.sk-photo .sk-pic::after{background:linear-gradient(rgba(10,11,7,.5),rgba(10,11,7,.3) calc(var(--huge)*1.3),rgba(10,11,7,0) calc(var(--huge)*2.2)),linear-gradient(to top,rgba(10,11,7,.92),rgba(10,11,7,.76) calc(var(--under) + 130px),rgba(10,11,7,0) calc(var(--under) + 270px))}
-@media (min-aspect-ratio:1/1){.hp .pic.sk-photo .sk-pic::after{background:linear-gradient(rgba(10,11,7,.5),rgba(10,11,7,.3) calc(var(--huge)*1.3),rgba(10,11,7,0) calc(var(--huge)*2.2)),linear-gradient(90deg,rgba(10,11,7,.55),rgba(10,11,7,.45) 26%,rgba(10,11,7,0) 48%),linear-gradient(to top,rgba(10,11,7,.92),rgba(10,11,7,.76) calc(var(--under) + 130px),rgba(10,11,7,0) calc(var(--under) + 270px))}}
+.hp .pic.sk-photo .sk-pic::after{background:linear-gradient(rgba(10,11,7,.5),rgba(10,11,7,.3) calc(var(--huge)*1.3 + var(--lead)),rgba(10,11,7,0) calc(var(--huge)*2.2 + var(--lead))),linear-gradient(to top,rgba(10,11,7,.92),rgba(10,11,7,.76) calc(var(--under) + 130px),rgba(10,11,7,0) calc(var(--under) + 270px))}
+@media (min-aspect-ratio:1/1){.hp .pic.sk-photo .sk-pic::after{background:linear-gradient(rgba(10,11,7,.5),rgba(10,11,7,.3) calc(var(--huge)*1.3 + var(--lead)),rgba(10,11,7,0) calc(var(--huge)*2.2 + var(--lead))),linear-gradient(90deg,rgba(10,11,7,.55),rgba(10,11,7,.45) 26%,rgba(10,11,7,0) 48%),linear-gradient(to top,rgba(10,11,7,.92),rgba(10,11,7,.76) calc(var(--under) + 130px),rgba(10,11,7,0) calc(var(--under) + 270px))}}
 @media (max-aspect-ratio:1/1){
   .hp .sk-photo .sk-pic picture>img{--h:max(100cqh,calc((var(--huge)*1.2 + 200px)/.417));bottom:auto;height:var(--h);object-position:92% 0}
-  .hp .pic.sk-photo .sk-pic::after{background:linear-gradient(rgba(10,11,7,.55),rgba(10,11,7,.3) calc(var(--huge)*1.3),rgba(10,11,7,0) calc(var(--huge)*2.2)),linear-gradient(to top,rgba(10,11,7,.92),rgba(10,11,7,.76) calc(var(--under) + 130px),rgba(10,11,7,0) calc(var(--under) + 270px))}
+  .hp .pic.sk-photo .sk-pic::after{background:linear-gradient(rgba(10,11,7,.55),rgba(10,11,7,.3) calc(var(--huge)*1.3 + var(--lead)),rgba(10,11,7,0) calc(var(--huge)*2.2 + var(--lead))),linear-gradient(to top,rgba(10,11,7,.92),rgba(10,11,7,.76) calc(var(--under) + 130px),rgba(10,11,7,0) calc(var(--under) + 270px))}
 }
 /* wider than that, filling would lose the bridge: it takes the right two thirds and fades into the dark */
 @media (min-width:2201px) and (min-aspect-ratio:2/1){.hp .sk-photo .sk-pic picture>img{left:33.333%;width:66.667%;-webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.25) 180px,rgba(0,0,0,.75) 420px,#000 620px);mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.25) 180px,rgba(0,0,0,.75) 420px,#000 620px)}}
@@ -237,7 +240,7 @@ html.hp{background:#ebe8e5;color-scheme:light}
 .hp main .skill.sk-film.playing{background:#000}
 
 /* ---------- the work: one project to a screen, in its client's colour ---------- */
-.hp main .wk{padding-top:24px;--under:var(--foot)}
+.hp main .wk{--under:var(--foot)}
 .hp.snap main .wk{--under:var(--foot)}
 .hp main .wk-fp{background:#123b33;color:#fff}
 .hp main .wk-tt{background:#f6efe4;color:#3b1c63}
@@ -274,14 +277,14 @@ html.hp{background:#ebe8e5;color-scheme:light}
   .hp .sk-say{flex:1 1 0}
   .hp .sk-end{width:300px;margin-top:0}
   .hp main .card .sk-copy p{font-size:clamp(16px,1.3vw,21px);max-width:34em;margin:0}
-  .hp .pic .sk-pic::after{background:linear-gradient(rgba(10,8,6,.55),rgba(10,8,6,.36) calc(var(--huge)*1.1),rgba(10,8,6,0) calc(var(--huge)*1.8)),linear-gradient(to top,rgba(10,8,6,.84),rgba(10,8,6,.56) calc(var(--under) + 150px),rgba(10,8,6,0) calc(var(--under) + 300px)),linear-gradient(90deg,rgba(10,8,6,.55),rgba(10,8,6,.3) 30%,rgba(10,8,6,0) 56%)}
+  .hp .pic .sk-pic::after{background:linear-gradient(rgba(10,8,6,.55),rgba(10,8,6,.36) calc(var(--huge)*1.1 + var(--lead)),rgba(10,8,6,0) calc(var(--huge)*1.8 + var(--lead))),linear-gradient(to top,rgba(10,8,6,.84),rgba(10,8,6,.56) calc(var(--under) + 150px),rgba(10,8,6,0) calc(var(--under) + 300px)),linear-gradient(90deg,rgba(10,8,6,.55),rgba(10,8,6,.3) 30%,rgba(10,8,6,0) 56%)}
   .hp .pic .sk-say{max-width:min(34em,44vw)}
   /* the horn and his face sit clear of the word */
   .hp .sk-sound .sk-pic>img{left:26%;width:74%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%);object-position:50% 12%}
   .hp .sk-film .sk-pic picture>img{object-position:38% 40%}
-  .hp main .wk{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:clamp(24px,3vw,56px);padding:var(--foot) 0 var(--under) var(--room)}
+  .hp main .wk{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:clamp(24px,3vw,56px);padding:var(--lead) 0 var(--under) var(--room)}
   .hp main .wk-head{grid-column:1;grid-row:1;font-size:clamp(30px,min(3.2vw,5.4svh),52px)}
-  .hp .wk-media{grid-column:2;grid-row:1/-1;margin:calc(var(--foot)*-1) 0 calc(var(--under)*-1);min-height:300px}
+  .hp .wk-media{grid-column:2;grid-row:1/-1;margin:calc(var(--lead)*-1) 0 calc(var(--under)*-1);min-height:300px}
   .hp .wk-body{grid-column:1;grid-row:3;min-width:0}
   .hp main .wk h3{font-size:clamp(28px,min(3.7vw,7svh),64px);margin-bottom:16px}
   .hp .wk-body>p:not(.wk-label){font-size:clamp(16px,min(1.4vw,2.6svh),23px);margin-bottom:10px}
@@ -312,6 +315,7 @@ html.hp{background:#ebe8e5;color-scheme:light}
 }
 @media (min-width:560px) and (max-width:760px),(min-width:560px) and (max-aspect-ratio:4/5){.hp .wall .col:nth-child(3){display:flex}}
 @media (max-height:520px) and (min-aspect-ratio:1/1){
+  .hp main :is(.skill,.wk){--lead:max(8px,2svh)}
   .hp main .skill.sk-web{--cw:min(46vw,400px)}
   .hp main .skill.sk-web .wordbox h3.word{font-size:16svh}
   .hp main .skill.sk-web .wordbox .kicker{font-size:16px}
@@ -338,7 +342,7 @@ html.hp{background:#ebe8e5;color-scheme:light}
 }
 /* phones: each project is as tall as what's in it */
 @media (max-width:760px){
-  .hp main .wk{min-height:0;padding:40px var(--room) 48px}
+  .hp main .wk{min-height:0;padding:var(--lead) var(--room) 48px}
   .hp main .wk .wk-media,.hp main .wk-head+.wk-media{flex:none;min-height:0;width:auto;margin:0 0 24px}
   .hp main .wk .wk-body{padding-top:0;margin:0}
   .hp main .wk-head{margin-bottom:20px}
@@ -346,7 +350,6 @@ html.hp{background:#ebe8e5;color-scheme:light}
   .hp main .wk-tt .wk-media{margin-inline:calc(var(--room)*-1);aspect-ratio:16/10}
   .hp main .wk-tt{padding-top:40px}
   .hp main .wk-be .wk-media{aspect-ratio:1/1}
-  .hp main .skill.sk-web{padding-top:20px}
   .hp main .w-sig .sk-copy{margin-top:20px}
 }
 /* NDCU: the photograph is the whole panel, with the lockup small on its margin */
@@ -392,9 +395,9 @@ html.hp{background:#ebe8e5;color-scheme:light}
 .hp.motion .wk .nk-art.wait>.nk-slip,.hp.motion .wk .nk-art.wait>.nk-face{opacity:0;translate:0 -22px}
 @media (min-width:761px) and (min-aspect-ratio:4/5){
   .hp main .wk.wk-nk{grid-template-columns:minmax(0,45%) minmax(0,1fr);column-gap:0}
-  .hp main .wk.wk-nk .wk-media{margin:calc(var(--foot)*-1) 0 calc(var(--under)*-1)}
+  .hp main .wk.wk-nk .wk-media{margin:calc(var(--lead)*-1) 0 calc(var(--under)*-1)}
   .hp .nk-art>*{--pw:min(56cqw,54cqh)}
-  .hp main .wk.wk-ndcu{display:flex;flex-direction:column;padding:var(--foot) var(--room) var(--under)}
+  .hp main .wk.wk-ndcu{display:flex;flex-direction:column;padding:var(--lead) var(--room) var(--under)}
   .hp .wk-lockup{width:260px}
   .hp .wk-ndcu .wk-media picture>img{top:-14%;height:114%;object-position:50% 80%}
   .hp .nk-art>.s-cobalt{left:3cqw;top:-22cqw;width:34cqw;height:34cqw}
@@ -403,7 +406,7 @@ html.hp{background:#ebe8e5;color-scheme:light}
   .hp main .wk-ndcu .wk-body{max-width:min(40%,620px)}
 }
 @media (min-width:761px) and (max-aspect-ratio:4/5){
-  .hp main .wk-nk .wk-media{flex:1 1 0;min-height:520px;aspect-ratio:auto;width:auto;margin:-24px calc(var(--room)*-1) 0}
+  .hp main .wk-nk .wk-media{flex:1 1 0;min-height:520px;aspect-ratio:auto;width:auto;margin:calc(var(--lead)*-1) calc(var(--room)*-1) 0}
 }
 @media (max-width:760px){
   .hp main .wk.wk-nk{padding-top:0}
