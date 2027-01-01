@@ -567,9 +567,8 @@ body.ready .ht-inner { transform: none; }
   .footer .ft-grid { gap: 1.25rem; }
   .footer:not(:has(.ft-cta)) .ft-grid { margin-top: 0; }
   :is(#_#_, .footer) .ft-grid { padding-top: 2.5rem; }
-  .ft-grid > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-  .ft-place { grid-column: 1 / -1; grid-row: 2; margin-top: 0.5rem; max-width: none; }
-  .ft-social { margin: 0 -11px 0 0; }
+  .ft-place { margin-top: 0.5rem; max-width: none; }
+  .ft-social { gap: 0 0.5rem; margin: 0.5rem 0 0 -11px; }
   .ft-social a { width: 44px; justify-content: center; }
   .ft-social svg { width: 22px; height: 22px; }
   .ft-social span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
