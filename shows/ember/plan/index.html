@@ -1,48 +1,20 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-NZ">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#15110f">
-<title>Plan a dinner · Banked</title>
-<meta name="description" content="Choose guests, a menu and an evening, see the table laid and get the food total.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2315110f'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ff5b26'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;display=swap">
-<link rel="stylesheet" href="../banked.css">
-<script>document.documentElement.classList.add('js')</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Plan a dinner · Banked</title>
+  <script>location.replace("../../../signature/ember/plan/"+location.search+location.hash)</script>
+  <meta http-equiv="refresh" content="0; url=../../../signature/ember/plan/">
+  <link rel="canonical" href="https://www.singhstudio.co.nz/signature/ember/plan/">
+  <meta name="theme-color" content="#0c0b09">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/icon-32.png">
+  <script>(function(){try{var s=localStorage.getItem("ss-theme");var h=+new Intl.DateTimeFormat("en-NZ",{hour:"numeric",hour12:false,timeZone:"Pacific/Auckland"}).format(new Date());document.documentElement.dataset.theme=s||(h>=7&&h<19?"light":"dark")}catch(e){document.documentElement.dataset.theme="dark"}})()</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the page</a>
-<header class="top"><a class="mark" href="../">Banked</a><nav aria-label="Main"><a href="../menus/">Menus</a><a href="../room/">The room</a><a href="../questions/">Questions</a><a href="../plan/" aria-current="page">Plan a dinner</a></nav></header>
-<main id="main">
-<div class="head"><h1>Plan a dinner</h1><p>Change the numbers and the table is laid to match. This page works out the food cost and makes a summary for you to keep. It sends nothing to anyone.</p></div>
-<div class="page">
-<noscript><p class="noscript">The planner needs JavaScript. The short menu is NZ$78 a guest and the full table is NZ$105 a guest, for twelve to thirty guests, with drinks charged separately.</p></noscript>
-<div class="planner needs-js">
-<div class="drawing-wrap"><canvas class="drawing" id="tables" role="img" aria-label="The table from above."></canvas><p id="setting" aria-live="polite"></p></div>
-<form id="planner">
-<div class="controls">
-<div><label class="label" for="guests">Guests, from 12 to 30</label><div class="stepper"><button type="button" id="less" aria-label="One guest fewer">&minus;</button><output id="count" for="guests">16</output><button type="button" id="more" aria-label="One guest more">+</button></div><input type="range" id="guests" min="12" max="30" value="16"></div>
-<fieldset><legend>Tables</legend><label class="choice"><input type="radio" name="seating" value="one" checked>One long table</label><label class="choice"><input type="radio" name="seating" value="two">Two tables</label></fieldset>
-<fieldset><legend>Menu</legend><label class="choice"><input type="radio" name="menu" value="78" checked>Short menu, NZ$78 a guest</label><label class="choice"><input type="radio" name="menu" value="105">Full table, NZ$105 a guest</label></fieldset>
-<div><label class="label" for="date">Evening</label><select id="date" name="date"></select></div>
-<div><label class="label" for="notes">Allergies or other food notes (optional)</label><textarea id="notes" name="notes" rows="3"></textarea></div>
-</div>
-<div class="sum" style="margin-top:40px"><div aria-live="polite"><span class="total" id="total"></span><p id="working"></p></div><button class="btn" type="submit">Make my summary</button></div>
-</form>
-<section id="summary" tabindex="-1" hidden aria-labelledby="h-sum">
-<h2 id="h-sum">Your dinner at Banked</h2>
-<dl id="rows"></dl>
-<p><strong>Nothing has been sent.</strong> Print this or copy it to keep, or to share with your group.</p>
-<div class="acts"><button class="btn" type="button" id="print">Print</button><button class="btn line" type="button" id="copy">Copy</button></div>
-<p id="copied" role="status"></p>
-</section>
-</div>
-</div>
-</main>
-<footer class="end"><p>Banked is a made-up Wellington kitchen. Designed by Singh Studio.</p><nav aria-label="Footer"><a href="../menus/">Menus</a><a href="../room/">The room</a><a href="../plan/">Plan a dinner</a><a href="../questions/">Questions</a></nav></footer>
-<script src="../table.js"></script><script src="../plan.js"></script>
+  <main style="font-family: system-ui, sans-serif; padding: 4rem 1.5rem;">
+    <p><a href="../../../signature/ember/plan/">This page has moved to Plan a dinner · Banked.</a></p>
+  </main>
 </body>
 </html>

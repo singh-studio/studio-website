@@ -1,5 +1,5 @@
 /* Signature: a quiet studio frame around the clients' own looks */
-@font-face{font-family:SgAnton;src:url(../shows/shift/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:SgAnton;src:url(../signature/shift/anton.woff2) format("woff2");font-display:swap}
 
 .sg{--nav-h:78px;--g:clamp(20px,4.6vw,120px);--v:clamp(72px,8.4vw,168px);--night:#151311;--paper:#ece7dd;
 padding-top:var(--nav-h);background:var(--night);color:#ece7dd;font:420 clamp(1.0625rem,.65rem + .6vw,1.3rem)/1.52 var(--font-display);letter-spacing:-.006em}

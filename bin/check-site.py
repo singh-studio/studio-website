@@ -131,7 +131,10 @@ REDIRECT_PAGES = sorted(f for f in ALL_FILES if f in REDIRECT_HTML)
 # The website offer (the hub and the two larger packages), the NDCU case study and the privacy page.
 OFFER_HTML = [f for f in ALL_FILES if f in ("websites/index.html", "signature/index.html", "experience/index.html", "ndcu/index.html", "privacy/index.html", "guides/website-costs-nz/index.html")]
 # The estimate, the demos and the concept shows stay out of search: links, tag balance and noindex.
-UNLISTED_HTML = sorted(f for f in ALL_FILES if f.endswith(".html") and f.startswith(("estimate/", "demo/", "shows/")))
+# The demos live under experience/ and signature/; shows/ holds their old forwarding pages and shared files.
+DEMO_DIRS = (*(f"experience/{d}/" for d in ("fairlead", "forma", "ridge", "riverwork", "side-a")),
+             *(f"signature/{d}/" for d in ("ember", "out-loud", "shift")))
+UNLISTED_HTML = sorted(f for f in ALL_FILES if f.endswith(".html") and f.startswith(("estimate/", "demo/", "shows/", *DEMO_DIRS)))
 ALL_HTML = (ROOT_HTML + TEMPLATE_HTML + SERVICES_HTML + WEBSITE_TEMPLATE_HTML + REDIRECT_PAGES
             + OFFER_HTML + UNLISTED_HTML)
 INDEXABLE_PAGES = sorted([f for f in ROOT_HTML if f not in NON_NAV_PAGES] + SERVICES_HTML + WEBSITE_TEMPLATE_HTML + OFFER_HTML)

@@ -20,10 +20,10 @@ const demos={
  forma:{name:'Forma',feature:'Interiors & lighting',site:'experience'}
 };
 const q=new URLSearchParams(location.search),asked=q.get('example'),key=Object.hasOwn(demos,asked)?asked:'side-a',item=demos[key];
-const view={'side-a:shop':'../shows/side-a/#shop','forma:tonda':'../shows/forma/'}[key+':'+q.get('view')];
+const view={'side-a:shop':'../experience/side-a/#shop','forma:tonda':'../experience/forma/'}[key+':'+q.get('view')];
 document.querySelector('nav a').href='../'+item.site+'/';
 document.querySelector('strong b').textContent=item.name+'  /  '+item.feature+'  ·  ';
 document.querySelector('#choose').href='../estimate/?site='+item.site+'&example='+key;
-const frame=document.querySelector('iframe');frame.title=item.name+' concept demo';frame.src=view||'../shows/'+key+'/';
+const frame=document.querySelector('iframe');frame.title=item.name+' concept demo';frame.src=view||'../'+item.site+'/'+key+'/';
 document.title=item.name+' · Concept demo · Singh Studio';
 </script></body></html>

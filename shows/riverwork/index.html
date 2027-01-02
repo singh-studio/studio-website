@@ -1,89 +1,20 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-NZ">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#B9C7D2">
-<title>Riverwork</title>
-<meta name="description" content="A volunteer trust that plants the banks of a braided river, clears the weeds and counts what comes back.">
-<link rel="icon" href="data:,">
-<link rel="preload" href="hanken.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Riverwork</title>
+  <script>location.replace("../../experience/riverwork/"+location.search+location.hash)</script>
+  <meta http-equiv="refresh" content="0; url=../../experience/riverwork/">
+  <link rel="canonical" href="https://www.singhstudio.co.nz/experience/riverwork/">
+  <meta name="theme-color" content="#0c0b09">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/icon-32.png">
+  <script>(function(){try{var s=localStorage.getItem("ss-theme");var h=+new Intl.DateTimeFormat("en-NZ",{hour:"numeric",hour12:false,timeZone:"Pacific/Auckland"}).format(new Date());document.documentElement.dataset.theme=s||(h>=7&&h<19?"light":"dark")}catch(e){document.documentElement.dataset.theme="dark"}})()</script>
 </head>
 <body>
-<header class="top">
-  <p class="wordmark">Riverwork</p>
-  <a class="top-link" href="#take-part">Join a planting day</a>
-</header>
-<canvas id="river" aria-hidden="true"></canvas>
-<canvas id="fade" aria-hidden="true"></canvas>
-<main>
-<div id="story">
-  <div id="stage">
-    <section class="scene" id="scene-a">
-      <div class="copy" data-wash="light">
-        <h1>Help bring this river back</h1>
-        <p>Riverwork is a volunteer trust. We plant the banks, clear the weeds and count what comes back.</p>
-        <p class="actions"><a class="go" href="#scene-c">Plant something</a> <a class="alt" href="#take-part">Join a planting day</a></p>
-      </div>
-    </section>
-    <section class="scene" id="scene-b">
-      <div class="copy" data-wash="deep">
-        <h2>A braided river moves its channels every time it floods. Weeds hold the gravel still, and the birds that nest on it have nowhere to go.</h2>
-      </div>
-    </section>
-    <section class="scene" id="scene-c">
-      <div class="copy" data-wash="deep">
-        <h2 class="sr">Plant the bank</h2>
-        <p id="report" aria-live="polite">200 plants, planted today. That is a good morning’s work for a planting day, and it still looks like bare ground.</p>
-        <div class="controls">
-          <fieldset>
-            <legend>Plants</legend>
-            <label><input type="radio" name="count" value="10"><span>10</span></label>
-            <label><input type="radio" name="count" value="50"><span>50</span></label>
-            <label><input type="radio" name="count" value="200" checked><span>200</span></label>
-            <label><input type="radio" name="count" value="1000"><span>1,000</span></label>
-          </fieldset>
-          <div class="time">
-            <p class="time-head"><label for="years">Time since planting</label> <output id="years-out" for="years">today</output></p>
-            <input type="range" id="years" min="0" max="4" step="1" value="0">
-            <p class="ends" aria-hidden="true"><span>today</span><span>10 years</span></p>
-          </div>
-        </div>
-        <p class="small">Growth shown here is illustrative. Plants on a real river grow at different rates.</p>
-      </div>
-    </section>
-    <section class="scene" id="scene-d">
-      <div class="copy" data-wash="light">
-        <h2>Everything done upstream ends up here.</h2>
-      </div>
-      <p id="yours" hidden>Your planting</p>
-    </section>
-  </div>
-</div>
-<section id="take-part">
-  <div class="inner">
-    <h2>Take part</h2>
-    <p class="lead">Planting days run through autumn and winter, when the ground is soft enough to dig. These are sample dates.</p>
-    <ul>
-      <li><div><h3>Saturday 17 April 2027</h3><p>Planting on the bank above the ford. Bring boots and gloves.</p></div><button type="button" data-panel="Saturday 17 April 2027" hidden>Join this day</button></li>
-      <li><div><h3>Saturday 15 May 2027</h3><p>Planting and clearing broom. Spades and guards are provided.</p></div><button type="button" data-panel="Saturday 15 May 2027" hidden>Join this day</button></li>
-      <li><div><h3>Sunday 13 June 2027</h3><p>Planting beside the lagoon, then a count of the birds on the gravel.</p></div><button type="button" data-panel="Sunday 13 June 2027" hidden>Join this day</button></li>
-    </ul>
-    <div class="give">
-      <p>If you can’t get to a planting day, a gift pays for plants, guards and the weeding that keeps them alive.</p>
-      <button type="button" data-panel="Give to the planting fund" hidden>Give to the planting fund</button>
-    </div>
-    <footer><p>Riverwork is a made-up trust. Designed and built by Singh Studio.</p></footer>
-  </div>
-</section>
-</main>
-<dialog id="panel" aria-labelledby="panel-title">
-  <h2 id="panel-title">Join a planting day</h2>
-  <p>This is a sample site, so nothing is sent, no place is held and no money changes hands.</p>
-  <form method="dialog"><button>Close</button></form>
-</dialog>
+  <main style="font-family: system-ui, sans-serif; padding: 4rem 1.5rem;">
+    <p><a href="../../experience/riverwork/">This page has moved to Riverwork.</a></p>
+  </main>
 </body>
 </html>

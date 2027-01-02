@@ -7,7 +7,7 @@ function recall(search){try{return JSON.parse(sessionStorage.getItem(storeKey(se
 // Example sites a visitor can arrive from.
 const gallery={
  shift:{name:'Margin Dance',site:'signature',img:'../signature/screens/margin-home-1000.webp',w:1000,h:606,alt:'The Margin Dance home page with its Red Shift season'},
- ember:{name:'Banked',site:'signature',img:'../shows/ember/table-still.jpg',w:1400,h:1000,alt:'A long table set for dinner, seen from above, from the Banked design'},
+ ember:{name:'Banked',site:'signature',img:'../signature/ember/table-still.jpg',w:1400,h:1000,alt:'A long table set for dinner, seen from above, from the Banked design'},
  'out-loud':{name:'Out Loud',site:'signature',img:'../signature/screens/outloud-home-1000.webp',w:1000,h:625,alt:'A story set in large letters on tomato red, from the Out Loud design'},
  'side-a':{name:'Side A',site:'experience',img:'../websites/img/player.svg',w:179,h:150,alt:'The Side A cassette player design'},
  forma:{name:'Forma',site:'experience',img:'../websites/img/room.webp',w:1672,h:941,alt:'A lamp lighting a bedside table, from the Forma design'},
