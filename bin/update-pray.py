@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh the Pray the News card on kris.html from Substack.
+"""Refresh the Pray the News card on kris/index.html from Substack.
 
     python3 bin/update-pray.py
 
@@ -17,7 +17,7 @@ import sys
 import urllib.request
 import xml.etree.ElementTree as ET
 
-PAGE = pathlib.Path(__file__).resolve().parent.parent / "kris.html"
+PAGE = pathlib.Path(__file__).resolve().parent.parent / "kris/index.html"
 SITE = "https://praythenews.substack.com"
 POST = SITE + "/p/"
 # Only issues under this byline are featured; guest writers never are.
@@ -80,7 +80,7 @@ def main():
     page = PAGE.read_text(encoding="utf-8")
     match = BLOCK.search(page)
     if not match:
-        stop("the pray:start and pray:end markers are not in kris.html.")
+        stop("the pray:start and pray:end markers are not in kris/index.html.")
     count, issues = issue_count(), latest_three()
     if count == 0:
         stop("the sitemap lists no issues.")

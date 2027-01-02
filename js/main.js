@@ -834,16 +834,15 @@ document.addEventListener("touchstart", () => {}, { passive: true });
   const here = location.pathname.split("/").pop() || "index.html";
   const sections = [
     [/\/services(\/|$)/, "Services"],
-    [/\/(websites|signature|experience|estimate|website-templates)(\/|$)|\/templates\.html$/, "Websites"],
-    [/\/ndcu(\/|$)/, "Work"],
-    [/\/kris\.html$/, "Kris"],
+    [/\/(websites|signature|experience|estimate|website-templates)(\/|$)/, "Websites"],
+    [/\/work(\/|$)/, "Work"],
+    [/\/kris(\/|$)/, "Kris"],
     [/\/not-for-profit-websites(\/|$)/, "Websites"]
   ];
   const section = sections.find(([pattern]) => pattern.test(location.pathname));
   document.querySelectorAll(".nav-links a, .menu-links a.m-row").forEach((a) => {
     const target = a.getAttribute("href").split("#")[0];
-    const isCase = target === "work.html" && here.startsWith("case-");
-    const on = section ? (a.querySelector(".m-word") || a).textContent.trim() === section[1] : (target && target === here) || isCase;
+    const on = section ? (a.querySelector(".m-word") || a).textContent.trim() === section[1] : target && target === here;
     if (on) {
       a.classList.add("current");
       a.setAttribute("aria-current", "page");

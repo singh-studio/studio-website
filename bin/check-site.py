@@ -39,10 +39,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # home.html is the old Squarespace homepage address and redirects to the homepage; together.html redirects to services/; the three retired writing pages redirect to services/communications/
 NON_NAV_PAGES = {"404.html", "home.html", "together.html", "thoughts.html", "thought-start-with-the-message.html",
                  "thought-the-20-minute-brief.html"}
+# Addresses changed on 2 January 2027. Each old page stays as a forward to its new folder; check 1b reads this.
+MOVED = {
+    "work.html": "work", "archive.html": "photography", "templates.html": "website-templates", "kris.html": "kris",
+    "ndcu/index.html": "work/ndcu", "case-amplify.html": "work/amplify", "case-bearers.html": "work/bearers",
+    "case-butterfly.html": "work/butterfly-builds", "case-futurepartners.html": "work/future-partners",
+    "case-littlethings.html": "work/noted-known", "case-nextgen.html": "work/tino-taonga",
+    "case-peniel.html": "work/peniel-trust", "case-rhythms.html": "work/rhythms-podcast",
+    "case-wcn.html": "work/wellington-church-network",
+}
+NON_NAV_PAGES |= {f for f in MOVED if "/" not in f}
 # Redirect stubs in subfolders (charity-websites/ and web-design-wellington/ now point at
 # not-for-profit-websites/). Like together.html they are scanned for links and tag balance but
 # are not nav pages and not indexable.
-REDIRECT_HTML = ("charity-websites/index.html", "web-design-wellington/index.html", "services/podcast-production/index.html",
+REDIRECT_HTML = ("charity-websites/index.html", "web-design-wellington/index.html", "services/podcast-production/index.html", "ndcu/index.html",
                  # the shop and the plugin pages, off sale since 1 January 2027 (git tag plugin-shop-parked)
                  *(p.relative_to(pathlib.Path(ROOT)).as_posix() for d in ("shop", "plugins") for p in pathlib.Path(ROOT, d).rglob("*.html")))
 
@@ -128,8 +138,10 @@ SERVICES_HTML = sorted(
 # One page per website template, written by bin/build-templates.py.
 WEBSITE_TEMPLATE_HTML = sorted(f for f in ALL_FILES if re.fullmatch(r"website-templates/[^/]+/index\.html", f))
 REDIRECT_PAGES = sorted(f for f in ALL_FILES if f in REDIRECT_HTML)
-# The website offer (the hub and the two larger packages), the NDCU case study and the privacy page.
-OFFER_HTML = [f for f in ALL_FILES if f in ("websites/index.html", "signature/index.html", "experience/index.html", "ndcu/index.html", "privacy/index.html", "guides/website-costs-nz/index.html")]
+# The website offer (the hub and the two larger packages), the privacy page, the guide, and the work,
+# photography, templates and Kris pages with every case study.
+OFFER_HTML = [f for f in ALL_FILES if f in ("websites/index.html", "signature/index.html", "experience/index.html", "privacy/index.html", "guides/website-costs-nz/index.html",
+                                       *(d + "/index.html" for d in MOVED.values()))]
 # The estimate, the demos and the concept shows stay out of search: links, tag balance and noindex.
 # The demos live under experience/ and signature/; shows/ holds their old forwarding pages and shared files.
 DEMO_DIRS = (*(f"experience/{d}/" for d in ("fairlead", "forma", "ridge", "riverwork", "side-a")),
@@ -288,6 +300,38 @@ def check_links():
     ok = not broken
     detail = f"{checked} references checked" if ok else "\n    ".join(broken)
     record("1. Link resolution", ok, detail)
+
+
+# ========================================================================================
+# Check 1b — moved pages
+# ========================================================================================
+
+def check_moved():
+    """Every old address forwards straight to its new one, can be followed by search engines,
+    and nothing on the site still links to it."""
+    problems = []
+    for old, folder in MOVED.items():
+        html, new = read(old), CANONICAL_HOST + folder + "/"
+        target = re.search(r'http-equiv="refresh" content="0; url=([^"]+)"', html)
+        if not target or resolve_local_path(old, target.group(1)) != folder + "/index.html":
+            problems.append(f"{old}: does not forward to {folder}/")
+        if f'rel="canonical" href="{new}"' not in html:
+            problems.append(f"{old}: canonical is not {new}")
+        if "noindex" in html:
+            problems.append(f"{old}: has noindex, which stops search engines following it")
+    for page in ALL_HTML:
+        for _, value in extract_refs(strip_comments(read(page))):
+            if resolve_local_path(page, value) in MOVED:
+                problems.append(f"{page}: still links to {value}")
+    # addresses inside scripts, structured data, llms.txt and the sitemap, which the link scan does not read
+    named = re.compile(r"(?<![\w-])(?:" + "|".join(re.escape(o.replace("/index.html", "/")) for o in MOVED) + r")")
+    for f in ALL_FILES:
+        if f.endswith((".html", ".js", ".txt", ".xml")) and f not in MOVED and not f.startswith(("_planning/", "_incoming/")):
+            for m in named.finditer(read(f)):
+                before = read(f)[max(0, m.start() - 5):m.start()]
+                if not (m.group() == "ndcu/" and (before.endswith("work/") or f.startswith("work/"))):
+                    problems.append(f"{f}: still names {m.group()}")
+    record("1b. Moved pages forward", not problems, "\n    ".join(problems) or f"{len(MOVED)} old addresses forward")
 
 
 # ========================================================================================
@@ -697,6 +741,7 @@ def check_js_syntax():
 def main():
     check_encoding()
     check_links()
+    check_moved()
     check_orphans()
     check_nav_consistency()
     check_head_metadata()

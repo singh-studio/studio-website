@@ -1,4 +1,4 @@
-/* kris.html only. Everything is scoped to .kp (the page's main) or body.kp-page. */
+/* kris/ only. Everything is scoped to .kp (the page's main) or body.kp-page. */
 .kp,.kp *{box-sizing:border-box}
 .kp{font-family:var(--font-display);color:#141210;overflow-x:clip}
 .kp section{padding:0;margin:0}

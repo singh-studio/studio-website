@@ -5,7 +5,7 @@
 ## Websites
 
 - [Website design and prices](https://www.singhstudio.co.nz/websites/): Compare three ways to get a website: a ready-made design from NZ$3,500, an original design from NZ$7,500, or a custom interactive site by quote.
-- [Sites](https://www.singhstudio.co.nz/templates.html): Choose a design and have it set up with your words and photos. From NZ$3,500, 2 to 3 weeks.
+- [Sites](https://www.singhstudio.co.nz/website-templates/): Choose a design and have it set up with your words and photos. From NZ$3,500, 2 to 3 weeks.
 - [Signature](https://www.singhstudio.co.nz/signature/): An original website of up to 12 pages, written and designed with you. From NZ$7,500, 5 to 7 weeks.
 - [Experience](https://www.singhstudio.co.nz/experience/): A site designed and built entirely around your idea. By quote, 8 to 14 weeks.
 - [What a website costs in New Zealand](https://www.singhstudio.co.nz/guides/website-costs-nz/): A buyer’s guide to build prices, running costs, timeframes and what to ask before you sign. Prices checked 1 January 2027.
@@ -40,21 +40,21 @@ All prices are in New Zealand dollars.
 
 ## Work
 
-- [NDCU](https://www.singhstudio.co.nz/ndcu/): A shared identity and website for five churches.
-- [All work](https://www.singhstudio.co.nz/work.html): Every project on one page.
-- [Peniel Trust](https://www.singhstudio.co.nz/case-peniel.html): A public home for a Wellington trust that expands access to affordable Christian education, with donations and automated receipts.
-- [Future Partners](https://www.singhstudio.co.nz/case-futurepartners.html): A 105-page rebuild of a development consultancy's site around an interactive atlas, live in 2026.
-- [Wellington Church Network](https://www.singhstudio.co.nz/case-wcn.html): One front door for a city-wide network of churches, built around five verbs that sum up its vision.
-- [Tino Taonga](https://www.singhstudio.co.nz/case-nextgen.html): The Salvation Army's Next Gen hub on Squarespace with custom code: a resource library, a team finder and pages the team edits as posts.
-- [Amplify](https://www.singhstudio.co.nz/case-amplify.html): An annual conference site for Salvation Army NZ Youth that carries a new look each year, built three years running.
-- [Butterfly Builds](https://www.singhstudio.co.nz/case-butterfly.html): A new Squarespace site for a building company in Tauranga and Wellington, with a project gallery, a magazine sign-up and Google Analytics.
-- [Rhythms Podcast](https://www.singhstudio.co.nz/case-rhythms.html): A podcast of 26 episodes co-hosted and produced by Kris Singh, on Apple, Spotify and iHeart.
-- [Bearers](https://www.singhstudio.co.nz/case-bearers.html): Original worship from young Salvationists across NZ, Fiji and Tonga, conceived, produced and co-written by Kris Singh.
-- [Noted & Known](https://www.singhstudio.co.nz/case-littlethings.html): Singh Studio's own iPhone app, a private on-device way to remember people by the small details.
+- [NDCU](https://www.singhstudio.co.nz/work/ndcu/): A shared identity and website for five churches.
+- [All work](https://www.singhstudio.co.nz/work/): Every project on one page.
+- [Peniel Trust](https://www.singhstudio.co.nz/work/peniel-trust/): A public home for a Wellington trust that expands access to affordable Christian education, with donations and automated receipts.
+- [Future Partners](https://www.singhstudio.co.nz/work/future-partners/): A 105-page rebuild of a development consultancy's site around an interactive atlas, live in 2026.
+- [Wellington Church Network](https://www.singhstudio.co.nz/work/wellington-church-network/): One front door for a city-wide network of churches, built around five verbs that sum up its vision.
+- [Tino Taonga](https://www.singhstudio.co.nz/work/tino-taonga/): The Salvation Army's Next Gen hub on Squarespace with custom code: a resource library, a team finder and pages the team edits as posts.
+- [Amplify](https://www.singhstudio.co.nz/work/amplify/): An annual conference site for Salvation Army NZ Youth that carries a new look each year, built three years running.
+- [Butterfly Builds](https://www.singhstudio.co.nz/work/butterfly-builds/): A new Squarespace site for a building company in Tauranga and Wellington, with a project gallery, a magazine sign-up and Google Analytics.
+- [Rhythms Podcast](https://www.singhstudio.co.nz/work/rhythms-podcast/): A podcast of 26 episodes co-hosted and produced by Kris Singh, on Apple, Spotify and iHeart.
+- [Bearers](https://www.singhstudio.co.nz/work/bearers/): Original worship from young Salvationists across NZ, Fiji and Tonga, conceived, produced and co-written by Kris Singh.
+- [Noted & Known](https://www.singhstudio.co.nz/work/noted-known/): Singh Studio's own iPhone app, a private on-device way to remember people by the small details.
 
 ## Products
 
-- [Website templates](https://www.singhstudio.co.nz/templates.html): Fifteen website layouts with working demos, set up with your brand and content. Standard templates start from NZ$3,500 for up to 6 pages. Another page from NZ$220 each. Online bookings set up from NZ$475. Donations set up from NZ$475. Online shop, up to 20 products from NZ$950. Words for six pages, written with you from NZ$1,900. A photo day, quoted for each job. Rush, about half the time from NZ$1,050. Tell me what you need and I’ll send a price in writing within two working days.
+- [Website templates](https://www.singhstudio.co.nz/website-templates/): Fifteen website layouts with working demos, set up with your brand and content. Standard templates start from NZ$3,500 for up to 6 pages. Another page from NZ$220 each. Online bookings set up from NZ$475. Donations set up from NZ$475. Online shop, up to 20 products from NZ$950. Words for six pages, written with you from NZ$1,900. A photo day, quoted for each job. Rush, about half the time from NZ$1,050. Tell me what you need and I’ll send a price in writing within two working days.
 - [Website template for builders and trades](https://www.singhstudio.co.nz/website-templates/builder-and-trades/): Toolbelt, from NZ$3,500.
 - [Website template for cafés and food](https://www.singhstudio.co.nz/website-templates/cafe-and-food/): Counter, from NZ$3,500.
 - [Website template for restaurants and takeaways](https://www.singhstudio.co.nz/website-templates/restaurant-and-takeaway/): Pass, from NZ$3,500. Live ordering is quoted separately.
@@ -73,7 +73,7 @@ All prices are in New Zealand dollars.
 
 ## About
 
-- [Kris Singh](https://www.singhstudio.co.nz/kris.html): Profile and CV for the person who runs Singh Studio in Wellington.
+- [Kris Singh](https://www.singhstudio.co.nz/kris/): Profile and CV for the person who runs Singh Studio in Wellington.
 - [Singh Studio on LinkedIn](https://www.linkedin.com/company/singhstudionz)
 - [Singh Studio on Facebook](https://www.facebook.com/singhstudionz)
 - [Singh Studio on Instagram](https://www.instagram.com/singhstudionz/)

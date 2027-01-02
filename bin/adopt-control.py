@@ -197,7 +197,7 @@ def config(slug, root):
                 d[k] = dict(h, href=root + h['href'])
         setups.append(d)
     return {'slug': slug, 'templateName': c['templateName'], 'name': c['name'], 'short': c['short'], 'town': c['town'],
-            'allUrl': root + '../../templates.html', 'css': root + '../kit/tryon.css', 'palettes': c['palettes'],
+            'allUrl': root + '../../website-templates/', 'css': root + '../kit/tryon.css', 'palettes': c['palettes'],
             'types': c['types'], 'setups': setups, 'preset': {}}
 
 

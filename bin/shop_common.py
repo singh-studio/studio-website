@@ -1,4 +1,4 @@
-"""The parts every shop page shares: the site frame copied from templates.html,
+"""The parts every shop page shares: the site frame copied from website-templates/index.html,
 and the cards.
 
 Used by build-templates.py. The mount colours live in bin/shop-data.json. The plugin
@@ -43,12 +43,28 @@ def stamp(rel):
     return f"{rel}?v={hashlib.sha1((ROOT / rel).read_bytes()).hexdigest()[:10]}"
 
 
+def rewrite(fragment, change):
+    """Run `change` over every local address in a fragment's links and pictures."""
+    def one_attr(m):
+        name, value = m.groups()
+        if name == "srcset":
+            value = ", ".join(" ".join([change(c.split()[0]), *c.split()[1:]]) for c in value.split(",") if c.strip())
+        else:
+            value = change(value)
+        return f'{name}="{value}"'
+    return re.sub(r'(?<![\w-])(href|src|data-src|srcset)="(?!https?:|mailto:|tel:|data:|[#?/])([^"]+)"', one_attr, fragment)
+
+
+def rootward(fragment):
+    """website-templates/index.html sits one folder down; give its addresses as the site root sees them."""
+    return rewrite(fragment, lambda u: u.removeprefix("../") or "./" if u.startswith("../") else "website-templates/" + u.removeprefix("./"))
+
+
 def deeper(fragment, up):
-    """Point the site-root links in a fragment copied from templates.html up `up`."""
+    """Point the site-root links in a fragment up `up`."""
     if not up:
         return fragment
-    return re.sub(r'\b(href|src|srcset)="(?!https?:|mailto:|tel:|data:|#|\.\./|/)([^"]*)"',
-                  lambda m: f'{m.group(1)}="{up}{m.group(2)}"', fragment)
+    return rewrite(fragment, lambda u: u if u.startswith("../") else up + ("" if u == "./" else u))
 
 
 def card(href, art, mount, title, sub, price="", attrs=""):
@@ -70,7 +86,7 @@ def screen(template_id, up, eager=False, first=False):
 
 # ---------- The frame ----------
 def shell():
-    src = read("templates.html")
+    src = rootward(read("website-templates/index.html"))
     return {
         "links": re.findall(r'<link rel="(?:icon|apple-touch-icon|preload|stylesheet)"[^>]*>', src),
         "top": one(r"<body[^>]*>(.*?)<main id=\"main\"[^>]*>", src, "the nav"),
@@ -91,7 +107,7 @@ def with_cta(end):
 def page(up, head, main, extra_css=(), scripts=("js/accordion.js", "js/main.js", "js/shop.js"), after="", note="", websites=False, cta=False):
     """A whole page. `head` is the list of the page's own title, meta, canonical and JSON-LD tags."""
     s = shell()
-    if not websites:  # templates.html marks Websites as current; shop pages mark nothing
+    if not websites:  # the templates page marks Websites as current; shop pages mark nothing
         s["top"] = s["top"].replace(' aria-current="page"', "")
     links = [deeper(x, up) for x in s["links"] if "css/templates.css" not in x and "css/shop.css" not in x and "css/inner.css" not in x]
     # the stamps are taken fresh, so this matches whether or not bust-cache has run

@@ -628,7 +628,7 @@ body.ready .ht-inner { transform: none; }
 
 
 /* ============================================================
-   ARCHIVE PAGE — /archive.html
+   ARCHIVE PAGE — /photography/
    Sticky set-tabs + masonry light room
    ============================================================ */
 .archive-hero {
@@ -1226,7 +1226,7 @@ select.se-blank option { color: var(--bone); background: var(--ink-2); }
 }
 .cs-gallery.cs-2 { grid-template-columns: repeat(2, 1fr); }
 
-/* Profile portrait — the framed figure on kris.html */
+/* Profile portrait — the framed figure on kris/ */
 .kp-fig { border: 1px solid var(--hairline); align-self: start; }
 .kp-fig img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
 .kp-fig figcaption {
@@ -2279,7 +2279,7 @@ body, section, .footer, .set-tabs, .proof {
 .tpl-ribbon .tr-demo:hover span { transform: translateX(4px); }
 
 /* ============================================================
-   PRINT — kris.html reads as a clean CV
+   PRINT — kris/ reads as a clean CV
    ============================================================ */
 @media print {
   .nav, .menu, .footer, .cursor, .grain, .progress, .to-top-btn,

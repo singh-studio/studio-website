@@ -166,7 +166,7 @@ html.in #main .sh-rows a { display: flex; align-items: baseline; justify-content
 .sh-rows a:hover span:last-child { text-decoration-thickness: 2px; }
 @media (max-width: 700px) { html.in #main .sh-rows a { flex-direction: column; } }
 
-/* what stays below the grid on templates.html and the template pages: no hairlines between items */
+/* what stays below the grid on website-templates/ and the template pages: no hairlines between items */
 .sh .tx-list-lines, .sh .tx-list-lines li, .sh .tx-steps li, .sh .tx-qs, .sh .tx-q, .sh .tx-options, .sh .tx-row, .sh .tx-size-note { border: 0; }
 .sh .tx-list-lines li { padding: 4px 0; }
 

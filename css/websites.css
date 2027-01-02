@@ -1,4 +1,4 @@
-/* Styles for /websites/, /estimate/ and /ndcu/. Loads after style.css. */
+/* Styles for /websites/, /estimate/ and /work/ndcu/. Loads after style.css. */
 @font-face { font-family: Margin7; src: url("../websites/img/anton.woff2"); }
 .jr-tabs{ display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
 .jr-tabs button{ font: 500 1rem/1.25 var(--font-display); padding: 0.85em 1.1em; border: 1px solid var(--sh-edge); border-radius: 3rem; color: var(--bone); min-height: 46px; text-align: left; }

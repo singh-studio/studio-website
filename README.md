@@ -38,17 +38,18 @@ photography do all the work.
 ```
 Website/
 ├── index.html          # the studio one-pager
-├── case-*.html         # four case studies (Amplify, More, Band Camp, Firezone)
+├── work/               # the work page, and one folder per case study
 ├── together.html       # engagement models: Project / Retainer / Sprint
-├── templates.html      # template shopfront + finder → templates/ demos
-├── archive.html        # the photo archive (sticky set-tabs + masonry + lightbox)
-├── kris.html           # profile / CV page
+├── website-templates/  # template shopfront + finder → templates/ demos
+├── photography/        # the photo archive (sticky set-tabs + masonry + lightbox)
+├── kris/               # profile / CV page
+├── case-*.html, work.html, kris.html, ndcu/ …  # old addresses, each forwards to its new folder
 ├── 404.html            # custom not-found page
 ├── sitemap.xml, robots.txt, CNAME
 ├── css/style.css       # design system (archive styles at the bottom)
 ├── js/main.js          # shared interactions (CONFIG block at the top)
 ├── js/archive.js       # archive-only: scrollspy tabs + sequential lightbox
-├── js/templates.js     # templates.html finder logic
+├── js/templates.js     # website-templates/ finder logic
 ├── templates/          # 7 self-contained demo sites (own fonts/CSS, ../ asset paths)
 ├── bin/
 │   ├── check-site.py   # QA checker — see "QA tooling" below
@@ -190,7 +191,7 @@ Light Table section of `index.html`:
 3. `width`/`height` attributes matter — they keep the horizontal scroll smooth
    while images lazy-load.
 
-**Archive (`archive.html`)** — frames live in `assets/img/archive/`. Add a
+**Archive (`photography/`)** — frames live in `assets/img/archive/`. Add a
 `<figure class="ph">…</figure>` to whichever set's `.masonry` grid fits. Tab
 counts and the "40 frames / 4 sets" line recount themselves from the DOM, so
 you only touch the figure. To add a whole new set: copy a `<section class="set">`
@@ -262,7 +263,7 @@ table).
 
 ## Case studies
 
-Each `case-*.html` states only what the folders can prove (e.g. Amplify's
+Each case study under `work/` states only what the folders can prove (e.g. Amplify's
 "three consecutive builds"). When you have a hard number — registrations,
 attendance, funds raised — add it as another `.fact` row in the outcome
 grid. One real number per case is worth more than ten adjectives.
@@ -313,7 +314,7 @@ Also in this pass: a back-to-top button appears site-wide after a viewport
 of scrolling.
 
 
-## Templates shopfront (templates.html + templates/ demos)
+## Templates shopfront (website-templates/ + templates/ demos)
 
 Seven template cards, each linking to a REAL standalone demo site in
 `templates/` (toolbelt, counter, ledger, commons, programme, folio,
@@ -327,7 +328,7 @@ Each card keeps a commented `tpl-price` slot; timeline language stays
 templates/, add a card with data-tpl + demo links, extend the maps at the
 top of js/templates.js.
 
-## Profile page (kris.html)
+## Profile page (kris/)
 
 Standalone bio, skills and selected history, linked from the Studio
 section ("Full profile & CV →"). Two slots await you: the commented

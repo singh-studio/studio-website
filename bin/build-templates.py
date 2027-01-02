@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Write templates.html and website-templates/<slug>/index.html from bin/templates-data.json.
+"""Write website-templates/index.html and website-templates/<slug>/index.html from bin/templates-data.json.
 
-Stdlib only. Run after editing the data file, templates.html's nav or footer,
+Stdlib only. Run after editing the data file, the templates page's nav or footer,
 the Sites package below, bin/shop-data.json, or css/shop.css, js/shop.js:
 
     python3 bin/build-templates.py           # write the pages
     python3 bin/build-templates.py --check   # exit 1 if any is out of date
 
-templates.html keeps its own head, nav and footer; only the parts between the
+website-templates/index.html keeps its own head, nav and footer; only the parts between the
 build markers are written. The template pages copy that head, nav and footer.
 The cards and mount colours come from bin/shop_common.py and
 bin/shop-data.json. Entries with status "soon" build no page and are counted
@@ -26,6 +26,7 @@ from shop_common import card as shop_card, finish, screen, shop, stamp
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://www.singhstudio.co.nz/"
 OUT = "website-templates"
+INDEX = "website-templates/index.html"
 
 data = json.loads((ROOT / "bin/templates-data.json").read_text(encoding="utf-8"))
 prices = data["prices"]
@@ -110,7 +111,7 @@ def faq_html(pairs):
 
 
 # ---------- The Sites package ----------
-# templates.html is the Sites page, so what the package holds is kept here.
+# website-templates/ is the Sites page, so what the package holds is kept here.
 PAGES = "Up to 6, designed for phones and larger screens."
 
 
@@ -142,9 +143,9 @@ def spec(items):
         </dl>'''
 
 
-# ---------- templates.html ----------
+# ---------- website-templates/ ----------
 def index_page():
-    src = read("templates.html")
+    src = shop_common.rootward(read(INDEX))  # written as if at the site root, put back a folder down at the end
     title = "Website templates for charities and small business | Singh Studio"
     desc = (f"Try {count_word} website templates. Standard builds start from {PRICE_TEXT} "
             f"and Commons from {PRICE_TEXT}.")
@@ -157,7 +158,7 @@ def index_page():
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(desc)}">
 {ld(item_list)}
-{ld(crumbs_ld([("Home", ""), ("Templates", "templates.html")]))}
+{ld(crumbs_ld([("Home", ""), ("Templates", "website-templates/")]))}
   <!-- /build:head -->'''
 
     groups = "\n".join(
@@ -276,8 +277,8 @@ def index_page():
     new = new.replace('<main id="main">', '<main id="main" class="sh">')
     new, b = re.subn(r"<!-- build:main -->.*?<!-- /build:main -->", lambda m: main, new, flags=re.S)
     if a != 1 or b != 1:
-        raise SystemExit("build-templates: templates.html has lost its build markers")
-    return new
+        raise SystemExit("build-templates: website-templates/index.html has lost its build markers")
+    return shop_common.deeper(new, "../")
 
 
 # ---------- The template pages ----------
@@ -373,7 +374,7 @@ def template_page(t):
     start = up + enquiry_link(t)
     demo = up + demo_link(t["demo"])
 
-    schema = [ld(crumbs_ld([("Home", ""), ("Templates", "templates.html"), (t["name"], page_path(t))])),
+    schema = [ld(crumbs_ld([("Home", ""), ("Templates", "website-templates/"), (t["name"], page_path(t))])),
               ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
                   {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in t["faqs"]]})]
     schema.insert(0, ld({"@context": "https://schema.org", "@type": "Service", "name": t["h1"], "serviceType": "Website design",
@@ -479,7 +480,7 @@ def template_page(t):
     when = f'\n          <p class="sh-muted">{when}</p>' if when else ""
 
     main = f'''    <div class="sh-pane sh-one tx-product">
-      <div class="sh-back sh-links"><a href="{up}websites/">All websites</a><a href="{up}templates.html">All templates</a></div>
+      <div class="sh-back sh-links"><a href="{up}websites/">All websites</a><a href="{up}website-templates/">All templates</a></div>
       <div class="sh-split">
         <div class="sh-mount" style="--mount:{shop["templateMounts"][t["id"]]}"><div class="sh-window" data-preview data-src="{up}templates/{t["id"]}/?embed=1" data-title="{esc(t["name"])} template with your {identity}"><img src="{up}shop/assets/stills/{t["id"]}.webp" alt="{esc(t["name"])} template home page: {esc(t["alt"])}" width="1920" height="2250"></div></div>
         <div class="sh-info">
@@ -522,7 +523,7 @@ def template_page(t):
 # ---------- llms.txt ----------
 def llms():
     src = read("llms.txt")
-    lines = [f"- [Website templates]({SITE}templates.html): {count_word.capitalize()} website layouts with working demos, "
+    lines = [f"- [Website templates]({SITE}website-templates/): {count_word.capitalize()} website layouts with working demos, "
              f"set up with your brand and content. Standard templates start from {PRICE_TEXT} for up to 6 pages. "
              + ". ".join(f"{label}, {extra_price(k).lower()}" if k == "photos" else f"{label} {extra_price(k).lower().replace('nz$', 'NZ$')}" for k, label in EXTRAS.items()) + ". " + QUOTE]
     for t in live:
@@ -542,10 +543,10 @@ def llms():
     return new
 
 
-# templates.html first: the template pages copy its nav and footer
+# the templates page first: the template pages copy its nav and footer
 index = index_page()
 if "--check" not in sys.argv[1:]:
-    (ROOT / "templates.html").write_text(index, encoding="utf-8")
-pages = {"templates.html": index, "llms.txt": llms()}
+    (ROOT / INDEX).write_text(index, encoding="utf-8")
+pages = {INDEX: index, "llms.txt": llms()}
 pages.update({page_path(t) + "index.html": template_page(t) for t in live})
 finish(pages)

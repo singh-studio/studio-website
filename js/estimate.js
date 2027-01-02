@@ -81,7 +81,7 @@ const pick=params.get('example'),chosen=Object.hasOwn(gallery,pick)?gallery[pick
 const id=chosen?.site||params.get('site');
 if(id!=='signature'&&id!=='experience'){
  root.innerHTML='<div class="chooser"><h1>Plan your website</h1><p>Which website?</p><ul>'+
-  [['../templates.html','Sites','From NZ$3,500 · 2–3 weeks'],['?site=signature','Signature','From NZ$7,500 · 5–7 weeks'],['?site=experience','Experience','By quote · 8–14 weeks']]
+  [['../website-templates/','Sites','From NZ$3,500 · 2–3 weeks'],['?site=signature','Signature','From NZ$7,500 · 5–7 weeks'],['?site=experience','Experience','By quote · 8–14 weeks']]
   .map(([href,name,note])=>'<li><a href="'+href+'"><strong>'+name+'</strong><span>'+note+'</span></a></li>').join('')+'</ul></div>';
  return;
 }

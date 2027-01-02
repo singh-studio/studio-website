@@ -5,7 +5,7 @@
  const chooser=$('#priority');
  if(chooser){
   const options={
-   sites:['Explore 15 designs','Sites starts with a design you can try today. Choose one and I’ll adapt it to your business in 2–3 weeks, from NZ$3,500.','../templates.html'],
+   sites:['Explore 15 designs','Sites starts with a design you can try today. Choose one and I’ll adapt it to your business in 2–3 weeks, from NZ$3,500.','../website-templates/'],
    signature:['Explore Signature','Signature gives you an original design, up to 12 pages and a feature such as a searchable directory, from NZ$7,500.','../signature/'],
    experience:['Explore Experience','If you’re picturing something people can explore, play with or walk through, look at Experience, which I quote for each job.','../experience/'],
    repair:['Describe the problem','Send the site address and tell me what’s wrong. Small changes start at NZ$150.','../index.html?about=website%20fix#contact'],
@@ -13,7 +13,7 @@
   };
   const show=()=>{
    const item=options[chooser.value];
-   $('#advice').innerHTML=item?'<p>'+item[1]+'</p><a class="btn btn-solid" href="'+item[2]+'">'+item[0]+'</a>'+(chooser.value==='signature'?' <a class="editlink6" href="../templates.html">View the 15 designs</a>':''):'';
+   $('#advice').innerHTML=item?'<p>'+item[1]+'</p><a class="btn btn-solid" href="'+item[2]+'">'+item[0]+'</a>'+(chooser.value==='signature'?' <a class="editlink6" href="../website-templates/">View the 15 designs</a>':''):'';
   };
   chooser.onchange=show;
   show();
